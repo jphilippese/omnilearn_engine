@@ -1,0 +1,461 @@
+import 'dart:async';
+
+import 'package:flutter/foundation.dart';
+import 'package:flutter/widgets.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:intl/intl.dart' as intl;
+
+import 'app_localizations_en.dart';
+import 'app_localizations_es.dart';
+import 'app_localizations_fr.dart';
+
+// ignore_for_file: type=lint
+
+/// Callers can lookup localized strings with an instance of AppLocalizations
+/// returned by `AppLocalizations.of(context)`.
+///
+/// Applications need to include `AppLocalizations.delegate()` in their app's
+/// `localizationDelegates` list, and the locales they support in the app's
+/// `supportedLocales` list. For example:
+///
+/// ```dart
+/// import 'gen/app_localizations.dart';
+///
+/// return MaterialApp(
+///   localizationsDelegates: AppLocalizations.localizationsDelegates,
+///   supportedLocales: AppLocalizations.supportedLocales,
+///   home: MyApplicationHome(),
+/// );
+/// ```
+///
+/// ## Update pubspec.yaml
+///
+/// Please make sure to update your pubspec.yaml to include the following
+/// packages:
+///
+/// ```yaml
+/// dependencies:
+///   # Internationalization support.
+///   flutter_localizations:
+///     sdk: flutter
+///   intl: any # Use the pinned version from flutter_localizations
+///
+///   # Rest of dependencies
+/// ```
+///
+/// ## iOS Applications
+///
+/// iOS applications define key application metadata, including supported
+/// locales, in an Info.plist file that is built into the application bundle.
+/// To configure the locales supported by your app, you’ll need to edit this
+/// file.
+///
+/// First, open your project’s ios/Runner.xcworkspace Xcode workspace file.
+/// Then, in the Project Navigator, open the Info.plist file under the Runner
+/// project’s Runner folder.
+///
+/// Next, select the Information Property List item, select Add Item from the
+/// Editor menu, then select Localizations from the pop-up menu.
+///
+/// Select and expand the newly-created Localizations item then, for each
+/// locale your application supports, add a new item and select the locale
+/// you wish to add from the pop-up menu in the Value field. This list should
+/// be consistent with the languages listed in the AppLocalizations.supportedLocales
+/// property.
+abstract class AppLocalizations {
+  AppLocalizations(String locale)
+      : localeName = intl.Intl.canonicalizedLocale(locale.toString());
+
+  final String localeName;
+
+  static AppLocalizations of(BuildContext context) {
+    return Localizations.of<AppLocalizations>(context, AppLocalizations)!;
+  }
+
+  static const LocalizationsDelegate<AppLocalizations> delegate =
+      _AppLocalizationsDelegate();
+
+  /// A list of this localizations delegate along with the default localizations
+  /// delegates.
+  ///
+  /// Returns a list of localizations delegates containing this delegate along with
+  /// GlobalMaterialLocalizations.delegate, GlobalCupertinoLocalizations.delegate,
+  /// and GlobalWidgetsLocalizations.delegate.
+  ///
+  /// Additional delegates can be added by appending to this list in
+  /// MaterialApp. This list does not have to be used at all if a custom list
+  /// of delegates is preferred or required.
+  static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
+      <LocalizationsDelegate<dynamic>>[
+    delegate,
+    GlobalMaterialLocalizations.delegate,
+    GlobalCupertinoLocalizations.delegate,
+    GlobalWidgetsLocalizations.delegate,
+  ];
+
+  /// A list of this localizations delegate's supported locales.
+  static const List<Locale> supportedLocales = <Locale>[
+    Locale('en'),
+    Locale('es'),
+    Locale('fr')
+  ];
+
+  /// No description provided for @appTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'OmniLearn'**
+  String get appTitle;
+
+  /// No description provided for @whoIsLearning.
+  ///
+  /// In en, this message translates to:
+  /// **'Who is learning today?'**
+  String get whoIsLearning;
+
+  /// No description provided for @noProfilesYet.
+  ///
+  /// In en, this message translates to:
+  /// **'No profiles yet. Ask a parent to create one.'**
+  String get noProfilesYet;
+
+  /// No description provided for @parentArea.
+  ///
+  /// In en, this message translates to:
+  /// **'Parent area'**
+  String get parentArea;
+
+  /// No description provided for @enterParentPin.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the parent PIN'**
+  String get enterParentPin;
+
+  /// No description provided for @createParentPin.
+  ///
+  /// In en, this message translates to:
+  /// **'Create a 4-digit parent PIN'**
+  String get createParentPin;
+
+  /// No description provided for @confirmParentPin.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm the parent PIN'**
+  String get confirmParentPin;
+
+  /// No description provided for @pinMismatch.
+  ///
+  /// In en, this message translates to:
+  /// **'The PINs do not match. Try again.'**
+  String get pinMismatch;
+
+  /// No description provided for @wrongPin.
+  ///
+  /// In en, this message translates to:
+  /// **'Wrong PIN'**
+  String get wrongPin;
+
+  /// No description provided for @tooManyAttempts.
+  ///
+  /// In en, this message translates to:
+  /// **'Too many attempts. Wait {seconds} s.'**
+  String tooManyAttempts(int seconds);
+
+  /// No description provided for @deleteDigit.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete digit'**
+  String get deleteDigit;
+
+  /// No description provided for @profiles.
+  ///
+  /// In en, this message translates to:
+  /// **'Profiles'**
+  String get profiles;
+
+  /// No description provided for @addProfile.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a profile'**
+  String get addProfile;
+
+  /// No description provided for @editProfile.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit profile'**
+  String get editProfile;
+
+  /// No description provided for @deleteProfile.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete profile'**
+  String get deleteProfile;
+
+  /// No description provided for @deleteProfileConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete {name}\'s profile and all their progress?'**
+  String deleteProfileConfirm(String name);
+
+  /// No description provided for @cancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get cancel;
+
+  /// No description provided for @delete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get delete;
+
+  /// No description provided for @save.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get save;
+
+  /// No description provided for @displayNameLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'First name or nickname'**
+  String get displayNameLabel;
+
+  /// No description provided for @displayNameHelper.
+  ///
+  /// In en, this message translates to:
+  /// **'No surname, no e-mail.'**
+  String get displayNameHelper;
+
+  /// No description provided for @displayNameRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter a first name or nickname (max 30 characters).'**
+  String get displayNameRequired;
+
+  /// No description provided for @avatar.
+  ///
+  /// In en, this message translates to:
+  /// **'Avatar'**
+  String get avatar;
+
+  /// No description provided for @ageBand.
+  ///
+  /// In en, this message translates to:
+  /// **'Age group'**
+  String get ageBand;
+
+  /// No description provided for @ageEarly.
+  ///
+  /// In en, this message translates to:
+  /// **'Early years (3–5)'**
+  String get ageEarly;
+
+  /// No description provided for @agePrimary.
+  ///
+  /// In en, this message translates to:
+  /// **'Primary (6–10)'**
+  String get agePrimary;
+
+  /// No description provided for @ageMiddle.
+  ///
+  /// In en, this message translates to:
+  /// **'Middle school (11–14)'**
+  String get ageMiddle;
+
+  /// No description provided for @ageHigh.
+  ///
+  /// In en, this message translates to:
+  /// **'High school (15–18)'**
+  String get ageHigh;
+
+  /// No description provided for @role.
+  ///
+  /// In en, this message translates to:
+  /// **'Role'**
+  String get role;
+
+  /// No description provided for @roleLearner.
+  ///
+  /// In en, this message translates to:
+  /// **'Learner'**
+  String get roleLearner;
+
+  /// No description provided for @roleTutor.
+  ///
+  /// In en, this message translates to:
+  /// **'Tutor'**
+  String get roleTutor;
+
+  /// No description provided for @roleEarly.
+  ///
+  /// In en, this message translates to:
+  /// **'Guided activities'**
+  String get roleEarly;
+
+  /// No description provided for @tutoredProfiles.
+  ///
+  /// In en, this message translates to:
+  /// **'Profiles this tutor can guide'**
+  String get tutoredProfiles;
+
+  /// No description provided for @interests.
+  ///
+  /// In en, this message translates to:
+  /// **'Interests (up to 3)'**
+  String get interests;
+
+  /// No description provided for @interestSpace.
+  ///
+  /// In en, this message translates to:
+  /// **'Space'**
+  String get interestSpace;
+
+  /// No description provided for @interestAnimals.
+  ///
+  /// In en, this message translates to:
+  /// **'Animals'**
+  String get interestAnimals;
+
+  /// No description provided for @interestSport.
+  ///
+  /// In en, this message translates to:
+  /// **'Sport'**
+  String get interestSport;
+
+  /// No description provided for @interestMusic.
+  ///
+  /// In en, this message translates to:
+  /// **'Music'**
+  String get interestMusic;
+
+  /// No description provided for @interestCooking.
+  ///
+  /// In en, this message translates to:
+  /// **'Cooking'**
+  String get interestCooking;
+
+  /// No description provided for @interestBuilding.
+  ///
+  /// In en, this message translates to:
+  /// **'Building'**
+  String get interestBuilding;
+
+  /// No description provided for @learningLanguage.
+  ///
+  /// In en, this message translates to:
+  /// **'Learning language'**
+  String get learningLanguage;
+
+  /// No description provided for @parentLanguage.
+  ///
+  /// In en, this message translates to:
+  /// **'Parent language'**
+  String get parentLanguage;
+
+  /// No description provided for @decimalSeparator.
+  ///
+  /// In en, this message translates to:
+  /// **'Decimal separator'**
+  String get decimalSeparator;
+
+  /// No description provided for @dailyLimit.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily limit: {minutes} min'**
+  String dailyLimit(int minutes);
+
+  /// No description provided for @earlyLimitInfo.
+  ///
+  /// In en, this message translates to:
+  /// **'Early years sessions stop automatically after 10 minutes. No answers are recorded.'**
+  String get earlyLimitInfo;
+
+  /// No description provided for @ttsEnabled.
+  ///
+  /// In en, this message translates to:
+  /// **'Read instructions aloud'**
+  String get ttsEnabled;
+
+  /// No description provided for @hello.
+  ///
+  /// In en, this message translates to:
+  /// **'Hello {name}!'**
+  String hello(String name);
+
+  /// No description provided for @learnerHomeSoon.
+  ///
+  /// In en, this message translates to:
+  /// **'Your activities are coming soon.'**
+  String get learnerHomeSoon;
+
+  /// No description provided for @backToProfiles.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to profiles'**
+  String get backToProfiles;
+
+  /// No description provided for @lockParentArea.
+  ///
+  /// In en, this message translates to:
+  /// **'Lock parent area'**
+  String get lockParentArea;
+
+  /// No description provided for @languageEnglish.
+  ///
+  /// In en, this message translates to:
+  /// **'English'**
+  String get languageEnglish;
+
+  /// No description provided for @languageFrench.
+  ///
+  /// In en, this message translates to:
+  /// **'Français'**
+  String get languageFrench;
+
+  /// No description provided for @languageSpanish.
+  ///
+  /// In en, this message translates to:
+  /// **'Español'**
+  String get languageSpanish;
+
+  /// No description provided for @backup.
+  ///
+  /// In en, this message translates to:
+  /// **'Backup'**
+  String get backup;
+}
+
+class _AppLocalizationsDelegate
+    extends LocalizationsDelegate<AppLocalizations> {
+  const _AppLocalizationsDelegate();
+
+  @override
+  Future<AppLocalizations> load(Locale locale) {
+    return SynchronousFuture<AppLocalizations>(lookupAppLocalizations(locale));
+  }
+
+  @override
+  bool isSupported(Locale locale) =>
+      <String>['en', 'es', 'fr'].contains(locale.languageCode);
+
+  @override
+  bool shouldReload(_AppLocalizationsDelegate old) => false;
+}
+
+AppLocalizations lookupAppLocalizations(Locale locale) {
+  // Lookup logic when only language code is specified.
+  switch (locale.languageCode) {
+    case 'en':
+      return AppLocalizationsEn();
+    case 'es':
+      return AppLocalizationsEs();
+    case 'fr':
+      return AppLocalizationsFr();
+  }
+
+  throw FlutterError(
+      'AppLocalizations.delegate failed to load unsupported locale "$locale". This is likely '
+      'an issue with the localizations generation tool. Please file an issue '
+      'on GitHub with a reproducible sample app and the gen-l10n configuration '
+      'that was used.');
+}

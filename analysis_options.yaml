@@ -8,6 +8,7 @@ analyzer:
   exclude:
     - "**/*.g.dart"
     - "build/**"
+    - "lib/core/l10n/gen/**"
 
 linter:
   rules:
@@ -15,5 +16,4 @@ linter:
     - avoid_dynamic_calls
     - prefer_final_locals
     - prefer_single_quotes
-    - require_trailing_commas
     - unawaited_futures

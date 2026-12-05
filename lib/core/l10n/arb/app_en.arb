@@ -1,0 +1,85 @@
+{
+  "@@locale": "en",
+  "appTitle": "OmniLearn",
+  "whoIsLearning": "Who is learning today?",
+  "noProfilesYet": "No profiles yet. Ask a parent to create one.",
+  "parentArea": "Parent area",
+  "enterParentPin": "Enter the parent PIN",
+  "createParentPin": "Create a 4-digit parent PIN",
+  "confirmParentPin": "Confirm the parent PIN",
+  "pinMismatch": "The PINs do not match. Try again.",
+  "wrongPin": "Wrong PIN",
+  "tooManyAttempts": "Too many attempts. Wait {seconds} s.",
+  "@tooManyAttempts": {
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "deleteDigit": "Delete digit",
+  "profiles": "Profiles",
+  "addProfile": "Add a profile",
+  "editProfile": "Edit profile",
+  "deleteProfile": "Delete profile",
+  "deleteProfileConfirm": "Delete {name}'s profile and all their progress?",
+  "@deleteProfileConfirm": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "cancel": "Cancel",
+  "delete": "Delete",
+  "save": "Save",
+  "displayNameLabel": "First name or nickname",
+  "displayNameHelper": "No surname, no e-mail.",
+  "displayNameRequired": "Please enter a first name or nickname (max 30 characters).",
+  "avatar": "Avatar",
+  "ageBand": "Age group",
+  "ageEarly": "Early years (3–5)",
+  "agePrimary": "Primary (6–10)",
+  "ageMiddle": "Middle school (11–14)",
+  "ageHigh": "High school (15–18)",
+  "role": "Role",
+  "roleLearner": "Learner",
+  "roleTutor": "Tutor",
+  "roleEarly": "Guided activities",
+  "tutoredProfiles": "Profiles this tutor can guide",
+  "interests": "Interests (up to 3)",
+  "interestSpace": "Space",
+  "interestAnimals": "Animals",
+  "interestSport": "Sport",
+  "interestMusic": "Music",
+  "interestCooking": "Cooking",
+  "interestBuilding": "Building",
+  "learningLanguage": "Learning language",
+  "parentLanguage": "Parent language",
+  "decimalSeparator": "Decimal separator",
+  "dailyLimit": "Daily limit: {minutes} min",
+  "@dailyLimit": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "earlyLimitInfo": "Early years sessions stop automatically after 10 minutes. No answers are recorded.",
+  "ttsEnabled": "Read instructions aloud",
+  "hello": "Hello {name}!",
+  "@hello": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "learnerHomeSoon": "Your activities are coming soon.",
+  "backToProfiles": "Back to profiles",
+  "lockParentArea": "Lock parent area",
+  "languageEnglish": "English",
+  "languageFrench": "Français",
+  "languageSpanish": "Español",
+  "backup": "Backup"
+}

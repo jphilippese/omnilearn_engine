@@ -9,7 +9,11 @@ import 'package:crypto/crypto.dart';
 ///
 /// Format stocké : `pbkdf2-sha256$<itérations>$<sel base64>$<hash base64>`.
 class PinHasher {
-  const PinHasher({this.iterations = defaultIterations, this.saltLength = 16});
+  const PinHasher({
+    this.iterations = defaultIterations,
+    this.saltLength = 16,
+    this.useIsolate = true,
+  });
 
   static const defaultIterations = 120000;
   static const _scheme = 'pbkdf2-sha256';
@@ -18,6 +22,12 @@ class PinHasher {
   final int iterations;
   final int saltLength;
 
+  /// Calcul hors isolat principal (désactivable pour les tests de widgets).
+  final bool useIsolate;
+
+  Future<T> _run<T>(T Function() computation) =>
+      useIsolate ? Isolate.run(computation) : Future.value(computation());
+
   static bool isValidPin(String pin) => _pinPattern.hasMatch(pin);
 
   /// Calcule le hash encodé d'un PIN valide (hors isolat principal).
@@ -25,7 +35,7 @@ class PinHasher {
     _ensureValid(pin);
     final salt = _randomBytes(saltLength);
     final iterations = this.iterations;
-    return Isolate.run(() => encode(pin, salt, iterations));
+    return _run(() => encode(pin, salt, iterations));
   }
 
   /// Vérifie [pin] contre [encodedHash] en temps constant.
@@ -33,7 +43,7 @@ class PinHasher {
     if (!isValidPin(pin)) return false;
     final parsed = _Parsed.tryParse(encodedHash);
     if (parsed == null) return false;
-    final candidate = await Isolate.run(
+    final candidate = await _run(
       () => pbkdf2(utf8.encode(pin), parsed.salt, parsed.iterations, 32),
     );
     return constantTimeEquals(candidate, parsed.hash);

@@ -1,0 +1,181 @@
+import 'app_localizations.dart';
+
+// ignore_for_file: type=lint
+
+/// The translations for Spanish Castilian (`es`).
+class AppLocalizationsEs extends AppLocalizations {
+  AppLocalizationsEs([String locale = 'es']) : super(locale);
+
+  @override
+  String get appTitle => 'OmniLearn';
+
+  @override
+  String get whoIsLearning => '¿Quién aprende hoy?';
+
+  @override
+  String get noProfilesYet =>
+      'Aún no hay perfiles. Pide a un adulto que cree uno.';
+
+  @override
+  String get parentArea => 'Área de padres';
+
+  @override
+  String get enterParentPin => 'Introduce el PIN parental';
+
+  @override
+  String get createParentPin => 'Crea un PIN parental de 4 dígitos';
+
+  @override
+  String get confirmParentPin => 'Confirma el PIN parental';
+
+  @override
+  String get pinMismatch => 'Los PIN no coinciden. Inténtalo de nuevo.';
+
+  @override
+  String get wrongPin => 'PIN incorrecto';
+
+  @override
+  String tooManyAttempts(int seconds) {
+    return 'Demasiados intentos. Espera $seconds s.';
+  }
+
+  @override
+  String get deleteDigit => 'Borrar dígito';
+
+  @override
+  String get profiles => 'Perfiles';
+
+  @override
+  String get addProfile => 'Añadir un perfil';
+
+  @override
+  String get editProfile => 'Editar perfil';
+
+  @override
+  String get deleteProfile => 'Eliminar perfil';
+
+  @override
+  String deleteProfileConfirm(String name) {
+    return '¿Eliminar el perfil de $name y todo su progreso?';
+  }
+
+  @override
+  String get cancel => 'Cancelar';
+
+  @override
+  String get delete => 'Eliminar';
+
+  @override
+  String get save => 'Guardar';
+
+  @override
+  String get displayNameLabel => 'Nombre o apodo';
+
+  @override
+  String get displayNameHelper => 'Sin apellido ni correo.';
+
+  @override
+  String get displayNameRequired =>
+      'Introduce un nombre o apodo (máx. 30 caracteres).';
+
+  @override
+  String get avatar => 'Avatar';
+
+  @override
+  String get ageBand => 'Grupo de edad';
+
+  @override
+  String get ageEarly => 'Infantil (3–5)';
+
+  @override
+  String get agePrimary => 'Primaria (6–10)';
+
+  @override
+  String get ageMiddle => 'Secundaria (11–14)';
+
+  @override
+  String get ageHigh => 'Bachillerato (15–18)';
+
+  @override
+  String get role => 'Rol';
+
+  @override
+  String get roleLearner => 'Estudiante';
+
+  @override
+  String get roleTutor => 'Tutor';
+
+  @override
+  String get roleEarly => 'Actividades guiadas';
+
+  @override
+  String get tutoredProfiles => 'Perfiles que este tutor puede guiar';
+
+  @override
+  String get interests => 'Intereses (máx. 3)';
+
+  @override
+  String get interestSpace => 'Espacio';
+
+  @override
+  String get interestAnimals => 'Animales';
+
+  @override
+  String get interestSport => 'Deporte';
+
+  @override
+  String get interestMusic => 'Música';
+
+  @override
+  String get interestCooking => 'Cocina';
+
+  @override
+  String get interestBuilding => 'Construcción';
+
+  @override
+  String get learningLanguage => 'Idioma de aprendizaje';
+
+  @override
+  String get parentLanguage => 'Idioma del adulto';
+
+  @override
+  String get decimalSeparator => 'Separador decimal';
+
+  @override
+  String dailyLimit(int minutes) {
+    return 'Límite diario: $minutes min';
+  }
+
+  @override
+  String get earlyLimitInfo =>
+      'Las sesiones infantiles se detienen a los 10 minutos. No se guardan respuestas.';
+
+  @override
+  String get ttsEnabled => 'Leer las instrucciones en voz alta';
+
+  @override
+  String hello(String name) {
+    return '¡Hola, $name!';
+  }
+
+  @override
+  String get learnerHomeSoon => 'Tus actividades llegan pronto.';
+
+  @override
+  String get backToProfiles => 'Volver a los perfiles';
+
+  @override
+  String get lockParentArea => 'Bloquear el área de padres';
+
+  @override
+  String get languageEnglish => 'English';
+
+  @override
+  String get languageFrench => 'Français';
+
+  @override
+  String get languageSpanish => 'Español';
+
+  @override
+  String get backup => 'Copia de seguridad';
+}
