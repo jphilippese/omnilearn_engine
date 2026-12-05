@@ -81,5 +81,37 @@
   "languageEnglish": "English",
   "languageFrench": "Français",
   "languageSpanish": "Español",
-  "backup": "Backup"
+  "backup": "Backup",
+  "backupInfo": "Backups are encrypted with the parent PIN and stay on this device. Copy the .omni file by USB cable to move it.",
+  "backupFolder": "Folder: {path}",
+  "@backupFolder": {
+    "placeholders": {
+      "path": {
+        "type": "String"
+      }
+    }
+  },
+  "backupExport": "Export a backup",
+  "backupExportDone": "Backup saved: {fileName}",
+  "@backupExportDone": {
+    "placeholders": {
+      "fileName": {
+        "type": "String"
+      }
+    }
+  },
+  "backupRestore": "Restore",
+  "backupRestoreConfirm": "Replace all profiles and progress on this device with this backup?",
+  "backupRestoreDone": "{count} profile(s) restored.",
+  "@backupRestoreDone": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "backupWrongPin": "Wrong PIN or damaged file.",
+  "backupInvalidFile": "This file is not a valid OmniLearn backup.",
+  "backupNoFiles": "No backup found in this folder.",
+  "backupEnterBackupPin": "Enter the parent PIN used for this backup"
 }

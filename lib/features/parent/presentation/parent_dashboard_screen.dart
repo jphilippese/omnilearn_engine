@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/config/feature_flags.dart';
 import '../../../core/database/app_database.dart';
 import '../../../core/l10n/l10n.dart';
+import '../../backup/presentation/backup_screen.dart';
 import '../../profiles/data/profile_repository.dart';
 import '../../profiles/domain/avatars.dart';
 import '../../profiles/presentation/profile_editor_screen.dart';
@@ -71,6 +72,14 @@ class ParentDashboardScreen extends ConsumerWidget {
         appBar: AppBar(
           title: Text(l10n.parentArea),
           actions: [
+            IconButton(
+              key: const Key('open_backup'),
+              tooltip: l10n.backup,
+              icon: const Icon(Icons.save_alt),
+              onPressed: () => Navigator.of(context).push(
+                MaterialPageRoute<void>(builder: (_) => const BackupScreen()),
+              ),
+            ),
             IconButton(
               key: const Key('lock_parent'),
               tooltip: l10n.lockParentArea,

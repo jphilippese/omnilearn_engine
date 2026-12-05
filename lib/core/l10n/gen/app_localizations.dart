@@ -423,6 +423,72 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Backup'**
   String get backup;
+
+  /// No description provided for @backupInfo.
+  ///
+  /// In en, this message translates to:
+  /// **'Backups are encrypted with the parent PIN and stay on this device. Copy the .omni file by USB cable to move it.'**
+  String get backupInfo;
+
+  /// No description provided for @backupFolder.
+  ///
+  /// In en, this message translates to:
+  /// **'Folder: {path}'**
+  String backupFolder(String path);
+
+  /// No description provided for @backupExport.
+  ///
+  /// In en, this message translates to:
+  /// **'Export a backup'**
+  String get backupExport;
+
+  /// No description provided for @backupExportDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Backup saved: {fileName}'**
+  String backupExportDone(String fileName);
+
+  /// No description provided for @backupRestore.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore'**
+  String get backupRestore;
+
+  /// No description provided for @backupRestoreConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Replace all profiles and progress on this device with this backup?'**
+  String get backupRestoreConfirm;
+
+  /// No description provided for @backupRestoreDone.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} profile(s) restored.'**
+  String backupRestoreDone(int count);
+
+  /// No description provided for @backupWrongPin.
+  ///
+  /// In en, this message translates to:
+  /// **'Wrong PIN or damaged file.'**
+  String get backupWrongPin;
+
+  /// No description provided for @backupInvalidFile.
+  ///
+  /// In en, this message translates to:
+  /// **'This file is not a valid OmniLearn backup.'**
+  String get backupInvalidFile;
+
+  /// No description provided for @backupNoFiles.
+  ///
+  /// In en, this message translates to:
+  /// **'No backup found in this folder.'**
+  String get backupNoFiles;
+
+  /// No description provided for @backupEnterBackupPin.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the parent PIN used for this backup'**
+  String get backupEnterBackupPin;
 }
 
 class _AppLocalizationsDelegate

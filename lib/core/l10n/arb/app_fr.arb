@@ -53,5 +53,16 @@
   "languageEnglish": "English",
   "languageFrench": "Français",
   "languageSpanish": "Español",
-  "backup": "Sauvegarde"
+  "backup": "Sauvegarde",
+  "backupInfo": "Les sauvegardes sont chiffrées avec le code PIN parent et restent sur l'appareil. Copie le fichier .omni par câble USB pour le transférer.",
+  "backupFolder": "Dossier : {path}",
+  "backupExport": "Exporter une sauvegarde",
+  "backupExportDone": "Sauvegarde enregistrée : {fileName}",
+  "backupRestore": "Restaurer",
+  "backupRestoreConfirm": "Remplacer tous les profils et la progression de cet appareil par cette sauvegarde ?",
+  "backupRestoreDone": "{count} profil(s) restauré(s).",
+  "backupWrongPin": "Code PIN incorrect ou fichier endommagé.",
+  "backupInvalidFile": "Ce fichier n'est pas une sauvegarde OmniLearn valide.",
+  "backupNoFiles": "Aucune sauvegarde dans ce dossier.",
+  "backupEnterBackupPin": "Saisis le code PIN parent de cette sauvegarde"
 }

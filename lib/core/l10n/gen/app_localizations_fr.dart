@@ -178,4 +178,47 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get backup => 'Sauvegarde';
+
+  @override
+  String get backupInfo =>
+      'Les sauvegardes sont chiffrées avec le code PIN parent et restent sur l\'appareil. Copie le fichier .omni par câble USB pour le transférer.';
+
+  @override
+  String backupFolder(String path) {
+    return 'Dossier : $path';
+  }
+
+  @override
+  String get backupExport => 'Exporter une sauvegarde';
+
+  @override
+  String backupExportDone(String fileName) {
+    return 'Sauvegarde enregistrée : $fileName';
+  }
+
+  @override
+  String get backupRestore => 'Restaurer';
+
+  @override
+  String get backupRestoreConfirm =>
+      'Remplacer tous les profils et la progression de cet appareil par cette sauvegarde ?';
+
+  @override
+  String backupRestoreDone(int count) {
+    return '$count profil(s) restauré(s).';
+  }
+
+  @override
+  String get backupWrongPin => 'Code PIN incorrect ou fichier endommagé.';
+
+  @override
+  String get backupInvalidFile =>
+      'Ce fichier n\'est pas une sauvegarde OmniLearn valide.';
+
+  @override
+  String get backupNoFiles => 'Aucune sauvegarde dans ce dossier.';
+
+  @override
+  String get backupEnterBackupPin =>
+      'Saisis le code PIN parent de cette sauvegarde';
 }

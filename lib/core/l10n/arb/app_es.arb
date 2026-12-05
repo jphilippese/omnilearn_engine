@@ -54,5 +54,16 @@
   "languageFrench": "Français",
   "languageSpanish": "Español",
   "backup": "Copia de seguridad",
-  "@@x-reviewStatus": "pending-native-reviewer"
+  "@@x-reviewStatus": "pending-native-reviewer",
+  "backupInfo": "Las copias se cifran con el PIN parental y permanecen en el dispositivo. Copia el archivo .omni por cable USB para transferirlo.",
+  "backupFolder": "Carpeta: {path}",
+  "backupExport": "Exportar una copia",
+  "backupExportDone": "Copia guardada: {fileName}",
+  "backupRestore": "Restaurar",
+  "backupRestoreConfirm": "¿Reemplazar todos los perfiles y el progreso de este dispositivo por esta copia?",
+  "backupRestoreDone": "{count} perfil(es) restaurado(s).",
+  "backupWrongPin": "PIN incorrecto o archivo dañado.",
+  "backupInvalidFile": "Este archivo no es una copia válida de OmniLearn.",
+  "backupNoFiles": "No hay copias en esta carpeta.",
+  "backupEnterBackupPin": "Introduce el PIN parental de esta copia"
 }

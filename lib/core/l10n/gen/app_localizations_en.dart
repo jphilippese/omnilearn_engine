@@ -177,4 +177,46 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get backup => 'Backup';
+
+  @override
+  String get backupInfo =>
+      'Backups are encrypted with the parent PIN and stay on this device. Copy the .omni file by USB cable to move it.';
+
+  @override
+  String backupFolder(String path) {
+    return 'Folder: $path';
+  }
+
+  @override
+  String get backupExport => 'Export a backup';
+
+  @override
+  String backupExportDone(String fileName) {
+    return 'Backup saved: $fileName';
+  }
+
+  @override
+  String get backupRestore => 'Restore';
+
+  @override
+  String get backupRestoreConfirm =>
+      'Replace all profiles and progress on this device with this backup?';
+
+  @override
+  String backupRestoreDone(int count) {
+    return '$count profile(s) restored.';
+  }
+
+  @override
+  String get backupWrongPin => 'Wrong PIN or damaged file.';
+
+  @override
+  String get backupInvalidFile => 'This file is not a valid OmniLearn backup.';
+
+  @override
+  String get backupNoFiles => 'No backup found in this folder.';
+
+  @override
+  String get backupEnterBackupPin =>
+      'Enter the parent PIN used for this backup';
 }

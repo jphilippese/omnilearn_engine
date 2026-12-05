@@ -27,3 +27,9 @@
 - `PRAGMA foreign_keys = ON` ; suppression d'un profil en cascade vers `review_states`, `attempt_events`, `active_session_snapshots`.
 - Ouverture refusée (`SqlCipherUnavailableException`) si la bibliothèque chargée n'est pas SQLCipher : la base n'est jamais écrite en clair.
 - Clé de base : 256 bits aléatoires (`Random.secure`) conservés dans le Keystore/Keychain via `flutter_secure_storage` — indépendante du PIN, afin que l'écran de sélection de profils reste accessible sans PIN.
+
+## Sauvegarde locale `.omni` (T1.5)
+- Contenu : `learner_profiles`, `review_states`, `attempt_events`, `active_session_snapshots` + `parent_settings` (hash du PIN, langue parent). Le contenu pédagogique (concepts, items, glossaire) n'est pas exporté : il provient des assets de l'app.
+- Conteneur : `"OMNI"` · version (1 o) · itérations PBKDF2 (uint32) · sel (16 o) · nonce (12 o) · AES-256-GCM(gzip(JSON)), tag 128 bits, en-tête authentifié (AAD).
+- Clé : PBKDF2-HMAC-SHA256(PIN parent, sel, 200 000 itérations). ⚠️ Un PIN à 4 chiffres n'offre que 10 000 combinaisons : le coût de dérivation ralentit une attaque hors-ligne sans l'empêcher. Le fichier doit rester sous le contrôle de la famille.
+- Restauration : transaction unique qui remplace les données utilisateur ; noms de colonnes validés contre le schéma, valeurs liées ; les lignes référant à un concept/item absent sont ignorées et comptées.

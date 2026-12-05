@@ -178,4 +178,46 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get backup => 'Copia de seguridad';
+
+  @override
+  String get backupInfo =>
+      'Las copias se cifran con el PIN parental y permanecen en el dispositivo. Copia el archivo .omni por cable USB para transferirlo.';
+
+  @override
+  String backupFolder(String path) {
+    return 'Carpeta: $path';
+  }
+
+  @override
+  String get backupExport => 'Exportar una copia';
+
+  @override
+  String backupExportDone(String fileName) {
+    return 'Copia guardada: $fileName';
+  }
+
+  @override
+  String get backupRestore => 'Restaurar';
+
+  @override
+  String get backupRestoreConfirm =>
+      '¿Reemplazar todos los perfiles y el progreso de este dispositivo por esta copia?';
+
+  @override
+  String backupRestoreDone(int count) {
+    return '$count perfil(es) restaurado(s).';
+  }
+
+  @override
+  String get backupWrongPin => 'PIN incorrecto o archivo dañado.';
+
+  @override
+  String get backupInvalidFile =>
+      'Este archivo no es una copia válida de OmniLearn.';
+
+  @override
+  String get backupNoFiles => 'No hay copias en esta carpeta.';
+
+  @override
+  String get backupEnterBackupPin => 'Introduce el PIN parental de esta copia';
 }
