@@ -1,6 +1,17 @@
-<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+    <!-- NFR-1 / NFR-8 : OmniLearn est 100 % hors-ligne. Aucune permission
+         réseau n'est déclarée, et toute permission réseau injectée par une
+         dépendance transitive est explicitement retirée lors du merge du
+         manifeste release. (Le manifeste debug conserve INTERNET uniquement
+         pour le hot reload de l'outil Flutter.) -->
+    <uses-permission android:name="android.permission.INTERNET" tools:node="remove"/>
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" tools:node="remove"/>
+    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" tools:node="remove"/>
+
     <application
-        android:label="omnilearn_engine"
+        android:label="OmniLearn"
+        android:allowBackup="false"
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher">
         <activity
