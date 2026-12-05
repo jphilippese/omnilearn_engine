@@ -1,0 +1,151 @@
+import 'package:drift/drift.dart';
+
+/// Énumération dont la valeur persistée en SQLite est un code texte stable
+/// (ex. `PRIMARY_6_10`), indépendant du nom Dart de la constante.
+abstract interface class CodedEnum {
+  String get code;
+}
+
+/// Convertisseur Drift générique `enum <-> TEXT` basé sur [CodedEnum.code].
+class CodedEnumConverter<T extends CodedEnum> extends TypeConverter<T, String> {
+  const CodedEnumConverter(this.values);
+
+  final List<T> values;
+
+  @override
+  T fromSql(String fromDb) => values.firstWhere(
+        (value) => value.code == fromDb,
+        orElse: () => throw ArgumentError.value(
+          fromDb,
+          'fromDb',
+          'Code inconnu pour $T',
+        ),
+      );
+
+  @override
+  String toSql(T value) => value.code;
+
+  /// Codes autorisés, pour les contraintes `CHECK (... IN (...))`.
+  List<String> get codes => [for (final v in values) v.code];
+}
+
+/// Langues supportées (FR-12). `es` est structurellement prêt (Should).
+enum AppLocale implements CodedEnum {
+  en('en'),
+  fr('fr'),
+  es('es');
+
+  const AppLocale(this.code);
+
+  @override
+  final String code;
+
+  static const converter = CodedEnumConverter(AppLocale.values);
+
+  /// Séparateur décimal par défaut de la langue (`3.14` vs `3,14`).
+  DecimalSeparator get defaultDecimalSeparator =>
+      this == AppLocale.en ? DecimalSeparator.dot : DecimalSeparator.comma;
+}
+
+enum DecimalSeparator implements CodedEnum {
+  dot('.'),
+  comma(',');
+
+  const DecimalSeparator(this.code);
+
+  @override
+  final String code;
+
+  static const converter = CodedEnumConverter(DecimalSeparator.values);
+}
+
+/// Tranches d'âge de la cohorte pilote.
+enum AgeBand implements CodedEnum {
+  early3to5('EARLY_3_5'),
+  primary6to10('PRIMARY_6_10'),
+  middle11to14('MIDDLE_11_14'),
+  high15to18('HIGH_15_18');
+
+  const AgeBand(this.code);
+
+  @override
+  final String code;
+
+  static const converter = CodedEnumConverter(AgeBand.values);
+}
+
+enum LearnerRole implements CodedEnum {
+  learner('LEARNER'),
+  tutor('TUTOR'),
+  early('EARLY');
+
+  const LearnerRole(this.code);
+
+  @override
+  final String code;
+
+  static const converter = CodedEnumConverter(LearnerRole.values);
+}
+
+enum ItemTemplate implements CodedEnum {
+  fractionModel('FRACTION_MODEL'),
+  stepSolver('STEP_SOLVER'),
+  dimensionalAnalysisBuilder('DIMENSIONAL_ANALYSIS_BUILDER'),
+  formulaRebuilder('FORMULA_REBUILDER'),
+  dynamicBalancer('DYNAMIC_BALANCER');
+
+  const ItemTemplate(this.code);
+
+  @override
+  final String code;
+
+  static const converter = CodedEnumConverter(ItemTemplate.values);
+}
+
+enum ItemPurpose implements CodedEnum {
+  placement('PLACEMENT'),
+  preTest('PRE_TEST'),
+  practice('PRACTICE'),
+  postTest('POST_TEST'),
+  jPlus7('J_PLUS_7');
+
+  const ItemPurpose(this.code);
+
+  @override
+  final String code;
+
+  static const converter = CodedEnumConverter(ItemPurpose.values);
+}
+
+/// Licences autorisées (Section 8). `CC_BY_SA` et `CC_BY_NC_SA` sont
+/// volontairement absentes : elles sont rejetées à l'ingestion et par la
+/// contrainte `CHECK` de la table `items`.
+enum LicenseType implements CodedEnum {
+  internalOriginal('INTERNAL_ORIGINAL'),
+  publicDomain('PUBLIC_DOMAIN'),
+  ccBy40('CC_BY_4_0'),
+
+  /// Autorisée en V0 non lucrative, marquée pour filtrage futur.
+  ccByNc('CC_BY_NC');
+
+  const LicenseType(this.code);
+
+  @override
+  final String code;
+
+  static const converter = CodedEnumConverter(LicenseType.values);
+
+  bool get isNonCommercialOnly => this == LicenseType.ccByNc;
+}
+
+enum ReviewStatus implements CodedEnum {
+  draft('draft'),
+  signed('signed');
+
+  const ReviewStatus(this.code);
+
+  @override
+  final String code;
+
+  static const converter = CodedEnumConverter(ReviewStatus.values);
+}
