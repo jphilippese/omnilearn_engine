@@ -20,10 +20,24 @@ for apk in build/app/outputs/flutter-apk/app-*-release.apk; do
   fi
 done
 
-# Le manifeste fusionné de release ne doit contenir aucune permission réseau.
-merged=$(find build/app/intermediates -path '*release*' -name AndroidManifest.xml | head -1)
-if [[ -n "$merged" ]] && grep -qE 'android.permission.(INTERNET|ACCESS_NETWORK_STATE)' "$merged"; then
-  echo "ÉCHEC : permission réseau présente dans $merged"
-  status=1
+# Aucune permission réseau dans les APK produits (inspection directe).
+AAPT2=""
+if [[ -n "${ANDROID_HOME:-}" ]]; then
+  AAPT2=$(ls -d "$ANDROID_HOME"/build-tools/*/ 2>/dev/null | sort -V | tail -1)aapt2
 fi
+for apk in build/app/outputs/flutter-apk/app-*-release.apk; do
+  if [[ -x "$AAPT2" ]]; then
+    perms=$("$AAPT2" dump permissions "$apk")
+  else
+    merged=build/app/intermediates/merged_manifest/release/AndroidManifest.xml
+    echo "aapt2 introuvable : contrôle sur $merged"
+    perms=$(cat "$merged")
+  fi
+  if grep -qE 'android.permission.(INTERNET|ACCESS_NETWORK_STATE|ACCESS_WIFI_STATE)' <<<"$perms"; then
+    echo "ÉCHEC $(basename "$apk") : permission réseau présente"
+    status=1
+  else
+    echo "OK    $(basename "$apk") : aucune permission réseau"
+  fi
+done
 exit $status
