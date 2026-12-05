@@ -1,0 +1,20 @@
+# Architecture de Base de Données Locale Chiffrée (Drift + SQLCipher) — OmniLearn V0 v3.1
+
+## Principes Architecturaux
+- **100 % Local & Chiffré (NFR-2, NFR-7) :** Aucune base distante, aucune table `sync_outbox`. Persistance assurée par SQLite chiffré via `sqlcipher_flutter_libs` (AES-256).
+- **Conventions de Types SQLite :**
+  - Identifiants : `TEXT` (UUIDv4 ou clés sémantiques ex. `chem_mol_to_g_001`).
+  - Horodatages : `INTEGER` (Unix Epoch millisecondes).
+  - Structures JSON (`prompt`, `params`, `steps`, `translations`) : `TEXT` parsé via `dart:convert`.
+
+## Schéma des Tables Drift
+1. `parent_settings` : `id` (PK fixe = 1), `pin_hash` (TEXT PBKDF2/SHA-256 + salt), `parent_locale` (`en` | `fr` | `es`), `created_at` (INT).
+2. `learner_profiles` : `profile_id` (PK), `display_name` (TEXT — prénom ou pseudo uniquement), `avatar_id` (TEXT), `age_band` (`EARLY_3_5` | `PRIMARY_6_10` | `MIDDLE_11_14` | `HIGH_15_18`), `role` (`LEARNER` | `TUTOR` | `EARLY`), `learning_locale` (`en` | `fr` | `es`), `decimal_separator` (`.` | `,`), `interests_json` (TEXT — max 3), `goals_text` (TEXT nullable), `daily_limit_minutes` (INT, défaut 15, max 10 en `EARLY`), `tts_enabled` (BOOL), `tutored_profile_ids_json` (TEXT), `created_at` (INT).
+3. `concepts` : `concept_id` (PK), `sequence_order` (INT — ordre sur le fil unique des ~45 concepts), `grade_band` (TEXT), `name_i18n_json` (TEXT).
+4. `concept_dependencies` : `concept_id` (FK), `prerequisite_concept_id` (FK). PK composite `(concept_id, prerequisite_concept_id)`.
+5. `items` : `item_id` (PK), `concept_id` (FK), `template` (`FRACTION_MODEL` | `STEP_SOLVER` | `DIMENSIONAL_ANALYSIS_BUILDER` | `FORMULA_REBUILDER` | `DYNAMIC_BALANCER`), `item_purpose` (`PLACEMENT` | `PRE_TEST` | `PRACTICE` | `POST_TEST` | `J_PLUS_7`), `prompt_i18n_json` (TEXT), `glossary_ids_json` (TEXT), `params_json` (TEXT), `answer_json` (TEXT), `steps_json` (TEXT), `license_type` (CHECK IN `'INTERNAL_ORIGINAL'`, `'PUBLIC_DOMAIN'`, `'CC_BY_4_0'`, `'CC_BY_NC'` — **interdire `'CC_BY_SA'`**), `source_reference` (TEXT), `review_status` (`signed` uniquement en production).
+6. `misconceptions` : `misconception_id` (PK), `description_i18n_json` (TEXT), `learner_hint_i18n_json` (TEXT — 3 niveaux gradués), `tutor_question_i18n_json` (TEXT), `remediation_concept_id` (FK nullable).
+7. `glossary_terms` : `term_id` (PK), `category` (TEXT), `translations_json` (TEXT contenant `en`, `fr`, `es` avec `title`, `def` et `reviewer`).
+8. `review_states` : `profile_id` (FK), `concept_id` (FK), `procedural_mastery_pct` (REAL), `conceptual_mastery_pct` (REAL), `fsrs_stability` (REAL), `fsrs_difficulty` (REAL), `fsrs_reps` (INT), `fsrs_lapses` (INT), `next_review_at` (INT), `last_reviewed_at` (INT). PK `(profile_id, concept_id)`.
+9. `attempt_events` : `event_id` (PK), `profile_id` (FK), `item_id` (FK), `step_id` (TEXT), `submitted_blocks_json` (TEXT), `is_correct` (BOOL), `detected_misconception_id` (TEXT nullable), `duration_ms` (INT), `is_tutored_session` (BOOL), `recorded_at` (INT).
+10. `active_session_snapshots` : `profile_id` (PK, FK), `item_id` (FK), `current_step_index` (INT), `serialized_state_json` (TEXT), `updated_at` (INT).
