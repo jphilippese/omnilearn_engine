@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/theme/omni_theme_data.dart';
 import '../../../core/database/app_database.dart';
 import '../../../core/l10n/l10n.dart';
 import '../../dimensional_analysis/presentation/da_builder_view.dart';
@@ -84,7 +85,7 @@ class _StatusChip extends StatelessWidget {
       avatar: Icon(
         signed ? Icons.verified : Icons.edit_note,
         size: 18,
-        color: signed ? Colors.green.shade700 : null,
+        color: signed ? context.palette.success : null,
       ),
       label: Text(signed ? l10n.reviewSigned : l10n.reviewDraft),
     );

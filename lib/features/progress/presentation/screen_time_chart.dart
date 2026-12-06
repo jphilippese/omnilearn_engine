@@ -8,7 +8,8 @@ class ScreenTimeChartPainter extends CustomPainter {
     required this.minutes,
     required this.labels,
     required this.barColor,
-    required this.textColor,
+    required this.textStyle,
+    required this.textScaler,
     this.limitMinutes,
   });
 
@@ -16,13 +17,18 @@ class ScreenTimeChartPainter extends CustomPainter {
   final List<int> minutes;
   final List<String> labels;
   final Color barColor;
-  final Color textColor;
+
+  /// Style des libellés (jeton du thème) ; suit le réglage de taille du
+  /// texte via [textScaler] (WCAG 1.4.4).
+  final TextStyle textStyle;
+  final TextScaler textScaler;
 
   /// Limite quotidienne du profil (ligne pointillée), si connue.
   final int? limitMinutes;
 
-  static const _labelHeight = 18.0;
-  static const _valueHeight = 16.0;
+  /// Hauteur d'une ligne de libellé, une fois le texte mis à l'échelle.
+  double get _line =>
+      textScaler.scale(textStyle.fontSize ?? 14) * (textStyle.height ?? 1.3);
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -32,8 +38,9 @@ class ScreenTimeChartPainter extends CustomPainter {
       limitMinutes ?? 0,
       1,
     ].reduce(max).toDouble();
-    final chartTop = _valueHeight;
-    final chartHeight = size.height - _labelHeight - _valueHeight;
+    final line = _line;
+    final chartTop = line;
+    final chartHeight = max(0.0, size.height - 2 * line);
     final slot = size.width / minutes.length;
     final barWidth = slot * 0.6;
     final bar = Paint()..color = barColor;
@@ -50,11 +57,11 @@ class ScreenTimeChartPainter extends CustomPainter {
         ),
         bar,
       );
-      _text(canvas, '${minutes[i]}', Offset(slot * i + slot / 2, top - 14));
+      _text(canvas, '${minutes[i]}', Offset(slot * i + slot / 2, top - line));
       _text(
         canvas,
         labels[i],
-        Offset(slot * i + slot / 2, size.height - _labelHeight + 2),
+        Offset(slot * i + slot / 2, size.height - line),
       );
     }
 
@@ -62,7 +69,7 @@ class ScreenTimeChartPainter extends CustomPainter {
     if (limit != null && limit > 0) {
       final y = chartTop + chartHeight - chartHeight * limit / maxValue;
       final dash = Paint()
-        ..color = textColor.withValues(alpha: 0.6)
+        ..color = (textStyle.color ?? barColor).withValues(alpha: 0.6)
         ..strokeWidth = 1;
       for (var x = 0.0; x < size.width; x += 8) {
         canvas.drawLine(Offset(x, y), Offset(min(x + 4, size.width), y), dash);
@@ -72,8 +79,8 @@ class ScreenTimeChartPainter extends CustomPainter {
 
   void _text(Canvas canvas, String text, Offset center) {
     final painter = TextPainter(
-      text: TextSpan(
-          text: text, style: TextStyle(color: textColor, fontSize: 11)),
+      text: TextSpan(text: text, style: textStyle),
+      textScaler: textScaler,
       textDirection: TextDirection.ltr,
     )..layout();
     painter.paint(canvas, center - Offset(painter.width / 2, 0));
@@ -84,5 +91,7 @@ class ScreenTimeChartPainter extends CustomPainter {
       oldDelegate.minutes != minutes ||
       oldDelegate.labels != labels ||
       oldDelegate.limitMinutes != limitMinutes ||
-      oldDelegate.barColor != barColor;
+      oldDelegate.barColor != barColor ||
+      oldDelegate.textStyle != textStyle ||
+      oldDelegate.textScaler != textScaler;
 }

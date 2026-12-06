@@ -4,6 +4,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/database/app_database.dart';
 import '../../../core/l10n/l10n.dart';
 import '../../../core/providers.dart';
+import '../../../core/theme/age_style.dart';
+import '../../../core/theme/omni_theme_data.dart';
 import '../../family_club/domain/family_club.dart';
 import '../../family_club/presentation/family_club_section.dart';
 import '../../onboarding/data/app_settings_repository.dart';
@@ -236,7 +238,8 @@ class _RemoteSection extends ConsumerWidget {
                         children: [
                           Text(
                             Avatars.glyph(s.avatarId),
-                            style: const TextStyle(fontSize: 28),
+                            style:
+                                TextStyle(fontSize: context.omni.avatarSmall),
                           ),
                           const SizedBox(width: 8),
                           Expanded(
@@ -371,7 +374,7 @@ class _ApprenticeCard extends ConsumerWidget {
               children: [
                 Text(
                   Avatars.glyph(profile.avatarId),
-                  style: const TextStyle(fontSize: 28),
+                  style: TextStyle(fontSize: context.omni.avatarSmall),
                 ),
                 const SizedBox(width: 8),
                 Expanded(
@@ -439,8 +442,12 @@ class _ApprenticeCard extends ConsumerWidget {
                   key: Key('tutee_$id'),
                   onPressed: () => Navigator.of(context).push(
                     MaterialPageRoute<void>(
-                      builder: (_) =>
-                          TutorPathScreen(tutorId: tutorId, tutee: profile),
+                      // « Guider » : bascule vers l'ambiance de l'élève.
+                      builder: (_) => AgeThemeScope(
+                        style: AgeStyle.fromBand(profile.ageBand),
+                        child:
+                            TutorPathScreen(tutorId: tutorId, tutee: profile),
+                      ),
                     ),
                   ),
                   icon: const Icon(Icons.school_outlined),

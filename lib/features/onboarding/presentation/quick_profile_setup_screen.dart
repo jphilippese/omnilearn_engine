@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/theme/omni_theme_data.dart';
 import '../../../core/config/feature_flags.dart';
 import '../../../core/database/app_database.dart';
 import '../../../core/l10n/l10n.dart';
@@ -142,8 +143,10 @@ class _QuickProfileSetupScreenState
                 for (final entry in Avatars.all.entries)
                   ChoiceChip(
                     key: Key('setup_avatar_${entry.key}'),
-                    label:
-                        Text(entry.value, style: const TextStyle(fontSize: 24)),
+                    label: Text(
+                      entry.value,
+                      style: TextStyle(fontSize: context.omni.avatarSmall),
+                    ),
                     selected: _avatar == entry.key,
                     onSelected: (_) => setState(() => _avatar = entry.key),
                   ),

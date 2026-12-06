@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/l10n/l10n.dart';
+import '../../../core/theme/omni_theme_data.dart';
 import '../../../core/tts/read_aloud.dart';
 import '../../../core/tts/speech_service.dart';
 import '../../profiles/data/profile_repository.dart';
@@ -226,7 +227,11 @@ class _EarlyActivityScreenState extends ConsumerState<EarlyActivityScreen> {
         _Feedback.success => Column(
             key: const Key('early_success'),
             children: [
-              const Icon(Icons.celebration, size: 56, color: Colors.amber),
+              Icon(
+                Icons.celebration,
+                size: context.omni.avatarLarge,
+                color: context.palette.badge,
+              ),
               Text(l10n.earlyWellDone, style: theme.textTheme.headlineSmall),
               const SizedBox(height: 8),
               FilledButton.icon(
@@ -252,7 +257,11 @@ class _EarlyActivityScreenState extends ConsumerState<EarlyActivityScreen> {
               child: CustomPaint(
                 key: const Key('early_count_objects'),
                 size: Size.infinite,
-                painter: EarlyObjectsPainter(count: r.count, shape: r.shape),
+                painter: EarlyObjectsPainter(
+                  palette: context.palette,
+                  count: r.count,
+                  shape: r.shape,
+                ),
               ),
             ),
           ),
@@ -271,7 +280,7 @@ class _EarlyActivityScreenState extends ConsumerState<EarlyActivityScreen> {
                         _locked ? null : () => _answer(r.isCorrect(choice)),
                     child: Text(
                       '$choice',
-                      style: const TextStyle(fontSize: 36),
+                      style: Theme.of(context).textTheme.displaySmall,
                     ),
                   ),
                 ),
@@ -295,12 +304,13 @@ class _EarlyActivityScreenState extends ConsumerState<EarlyActivityScreen> {
                 height: 220,
                 padding: const EdgeInsets.all(8),
                 decoration: BoxDecoration(
-                  border: Border.all(color: Colors.black26, width: 2),
+                  border: Border.all(color: context.palette.outline, width: 2),
                   borderRadius: BorderRadius.circular(16),
                 ),
                 child: CustomPaint(
                   size: Size.infinite,
                   painter: EarlyObjectsPainter(
+                    palette: context.palette,
                     count: count,
                     shape: r.shape,
                     columns: 3,
@@ -327,7 +337,8 @@ class _EarlyActivityScreenState extends ConsumerState<EarlyActivityScreen> {
           key: const Key('early_same'),
           onPressed:
               _locked ? null : () => _answer(r.isCorrect(CompareAnswer.same)),
-          child: Text(l10n.earlySame, style: const TextStyle(fontSize: 24)),
+          child: Text(l10n.earlySame,
+              style: Theme.of(context).textTheme.headlineSmall),
         ),
       ],
     );
@@ -358,6 +369,7 @@ class _EarlyActivityScreenState extends ConsumerState<EarlyActivityScreen> {
           height: 64,
           child: CustomPaint(
             painter: EarlyObjectsPainter(
+              palette: context.palette,
               count: 1,
               shape: o.shape,
               color: o.color,
@@ -395,7 +407,7 @@ class _EarlyActivityScreenState extends ConsumerState<EarlyActivityScreen> {
                       border: Border.all(
                         color: _selected == o.id
                             ? Theme.of(context).colorScheme.primary
-                            : Colors.transparent,
+                            : context.palette.ringTrack,
                         width: 3,
                       ),
                     ),
@@ -422,9 +434,13 @@ class _EarlyActivityScreenState extends ConsumerState<EarlyActivityScreen> {
                       color: r.criterion == SortCriterion.color
                           ? EarlyObjectsPainter.colorOf(
                               EarlyColor.values[basket],
+                              context.palette,
                             ).withValues(alpha: 0.15)
-                          : Colors.brown.withValues(alpha: 0.1),
-                      border: Border.all(color: Colors.brown, width: 2),
+                          : context.palette.cardHigh,
+                      border: Border.all(
+                        color: context.palette.outline,
+                        width: 2,
+                      ),
                       borderRadius: BorderRadius.circular(16),
                     ),
                     child: Column(

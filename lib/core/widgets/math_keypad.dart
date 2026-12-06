@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../theme/omni_theme_data.dart';
 import '../database/enums.dart';
 import '../l10n/l10n.dart';
 import '../math/number_entry.dart';
@@ -57,7 +58,10 @@ class MathKeypad extends StatelessWidget {
         excludeSemantics: true,
         child: icon != null
             ? Icon(icon)
-            : Text(label!, style: const TextStyle(fontSize: 22)),
+            : Text(
+                label!,
+                style: TextStyle(fontSize: context.omni.keypadFontSize),
+              ),
       );
       return Padding(
         padding: const EdgeInsets.all(3),

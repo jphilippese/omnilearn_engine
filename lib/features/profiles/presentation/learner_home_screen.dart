@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/theme/omni_theme_data.dart';
 import '../../family_club/domain/family_club.dart';
 import '../../family_club/presentation/family_club_section.dart';
 import '../../../core/database/app_database.dart';
@@ -162,7 +163,7 @@ class LearnerHomeScreen extends ConsumerWidget {
                   Center(
                     child: Text(
                       Avatars.glyph(profile.avatarId),
-                      style: const TextStyle(fontSize: 64),
+                      style: TextStyle(fontSize: context.omni.avatarLarge),
                     ),
                   ),
                   const SizedBox(height: 8),

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_math_fork/flutter_math.dart';
 
+import '../../../core/theme/omni_theme_data.dart';
 import '../../../core/widgets/fitted_math.dart';
 import '../../../core/database/enums.dart';
 import '../../../core/l10n/l10n.dart';
@@ -230,7 +231,7 @@ class _History extends StatelessWidget {
                     separator,
                     preferDecimal: task.preferDecimal,
                   ),
-                  textStyle: style,
+                  textStyle: mathTextStyle(style),
                 ),
                 const SizedBox(width: 12),
                 Text(
@@ -296,8 +297,10 @@ class _OperationBuilder extends StatelessWidget {
                   label: Semantics(
                     label: label(op),
                     excludeSemantics: true,
-                    child:
-                        Text(op.symbol, style: const TextStyle(fontSize: 22)),
+                    child: Text(
+                      op.symbol,
+                      style: TextStyle(fontSize: context.omni.keypadFontSize),
+                    ),
                   ),
                   selected: state.selectedOperator == op,
                   onSelected: (_) => onOperator(op),

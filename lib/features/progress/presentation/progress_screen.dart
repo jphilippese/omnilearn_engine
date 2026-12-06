@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
 
+import '../../../core/theme/omni_theme_data.dart';
 import '../../../core/database/app_database.dart';
 import '../../../core/l10n/l10n.dart';
 import '../../profiles/domain/avatars.dart';
@@ -74,7 +75,8 @@ class ProgressScreen extends ConsumerWidget {
         Text(l10n.progressLocalOnly, style: theme.textTheme.bodySmall),
         heading(l10n.progressScreenTime(r.weekTotal.inMinutes)),
         SizedBox(
-          height: 160,
+          // Hauteur adaptée au texte agrandi : 120 dp de barres + 2 lignes.
+          height: 120 + MediaQuery.textScalerOf(context).scale(48),
           child: CustomPaint(
             key: const Key('progress_chart'),
             size: Size.infinite,
@@ -82,7 +84,8 @@ class ProgressScreen extends ConsumerWidget {
               minutes: [for (final d in r.days) d.duration.inMinutes],
               labels: [for (final d in r.days) dayFormat.format(d.day)],
               barColor: theme.colorScheme.primary,
-              textColor: theme.colorScheme.onSurface,
+              textStyle: theme.textTheme.bodySmall!,
+              textScaler: MediaQuery.textScalerOf(context),
               limitMinutes: profile.dailyLimitMinutes,
             ),
           ),
@@ -134,7 +137,8 @@ class ProgressScreen extends ConsumerWidget {
                 trailing: a.mastered
                     ? Tooltip(
                         message: l10n.progressMastered,
-                        child: const Icon(Icons.verified, color: Colors.green),
+                        child: Icon(Icons.verified,
+                            color: context.palette.success),
                       )
                     : null,
               ),

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/theme/omni_theme_data.dart';
 import '../../../core/database/app_database.dart';
 import '../../../core/l10n/l10n.dart';
 import '../../family_club/data/family_club_repository.dart';
@@ -179,7 +180,7 @@ class _ProfileTile extends StatelessWidget {
                 children: [
                   Text(
                     Avatars.glyph(profile.avatarId),
-                    style: const TextStyle(fontSize: 56),
+                    style: TextStyle(fontSize: context.omni.avatarLarge),
                   ),
                   const SizedBox(height: 8),
                   Text(

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_math_fork/flutter_math.dart';
 
+import '../../../core/theme/omni_theme_data.dart';
 import '../../../core/widgets/fitted_math.dart';
 import '../../../core/l10n/l10n.dart';
 import '../../../core/tts/read_aloud.dart';
@@ -178,7 +179,7 @@ class _FormulaRebuilderViewState extends State<FormulaRebuilderView> {
             liveRegion: true,
             child: Card(
               color: feedback.isCorrect
-                  ? Colors.green.withValues(alpha: 0.15)
+                  ? context.palette.successContainer
                   : theme.colorScheme.errorContainer,
               child: Padding(
                 padding: const EdgeInsets.all(12),
@@ -307,7 +308,7 @@ class _PlacedTerm extends StatelessWidget {
                 term.power == 1
                     ? term.symbol
                     : '{${term.symbol}}^{${term.power}}',
-                textStyle: theme.textTheme.titleLarge,
+                textStyle: mathTextStyle(theme.textTheme.titleLarge),
               ),
             ),
             if (enabled) ...[

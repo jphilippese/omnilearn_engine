@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/config/feature_flags.dart';
 import '../../core/database/app_database.dart';
+import '../../core/theme/age_style.dart';
 import '../parent/data/parent_settings_repository.dart';
 import '../profiles/data/profile_repository.dart';
 
@@ -43,3 +44,16 @@ final appLocaleProvider = Provider<AppLocale>((ref) {
 });
 
 Locale toFlutterLocale(AppLocale locale) => Locale(locale.code);
+
+/// Ambiance visuelle (T7.1) : celle du profil ouvert (un tuteur reste en
+/// ambiance Mature sur « Ma Classe »), sinon Mature (Réglages, espace
+/// parent, choix du mode, sélection des profils).
+final activeAgeStyleProvider = Provider<AgeStyle>((ref) {
+  final activeId = ref.watch(activeProfileIdProvider);
+  if (activeId == null) return AgeStyle.mature;
+  final profiles = ref.watch(profilesProvider).valueOrNull ?? const [];
+  for (final p in profiles) {
+    if (p.profileId == activeId) return AgeStyle.forProfile(p.role, p.ageBand);
+  }
+  return AgeStyle.mature;
+});

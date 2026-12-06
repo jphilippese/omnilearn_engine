@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/theme/omni_theme_data.dart';
 import '../../family_club/data/family_club_repository.dart';
 import '../../family_club/domain/family_club.dart';
 import '../../../core/config/feature_flags.dart';
@@ -267,7 +268,7 @@ class ParentDashboardScreen extends ConsumerWidget {
                   key: Key('parent_profile_${profile.profileId}'),
                   leading: Text(
                     Avatars.glyph(profile.avatarId),
-                    style: const TextStyle(fontSize: 32),
+                    style: TextStyle(fontSize: context.omni.avatarMedium),
                   ),
                   title: Text(profile.displayName),
                   subtitle: Text(

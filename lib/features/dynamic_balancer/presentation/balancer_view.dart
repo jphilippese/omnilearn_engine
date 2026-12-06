@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../../core/theme/omni_theme_data.dart';
 import '../../../core/l10n/l10n.dart';
 import '../../../core/tts/read_aloud.dart';
 import '../domain/balance_engine.dart';
@@ -119,7 +120,7 @@ class _BalancerViewState extends State<BalancerView> {
                 right: rightTotal,
                 balanced: balanced,
                 color: theme.colorScheme.error,
-                okColor: Colors.green.shade700,
+                okColor: context.palette.success,
               ),
             ),
           ),
@@ -141,7 +142,7 @@ class _BalancerViewState extends State<BalancerView> {
                 key: ValueKey('db_count_${e.key}'),
                 decoration: BoxDecoration(
                   color: e.value.$1 == e.value.$2
-                      ? Colors.green.withValues(alpha: 0.12)
+                      ? context.palette.successContainer
                       : theme.colorScheme.errorContainer,
                 ),
                 children: [
@@ -221,7 +222,7 @@ class _BalancerViewState extends State<BalancerView> {
             liveRegion: true,
             child: Card(
               color: feedback.isCorrect
-                  ? Colors.green.withValues(alpha: 0.15)
+                  ? context.palette.successContainer
                   : theme.colorScheme.errorContainer,
               child: Padding(
                 padding: const EdgeInsets.all(12),

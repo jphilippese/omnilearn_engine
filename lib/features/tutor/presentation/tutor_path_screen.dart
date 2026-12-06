@@ -3,6 +3,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/database/app_database.dart';
 import '../../../core/l10n/l10n.dart';
+import '../../../core/theme/age_style.dart';
+import '../../../core/theme/omni_theme_data.dart';
 import '../../profiles/domain/avatars.dart';
 import '../../session/app_session.dart';
 import '../../session/data/learning_repository.dart';
@@ -92,12 +94,16 @@ class TutorPathScreen extends ConsumerWidget {
                       if (ids.isEmpty || !context.mounted) return;
                       await Navigator.of(context).push(
                         MaterialPageRoute<void>(
-                          builder: (_) => LearningSessionScreen(
-                            profileId: tutee.profileId,
-                            tutorProfileId: tutorId,
-                            plan: SessionPlan(
-                              mode: SessionMode.practice,
-                              itemIds: ids,
+                          // Séance accompagnée : ambiance de l'élève guidé.
+                          builder: (_) => AgeThemeScope(
+                            style: AgeStyle.fromBand(tutee.ageBand),
+                            child: LearningSessionScreen(
+                              profileId: tutee.profileId,
+                              tutorProfileId: tutorId,
+                              plan: SessionPlan(
+                                mode: SessionMode.practice,
+                                itemIds: ids,
+                              ),
                             ),
                           ),
                         ),

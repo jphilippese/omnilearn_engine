@@ -2,12 +2,14 @@ import 'dart:math';
 
 import 'package:flutter/material.dart';
 
+import '../../../core/theme/omni_palette.dart';
 import '../domain/early_activity.dart';
 
 /// Dessine [count] objets (pommes, étoiles, cubes) en grille, sans image
 /// embarquée : tout est généré par code.
 class EarlyObjectsPainter extends CustomPainter {
   const EarlyObjectsPainter({
+    required this.palette,
     required this.count,
     required this.shape,
     this.color = EarlyColor.red,
@@ -15,15 +17,17 @@ class EarlyObjectsPainter extends CustomPainter {
     this.columns = 5,
   });
 
+  /// Couleurs d'illustration du thème (T7.1).
+  final OmniPalette palette;
   final int count;
   final EarlyShape shape;
   final EarlyColor color;
   final EarlySize objectSize;
   final int columns;
 
-  static Color colorOf(EarlyColor c) => switch (c) {
-        EarlyColor.red => const Color(0xFFE53935),
-        EarlyColor.blue => const Color(0xFF1E88E5),
+  static Color colorOf(EarlyColor c, OmniPalette palette) => switch (c) {
+        EarlyColor.red => palette.illustrationRed,
+        EarlyColor.blue => palette.illustrationBlue,
       };
 
   @override
@@ -45,9 +49,9 @@ class EarlyObjectsPainter extends CustomPainter {
   }
 
   void _drawOne(Canvas canvas, Offset c, double r) {
-    final fill = Paint()..color = colorOf(color);
+    final fill = Paint()..color = colorOf(color, palette);
     final outline = Paint()
-      ..color = Colors.black54
+      ..color = palette.text.withValues(alpha: 0.6)
       ..style = PaintingStyle.stroke
       ..strokeWidth = max(1.5, r * 0.08);
     switch (shape) {
@@ -59,7 +63,7 @@ class EarlyObjectsPainter extends CustomPainter {
             c.translate(0, -r),
             c.translate(r * 0.15, -r * 1.35),
             Paint()
-              ..color = const Color(0xFF6D4C41)
+              ..color = palette.illustrationBrown
               ..strokeWidth = max(2, r * 0.12)
               ..strokeCap = StrokeCap.round,
           )
@@ -69,7 +73,7 @@ class EarlyObjectsPainter extends CustomPainter {
               width: r * 0.6,
               height: r * 0.3,
             ),
-            Paint()..color = const Color(0xFF43A047),
+            Paint()..color = palette.illustrationGreen,
           );
       case EarlyShape.star:
         final path = Path();
@@ -96,6 +100,7 @@ class EarlyObjectsPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(EarlyObjectsPainter oldDelegate) =>
+      oldDelegate.palette != palette ||
       oldDelegate.count != count ||
       oldDelegate.shape != shape ||
       oldDelegate.color != color ||
