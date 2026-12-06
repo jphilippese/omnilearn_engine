@@ -5,6 +5,18 @@ plugins {
     id "dev.flutter.flutter-gradle-plugin"
 }
 
+// Signature release (T4.6) : clé locale hors dépôt, décrite par
+// android/key.properties (ignoré par Git) ou par le fichier désigné par la
+// variable d'environnement OMNI_KEY_PROPERTIES. Jamais de clé debug en
+// release : sans clé, la construction release échoue avec un message clair.
+def keyPropertiesFile = System.getenv("OMNI_KEY_PROPERTIES") != null
+        ? new File(System.getenv("OMNI_KEY_PROPERTIES"))
+        : rootProject.file("key.properties")
+def keyProperties = new Properties()
+if (keyPropertiesFile.exists()) {
+    keyPropertiesFile.withInputStream { keyProperties.load(it) }
+}
+
 android {
     namespace = "com.omnilearn.omnilearn_engine"
     compileSdk = 36
@@ -33,15 +45,38 @@ android {
         versionName = flutter.versionName
     }
 
+    signingConfigs {
+        if (keyPropertiesFile.exists()) {
+            release {
+                keyAlias = keyProperties["keyAlias"]
+                keyPassword = keyProperties["keyPassword"]
+                storeFile = file(keyProperties["storeFile"])
+                storePassword = keyProperties["storePassword"]
+            }
+        }
+    }
+
     buildTypes {
         release {
-            // TODO: Add your own signing config for the release build.
-            // Signing with the debug keys for now, so `flutter run --release` works.
-            signingConfig = signingConfigs.debug
+            if (keyPropertiesFile.exists()) {
+                signingConfig = signingConfigs.release
+            }
         }
     }
 }
 
 flutter {
     source = "../.."
+}
+
+// Refuse toute release non signée par la clé locale.
+gradle.taskGraph.whenReady { graph ->
+    def wantsRelease = graph.allTasks.any {
+        it.project == project && it.name ==~ /(assemble|bundle|package)Release/
+    }
+    if (wantsRelease && !keyPropertiesFile.exists()) {
+        throw new GradleException(
+            "Clé de signature release absente : créez-la avec " +
+            "./scripts/create_release_key.sh (voir docs/RELEASE.md).")
+    }
 }

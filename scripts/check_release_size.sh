@@ -40,4 +40,33 @@ for apk in build/app/outputs/flutter-apk/app-*-release.apk; do
     echo "OK    $(basename "$apk") : aucune permission réseau"
   fi
 done
+# Signée par la clé release locale, jamais par la clé debug (T4.6).
+APKSIGNER=""
+if [[ -n "${ANDROID_HOME:-}" ]]; then
+  APKSIGNER=$(ls -d "$ANDROID_HOME"/build-tools/*/ 2>/dev/null | sort -V | tail -1)apksigner
+fi
+for apk in build/app/outputs/flutter-apk/app-*-release.apk; do
+  if [[ ! -x "$APKSIGNER" ]]; then
+    echo "apksigner introuvable : signature non contrôlée"
+    break
+  fi
+  certs=$("$APKSIGNER" verify --print-certs "$apk" 2>&1) || {
+    echo "ÉCHEC $(basename "$apk") : signature invalide"
+    status=1
+    continue
+  }
+  if grep -q "CN=Android Debug" <<<"$certs"; then
+    echo "ÉCHEC $(basename "$apk") : signée avec la clé debug"
+    status=1
+  else
+    echo "OK    $(basename "$apk") : $(grep -m1 'certificate DN' <<<"$certs" | sed 's/.*DN: //')"
+  fi
+done
+# Contenu : en release, seuls les items signés sont servis.
+signed=$(grep -c '"reviewStatus": "signed"' assets/seed/curriculum_v1.json || true)
+if (( signed == 0 )); then
+  echo "AVERTISSEMENT : aucun item signé — l'APK release ne proposera aucune activité (voir docs/RELEASE.md)."
+else
+  echo "OK    contenu : $signed item(s) signé(s)"
+fi
 exit $status

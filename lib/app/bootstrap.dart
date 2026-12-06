@@ -9,17 +9,24 @@ import '../core/database/connection.dart';
 import '../core/security/database_key_store.dart';
 
 /// Ouvre la base chiffrée locale (dossier privé de l'application).
-Future<AppDatabase> openAppDatabase({DatabaseKeyStore? keyStore}) async {
+///
+/// [directory] et [fileName] ne servent qu'aux tests d'intégration, pour
+/// simuler un premier lancement sans toucher aux données réelles.
+Future<AppDatabase> openAppDatabase({
+  DatabaseKeyStore? keyStore,
+  Directory? directory,
+  String fileName = 'omnilearn.db',
+}) async {
   configureSqlCipherLibrary();
   if (Platform.isAndroid) {
     await applyWorkaroundToOpenSqlCipherOnOldAndroidVersions();
   }
-  final dir = await getApplicationSupportDirectory();
+  final dir = directory ?? await getApplicationSupportDirectory();
   final key =
       await (keyStore ?? SecureStorageDatabaseKeyStore()).obtainKeyHex();
   return AppDatabase(
     openEncryptedExecutor(
-      file: File(p.join(dir.path, 'omnilearn.db')),
+      file: File(p.join(dir.path, fileName)),
       hexKey: key,
     ),
   );
