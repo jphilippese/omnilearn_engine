@@ -801,6 +801,120 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Check your calculation.'**
   String get ssFbWrongResult;
+
+  /// No description provided for @daPrompt.
+  ///
+  /// In en, this message translates to:
+  /// **'Convert {start} into {target}: drag the conversion factors into the chain.'**
+  String daPrompt(String start, String target);
+
+  /// No description provided for @daSigFigsRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Give the answer with {count} significant figures.'**
+  String daSigFigsRequired(int count);
+
+  /// No description provided for @daDropHere.
+  ///
+  /// In en, this message translates to:
+  /// **'Drop a factor here'**
+  String get daDropHere;
+
+  /// No description provided for @daRemainingUnits.
+  ///
+  /// In en, this message translates to:
+  /// **'Remaining units: {units}'**
+  String daRemainingUnits(String units);
+
+  /// No description provided for @daTray.
+  ///
+  /// In en, this message translates to:
+  /// **'Conversion factors'**
+  String get daTray;
+
+  /// No description provided for @daTapToAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap to add to the chain'**
+  String get daTapToAdd;
+
+  /// No description provided for @daFlip.
+  ///
+  /// In en, this message translates to:
+  /// **'Flip the factor'**
+  String get daFlip;
+
+  /// No description provided for @daRemove.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove the factor'**
+  String get daRemove;
+
+  /// No description provided for @daCheckUnits.
+  ///
+  /// In en, this message translates to:
+  /// **'Check the units'**
+  String get daCheckUnits;
+
+  /// No description provided for @daComputeValue.
+  ///
+  /// In en, this message translates to:
+  /// **'The units are right. Now compute the value:'**
+  String get daComputeValue;
+
+  /// No description provided for @daEditChain.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit the chain'**
+  String get daEditChain;
+
+  /// No description provided for @daFbInverted.
+  ///
+  /// In en, this message translates to:
+  /// **'This factor is upside down: its units don\'t cancel. Flip it!'**
+  String get daFbInverted;
+
+  /// No description provided for @daFbUnrelated.
+  ///
+  /// In en, this message translates to:
+  /// **'This factor doesn\'t cancel any unit. Is it useful here?'**
+  String get daFbUnrelated;
+
+  /// No description provided for @daFbEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Add at least one conversion factor.'**
+  String get daFbEmpty;
+
+  /// No description provided for @daFbUnitsMismatch.
+  ///
+  /// In en, this message translates to:
+  /// **'The remaining units are not {target} yet. Which unit still has to cancel?'**
+  String daFbUnitsMismatch(String target);
+
+  /// No description provided for @daFbUnitsOk.
+  ///
+  /// In en, this message translates to:
+  /// **'Well done, the units cancel correctly!'**
+  String get daFbUnitsOk;
+
+  /// No description provided for @daFbWrongValue.
+  ///
+  /// In en, this message translates to:
+  /// **'The value is not right. Multiply the numerators, then divide by the denominators.'**
+  String get daFbWrongValue;
+
+  /// No description provided for @daFbWrongSigFigs.
+  ///
+  /// In en, this message translates to:
+  /// **'Right value, but round it to {count} significant figures.'**
+  String daFbWrongSigFigs(int count);
+
+  /// No description provided for @daFbCorrect.
+  ///
+  /// In en, this message translates to:
+  /// **'Excellent! Conversion complete.'**
+  String get daFbCorrect;
 }
 
 class _AppLocalizationsDelegate

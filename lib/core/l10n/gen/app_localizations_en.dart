@@ -420,4 +420,74 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get ssFbWrongResult => 'Check your calculation.';
+
+  @override
+  String daPrompt(String start, String target) {
+    return 'Convert $start into $target: drag the conversion factors into the chain.';
+  }
+
+  @override
+  String daSigFigsRequired(int count) {
+    return 'Give the answer with $count significant figures.';
+  }
+
+  @override
+  String get daDropHere => 'Drop a factor here';
+
+  @override
+  String daRemainingUnits(String units) {
+    return 'Remaining units: $units';
+  }
+
+  @override
+  String get daTray => 'Conversion factors';
+
+  @override
+  String get daTapToAdd => 'Tap to add to the chain';
+
+  @override
+  String get daFlip => 'Flip the factor';
+
+  @override
+  String get daRemove => 'Remove the factor';
+
+  @override
+  String get daCheckUnits => 'Check the units';
+
+  @override
+  String get daComputeValue => 'The units are right. Now compute the value:';
+
+  @override
+  String get daEditChain => 'Edit the chain';
+
+  @override
+  String get daFbInverted =>
+      'This factor is upside down: its units don\'t cancel. Flip it!';
+
+  @override
+  String get daFbUnrelated =>
+      'This factor doesn\'t cancel any unit. Is it useful here?';
+
+  @override
+  String get daFbEmpty => 'Add at least one conversion factor.';
+
+  @override
+  String daFbUnitsMismatch(String target) {
+    return 'The remaining units are not $target yet. Which unit still has to cancel?';
+  }
+
+  @override
+  String get daFbUnitsOk => 'Well done, the units cancel correctly!';
+
+  @override
+  String get daFbWrongValue =>
+      'The value is not right. Multiply the numerators, then divide by the denominators.';
+
+  @override
+  String daFbWrongSigFigs(int count) {
+    return 'Right value, but round it to $count significant figures.';
+  }
+
+  @override
+  String get daFbCorrect => 'Excellent! Conversion complete.';
 }

@@ -1,33 +1,14 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:omnilearn_engine/core/content/misconception_ids.dart';
 import 'package:omnilearn_engine/core/database/enums.dart';
-import 'package:omnilearn_engine/core/l10n/l10n.dart';
 import 'package:omnilearn_engine/core/widgets/math_keypad.dart';
 import 'package:omnilearn_engine/features/step_solver/domain/step_solver_engine.dart';
 import 'package:omnilearn_engine/features/step_solver/domain/step_solver_task.dart';
 import 'package:omnilearn_engine/features/step_solver/presentation/step_solver_view.dart';
 
+import '../../helpers/widget_helpers.dart';
 import 'step_solver_domain_test.dart' show threeXPlusFive;
-
-Widget localizedApp(Widget child, {Locale locale = const Locale('fr')}) =>
-    MaterialApp(
-      locale: locale,
-      supportedLocales: AppLocalizations.supportedLocales,
-      localizationsDelegates: const [
-        AppLocalizations.delegate,
-        GlobalMaterialLocalizations.delegate,
-        GlobalWidgetsLocalizations.delegate,
-        GlobalCupertinoLocalizations.delegate,
-      ],
-      home: Scaffold(
-        body: SingleChildScrollView(
-          padding: const EdgeInsets.all(16),
-          child: child,
-        ),
-      ),
-    );
 
 class Recorder {
   final attempts = <StepSolverAttempt>[];
@@ -59,27 +40,6 @@ Future<Recorder> pumpSolver(
   );
   await tester.pumpAndSettle();
   return rec;
-}
-
-Future<void> tapKey(WidgetTester tester, String key) async {
-  await tester.ensureVisible(find.byKey(Key(key)));
-  await tester.tap(find.byKey(Key(key)));
-  await tester.pump();
-}
-
-/// Saisit une écriture canonique au clavier (`.` = séparateur, `-` = signe).
-Future<void> typeNumber(WidgetTester tester, String canonical) async {
-  for (final c in canonical.split('')) {
-    await tapKey(
-      tester,
-      switch (c) {
-        '.' => 'kp_decimal',
-        '/' => 'kp_fraction',
-        '-' => 'kp_sign',
-        _ => 'kp_$c',
-      },
-    );
-  }
 }
 
 Future<void> clearEntry(WidgetTester tester) => tapKey(tester, 'kp_clear');

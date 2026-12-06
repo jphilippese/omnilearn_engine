@@ -425,4 +425,76 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get ssFbWrongResult => 'Revisa tu cálculo.';
+
+  @override
+  String daPrompt(String start, String target) {
+    return 'Convierte $start en $target: arrastra los factores de conversión a la cadena.';
+  }
+
+  @override
+  String daSigFigsRequired(int count) {
+    return 'Da el resultado con $count cifras significativas.';
+  }
+
+  @override
+  String get daDropHere => 'Suelta un factor aquí';
+
+  @override
+  String daRemainingUnits(String units) {
+    return 'Unidades restantes: $units';
+  }
+
+  @override
+  String get daTray => 'Factores de conversión';
+
+  @override
+  String get daTapToAdd => 'Toca para añadir a la cadena';
+
+  @override
+  String get daFlip => 'Invertir el factor';
+
+  @override
+  String get daRemove => 'Quitar el factor';
+
+  @override
+  String get daCheckUnits => 'Comprobar las unidades';
+
+  @override
+  String get daComputeValue =>
+      'Las unidades son correctas. Ahora calcula el valor:';
+
+  @override
+  String get daEditChain => 'Modificar la cadena';
+
+  @override
+  String get daFbInverted =>
+      'Este factor está al revés: sus unidades no se simplifican. ¡Dale la vuelta!';
+
+  @override
+  String get daFbUnrelated =>
+      'Este factor no simplifica ninguna unidad. ¿Es útil aquí?';
+
+  @override
+  String get daFbEmpty => 'Añade al menos un factor de conversión.';
+
+  @override
+  String daFbUnitsMismatch(String target) {
+    return 'Las unidades restantes aún no son $target. ¿Qué unidad falta simplificar?';
+  }
+
+  @override
+  String get daFbUnitsOk =>
+      '¡Muy bien, las unidades se simplifican correctamente!';
+
+  @override
+  String get daFbWrongValue =>
+      'El valor no es correcto. Multiplica los numeradores y luego divide entre los denominadores.';
+
+  @override
+  String daFbWrongSigFigs(int count) {
+    return 'Valor correcto, pero redondéalo a $count cifras significativas.';
+  }
+
+  @override
+  String get daFbCorrect => '¡Excelente! Conversión completada.';
 }

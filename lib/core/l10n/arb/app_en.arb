@@ -289,5 +289,62 @@
       }
     }
   },
-  "ssFbWrongResult": "Check your calculation."
+  "ssFbWrongResult": "Check your calculation.",
+  "daPrompt": "Convert {start} into {target}: drag the conversion factors into the chain.",
+  "@daPrompt": {
+    "placeholders": {
+      "start": {
+        "type": "String"
+      },
+      "target": {
+        "type": "String"
+      }
+    }
+  },
+  "daSigFigsRequired": "Give the answer with {count} significant figures.",
+  "@daSigFigsRequired": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "daDropHere": "Drop a factor here",
+  "daRemainingUnits": "Remaining units: {units}",
+  "@daRemainingUnits": {
+    "placeholders": {
+      "units": {
+        "type": "String"
+      }
+    }
+  },
+  "daTray": "Conversion factors",
+  "daTapToAdd": "Tap to add to the chain",
+  "daFlip": "Flip the factor",
+  "daRemove": "Remove the factor",
+  "daCheckUnits": "Check the units",
+  "daComputeValue": "The units are right. Now compute the value:",
+  "daEditChain": "Edit the chain",
+  "daFbInverted": "This factor is upside down: its units don't cancel. Flip it!",
+  "daFbUnrelated": "This factor doesn't cancel any unit. Is it useful here?",
+  "daFbEmpty": "Add at least one conversion factor.",
+  "daFbUnitsMismatch": "The remaining units are not {target} yet. Which unit still has to cancel?",
+  "@daFbUnitsMismatch": {
+    "placeholders": {
+      "target": {
+        "type": "String"
+      }
+    }
+  },
+  "daFbUnitsOk": "Well done, the units cancel correctly!",
+  "daFbWrongValue": "The value is not right. Multiply the numerators, then divide by the denominators.",
+  "daFbWrongSigFigs": "Right value, but round it to {count} significant figures.",
+  "@daFbWrongSigFigs": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "daFbCorrect": "Excellent! Conversion complete."
 }

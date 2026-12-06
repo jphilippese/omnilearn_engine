@@ -426,4 +426,75 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get ssFbWrongResult => 'Vérifie ton calcul.';
+
+  @override
+  String daPrompt(String start, String target) {
+    return 'Convertis $start en $target : fais glisser les facteurs de conversion dans la chaîne.';
+  }
+
+  @override
+  String daSigFigsRequired(int count) {
+    return 'Donne le résultat avec $count chiffres significatifs.';
+  }
+
+  @override
+  String get daDropHere => 'Dépose un facteur ici';
+
+  @override
+  String daRemainingUnits(String units) {
+    return 'Unités restantes : $units';
+  }
+
+  @override
+  String get daTray => 'Facteurs de conversion';
+
+  @override
+  String get daTapToAdd => 'Touche pour ajouter à la chaîne';
+
+  @override
+  String get daFlip => 'Retourner le facteur';
+
+  @override
+  String get daRemove => 'Retirer le facteur';
+
+  @override
+  String get daCheckUnits => 'Vérifier les unités';
+
+  @override
+  String get daComputeValue =>
+      'Les unités sont bonnes. Calcule maintenant la valeur :';
+
+  @override
+  String get daEditChain => 'Modifier la chaîne';
+
+  @override
+  String get daFbInverted =>
+      'Ce facteur est à l\'envers : ses unités ne se simplifient pas. Retourne-le !';
+
+  @override
+  String get daFbUnrelated =>
+      'Ce facteur ne simplifie aucune unité. Est-il utile ici ?';
+
+  @override
+  String get daFbEmpty => 'Ajoute au moins un facteur de conversion.';
+
+  @override
+  String daFbUnitsMismatch(String target) {
+    return 'Les unités restantes ne sont pas encore $target. Quelle unité reste à simplifier ?';
+  }
+
+  @override
+  String get daFbUnitsOk => 'Bravo, les unités se simplifient correctement !';
+
+  @override
+  String get daFbWrongValue =>
+      'La valeur n\'est pas juste. Multiplie les numérateurs, puis divise par les dénominateurs.';
+
+  @override
+  String daFbWrongSigFigs(int count) {
+    return 'Bonne valeur, mais arrondis-la à $count chiffres significatifs.';
+  }
+
+  @override
+  String get daFbCorrect => 'Excellent ! Conversion réussie.';
 }
