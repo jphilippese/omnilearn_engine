@@ -161,5 +161,133 @@
   },
   "fmAddNumDen": "Careful: we don't add the denominators! Cut both fractions into parts of the same size first, then count the parts.",
   "fmTooMuch": "Too much is colored. Compare with the model.",
-  "fmTooLittle": "Not enough is colored. Compare with the model."
+  "fmTooLittle": "Not enough is colored. Compare with the model.",
+  "kpBackspace": "Delete",
+  "kpClear": "Clear all",
+  "kpFraction": "Fraction bar",
+  "kpSign": "Change sign",
+  "kpDecimal": "Decimal point",
+  "ssPrompt": "Solve for {variable}, one step at a time.",
+  "@ssPrompt": {
+    "placeholders": {
+      "variable": {
+        "type": "String"
+      }
+    }
+  },
+  "ssStepLabel": "Step {current} of {total}",
+  "@ssStepLabel": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "ssChooseOperation": "Build the operation to apply to both sides:",
+  "ssOperatorAdd": "Add",
+  "ssOperatorSubtract": "Subtract",
+  "ssOperatorMultiply": "Multiply",
+  "ssOperatorDivide": "Divide",
+  "ssApply": "Apply to both sides",
+  "ssAppliedOperation": "Both sides: {operation}",
+  "@ssAppliedOperation": {
+    "placeholders": {
+      "operation": {
+        "type": "String"
+      }
+    }
+  },
+  "ssComputeResult": "Compute the new right-hand side:",
+  "ssCheck": "Check",
+  "ssHint": "Hint",
+  "ssHintLevel": "Hint {level}/{max}",
+  "@ssHintLevel": {
+    "placeholders": {
+      "level": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "ssHintOp1": "Look at what is done to {variable}. Which operation would undo it?",
+  "@ssHintOp1": {
+    "placeholders": {
+      "variable": {
+        "type": "String"
+      }
+    }
+  },
+  "ssHintOp2": "To undo \"{term}\", use the inverse operation.",
+  "@ssHintOp2": {
+    "placeholders": {
+      "term": {
+        "type": "String"
+      }
+    }
+  },
+  "ssHintOp3": "Apply \"{operation}\" to both sides.",
+  "@ssHintOp3": {
+    "placeholders": {
+      "operation": {
+        "type": "String"
+      }
+    }
+  },
+  "ssHintRes1": "Apply the same operation to the right-hand side.",
+  "ssHintRes2": "Compute {expression}.",
+  "@ssHintRes2": {
+    "placeholders": {
+      "expression": {
+        "type": "String"
+      }
+    }
+  },
+  "ssHintRes3": "{expression} = {result}",
+  "@ssHintRes3": {
+    "placeholders": {
+      "expression": {
+        "type": "String"
+      },
+      "result": {
+        "type": "String"
+      }
+    }
+  },
+  "ssFbOperationAccepted": "Good choice! Now compute the result.",
+  "ssFbStepCompleted": "Correct! On to the next step.",
+  "ssFbSolved": "Solved: {solution}",
+  "@ssFbSolved": {
+    "placeholders": {
+      "solution": {
+        "type": "String"
+      }
+    }
+  },
+  "ssFbIncomplete": "Complete the block before checking.",
+  "ssFbInverse": "That repeats the operation instead of undoing it. Use the inverse operation.",
+  "ssFbWrongOperand": "Right kind of operation, but check the number.",
+  "ssFbNotStrategic": "That's allowed, but it doesn't isolate {variable} yet. What should be undone first?",
+  "@ssFbNotStrategic": {
+    "placeholders": {
+      "variable": {
+        "type": "String"
+      }
+    }
+  },
+  "ssFbZero": "You can't multiply or divide both sides by 0.",
+  "ssFbOneSide": "Whatever you do to one side, do it to the other side too!",
+  "ssFbDivideAsSubtract": "The number multiplies {variable}: divide by it, don't subtract it.",
+  "@ssFbDivideAsSubtract": {
+    "placeholders": {
+      "variable": {
+        "type": "String"
+      }
+    }
+  },
+  "ssFbWrongResult": "Check your calculation."
 }

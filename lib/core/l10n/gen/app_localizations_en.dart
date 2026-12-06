@@ -288,4 +288,136 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get fmTooLittle => 'Not enough is colored. Compare with the model.';
+
+  @override
+  String get kpBackspace => 'Delete';
+
+  @override
+  String get kpClear => 'Clear all';
+
+  @override
+  String get kpFraction => 'Fraction bar';
+
+  @override
+  String get kpSign => 'Change sign';
+
+  @override
+  String get kpDecimal => 'Decimal point';
+
+  @override
+  String ssPrompt(String variable) {
+    return 'Solve for $variable, one step at a time.';
+  }
+
+  @override
+  String ssStepLabel(int current, int total) {
+    return 'Step $current of $total';
+  }
+
+  @override
+  String get ssChooseOperation => 'Build the operation to apply to both sides:';
+
+  @override
+  String get ssOperatorAdd => 'Add';
+
+  @override
+  String get ssOperatorSubtract => 'Subtract';
+
+  @override
+  String get ssOperatorMultiply => 'Multiply';
+
+  @override
+  String get ssOperatorDivide => 'Divide';
+
+  @override
+  String get ssApply => 'Apply to both sides';
+
+  @override
+  String ssAppliedOperation(String operation) {
+    return 'Both sides: $operation';
+  }
+
+  @override
+  String get ssComputeResult => 'Compute the new right-hand side:';
+
+  @override
+  String get ssCheck => 'Check';
+
+  @override
+  String get ssHint => 'Hint';
+
+  @override
+  String ssHintLevel(int level, int max) {
+    return 'Hint $level/$max';
+  }
+
+  @override
+  String ssHintOp1(String variable) {
+    return 'Look at what is done to $variable. Which operation would undo it?';
+  }
+
+  @override
+  String ssHintOp2(String term) {
+    return 'To undo \"$term\", use the inverse operation.';
+  }
+
+  @override
+  String ssHintOp3(String operation) {
+    return 'Apply \"$operation\" to both sides.';
+  }
+
+  @override
+  String get ssHintRes1 => 'Apply the same operation to the right-hand side.';
+
+  @override
+  String ssHintRes2(String expression) {
+    return 'Compute $expression.';
+  }
+
+  @override
+  String ssHintRes3(String expression, String result) {
+    return '$expression = $result';
+  }
+
+  @override
+  String get ssFbOperationAccepted => 'Good choice! Now compute the result.';
+
+  @override
+  String get ssFbStepCompleted => 'Correct! On to the next step.';
+
+  @override
+  String ssFbSolved(String solution) {
+    return 'Solved: $solution';
+  }
+
+  @override
+  String get ssFbIncomplete => 'Complete the block before checking.';
+
+  @override
+  String get ssFbInverse =>
+      'That repeats the operation instead of undoing it. Use the inverse operation.';
+
+  @override
+  String get ssFbWrongOperand =>
+      'Right kind of operation, but check the number.';
+
+  @override
+  String ssFbNotStrategic(String variable) {
+    return 'That\'s allowed, but it doesn\'t isolate $variable yet. What should be undone first?';
+  }
+
+  @override
+  String get ssFbZero => 'You can\'t multiply or divide both sides by 0.';
+
+  @override
+  String get ssFbOneSide =>
+      'Whatever you do to one side, do it to the other side too!';
+
+  @override
+  String ssFbDivideAsSubtract(String variable) {
+    return 'The number multiplies $variable: divide by it, don\'t subtract it.';
+  }
+
+  @override
+  String get ssFbWrongResult => 'Check your calculation.';
 }

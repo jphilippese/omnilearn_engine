@@ -591,6 +591,216 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Not enough is colored. Compare with the model.'**
   String get fmTooLittle;
+
+  /// No description provided for @kpBackspace.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get kpBackspace;
+
+  /// No description provided for @kpClear.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear all'**
+  String get kpClear;
+
+  /// No description provided for @kpFraction.
+  ///
+  /// In en, this message translates to:
+  /// **'Fraction bar'**
+  String get kpFraction;
+
+  /// No description provided for @kpSign.
+  ///
+  /// In en, this message translates to:
+  /// **'Change sign'**
+  String get kpSign;
+
+  /// No description provided for @kpDecimal.
+  ///
+  /// In en, this message translates to:
+  /// **'Decimal point'**
+  String get kpDecimal;
+
+  /// No description provided for @ssPrompt.
+  ///
+  /// In en, this message translates to:
+  /// **'Solve for {variable}, one step at a time.'**
+  String ssPrompt(String variable);
+
+  /// No description provided for @ssStepLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Step {current} of {total}'**
+  String ssStepLabel(int current, int total);
+
+  /// No description provided for @ssChooseOperation.
+  ///
+  /// In en, this message translates to:
+  /// **'Build the operation to apply to both sides:'**
+  String get ssChooseOperation;
+
+  /// No description provided for @ssOperatorAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add'**
+  String get ssOperatorAdd;
+
+  /// No description provided for @ssOperatorSubtract.
+  ///
+  /// In en, this message translates to:
+  /// **'Subtract'**
+  String get ssOperatorSubtract;
+
+  /// No description provided for @ssOperatorMultiply.
+  ///
+  /// In en, this message translates to:
+  /// **'Multiply'**
+  String get ssOperatorMultiply;
+
+  /// No description provided for @ssOperatorDivide.
+  ///
+  /// In en, this message translates to:
+  /// **'Divide'**
+  String get ssOperatorDivide;
+
+  /// No description provided for @ssApply.
+  ///
+  /// In en, this message translates to:
+  /// **'Apply to both sides'**
+  String get ssApply;
+
+  /// No description provided for @ssAppliedOperation.
+  ///
+  /// In en, this message translates to:
+  /// **'Both sides: {operation}'**
+  String ssAppliedOperation(String operation);
+
+  /// No description provided for @ssComputeResult.
+  ///
+  /// In en, this message translates to:
+  /// **'Compute the new right-hand side:'**
+  String get ssComputeResult;
+
+  /// No description provided for @ssCheck.
+  ///
+  /// In en, this message translates to:
+  /// **'Check'**
+  String get ssCheck;
+
+  /// No description provided for @ssHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Hint'**
+  String get ssHint;
+
+  /// No description provided for @ssHintLevel.
+  ///
+  /// In en, this message translates to:
+  /// **'Hint {level}/{max}'**
+  String ssHintLevel(int level, int max);
+
+  /// No description provided for @ssHintOp1.
+  ///
+  /// In en, this message translates to:
+  /// **'Look at what is done to {variable}. Which operation would undo it?'**
+  String ssHintOp1(String variable);
+
+  /// No description provided for @ssHintOp2.
+  ///
+  /// In en, this message translates to:
+  /// **'To undo \"{term}\", use the inverse operation.'**
+  String ssHintOp2(String term);
+
+  /// No description provided for @ssHintOp3.
+  ///
+  /// In en, this message translates to:
+  /// **'Apply \"{operation}\" to both sides.'**
+  String ssHintOp3(String operation);
+
+  /// No description provided for @ssHintRes1.
+  ///
+  /// In en, this message translates to:
+  /// **'Apply the same operation to the right-hand side.'**
+  String get ssHintRes1;
+
+  /// No description provided for @ssHintRes2.
+  ///
+  /// In en, this message translates to:
+  /// **'Compute {expression}.'**
+  String ssHintRes2(String expression);
+
+  /// No description provided for @ssHintRes3.
+  ///
+  /// In en, this message translates to:
+  /// **'{expression} = {result}'**
+  String ssHintRes3(String expression, String result);
+
+  /// No description provided for @ssFbOperationAccepted.
+  ///
+  /// In en, this message translates to:
+  /// **'Good choice! Now compute the result.'**
+  String get ssFbOperationAccepted;
+
+  /// No description provided for @ssFbStepCompleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Correct! On to the next step.'**
+  String get ssFbStepCompleted;
+
+  /// No description provided for @ssFbSolved.
+  ///
+  /// In en, this message translates to:
+  /// **'Solved: {solution}'**
+  String ssFbSolved(String solution);
+
+  /// No description provided for @ssFbIncomplete.
+  ///
+  /// In en, this message translates to:
+  /// **'Complete the block before checking.'**
+  String get ssFbIncomplete;
+
+  /// No description provided for @ssFbInverse.
+  ///
+  /// In en, this message translates to:
+  /// **'That repeats the operation instead of undoing it. Use the inverse operation.'**
+  String get ssFbInverse;
+
+  /// No description provided for @ssFbWrongOperand.
+  ///
+  /// In en, this message translates to:
+  /// **'Right kind of operation, but check the number.'**
+  String get ssFbWrongOperand;
+
+  /// No description provided for @ssFbNotStrategic.
+  ///
+  /// In en, this message translates to:
+  /// **'That\'s allowed, but it doesn\'t isolate {variable} yet. What should be undone first?'**
+  String ssFbNotStrategic(String variable);
+
+  /// No description provided for @ssFbZero.
+  ///
+  /// In en, this message translates to:
+  /// **'You can\'t multiply or divide both sides by 0.'**
+  String get ssFbZero;
+
+  /// No description provided for @ssFbOneSide.
+  ///
+  /// In en, this message translates to:
+  /// **'Whatever you do to one side, do it to the other side too!'**
+  String get ssFbOneSide;
+
+  /// No description provided for @ssFbDivideAsSubtract.
+  ///
+  /// In en, this message translates to:
+  /// **'The number multiplies {variable}: divide by it, don\'t subtract it.'**
+  String ssFbDivideAsSubtract(String variable);
+
+  /// No description provided for @ssFbWrongResult.
+  ///
+  /// In en, this message translates to:
+  /// **'Check your calculation.'**
+  String get ssFbWrongResult;
 }
 
 class _AppLocalizationsDelegate

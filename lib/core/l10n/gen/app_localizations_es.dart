@@ -290,4 +290,139 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get fmTooLittle =>
       'No coloreaste lo suficiente. Compara con el modelo.';
+
+  @override
+  String get kpBackspace => 'Borrar';
+
+  @override
+  String get kpClear => 'Borrar todo';
+
+  @override
+  String get kpFraction => 'Barra de fracción';
+
+  @override
+  String get kpSign => 'Cambiar el signo';
+
+  @override
+  String get kpDecimal => 'Coma decimal';
+
+  @override
+  String ssPrompt(String variable) {
+    return 'Halla $variable, paso a paso.';
+  }
+
+  @override
+  String ssStepLabel(int current, int total) {
+    return 'Paso $current de $total';
+  }
+
+  @override
+  String get ssChooseOperation =>
+      'Construye la operación que se aplica a ambos miembros:';
+
+  @override
+  String get ssOperatorAdd => 'Sumar';
+
+  @override
+  String get ssOperatorSubtract => 'Restar';
+
+  @override
+  String get ssOperatorMultiply => 'Multiplicar';
+
+  @override
+  String get ssOperatorDivide => 'Dividir';
+
+  @override
+  String get ssApply => 'Aplicar a ambos miembros';
+
+  @override
+  String ssAppliedOperation(String operation) {
+    return 'Ambos miembros: $operation';
+  }
+
+  @override
+  String get ssComputeResult => 'Calcula el nuevo miembro derecho:';
+
+  @override
+  String get ssCheck => 'Comprobar';
+
+  @override
+  String get ssHint => 'Pista';
+
+  @override
+  String ssHintLevel(int level, int max) {
+    return 'Pista $level/$max';
+  }
+
+  @override
+  String ssHintOp1(String variable) {
+    return 'Mira lo que se le hace a $variable. ¿Qué operación lo deshace?';
+  }
+
+  @override
+  String ssHintOp2(String term) {
+    return 'Para deshacer «$term», usa la operación inversa.';
+  }
+
+  @override
+  String ssHintOp3(String operation) {
+    return 'Aplica «$operation» a ambos miembros.';
+  }
+
+  @override
+  String get ssHintRes1 => 'Aplica la misma operación al miembro derecho.';
+
+  @override
+  String ssHintRes2(String expression) {
+    return 'Calcula $expression.';
+  }
+
+  @override
+  String ssHintRes3(String expression, String result) {
+    return '$expression = $result';
+  }
+
+  @override
+  String get ssFbOperationAccepted =>
+      '¡Buena elección! Ahora calcula el resultado.';
+
+  @override
+  String get ssFbStepCompleted => '¡Correcto! Al siguiente paso.';
+
+  @override
+  String ssFbSolved(String solution) {
+    return 'Resuelto: $solution';
+  }
+
+  @override
+  String get ssFbIncomplete => 'Completa el bloque antes de comprobar.';
+
+  @override
+  String get ssFbInverse =>
+      'Eso repite la operación en lugar de deshacerla. Usa la operación inversa.';
+
+  @override
+  String get ssFbWrongOperand =>
+      'El tipo de operación es correcto, revisa el número.';
+
+  @override
+  String ssFbNotStrategic(String variable) {
+    return 'Está permitido, pero aún no aísla $variable. ¿Qué hay que deshacer primero?';
+  }
+
+  @override
+  String get ssFbZero =>
+      'No se puede multiplicar ni dividir ambos miembros por 0.';
+
+  @override
+  String get ssFbOneSide =>
+      '¡Lo que haces en un miembro, hazlo también en el otro!';
+
+  @override
+  String ssFbDivideAsSubtract(String variable) {
+    return 'El número multiplica a $variable: divide entre él, no lo restes.';
+  }
+
+  @override
+  String get ssFbWrongResult => 'Revisa tu cálculo.';
 }
