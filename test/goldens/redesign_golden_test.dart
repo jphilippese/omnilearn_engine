@@ -22,7 +22,8 @@ import '../helpers/test_database.dart';
 
 /// T7.2 : écrans refondus (sélection des profils, « Mon parcours »,
 /// micro-leçon) dans chaque ambiance, clair et sombre, à 360 dp, texte ×1
-/// et ×2 sans débordement ; goldens à texte ×2.
+/// et ×2 sans débordement ; audit d'accessibilité (cibles, libellés,
+/// contraste AA) à texte ×1 ; goldens à texte ×2.
 void main() {
   late AppDatabase db;
 
@@ -87,6 +88,7 @@ void main() {
     required double scale,
     String? golden,
   }) async {
+    final semantics = tester.ensureSemantics();
     tester.platformDispatcher.textScaleFactorTestValue = scale;
     addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
     await pumpProviderScreen(
@@ -106,12 +108,20 @@ void main() {
       await tester.pump(const Duration(milliseconds: 300));
     }
     expect(tester.takeException(), isNull);
+    // T7.3 : audit d'accessibilité dans chaque ambiance, clair et sombre.
+    if (scale == 1.0) {
+      await expectLater(tester, meetsGuideline(androidTapTargetGuideline));
+      await expectLater(tester, meetsGuideline(iOSTapTargetGuideline));
+      await expectLater(tester, meetsGuideline(labeledTapTargetGuideline));
+      await expectLater(tester, meetsGuideline(textContrastGuideline));
+    }
     if (golden != null) {
       await expectLater(
         find.byType(MaterialApp),
         matchesGoldenFile('goldens/$golden.png'),
       );
     }
+    semantics.dispose();
     await unmountScreen(tester);
   }
 

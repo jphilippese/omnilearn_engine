@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/theme/omni_feedback.dart';
 import '../../../core/theme/omni_theme_data.dart';
 import '../../../core/database/app_database.dart';
 import '../../../core/l10n/l10n.dart';
@@ -229,7 +230,10 @@ class _KudosSheetState extends ConsumerState<_KudosSheet> {
     final name =
         widget.board.members.firstWhere((m) => m.profileId == to).displayName;
     navigator.pop();
-    messenger.showSnackBar(SnackBar(content: Text(l10n.clubKudosSent(name))));
+    OmniHaptics.success();
+    messenger.showSnackBar(
+      SnackBar(content: KudosSentConfirmation(text: l10n.clubKudosSent(name))),
+    );
   }
 
   Widget _chooser(
@@ -415,7 +419,15 @@ class StreakBadge extends ConsumerWidget {
       label: context.l10n.clubStreakBadge(streak),
       excludeSemantics: true,
       // Une pousse qui grandit : encouragement, jamais compte à rebours.
-      child: OmniStreakChip(days: streak, key: Key('streak_$profileId')),
+      // Franchir un palier (3, 7, 14… jours) déclenche une célébration
+      // unique ; rien n'est affiché quand une série s'arrête.
+      child: OnceCelebration(
+        trigger: FamilyClub.streakMilestones.lastWhere(
+          (m) => m <= streak,
+          orElse: () => 0,
+        ),
+        child: OmniStreakChip(days: streak, key: Key('streak_$profileId')),
+      ),
     );
   }
 }
@@ -446,6 +458,30 @@ class OmniStreakChip extends StatelessWidget {
             .labelLarge
             ?.copyWith(color: p.onSuccessContainer),
       ),
+    );
+  }
+}
+
+/// Confirmation d'envoi d'un kudos : un cœur apparaît une fois (T7.3).
+class KudosSentConfirmation extends StatelessWidget {
+  const KudosSentConfirmation({super.key, required this.text});
+
+  final String text;
+
+  @override
+  Widget build(BuildContext context) {
+    final p = context.palette;
+    return Row(
+      children: [
+        PopIn(
+          key: const Key('kudos_sent_heart'),
+          fromScale: 0.4,
+          duration: OmniMotion.emphasis,
+          child: Icon(Icons.favorite, color: p.primaryContainer),
+        ),
+        SizedBox(width: context.omni.spacing.m),
+        Expanded(child: Text(text)),
+      ],
     );
   }
 }

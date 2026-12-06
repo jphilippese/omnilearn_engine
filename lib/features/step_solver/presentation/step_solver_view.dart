@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_math_fork/flutter_math.dart';
 
+import '../../../core/theme/omni_feedback.dart';
 import '../../../core/theme/omni_theme_data.dart';
 import '../../../core/widgets/fitted_math.dart';
 import '../../../core/database/enums.dart';
@@ -75,6 +76,8 @@ class _StepSolverViewState extends State<StepSolverView> {
         ? StepSolverEngine.submitOperation(_task, _state)
         : StepSolverEngine.submitResult(_task, _state);
     _commit(transition.state);
+    // Étape validée : confirmation haptique légère (jamais sur une erreur).
+    if (transition.attempt.isCorrect) OmniHaptics.success();
     widget.onAttempt(transition.attempt);
   }
 
@@ -221,36 +224,43 @@ class _History extends StatelessWidget {
       key: const Key('ss_history'),
       children: [
         for (var i = 0; i < done; i++) ...[
-          FittedBox(
-            fit: BoxFit.scaleDown,
-            child: Row(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Math.tex(
-                  task.equations[i].toTex(
-                    separator,
-                    preferDecimal: task.preferDecimal,
+          // Ligne validée : glisse en place une seule fois (T7.3).
+          PopIn(
+            key: ValueKey('ss_row_$i'),
+            slide: const Offset(0, 0.3),
+            child: FittedBox(
+              fit: BoxFit.scaleDown,
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Math.tex(
+                    task.equations[i].toTex(
+                      separator,
+                      preferDecimal: task.preferDecimal,
+                    ),
+                    textStyle: mathTextStyle(style),
                   ),
-                  textStyle: mathTextStyle(style),
-                ),
-                const SizedBox(width: 12),
-                Text(
-                  '| ${task.steps[i].operation.display(separator, preferDecimal: task.preferDecimal)}',
-                  style: style,
-                ),
-              ],
+                  const SizedBox(width: 12),
+                  Text(
+                    '| ${task.steps[i].operation.display(separator, preferDecimal: task.preferDecimal)}',
+                    style: style,
+                  ),
+                ],
+              ),
             ),
           ),
           const SizedBox(height: 4),
         ],
         if (done == task.steps.length)
-          fittedMath(
-            task.equations.last.toTex(
-              separator,
-              preferDecimal: task.preferDecimal,
+          PopIn(
+            child: fittedMath(
+              task.equations.last.toTex(
+                separator,
+                preferDecimal: task.preferDecimal,
+              ),
+              key: const Key('ss_final_equation'),
+              textStyle: Theme.of(context).textTheme.headlineSmall,
             ),
-            key: const Key('ss_final_equation'),
-            textStyle: Theme.of(context).textTheme.headlineSmall,
           ),
       ],
     );

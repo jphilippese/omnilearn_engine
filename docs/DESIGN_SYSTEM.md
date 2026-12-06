@@ -26,6 +26,32 @@ taille de police ni durée n'est codée en dur ailleurs.
   nulle si `MediaQuery.disableAnimations`.
 - Série : symbole 🌱, jamais de compte à rebours ni de perte affichée.
 
+## Composants (T7.2)
+
+- `MasteryRing` : arc primaire, puis succès dès 80 % (coche) ; pourcentage
+  écrit au centre, libellé lu par le lecteur d'écran.
+- `OmniBadge` : icône + texte (« Tu en es ici », « Devoir », « Maîtrisé »),
+  4 tons AA — jamais la couleur seule.
+- `ProgressBanner` : Défi de la semaine / Objectif de classe ; barre qui ne
+  fait que progresser, aucune échéance ni perte affichée.
+- Texte agrandi (> ×1,3) : l'anneau passe au-dessus du nom des concepts,
+  « Espace parent » devient une icône avec infobulle, les tuiles de profils
+  grandissent au lieu de réduire le texte.
+
+## Animations et retours haptiques (T7.3)
+
+| Moment | Animation | Haptique |
+|---|---|---|
+| Étape juste (`STEP_SOLVER`) | ligne qui glisse en place, 250 ms | `lightImpact` |
+| Étape fausse | aucune (message seulement) | aucun |
+| Balance (`DYNAMIC_BALANCER`) | fléau vers la nouvelle inclinaison, 400 ms | `lightImpact` à l'équilibre |
+| Palier de série franchi | « pop » de la pastille 🌱, 400 ms, une fois | `lightImpact` |
+| Kudos envoyé | cœur qui apparaît dans la confirmation, 400 ms | `lightImpact` |
+
+Aucune animation en boucle (WCAG 2.2.2). `PopIn`, `OnceCelebration` et les
+transitions de la balance lisent `OmniMotion.of(context, …)` : durée nulle
+si l'utilisateur a demandé la réduction des animations.
+
 ## Couleurs et contrastes (WCAG 2.2 AA)
 
 Neutres communs (clair / sombre) : fond `#FFFBF5` / `#15120F`, carte
@@ -53,5 +79,7 @@ toujours écrite et l'arc (couleur primaire) atteint ≥ 3:1 sur elle.
 ## Goldens
 
 `test/goldens/` : spécimen par ambiance × clair/sombre × texte ×1/×2 à
-360 dp. Générés sur macOS (`flutter test test/goldens --update-goldens`) ;
+360 dp ; sélection des profils, accueil et leçon par ambiance × clair/sombre
+à texte ×2 (`redesign_golden_test.dart`, qui vérifie aussi l'absence de
+débordement à ×1/×2 et l'audit d'accessibilité à ×1). Générés sur macOS (`flutter test test/goldens --update-goldens`) ;
 le rendu peut différer sur une autre plateforme.

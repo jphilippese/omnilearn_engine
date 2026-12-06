@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/theme/omni_feedback.dart';
 import '../../../core/database/app_database.dart';
 import '../../../core/l10n/l10n.dart';
 import '../../../core/providers.dart';
@@ -330,10 +331,15 @@ class _ApprenticeCard extends ConsumerWidget {
         .read(classroomRepositoryProvider)
         .sendKudos(tutorId, profile.profileId, message);
     if (!context.mounted) return;
+    OmniHaptics.success();
     ScaffoldMessenger.of(context)
       ..hideCurrentSnackBar()
       ..showSnackBar(
-        SnackBar(content: Text(l10n.clubKudosSent(profile.displayName))),
+        SnackBar(
+          content: KudosSentConfirmation(
+            text: l10n.clubKudosSent(profile.displayName),
+          ),
+        ),
       );
     onChanged();
   }

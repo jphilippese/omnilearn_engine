@@ -93,9 +93,13 @@ void main() {
     await tapKey(tester, 'kudos_from_tom');
     await tester.ensureVisible(send);
     await tester.pumpAndSettle();
+    final haptics = recordHaptics(tester);
     await tester.tap(send);
     await tester.pumpAndSettle();
     expect(find.text('Kudos envoyé à Léa !'), findsOneWidget);
+    // T7.3 : cœur affiché une fois et confirmation haptique légère.
+    expect(find.byKey(const Key('kudos_sent_heart')), findsOneWidget);
+    expect(haptics, ['HapticFeedbackType.lightImpact']);
     final row = await db.select(db.kudos).getSingle();
     expect(
       (row.fromProfileId, row.toProfileId, row.message),

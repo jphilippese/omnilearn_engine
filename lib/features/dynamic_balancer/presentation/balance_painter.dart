@@ -11,7 +11,11 @@ class BalancePainter extends CustomPainter {
     required this.balanced,
     required this.color,
     required this.okColor,
+    this.angle,
   });
+
+  /// Angle affiché (animé par la vue) ; défaut : [tiltFor].
+  final double? angle;
 
   /// Nombre total d'atomes de chaque côté.
   final int left;
@@ -54,7 +58,7 @@ class BalancePainter extends CustomPainter {
     );
     canvas.drawCircle(pivot, 6, Paint()..color = stroke.color);
 
-    final angle = tiltFor(left, right, balanced);
+    final angle = this.angle ?? tiltFor(left, right, balanced);
     final arm = size.width * 0.38;
     final dx = cos(angle) * arm;
     final dy = sin(angle) * arm;
@@ -78,6 +82,7 @@ class BalancePainter extends CustomPainter {
 
   @override
   bool shouldRepaint(BalancePainter oldDelegate) =>
+      oldDelegate.angle != angle ||
       oldDelegate.left != left ||
       oldDelegate.right != right ||
       oldDelegate.balanced != balanced ||

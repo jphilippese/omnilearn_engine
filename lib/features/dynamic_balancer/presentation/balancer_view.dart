@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import '../../../core/theme/omni_theme.dart';
+import '../../../core/theme/omni_feedback.dart';
 import '../../../core/theme/omni_theme_data.dart';
 import '../../../core/l10n/l10n.dart';
 import '../../../core/tts/read_aloud.dart';
@@ -46,9 +48,14 @@ class _BalancerViewState extends State<BalancerView> {
 
   BalanceTask get _task => widget.task;
 
+  bool _balanced(BalanceState s) =>
+      _task.count(s.coefficients).values.every((c) => c.$1 == c.$2);
+
   void _update(BalanceState Function(BalanceState) change) {
     final next = change(_state);
     if (identical(next, _state)) return;
+    // La balance vient de s'équilibrer : confirmation haptique légère.
+    if (!_balanced(_state) && _balanced(next)) OmniHaptics.success();
     setState(() => _state = next);
     widget.onStateChanged?.call(next);
   }
@@ -112,15 +119,24 @@ class _BalancerViewState extends State<BalancerView> {
           excludeSemantics: true,
           child: SizedBox(
             height: 140,
-            child: CustomPaint(
-              key: const Key('db_balance'),
-              size: Size.infinite,
-              painter: BalancePainter(
-                left: leftTotal,
-                right: rightTotal,
-                balanced: balanced,
-                color: theme.colorScheme.error,
-                okColor: context.palette.success,
+            // Le fléau bascule en douceur vers sa nouvelle position (T7.3).
+            child: TweenAnimationBuilder<double>(
+              tween: Tween(
+                end: BalancePainter.tiltFor(leftTotal, rightTotal, balanced),
+              ),
+              duration: OmniMotion.of(context, OmniMotion.emphasis),
+              curve: OmniMotion.curve,
+              builder: (context, angle, _) => CustomPaint(
+                key: const Key('db_balance'),
+                size: Size.infinite,
+                painter: BalancePainter(
+                  left: leftTotal,
+                  right: rightTotal,
+                  balanced: balanced,
+                  angle: angle,
+                  color: theme.colorScheme.error,
+                  okColor: context.palette.success,
+                ),
               ),
             ),
           ),
