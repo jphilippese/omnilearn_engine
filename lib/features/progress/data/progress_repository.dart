@@ -89,7 +89,7 @@ class ProgressRepository {
     final (daily, concepts, misconceptions, assessments, tutored) = await (
       _dailyScreenTime(id),
       _learning.conceptPath(id, profile.ageBand),
-      _frequentMisconceptions(id, parentLocale),
+      frequentMisconceptions(id, parentLocale),
       _assessments.assessments(id),
       _tutored(id),
     ).wait;
@@ -151,10 +151,13 @@ class ProgressRepository {
     return -1;
   }
 
-  Future<List<FrequentMisconception>> _frequentMisconceptions(
+  /// Erreurs types les plus fréquentes de [profileId] (décrites dans
+  /// [locale]), de la plus fréquente ; [limit] au plus.
+  Future<List<FrequentMisconception>> frequentMisconceptions(
     String profileId,
-    AppLocale locale,
-  ) async {
+    AppLocale locale, {
+    int limit = topMisconceptions,
+  }) async {
     final rows = await _db.customSelect(
       'SELECT a.detected_misconception_id AS id, COUNT(*) AS n, '
       'm.description_i18n_json AS description, c.name_i18n_json AS remedy '
@@ -167,7 +170,7 @@ class ProgressRepository {
       'ORDER BY n DESC, id ASC LIMIT ?2',
       variables: [
         Variable.withString(profileId),
-        Variable.withInt(topMisconceptions),
+        Variable.withInt(limit),
       ],
       readsFrom: {_db.attemptEvents, _db.misconceptions, _db.concepts},
     ).get();

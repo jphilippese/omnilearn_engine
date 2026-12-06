@@ -6,8 +6,11 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:omnilearn_engine/core/content/seed/seed_bundle.dart';
 import 'package:omnilearn_engine/core/content/seed/seed_importer.dart';
 import 'package:omnilearn_engine/core/database/app_database.dart';
+import 'package:omnilearn_engine/features/classroom/presentation/assign_concepts_screen.dart';
 import 'package:omnilearn_engine/features/early/domain/early_activity.dart';
 import 'package:omnilearn_engine/features/early/presentation/early_activity_screen.dart';
+import 'package:omnilearn_engine/features/onboarding/presentation/onboarding_screen.dart';
+import 'package:omnilearn_engine/features/onboarding/presentation/quick_profile_setup_screen.dart';
 import 'package:omnilearn_engine/features/parent/presentation/parent_dashboard_screen.dart';
 import 'package:omnilearn_engine/features/parent/presentation/pin_screen.dart';
 import 'package:omnilearn_engine/features/profiles/presentation/learner_home_screen.dart';
@@ -44,6 +47,19 @@ void main() {
       ageBand: AgeBand.early3to5,
       dailyLimitMinutes: 10,
     );
+    // « Ma Classe » (T6.2) : un tuteur adulte et un devoir épinglé.
+    await insertProfile(
+      db,
+      id: 'tutor',
+      name: 'Awa',
+      role: LearnerRole.tutor,
+      ageBand: AgeBand.adult,
+      tutoredProfileIds: ['p1'],
+    );
+    await db.customStatement(
+      'UPDATE learner_profiles SET assigned_concept_ids_json = '
+      '\'["eq_two_step"]\' WHERE profile_id = \'p1\'',
+    );
   });
 
   Future<LearnerProfileRow> profile(WidgetTester tester, String id) async =>
@@ -54,7 +70,14 @@ void main() {
       ))!;
 
   final screens = <String, Future<Widget> Function(WidgetTester)>{
+    'choix du mode': (_) async => const OnboardingScreen(),
+    'profil autonome': (_) async =>
+        const QuickProfileSetupScreen(mode: UsageMode.solo),
     'sélection des profils': (_) async => const ProfileSelectionScreen(),
+    'Ma Classe (tuteur)': (_) async =>
+        const LearnerHomeScreen(profileId: 'tutor'),
+    'devoirs de la classe': (_) async =>
+        const AssignConceptsScreen(tutorId: 'tutor'),
     'code PIN': (_) async => const PinScreen(mode: PinScreenMode.verify),
     'accueil apprenant': (_) async => const LearnerHomeScreen(profileId: 'p1'),
     'accueil Éveil': (_) async => const LearnerHomeScreen(profileId: 'early'),

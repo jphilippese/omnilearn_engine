@@ -1305,4 +1305,127 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get classEnterPin => 'Saisis le code PIN pour ouvrir la classe';
+
+  @override
+  String get classTitle => 'Ma Classe';
+
+  @override
+  String get classGoalTitle => 'Objectif de classe de la semaine';
+
+  @override
+  String classGoalProgress(int done, int goal) {
+    return '$done / $goal activités réussies ensemble';
+  }
+
+  @override
+  String get classGoalReached => 'Objectif de classe atteint ! 🎉';
+
+  @override
+  String get classAddApprentice => 'Ajouter un apprenti';
+
+  @override
+  String get classAssignAll => 'À travailler : toute la classe';
+
+  @override
+  String get classNoApprentices =>
+      'Aucun apprenti pour l\'instant. Ajoute le premier avec le bouton ci-dessus.';
+
+  @override
+  String classLevel(String band, String concept) {
+    return '$band · En cours : $concept';
+  }
+
+  @override
+  String classLevelDone(String band) {
+    return '$band · Parcours terminé';
+  }
+
+  @override
+  String classMastery(int pct) {
+    return 'Maîtrise globale : $pct %';
+  }
+
+  @override
+  String classStreak(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'Série : $days jours',
+      one: 'Série : 1 jour',
+      zero: 'Pas encore de série',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get classLastNever => 'Aucune séance pour l\'instant';
+
+  @override
+  String get classLastToday => 'Dernière séance : aujourd\'hui';
+
+  @override
+  String get classLastYesterday => 'Dernière séance : hier';
+
+  @override
+  String classLastDaysAgo(int days) {
+    return 'Dernière séance : il y a $days jours';
+  }
+
+  @override
+  String classErrors(String list) {
+    return 'Erreurs fréquentes : $list';
+  }
+
+  @override
+  String get classNoErrors => 'Aucune erreur type fréquente';
+
+  @override
+  String get classAssigned => 'À travailler';
+
+  @override
+  String get classAssign => 'Attribuer';
+
+  @override
+  String get classKudos => 'Kudos';
+
+  @override
+  String classAssignTitle(String name) {
+    return 'À travailler : $name';
+  }
+
+  @override
+  String get classAssignInfo =>
+      'Choisis jusqu\'à 3 concepts. Ils sont épinglés en tête du parcours.';
+
+  @override
+  String get classAssignInfoAll =>
+      'Chaque apprenti ne reçoit que les concepts de son propre parcours.';
+
+  @override
+  String classAssignCount(int count) {
+    return '$count / 3 choisis';
+  }
+
+  @override
+  String classAssignDone(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Attribué à $count apprentis',
+      one: 'Attribué à 1 apprenti',
+      zero: 'Aucun apprenti n\'a ces concepts dans son parcours',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String classKudosTitle(String name) {
+    return 'Kudos pour $name';
+  }
+
+  @override
+  String get homeAssigned => 'À travailler (de ton tuteur)';
+
+  @override
+  String get homeAssignedDone => 'Terminé';
 }

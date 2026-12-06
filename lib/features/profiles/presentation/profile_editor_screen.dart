@@ -9,11 +9,33 @@ import '../data/profile_repository.dart';
 import '../domain/avatars.dart';
 import '../domain/profile_draft.dart';
 
-/// Création / modification d'un profil (espace parent uniquement).
+/// Création / modification d'un profil (espace parent, ou « Ma Classe »
+/// pour ajouter un apprenti en Mode Classe).
 class ProfileEditorScreen extends ConsumerStatefulWidget {
-  const ProfileEditorScreen({super.key, this.existing});
+  const ProfileEditorScreen({super.key, this.existing, this.tutor});
 
   final LearnerProfileRow? existing;
+
+  /// Nouvel apprenti d'un tuteur (T6.2) : tranches plus jeunes que le tuteur
+  /// (jamais Éveil), rôle apprenant, lié au tuteur à l'enregistrement.
+  final LearnerProfileRow? tutor;
+
+  /// Tranches proposées.
+  List<AgeBand> get bands {
+    final tutor = this.tutor;
+    if (tutor == null) return AgeBand.values;
+    return [
+      for (final b in AgeBand.values)
+        // Éveil : accompagné par un adulte, jamais apprenti d'une classe.
+        if (b != AgeBand.early3to5 &&
+            ProfileDraft.canBeTutoredBy(
+              tuteeBand: b,
+              tuteeRole: LearnerRole.learner,
+              tutorBand: tutor.ageBand,
+            ))
+          b,
+    ];
+  }
 
   @override
   ConsumerState<ProfileEditorScreen> createState() =>
@@ -30,9 +52,15 @@ class _ProfileEditorScreenState extends ConsumerState<ProfileEditorScreen> {
   void initState() {
     super.initState();
     final existing = widget.existing;
+    final bands = widget.bands;
     _draft = existing != null
         ? ProfileRepository.toDraft(existing)
-        : ProfileDraft.initial(locale: ref.read(appLocaleProvider));
+        : ProfileDraft.initial(
+            locale: ref.read(appLocaleProvider),
+            ageBand: bands.contains(AgeBand.primary6to10) || bands.isEmpty
+                ? AgeBand.primary6to10
+                : bands.last,
+          );
     _nameController = TextEditingController(text: _draft.displayName);
   }
 
@@ -52,7 +80,11 @@ class _ProfileEditorScreenState extends ConsumerState<ProfileEditorScreen> {
     }
     setState(() => _saving = true);
     try {
-      await ref.read(profileRepositoryProvider).save(draft);
+      final repo = ref.read(profileRepositoryProvider);
+      final id = await repo.save(draft);
+      if (widget.tutor case final tutor?) {
+        await repo.linkTutee(tutor.profileId, id);
+      }
       if (mounted) Navigator.of(context).pop();
     } finally {
       if (mounted) setState(() => _saving = false);
@@ -147,7 +179,7 @@ class _ProfileEditorScreenState extends ConsumerState<ProfileEditorScreen> {
               spacing: 8,
               runSpacing: 8,
               children: [
-                for (final band in AgeBand.values)
+                for (final band in widget.bands)
                   ChoiceChip(
                     key: Key('age_${band.code}'),
                     label: Text(l10n.ageBandLabel(band)),
@@ -163,7 +195,8 @@ class _ProfileEditorScreenState extends ConsumerState<ProfileEditorScreen> {
               child:
                   Text(l10n.earlyLimitInfo, style: theme.textTheme.bodySmall),
             ),
-          if (ProfileDraft.allowedRolesFor(_draft.ageBand).length > 1)
+          if (widget.tutor == null &&
+              ProfileDraft.allowedRolesFor(_draft.ageBand).length > 1)
             section(
               l10n.role,
               SegmentedButton<LearnerRole>(
@@ -186,7 +219,9 @@ class _ProfileEditorScreenState extends ConsumerState<ProfileEditorScreen> {
                 ),
               ),
             ),
-          if (_draft.role == LearnerRole.tutor && otherProfiles.isNotEmpty)
+          if (widget.tutor == null &&
+              _draft.role == LearnerRole.tutor &&
+              otherProfiles.isNotEmpty)
             section(
               l10n.tutoredProfiles,
               Column(

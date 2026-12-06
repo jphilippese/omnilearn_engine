@@ -70,31 +70,8 @@ class FamilyClubRepository {
       ];
 
   Future<FamilyClubBoard> board() async {
-    final now = _now();
     final members = await _members();
-    final ids = {for (final m in members) m.profileId};
-
-    // Jours d'activité par profil.
-    final since = DateTime(now.year, now.month, now.day - historyDays);
-    final rows = await _db.customSelect(
-      'SELECT profile_id, recorded_at FROM attempt_events '
-      'WHERE recorded_at >= ?1',
-      variables: [Variable.withInt(since.millisecondsSinceEpoch)],
-      readsFrom: {_db.attemptEvents},
-    ).get();
-    final days = <String, List<DateTime>>{};
-    for (final r in rows) {
-      final id = r.read<String>('profile_id');
-      if (!ids.contains(id)) continue;
-      (days[id] ??= []).add(
-        DateTime.fromMillisecondsSinceEpoch(r.read<int>('recorded_at')),
-      );
-    }
-    final streaks = {
-      for (final m in members)
-        m.profileId: Streak.from(days[m.profileId] ?? const [], now),
-    };
-
+    final streaks = await this.streaks(members);
     final challenge = await this.challenge(members: members);
 
     final wall = <Achievement>[
@@ -166,6 +143,33 @@ class FamilyClubRepository {
     );
   }
 
+  /// Séries de régularité de [members] (jours civils locaux consécutifs).
+  Future<Map<String, Streak>> streaks(List<LearnerProfileRow> members) async {
+    final now = _now();
+    final ids = {for (final m in members) m.profileId};
+    // Jours d'activité par profil.
+    final since = DateTime(now.year, now.month, now.day - historyDays);
+    final rows = await _db.customSelect(
+      'SELECT profile_id, recorded_at FROM attempt_events '
+      'WHERE recorded_at >= ?1',
+      variables: [Variable.withInt(since.millisecondsSinceEpoch)],
+      readsFrom: {_db.attemptEvents},
+    ).get();
+    final days = <String, List<DateTime>>{};
+    for (final r in rows) {
+      final id = r.read<String>('profile_id');
+      if (!ids.contains(id)) continue;
+      (days[id] ??= []).add(
+        DateTime.fromMillisecondsSinceEpoch(r.read<int>('recorded_at')),
+      );
+    }
+    final streaks = {
+      for (final m in members)
+        m.profileId: Streak.from(days[m.profileId] ?? const [], now),
+    };
+    return streaks;
+  }
+
   // --- Défi hebdomadaire ---------------------------------------------------
 
   Future<int> weeklyGoal({List<LearnerProfileRow>? members}) async {
@@ -188,10 +192,15 @@ class FamilyClubRepository {
   /// réponse juste à leur dernière étape (une fois par profil et par item).
   /// Pour une équation (STEP_SOLVER), seule compte la validation du résultat
   /// final : une opération juste (`"phase":"operation"`) ne suffit pas.
-  Future<FamilyChallenge> challenge({List<LearnerProfileRow>? members}) async {
+  ///
+  /// [goal] remplace l'objectif familial (objectif de classe, T6.2).
+  Future<FamilyChallenge> challenge({
+    List<LearnerProfileRow>? members,
+    int? goal,
+  }) async {
     final list = members ?? await _members();
     final week = FamilyWeek.of(_now());
-    final goal = await weeklyGoal(members: list);
+    goal ??= await weeklyGoal(members: list);
     if (list.isEmpty) {
       return FamilyChallenge(week: week, goal: goal, progress: 0);
     }

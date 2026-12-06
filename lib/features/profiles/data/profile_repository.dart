@@ -116,6 +116,34 @@ class ProfileRepository {
     ];
   }
 
+  /// Lie [tuteeId] au tuteur [tutorId] (Mode Classe, T6.2) si le lien est
+  /// autorisé ; renvoie `false` sinon.
+  Future<bool> linkTutee(String tutorId, String tuteeId) async {
+    final tutor = await findById(tutorId);
+    final tutee = await findById(tuteeId);
+    if (tutor == null ||
+        tutee == null ||
+        tutor.role != LearnerRole.tutor ||
+        tutorId == tuteeId ||
+        !ProfileDraft.canBeTutoredBy(
+          tuteeBand: tutee.ageBand,
+          tuteeRole: tutee.role,
+          tutorBand: tutor.ageBand,
+        )) {
+      return false;
+    }
+    final ids = decodeIds(tutor.tutoredProfileIdsJson);
+    if (!ids.contains(tuteeId)) {
+      ids.add(tuteeId);
+      await (_db.update(_db.learnerProfiles)
+            ..where((p) => p.profileId.equals(tutorId)))
+          .write(
+        LearnerProfilesCompanion(tutoredProfileIdsJson: Value(jsonEncode(ids))),
+      );
+    }
+    return true;
+  }
+
   /// Supprime un profil, sa progression (cascade) et les liens de tutorat
   /// qui le référencent.
   Future<void> delete(String profileId) => _db.transaction(() async {

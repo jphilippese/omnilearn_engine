@@ -6,6 +6,9 @@ import '../../family_club/presentation/family_club_section.dart';
 import '../../../core/database/app_database.dart';
 import '../../../core/l10n/l10n.dart';
 import '../../assessment/data/assessment_repository.dart';
+import '../../classroom/data/classroom_repository.dart';
+import '../../classroom/domain/classroom.dart';
+import '../../classroom/presentation/classroom_section.dart';
 import '../../early/domain/early_activity.dart';
 import '../../early/presentation/early_activity_screen.dart';
 import '../../lesson/data/lesson_repository.dart';
@@ -16,7 +19,6 @@ import '../../session/domain/learning_item.dart';
 import '../../session/domain/screen_time.dart';
 import '../../session/domain/session_plan.dart';
 import '../../session/presentation/learning_session_screen.dart';
-import '../../tutor/presentation/tutor_path_screen.dart';
 import '../data/profile_repository.dart';
 import '../domain/avatars.dart';
 
@@ -29,6 +31,7 @@ class LearnerDashboard {
     this.path = const [],
     this.placementItemIds = const [],
     this.lessonConceptIds = const {},
+    this.assigned = const [],
   });
 
   /// Séance interrompue à reprendre (null = aucune).
@@ -46,6 +49,9 @@ class LearnerDashboard {
 
   /// Concepts dont la micro-leçon est affichable (T5.3).
   final Set<String> lessonConceptIds;
+
+  /// Concepts « À travailler » attribués par un tuteur (T6.2).
+  final List<AssignedConcept> assigned;
 }
 
 final learnerDashboardProvider =
@@ -77,6 +83,7 @@ final learnerDashboardProvider =
       warmUpItemIds: warmUp,
       budget: ScreenTimeBudget(limit: limit, used: used),
       path: path,
+      assigned: ClassroomRepository.assignmentsIn(profile, path),
       lessonConceptIds: lessons,
       placementItemIds: needsPlacement
           ? await assessments.placementItemIds(profile.ageBand)
@@ -168,6 +175,13 @@ class LearnerHomeScreen extends ConsumerWidget {
                   // Club Famille : encouragements reçus (jamais en Éveil).
                   if (FamilyClub.takesPart(profile.role))
                     KudosInbox(profileId: profile.profileId),
+                  // « Ma Classe » en tête de l'accueil d'un tuteur (T6.2) :
+                  // il peut guider même quand son propre temps est épuisé,
+                  // c'est le temps de l'apprenti guidé qui compte.
+                  if (profile.role == LearnerRole.tutor) ...[
+                    ClassroomSection(tutorId: profile.profileId),
+                    const SizedBox(height: 24),
+                  ],
                   ...dashboard.when(
                     loading: () => const [
                       Center(child: CircularProgressIndicator()),
@@ -177,10 +191,6 @@ class LearnerHomeScreen extends ConsumerWidget {
                         ? _earlyActions(context)
                         : _actions(context, ref, data),
                   ),
-                  // Le tuteur peut guider même quand son propre temps est
-                  // épuisé : c'est le temps de l'enfant guidé qui compte.
-                  if (profile.role == LearnerRole.tutor)
-                    TutorSection(tutorId: profile.profileId),
                 ],
               ),
       ),
@@ -320,6 +330,51 @@ class LearnerHomeScreen extends ConsumerWidget {
           textAlign: TextAlign.center,
         )
       else ...[
+        // Devoirs du tuteur, épinglés en tête du parcours.
+        if (data.assigned.isNotEmpty) ...[
+          Card(
+            key: const Key('assigned_section'),
+            color: theme.colorScheme.tertiaryContainer,
+            child: Padding(
+              padding: const EdgeInsets.all(8),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Row(
+                    children: [
+                      const Icon(Icons.push_pin),
+                      const SizedBox(width: 8),
+                      Expanded(
+                        child: Text(
+                          l10n.homeAssigned,
+                          style: theme.textTheme.titleMedium,
+                        ),
+                      ),
+                    ],
+                  ),
+                  for (final a in data.assigned)
+                    ListTile(
+                      key: Key('assigned_concept_${a.conceptId}'),
+                      title: Text(
+                        a.concept.nameFor(ref.watch(appLocaleProvider)),
+                      ),
+                      subtitle: Text(
+                        l10n.homeMastery(a.concept.masteryPct.round()),
+                      ),
+                      trailing: a.done
+                          ? Icon(
+                              Icons.check_circle,
+                              semanticLabel: l10n.homeAssignedDone,
+                            )
+                          : const Icon(Icons.chevron_right),
+                      onTap: () => _startConcept(context, ref, a.concept),
+                    ),
+                ],
+              ),
+            ),
+          ),
+          const SizedBox(height: 8),
+        ],
         Text(l10n.homePath, style: theme.textTheme.titleMedium),
         const SizedBox(height: 8),
         for (final concept in data.path)

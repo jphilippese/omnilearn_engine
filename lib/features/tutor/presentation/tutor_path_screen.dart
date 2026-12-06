@@ -3,23 +3,12 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/database/app_database.dart';
 import '../../../core/l10n/l10n.dart';
-import '../../profiles/data/profile_repository.dart';
 import '../../profiles/domain/avatars.dart';
 import '../../session/app_session.dart';
 import '../../session/data/learning_repository.dart';
 import '../../session/domain/screen_time.dart';
 import '../../session/domain/session_plan.dart';
 import '../../session/presentation/learning_session_screen.dart';
-
-/// Profils qu'un tuteur peut guider.
-final tutoredProfilesProvider =
-    FutureProvider.autoDispose.family<List<LearnerProfileRow>, String>(
-  (ref, tutorId) {
-    // Relu quand le parent modifie les liens de tutorat.
-    ref.watch(profilesProvider);
-    return ref.watch(profileRepositoryProvider).tutoredProfiles(tutorId);
-  },
-);
 
 /// Parcours et temps d'écran restant de l'enfant guidé.
 final _tuteePathProvider = FutureProvider.autoDispose
@@ -121,53 +110,6 @@ class TutorPathScreen extends ConsumerWidget {
           );
         },
       ),
-    );
-  }
-}
-
-/// Section « Guider un plus jeune » de l'accueil d'un tuteur.
-class TutorSection extends ConsumerWidget {
-  const TutorSection({super.key, required this.tutorId});
-
-  final String tutorId;
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final l10n = context.l10n;
-    final tutees = ref.watch(tutoredProfilesProvider(tutorId)).valueOrNull;
-    if (tutees == null) return const SizedBox.shrink();
-    return Column(
-      key: const Key('tutor_section'),
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        const SizedBox(height: 16),
-        Text(
-          l10n.tutorGuideSection,
-          style: Theme.of(context).textTheme.titleMedium,
-        ),
-        const SizedBox(height: 8),
-        if (tutees.isEmpty)
-          Text(l10n.tutorNoTutees, key: const Key('tutor_no_tutees'))
-        else
-          for (final tutee in tutees)
-            Card(
-              child: ListTile(
-                key: Key('tutee_${tutee.profileId}'),
-                leading: Text(
-                  Avatars.glyph(tutee.avatarId),
-                  style: const TextStyle(fontSize: 28),
-                ),
-                title: Text(l10n.tutorGuideOne(tutee.displayName)),
-                trailing: const Icon(Icons.school_outlined),
-                onTap: () => Navigator.of(context).push(
-                  MaterialPageRoute<void>(
-                    builder: (_) =>
-                        TutorPathScreen(tutorId: tutorId, tutee: tutee),
-                  ),
-                ),
-              ),
-            ),
-      ],
     );
   }
 }

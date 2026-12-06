@@ -2193,6 +2193,174 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Enter the PIN to open the class'**
   String get classEnterPin;
+
+  /// No description provided for @classTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'My class'**
+  String get classTitle;
+
+  /// No description provided for @classGoalTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Class goal this week'**
+  String get classGoalTitle;
+
+  /// No description provided for @classGoalProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'{done} / {goal} activities completed together'**
+  String classGoalProgress(int done, int goal);
+
+  /// No description provided for @classGoalReached.
+  ///
+  /// In en, this message translates to:
+  /// **'Class goal reached! 🎉'**
+  String get classGoalReached;
+
+  /// No description provided for @classAddApprentice.
+  ///
+  /// In en, this message translates to:
+  /// **'Add an apprentice'**
+  String get classAddApprentice;
+
+  /// No description provided for @classAssignAll.
+  ///
+  /// In en, this message translates to:
+  /// **'To work on: whole class'**
+  String get classAssignAll;
+
+  /// No description provided for @classNoApprentices.
+  ///
+  /// In en, this message translates to:
+  /// **'No apprentices yet. Add your first one with the button above.'**
+  String get classNoApprentices;
+
+  /// No description provided for @classLevel.
+  ///
+  /// In en, this message translates to:
+  /// **'{band} · Now: {concept}'**
+  String classLevel(String band, String concept);
+
+  /// No description provided for @classLevelDone.
+  ///
+  /// In en, this message translates to:
+  /// **'{band} · Path completed'**
+  String classLevelDone(String band);
+
+  /// No description provided for @classMastery.
+  ///
+  /// In en, this message translates to:
+  /// **'Overall mastery: {pct} %'**
+  String classMastery(int pct);
+
+  /// No description provided for @classStreak.
+  ///
+  /// In en, this message translates to:
+  /// **'{days, plural, =0{No streak yet} =1{Streak: 1 day} other{Streak: {days} days}}'**
+  String classStreak(int days);
+
+  /// No description provided for @classLastNever.
+  ///
+  /// In en, this message translates to:
+  /// **'No session yet'**
+  String get classLastNever;
+
+  /// No description provided for @classLastToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Last session: today'**
+  String get classLastToday;
+
+  /// No description provided for @classLastYesterday.
+  ///
+  /// In en, this message translates to:
+  /// **'Last session: yesterday'**
+  String get classLastYesterday;
+
+  /// No description provided for @classLastDaysAgo.
+  ///
+  /// In en, this message translates to:
+  /// **'Last session: {days} days ago'**
+  String classLastDaysAgo(int days);
+
+  /// No description provided for @classErrors.
+  ///
+  /// In en, this message translates to:
+  /// **'Frequent errors: {list}'**
+  String classErrors(String list);
+
+  /// No description provided for @classNoErrors.
+  ///
+  /// In en, this message translates to:
+  /// **'No frequent errors'**
+  String get classNoErrors;
+
+  /// No description provided for @classAssigned.
+  ///
+  /// In en, this message translates to:
+  /// **'To work on'**
+  String get classAssigned;
+
+  /// No description provided for @classAssign.
+  ///
+  /// In en, this message translates to:
+  /// **'Assign'**
+  String get classAssign;
+
+  /// No description provided for @classKudos.
+  ///
+  /// In en, this message translates to:
+  /// **'Kudos'**
+  String get classKudos;
+
+  /// No description provided for @classAssignTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'To work on: {name}'**
+  String classAssignTitle(String name);
+
+  /// No description provided for @classAssignInfo.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick up to 3 concepts. They are pinned at the top of the path.'**
+  String get classAssignInfo;
+
+  /// No description provided for @classAssignInfoAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Each apprentice only receives the concepts of their own path.'**
+  String get classAssignInfoAll;
+
+  /// No description provided for @classAssignCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} / 3 selected'**
+  String classAssignCount(int count);
+
+  /// No description provided for @classAssignDone.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No apprentice has these concepts in their path} =1{Assigned to 1 apprentice} other{Assigned to {count} apprentices}}'**
+  String classAssignDone(int count);
+
+  /// No description provided for @classKudosTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Kudos for {name}'**
+  String classKudosTitle(String name);
+
+  /// No description provided for @homeAssigned.
+  ///
+  /// In en, this message translates to:
+  /// **'To work on (from your tutor)'**
+  String get homeAssigned;
+
+  /// No description provided for @homeAssignedDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get homeAssignedDone;
 }
 
 class _AppLocalizationsDelegate

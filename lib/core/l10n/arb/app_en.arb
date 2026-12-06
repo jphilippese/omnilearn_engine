@@ -996,5 +996,116 @@
   "pinProtectAction": "Create a PIN",
   "pinProtectDone": "Settings are protected by a PIN.",
   "backupNeedsPin": "Create a PIN first in Settings: it encrypts the backup.",
-  "classEnterPin": "Enter the PIN to open the class"
+  "classEnterPin": "Enter the PIN to open the class",
+  "classTitle": "My class",
+  "classGoalTitle": "Class goal this week",
+  "classGoalProgress": "{done} / {goal} activities completed together",
+  "@classGoalProgress": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "goal": {
+        "type": "int"
+      }
+    }
+  },
+  "classGoalReached": "Class goal reached! 🎉",
+  "classAddApprentice": "Add an apprentice",
+  "classAssignAll": "To work on: whole class",
+  "classNoApprentices": "No apprentices yet. Add your first one with the button above.",
+  "classLevel": "{band} · Now: {concept}",
+  "@classLevel": {
+    "placeholders": {
+      "band": {
+        "type": "String"
+      },
+      "concept": {
+        "type": "String"
+      }
+    }
+  },
+  "classLevelDone": "{band} · Path completed",
+  "@classLevelDone": {
+    "placeholders": {
+      "band": {
+        "type": "String"
+      }
+    }
+  },
+  "classMastery": "Overall mastery: {pct} %",
+  "@classMastery": {
+    "placeholders": {
+      "pct": {
+        "type": "int"
+      }
+    }
+  },
+  "classStreak": "{days, plural, =0{No streak yet} =1{Streak: 1 day} other{Streak: {days} days}}",
+  "@classStreak": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "classLastNever": "No session yet",
+  "classLastToday": "Last session: today",
+  "classLastYesterday": "Last session: yesterday",
+  "classLastDaysAgo": "Last session: {days} days ago",
+  "@classLastDaysAgo": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "classErrors": "Frequent errors: {list}",
+  "@classErrors": {
+    "placeholders": {
+      "list": {
+        "type": "String"
+      }
+    }
+  },
+  "classNoErrors": "No frequent errors",
+  "classAssigned": "To work on",
+  "classAssign": "Assign",
+  "classKudos": "Kudos",
+  "classAssignTitle": "To work on: {name}",
+  "@classAssignTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "classAssignInfo": "Pick up to 3 concepts. They are pinned at the top of the path.",
+  "classAssignInfoAll": "Each apprentice only receives the concepts of their own path.",
+  "classAssignCount": "{count} / 3 selected",
+  "@classAssignCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "classAssignDone": "{count, plural, =0{No apprentice has these concepts in their path} =1{Assigned to 1 apprentice} other{Assigned to {count} apprentices}}",
+  "@classAssignDone": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "classKudosTitle": "Kudos for {name}",
+  "@classKudosTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "homeAssigned": "To work on (from your tutor)",
+  "homeAssignedDone": "Done"
 }

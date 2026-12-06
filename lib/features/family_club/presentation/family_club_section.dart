@@ -56,11 +56,12 @@ class FamilyClubSection extends ConsumerWidget {
       key: const Key('family_club'),
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Row(
+        // Wrap : à texte agrandi ×2, le bouton passe sous le titre.
+        Wrap(
+          alignment: WrapAlignment.spaceBetween,
+          crossAxisAlignment: WrapCrossAlignment.center,
           children: [
-            Expanded(
-              child: Text(l10n.clubTitle, style: theme.textTheme.titleLarge),
-            ),
+            Text(l10n.clubTitle, style: theme.textTheme.titleLarge),
             if (canKudos)
               TextButton.icon(
                 key: const Key('club_send_kudos'),
