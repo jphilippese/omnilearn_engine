@@ -326,9 +326,10 @@ class _SpeciesCard extends StatelessWidget {
                           onTap: enabled ? () => onSubscript(p) : null,
                           borderRadius: BorderRadius.circular(6),
                           child: ConstrainedBox(
+                            // Cible tactile de 48 dp de haut (confort).
                             constraints: const BoxConstraints(
                               minWidth: 24,
-                              minHeight: 32,
+                              minHeight: 48,
                             ),
                             child: Align(
                               alignment: Alignment.bottomCenter,

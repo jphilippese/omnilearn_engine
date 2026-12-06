@@ -77,6 +77,7 @@ void main() {
       String step,
       DateTime at, {
       bool ok = true,
+      String submitted = '[]',
     }) =>
         db.into(db.attemptEvents).insert(
               AttemptEventsCompanion.insert(
@@ -84,7 +85,7 @@ void main() {
                 profileId: profile,
                 itemId: item,
                 stepId: step,
-                submittedBlocksJson: '[]',
+                submittedBlocksJson: submitted,
                 isCorrect: ok,
                 durationMs: 1000,
                 recordedAt: at.millisecondsSinceEpoch,
@@ -139,6 +140,25 @@ void main() {
       await attempt('lea', 'eq_3', 's2', DateTime(2026, 12, 6, 23)); // dimanche
       final c = await repo.challenge();
       expect(c.progress, 2);
+
+      // Équation : l'opération juste de la dernière étape ne compte pas,
+      // seul le résultat final validé compte.
+      await attempt(
+        'tom',
+        'eq_2',
+        's2',
+        monday,
+        submitted: '{"phase":"operation","op":"div","operand":"3"}',
+      );
+      expect((await repo.challenge()).progress, 2);
+      await attempt(
+        'tom',
+        'eq_2',
+        's2',
+        monday.add(const Duration(minutes: 1)),
+        submitted: '{"phase":"result","value":"5"}',
+      );
+      expect((await repo.challenge()).progress, 3);
       expect(c.goal, 10); // 2 profils qui apprennent × 5
       expect(c.reached, isFalse);
 

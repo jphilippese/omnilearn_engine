@@ -186,6 +186,8 @@ class FamilyClubRepository {
 
   /// Activités réussies cette semaine par toute la famille : items avec une
   /// réponse juste à leur dernière étape (une fois par profil et par item).
+  /// Pour une équation (STEP_SOLVER), seule compte la validation du résultat
+  /// final : une opération juste (`"phase":"operation"`) ne suffit pas.
   Future<FamilyChallenge> challenge({List<LearnerProfileRow>? members}) async {
     final list = members ?? await _members();
     final week = FamilyWeek.of(_now());
@@ -199,6 +201,8 @@ class FamilyClubRepository {
       'FROM attempt_events a '
       'WHERE a.is_correct = 1 AND a.recorded_at >= ?1 AND a.recorded_at < ?2 '
       'AND a.profile_id IN (${List.filled(ids.length, '?').join(', ')}) '
+      // JSON compact produit par `jsonEncode` (aucun espace).
+      'AND a.submitted_blocks_json NOT LIKE \'%"phase":"operation"%\' '
       'AND NOT EXISTS (SELECT 1 FROM item_steps s '
       '  WHERE s.item_id = a.item_id AND s.step_id = a.step_id '
       '  AND s.step_index < (SELECT MAX(step_index) FROM item_steps '

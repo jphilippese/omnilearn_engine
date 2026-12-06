@@ -88,7 +88,7 @@
 - `parent_settings.weekly_family_goal` : entier de 1 à 500, ou NULL pour l'objectif par défaut (5 × profils qui apprennent). Le parent le règle par pas de 5, sans saisie.
 - Dérivé sans stockage, à partir de `attempt_events`, `review_states` et des post-tests :
   - séries de régularité (jours civils locaux consécutifs, vivantes jusqu'à hier) ;
-  - défi de la semaine (lundi → lundi) : items avec une réponse juste à leur dernière étape, une fois par profil et par item, cumulés pour toute la famille, sans détail par enfant ;
+  - défi de la semaine (lundi → lundi) : items avec une réponse juste à leur dernière étape (pour une équation `STEP_SOLVER`, le **résultat final** validé : une tentative `"phase":"operation"` ne compte pas), une fois par profil et par item, cumulés pour toute la famille, sans détail par enfant ;
   - mur des exploits (concept maîtrisé ≥ 80 %, post-test réussi ≥ 80 %, paliers de série 3/7/14/30/60/100 jours, défi atteint), en ordre chronologique, sans classement.
 - Les profils Éveil sont exclus de tout : ni série, ni kudos, ni mur.
 - Sauvegarde `.omni` : `kudos` est ajoutée aux tables utilisateur et `weekly_family_goal` aux réglages parent. Les sauvegardes au schéma 1 restent restaurables.

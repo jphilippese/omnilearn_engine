@@ -80,6 +80,11 @@ void main() {
       (tester) async {
     final rec = await pumpView(tester, water);
     // Formule H2O (espèce 2) : partie 0 = H avec l'indice 2.
+    // Cible tactile confortable : au moins 48 dp de haut.
+    expect(
+      tester.getSize(find.byKey(const Key('db_sub_2_0'))).height,
+      greaterThanOrEqualTo(48),
+    );
     await tester.tap(find.byKey(const Key('db_sub_2_0')));
     await tester.pump();
     expect(text(tester, 'db_feedback'), contains('petits chiffres'));
