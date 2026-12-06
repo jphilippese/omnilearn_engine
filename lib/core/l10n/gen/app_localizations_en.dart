@@ -1,3 +1,5 @@
+import 'package:intl/intl.dart' as intl;
+
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -219,4 +221,71 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get backupEnterBackupPin =>
       'Enter the parent PIN used for this backup';
+
+  @override
+  String get fmPromptRepresent =>
+      'Cut the shape into equal parts and color this fraction.';
+
+  @override
+  String get fmPromptEquivalent => 'Build a fraction equal to the model.';
+
+  @override
+  String fmPromptEquivalentParts(int parts) {
+    return 'Build a fraction equal to the model, using $parts equal parts.';
+  }
+
+  @override
+  String get fmPromptAdd => 'Build the result of the addition.';
+
+  @override
+  String fmParts(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count parts',
+      one: '1 part',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get fmMoreParts => 'More parts';
+
+  @override
+  String get fmFewerParts => 'Fewer parts';
+
+  @override
+  String get fmOverlay => 'Overlay the model';
+
+  @override
+  String get fmClear => 'Clear';
+
+  @override
+  String get fmCheck => 'Check';
+
+  @override
+  String fmModelSemantics(int shaded, int parts) {
+    return '$shaded of $parts parts colored';
+  }
+
+  @override
+  String get fmCorrect => 'Well done! That\'s right.';
+
+  @override
+  String get fmEmpty => 'Color some parts first.';
+
+  @override
+  String fmWrongDenominator(int parts) {
+    return 'The amount is right, but cut the shape into $parts parts.';
+  }
+
+  @override
+  String get fmAddNumDen =>
+      'Careful: we don\'t add the denominators! Cut both fractions into parts of the same size first, then count the parts.';
+
+  @override
+  String get fmTooMuch => 'Too much is colored. Compare with the model.';
+
+  @override
+  String get fmTooLittle => 'Not enough is colored. Compare with the model.';
 }

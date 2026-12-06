@@ -1,3 +1,5 @@
+import 'package:intl/intl.dart' as intl;
+
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -221,4 +223,72 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get backupEnterBackupPin =>
       'Saisis le code PIN parent de cette sauvegarde';
+
+  @override
+  String get fmPromptRepresent =>
+      'Découpe la forme en parts égales et colorie cette fraction.';
+
+  @override
+  String get fmPromptEquivalent => 'Construis une fraction égale au modèle.';
+
+  @override
+  String fmPromptEquivalentParts(int parts) {
+    return 'Construis une fraction égale au modèle, en $parts parts égales.';
+  }
+
+  @override
+  String get fmPromptAdd => 'Construis le résultat de l\'addition.';
+
+  @override
+  String fmParts(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count parts',
+      one: '1 part',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get fmMoreParts => 'Plus de parts';
+
+  @override
+  String get fmFewerParts => 'Moins de parts';
+
+  @override
+  String get fmOverlay => 'Superposer le modèle';
+
+  @override
+  String get fmClear => 'Effacer';
+
+  @override
+  String get fmCheck => 'Vérifier';
+
+  @override
+  String fmModelSemantics(int shaded, int parts) {
+    return '$shaded parts coloriées sur $parts';
+  }
+
+  @override
+  String get fmCorrect => 'Bravo, c\'est juste !';
+
+  @override
+  String get fmEmpty => 'Colorie d\'abord des parts.';
+
+  @override
+  String fmWrongDenominator(int parts) {
+    return 'La quantité est bonne, mais découpe la forme en $parts parts.';
+  }
+
+  @override
+  String get fmAddNumDen =>
+      'Attention : on n\'additionne pas les dénominateurs ! Découpe d\'abord les deux fractions en parts de même taille, puis compte les parts.';
+
+  @override
+  String get fmTooMuch => 'Tu as trop colorié. Compare avec le modèle.';
+
+  @override
+  String get fmTooLittle =>
+      'Tu n\'as pas assez colorié. Compare avec le modèle.';
 }

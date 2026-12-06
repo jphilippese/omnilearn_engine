@@ -113,5 +113,53 @@
   "backupWrongPin": "Wrong PIN or damaged file.",
   "backupInvalidFile": "This file is not a valid OmniLearn backup.",
   "backupNoFiles": "No backup found in this folder.",
-  "backupEnterBackupPin": "Enter the parent PIN used for this backup"
+  "backupEnterBackupPin": "Enter the parent PIN used for this backup",
+  "fmPromptRepresent": "Cut the shape into equal parts and color this fraction.",
+  "fmPromptEquivalent": "Build a fraction equal to the model.",
+  "fmPromptEquivalentParts": "Build a fraction equal to the model, using {parts} equal parts.",
+  "@fmPromptEquivalentParts": {
+    "placeholders": {
+      "parts": {
+        "type": "int"
+      }
+    }
+  },
+  "fmPromptAdd": "Build the result of the addition.",
+  "fmParts": "{count, plural, =1{1 part} other{{count} parts}}",
+  "@fmParts": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "fmMoreParts": "More parts",
+  "fmFewerParts": "Fewer parts",
+  "fmOverlay": "Overlay the model",
+  "fmClear": "Clear",
+  "fmCheck": "Check",
+  "fmModelSemantics": "{shaded} of {parts} parts colored",
+  "@fmModelSemantics": {
+    "placeholders": {
+      "shaded": {
+        "type": "int"
+      },
+      "parts": {
+        "type": "int"
+      }
+    }
+  },
+  "fmCorrect": "Well done! That's right.",
+  "fmEmpty": "Color some parts first.",
+  "fmWrongDenominator": "The amount is right, but cut the shape into {parts} parts.",
+  "@fmWrongDenominator": {
+    "placeholders": {
+      "parts": {
+        "type": "int"
+      }
+    }
+  },
+  "fmAddNumDen": "Careful: we don't add the denominators! Cut both fractions into parts of the same size first, then count the parts.",
+  "fmTooMuch": "Too much is colored. Compare with the model.",
+  "fmTooLittle": "Not enough is colored. Compare with the model."
 }

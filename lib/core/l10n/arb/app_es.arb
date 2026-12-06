@@ -65,5 +65,22 @@
   "backupWrongPin": "PIN incorrecto o archivo dañado.",
   "backupInvalidFile": "Este archivo no es una copia válida de OmniLearn.",
   "backupNoFiles": "No hay copias en esta carpeta.",
-  "backupEnterBackupPin": "Introduce el PIN parental de esta copia"
+  "backupEnterBackupPin": "Introduce el PIN parental de esta copia",
+  "fmPromptRepresent": "Divide la figura en partes iguales y colorea esta fracción.",
+  "fmPromptEquivalent": "Construye una fracción igual al modelo.",
+  "fmPromptEquivalentParts": "Construye una fracción igual al modelo, con {parts} partes iguales.",
+  "fmPromptAdd": "Construye el resultado de la suma.",
+  "fmParts": "{count, plural, =1{1 parte} other{{count} partes}}",
+  "fmMoreParts": "Más partes",
+  "fmFewerParts": "Menos partes",
+  "fmOverlay": "Superponer el modelo",
+  "fmClear": "Borrar",
+  "fmCheck": "Comprobar",
+  "fmModelSemantics": "{shaded} de {parts} partes coloreadas",
+  "fmCorrect": "¡Muy bien, es correcto!",
+  "fmEmpty": "Primero colorea algunas partes.",
+  "fmWrongDenominator": "La cantidad es correcta, pero divide la figura en {parts} partes.",
+  "fmAddNumDen": "¡Cuidado: no se suman los denominadores! Primero divide las dos fracciones en partes del mismo tamaño y luego cuenta las partes.",
+  "fmTooMuch": "Coloreaste demasiado. Compara con el modelo.",
+  "fmTooLittle": "No coloreaste lo suficiente. Compara con el modelo."
 }

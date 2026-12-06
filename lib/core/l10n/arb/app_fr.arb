@@ -64,5 +64,22 @@
   "backupWrongPin": "Code PIN incorrect ou fichier endommagé.",
   "backupInvalidFile": "Ce fichier n'est pas une sauvegarde OmniLearn valide.",
   "backupNoFiles": "Aucune sauvegarde dans ce dossier.",
-  "backupEnterBackupPin": "Saisis le code PIN parent de cette sauvegarde"
+  "backupEnterBackupPin": "Saisis le code PIN parent de cette sauvegarde",
+  "fmPromptRepresent": "Découpe la forme en parts égales et colorie cette fraction.",
+  "fmPromptEquivalent": "Construis une fraction égale au modèle.",
+  "fmPromptEquivalentParts": "Construis une fraction égale au modèle, en {parts} parts égales.",
+  "fmPromptAdd": "Construis le résultat de l'addition.",
+  "fmParts": "{count, plural, =1{1 part} other{{count} parts}}",
+  "fmMoreParts": "Plus de parts",
+  "fmFewerParts": "Moins de parts",
+  "fmOverlay": "Superposer le modèle",
+  "fmClear": "Effacer",
+  "fmCheck": "Vérifier",
+  "fmModelSemantics": "{shaded} parts coloriées sur {parts}",
+  "fmCorrect": "Bravo, c'est juste !",
+  "fmEmpty": "Colorie d'abord des parts.",
+  "fmWrongDenominator": "La quantité est bonne, mais découpe la forme en {parts} parts.",
+  "fmAddNumDen": "Attention : on n'additionne pas les dénominateurs ! Découpe d'abord les deux fractions en parts de même taille, puis compte les parts.",
+  "fmTooMuch": "Tu as trop colorié. Compare avec le modèle.",
+  "fmTooLittle": "Tu n'as pas assez colorié. Compare avec le modèle."
 }

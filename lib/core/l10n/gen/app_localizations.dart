@@ -489,6 +489,108 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Enter the parent PIN used for this backup'**
   String get backupEnterBackupPin;
+
+  /// No description provided for @fmPromptRepresent.
+  ///
+  /// In en, this message translates to:
+  /// **'Cut the shape into equal parts and color this fraction.'**
+  String get fmPromptRepresent;
+
+  /// No description provided for @fmPromptEquivalent.
+  ///
+  /// In en, this message translates to:
+  /// **'Build a fraction equal to the model.'**
+  String get fmPromptEquivalent;
+
+  /// No description provided for @fmPromptEquivalentParts.
+  ///
+  /// In en, this message translates to:
+  /// **'Build a fraction equal to the model, using {parts} equal parts.'**
+  String fmPromptEquivalentParts(int parts);
+
+  /// No description provided for @fmPromptAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Build the result of the addition.'**
+  String get fmPromptAdd;
+
+  /// No description provided for @fmParts.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 part} other{{count} parts}}'**
+  String fmParts(int count);
+
+  /// No description provided for @fmMoreParts.
+  ///
+  /// In en, this message translates to:
+  /// **'More parts'**
+  String get fmMoreParts;
+
+  /// No description provided for @fmFewerParts.
+  ///
+  /// In en, this message translates to:
+  /// **'Fewer parts'**
+  String get fmFewerParts;
+
+  /// No description provided for @fmOverlay.
+  ///
+  /// In en, this message translates to:
+  /// **'Overlay the model'**
+  String get fmOverlay;
+
+  /// No description provided for @fmClear.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear'**
+  String get fmClear;
+
+  /// No description provided for @fmCheck.
+  ///
+  /// In en, this message translates to:
+  /// **'Check'**
+  String get fmCheck;
+
+  /// No description provided for @fmModelSemantics.
+  ///
+  /// In en, this message translates to:
+  /// **'{shaded} of {parts} parts colored'**
+  String fmModelSemantics(int shaded, int parts);
+
+  /// No description provided for @fmCorrect.
+  ///
+  /// In en, this message translates to:
+  /// **'Well done! That\'s right.'**
+  String get fmCorrect;
+
+  /// No description provided for @fmEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Color some parts first.'**
+  String get fmEmpty;
+
+  /// No description provided for @fmWrongDenominator.
+  ///
+  /// In en, this message translates to:
+  /// **'The amount is right, but cut the shape into {parts} parts.'**
+  String fmWrongDenominator(int parts);
+
+  /// No description provided for @fmAddNumDen.
+  ///
+  /// In en, this message translates to:
+  /// **'Careful: we don\'t add the denominators! Cut both fractions into parts of the same size first, then count the parts.'**
+  String get fmAddNumDen;
+
+  /// No description provided for @fmTooMuch.
+  ///
+  /// In en, this message translates to:
+  /// **'Too much is colored. Compare with the model.'**
+  String get fmTooMuch;
+
+  /// No description provided for @fmTooLittle.
+  ///
+  /// In en, this message translates to:
+  /// **'Not enough is colored. Compare with the model.'**
+  String get fmTooLittle;
 }
 
 class _AppLocalizationsDelegate
