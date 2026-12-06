@@ -10,7 +10,7 @@ void main() {
   setUp(() => db = openTestDatabase());
   tearDown(() => db.close());
 
-  test('crée les 11 tables du schéma V0, sans table de synchronisation',
+  test('crée les 12 tables du schéma (V0 + Club Famille), sans synchronisation',
       () async {
     final rows = await db
         .customSelect(
@@ -33,6 +33,7 @@ void main() {
         'review_states',
         'attempt_events',
         'active_session_snapshots',
+        'kudos',
       ]),
     );
     expect(names, isNot(contains('sync_outbox')));

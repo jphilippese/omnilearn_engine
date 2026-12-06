@@ -81,3 +81,14 @@
 - Audits automatiques : `test/accessibility/template_a11y_test.dart` (gabarits) et `screen_a11y_test.dart` (écrans principaux, texte ×1 et ×2) vérifient `androidTapTargetGuideline`, `iOSTapTargetGuideline`, `labeledTapTargetGuideline` et `textContrastGuideline`.
 - Les formules (`fittedMath`), les lignes d'unités et les formules chimiques se réduisent à la largeur disponible au lieu de déborder ; `seed_render_test` rend les 240 items en texte ×2.
 - Espagnol activé à la compilation par `--dart-define=OMNI_ENABLE_ES=true` (`FeatureFlags.spanishEnabled`) ; `test/l10n/spanish_coverage_test.dart` échoue si une clé d'interface, une consigne, un indice, une erreur type, un nom de concept ou un terme du glossaire manque en `es`. Le glossaire ES n'est servi qu'une fois relu (repli sur l'anglais).
+
+## Club Famille et schéma v2 (T4.7)
+- `schemaVersion = 2`. La migration `onUpgrade` (depuis 1) crée la table `kudos`, ajoute `parent_settings.weekly_family_goal` et crée l'index `idx_kudos_to`. Elle est testée sur une base au schéma 1.
+- Table **12. `kudos`** : `kudos_id`, `from_profile_id` → `learner_profiles` (cascade), `to_profile_id` → `learner_profiles` (cascade), `message` (code du catalogue `KudosMessage`, `CHECK IN (...)`), `sent_at`, `seen_at`. Contrainte `CHECK (from_profile_id <> to_profile_id)`. **Aucun texte libre** : le libellé vient des ARB EN/FR/ES.
+- `parent_settings.weekly_family_goal` : entier de 1 à 500, ou NULL pour l'objectif par défaut (5 × profils qui apprennent). Le parent le règle par pas de 5, sans saisie.
+- Dérivé sans stockage, à partir de `attempt_events`, `review_states` et des post-tests :
+  - séries de régularité (jours civils locaux consécutifs, vivantes jusqu'à hier) ;
+  - défi de la semaine (lundi → lundi) : items avec une réponse juste à leur dernière étape, une fois par profil et par item, cumulés pour toute la famille, sans détail par enfant ;
+  - mur des exploits (concept maîtrisé ≥ 80 %, post-test réussi ≥ 80 %, paliers de série 3/7/14/30/60/100 jours, défi atteint), en ordre chronologique, sans classement.
+- Les profils Éveil sont exclus de tout : ni série, ni kudos, ni mur.
+- Sauvegarde `.omni` : `kudos` est ajoutée aux tables utilisateur et `weekly_family_goal` aux réglages parent. Les sauvegardes au schéma 1 restent restaurables.

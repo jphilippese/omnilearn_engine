@@ -36,8 +36,17 @@ class $ParentSettingsTable extends ParentSettings
   late final GeneratedColumn<int> createdAt = GeneratedColumn<int>(
       'created_at', aliasedName, false,
       type: DriftSqlType.int, requiredDuringInsert: true);
+  static const VerificationMeta _weeklyFamilyGoalMeta =
+      const VerificationMeta('weeklyFamilyGoal');
   @override
-  List<GeneratedColumn> get $columns => [id, pinHash, parentLocale, createdAt];
+  late final GeneratedColumn<int> weeklyFamilyGoal = GeneratedColumn<int>(
+      'weekly_family_goal', aliasedName, true,
+      check: () => ComparableExpr(weeklyFamilyGoal).isBetweenValues(1, 500),
+      type: DriftSqlType.int,
+      requiredDuringInsert: false);
+  @override
+  List<GeneratedColumn> get $columns =>
+      [id, pinHash, parentLocale, createdAt, weeklyFamilyGoal];
   @override
   String get aliasedName => _alias ?? actualTableName;
   @override
@@ -63,6 +72,12 @@ class $ParentSettingsTable extends ParentSettings
     } else if (isInserting) {
       context.missing(_createdAtMeta);
     }
+    if (data.containsKey('weekly_family_goal')) {
+      context.handle(
+          _weeklyFamilyGoalMeta,
+          weeklyFamilyGoal.isAcceptableOrUnknown(
+              data['weekly_family_goal']!, _weeklyFamilyGoalMeta));
+    }
     return context;
   }
 
@@ -81,6 +96,8 @@ class $ParentSettingsTable extends ParentSettings
               DriftSqlType.string, data['${effectivePrefix}parent_locale'])!),
       createdAt: attachedDatabase.typeMapping
           .read(DriftSqlType.int, data['${effectivePrefix}created_at'])!,
+      weeklyFamilyGoal: attachedDatabase.typeMapping
+          .read(DriftSqlType.int, data['${effectivePrefix}weekly_family_goal']),
     );
   }
 
@@ -101,11 +118,16 @@ class ParentSettingsRow extends DataClass
   final String pinHash;
   final AppLocale parentLocale;
   final int createdAt;
+
+  /// Objectif du défi familial hebdomadaire (activités réussies ensemble) ;
+  /// null = objectif par défaut selon le nombre de profils (T4.7).
+  final int? weeklyFamilyGoal;
   const ParentSettingsRow(
       {required this.id,
       required this.pinHash,
       required this.parentLocale,
-      required this.createdAt});
+      required this.createdAt,
+      this.weeklyFamilyGoal});
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
     final map = <String, Expression>{};
@@ -116,6 +138,9 @@ class ParentSettingsRow extends DataClass
           $ParentSettingsTable.$converterparentLocale.toSql(parentLocale));
     }
     map['created_at'] = Variable<int>(createdAt);
+    if (!nullToAbsent || weeklyFamilyGoal != null) {
+      map['weekly_family_goal'] = Variable<int>(weeklyFamilyGoal);
+    }
     return map;
   }
 
@@ -125,6 +150,9 @@ class ParentSettingsRow extends DataClass
       pinHash: Value(pinHash),
       parentLocale: Value(parentLocale),
       createdAt: Value(createdAt),
+      weeklyFamilyGoal: weeklyFamilyGoal == null && nullToAbsent
+          ? const Value.absent()
+          : Value(weeklyFamilyGoal),
     );
   }
 
@@ -136,6 +164,7 @@ class ParentSettingsRow extends DataClass
       pinHash: serializer.fromJson<String>(json['pinHash']),
       parentLocale: serializer.fromJson<AppLocale>(json['parentLocale']),
       createdAt: serializer.fromJson<int>(json['createdAt']),
+      weeklyFamilyGoal: serializer.fromJson<int?>(json['weeklyFamilyGoal']),
     );
   }
   @override
@@ -146,6 +175,7 @@ class ParentSettingsRow extends DataClass
       'pinHash': serializer.toJson<String>(pinHash),
       'parentLocale': serializer.toJson<AppLocale>(parentLocale),
       'createdAt': serializer.toJson<int>(createdAt),
+      'weeklyFamilyGoal': serializer.toJson<int?>(weeklyFamilyGoal),
     };
   }
 
@@ -153,12 +183,16 @@ class ParentSettingsRow extends DataClass
           {int? id,
           String? pinHash,
           AppLocale? parentLocale,
-          int? createdAt}) =>
+          int? createdAt,
+          Value<int?> weeklyFamilyGoal = const Value.absent()}) =>
       ParentSettingsRow(
         id: id ?? this.id,
         pinHash: pinHash ?? this.pinHash,
         parentLocale: parentLocale ?? this.parentLocale,
         createdAt: createdAt ?? this.createdAt,
+        weeklyFamilyGoal: weeklyFamilyGoal.present
+            ? weeklyFamilyGoal.value
+            : this.weeklyFamilyGoal,
       );
   ParentSettingsRow copyWithCompanion(ParentSettingsCompanion data) {
     return ParentSettingsRow(
@@ -168,6 +202,9 @@ class ParentSettingsRow extends DataClass
           ? data.parentLocale.value
           : this.parentLocale,
       createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
+      weeklyFamilyGoal: data.weeklyFamilyGoal.present
+          ? data.weeklyFamilyGoal.value
+          : this.weeklyFamilyGoal,
     );
   }
 
@@ -177,13 +214,15 @@ class ParentSettingsRow extends DataClass
           ..write('id: $id, ')
           ..write('pinHash: $pinHash, ')
           ..write('parentLocale: $parentLocale, ')
-          ..write('createdAt: $createdAt')
+          ..write('createdAt: $createdAt, ')
+          ..write('weeklyFamilyGoal: $weeklyFamilyGoal')
           ..write(')'))
         .toString();
   }
 
   @override
-  int get hashCode => Object.hash(id, pinHash, parentLocale, createdAt);
+  int get hashCode =>
+      Object.hash(id, pinHash, parentLocale, createdAt, weeklyFamilyGoal);
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
@@ -191,7 +230,8 @@ class ParentSettingsRow extends DataClass
           other.id == this.id &&
           other.pinHash == this.pinHash &&
           other.parentLocale == this.parentLocale &&
-          other.createdAt == this.createdAt);
+          other.createdAt == this.createdAt &&
+          other.weeklyFamilyGoal == this.weeklyFamilyGoal);
 }
 
 class ParentSettingsCompanion extends UpdateCompanion<ParentSettingsRow> {
@@ -199,17 +239,20 @@ class ParentSettingsCompanion extends UpdateCompanion<ParentSettingsRow> {
   final Value<String> pinHash;
   final Value<AppLocale> parentLocale;
   final Value<int> createdAt;
+  final Value<int?> weeklyFamilyGoal;
   const ParentSettingsCompanion({
     this.id = const Value.absent(),
     this.pinHash = const Value.absent(),
     this.parentLocale = const Value.absent(),
     this.createdAt = const Value.absent(),
+    this.weeklyFamilyGoal = const Value.absent(),
   });
   ParentSettingsCompanion.insert({
     this.id = const Value.absent(),
     required String pinHash,
     required AppLocale parentLocale,
     required int createdAt,
+    this.weeklyFamilyGoal = const Value.absent(),
   })  : pinHash = Value(pinHash),
         parentLocale = Value(parentLocale),
         createdAt = Value(createdAt);
@@ -218,12 +261,14 @@ class ParentSettingsCompanion extends UpdateCompanion<ParentSettingsRow> {
     Expression<String>? pinHash,
     Expression<String>? parentLocale,
     Expression<int>? createdAt,
+    Expression<int>? weeklyFamilyGoal,
   }) {
     return RawValuesInsertable({
       if (id != null) 'id': id,
       if (pinHash != null) 'pin_hash': pinHash,
       if (parentLocale != null) 'parent_locale': parentLocale,
       if (createdAt != null) 'created_at': createdAt,
+      if (weeklyFamilyGoal != null) 'weekly_family_goal': weeklyFamilyGoal,
     });
   }
 
@@ -231,12 +276,14 @@ class ParentSettingsCompanion extends UpdateCompanion<ParentSettingsRow> {
       {Value<int>? id,
       Value<String>? pinHash,
       Value<AppLocale>? parentLocale,
-      Value<int>? createdAt}) {
+      Value<int>? createdAt,
+      Value<int?>? weeklyFamilyGoal}) {
     return ParentSettingsCompanion(
       id: id ?? this.id,
       pinHash: pinHash ?? this.pinHash,
       parentLocale: parentLocale ?? this.parentLocale,
       createdAt: createdAt ?? this.createdAt,
+      weeklyFamilyGoal: weeklyFamilyGoal ?? this.weeklyFamilyGoal,
     );
   }
 
@@ -257,6 +304,9 @@ class ParentSettingsCompanion extends UpdateCompanion<ParentSettingsRow> {
     if (createdAt.present) {
       map['created_at'] = Variable<int>(createdAt.value);
     }
+    if (weeklyFamilyGoal.present) {
+      map['weekly_family_goal'] = Variable<int>(weeklyFamilyGoal.value);
+    }
     return map;
   }
 
@@ -266,7 +316,8 @@ class ParentSettingsCompanion extends UpdateCompanion<ParentSettingsRow> {
           ..write('id: $id, ')
           ..write('pinHash: $pinHash, ')
           ..write('parentLocale: $parentLocale, ')
-          ..write('createdAt: $createdAt')
+          ..write('createdAt: $createdAt, ')
+          ..write('weeklyFamilyGoal: $weeklyFamilyGoal')
           ..write(')'))
         .toString();
   }
@@ -4482,6 +4533,368 @@ class ActiveSessionSnapshotsCompanion
   }
 }
 
+class $KudosTable extends Kudos with TableInfo<$KudosTable, KudosRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $KudosTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _kudosIdMeta =
+      const VerificationMeta('kudosId');
+  @override
+  late final GeneratedColumn<String> kudosId = GeneratedColumn<String>(
+      'kudos_id', aliasedName, false,
+      type: DriftSqlType.string, requiredDuringInsert: true);
+  static const VerificationMeta _fromProfileIdMeta =
+      const VerificationMeta('fromProfileId');
+  @override
+  late final GeneratedColumn<String> fromProfileId = GeneratedColumn<String>(
+      'from_profile_id', aliasedName, false,
+      type: DriftSqlType.string,
+      requiredDuringInsert: true,
+      defaultConstraints: GeneratedColumn.constraintIsAlways(
+          'REFERENCES learner_profiles (profile_id) ON DELETE CASCADE'));
+  static const VerificationMeta _toProfileIdMeta =
+      const VerificationMeta('toProfileId');
+  @override
+  late final GeneratedColumn<String> toProfileId = GeneratedColumn<String>(
+      'to_profile_id', aliasedName, false,
+      type: DriftSqlType.string,
+      requiredDuringInsert: true,
+      defaultConstraints: GeneratedColumn.constraintIsAlways(
+          'REFERENCES learner_profiles (profile_id) ON DELETE CASCADE'));
+  @override
+  late final GeneratedColumnWithTypeConverter<KudosMessage, String> message =
+      GeneratedColumn<String>('message', aliasedName, false,
+              check: () => message.isIn(KudosMessage.converter.codes),
+              type: DriftSqlType.string,
+              requiredDuringInsert: true)
+          .withConverter<KudosMessage>($KudosTable.$convertermessage);
+  static const VerificationMeta _sentAtMeta = const VerificationMeta('sentAt');
+  @override
+  late final GeneratedColumn<int> sentAt = GeneratedColumn<int>(
+      'sent_at', aliasedName, false,
+      type: DriftSqlType.int, requiredDuringInsert: true);
+  static const VerificationMeta _seenAtMeta = const VerificationMeta('seenAt');
+  @override
+  late final GeneratedColumn<int> seenAt = GeneratedColumn<int>(
+      'seen_at', aliasedName, true,
+      type: DriftSqlType.int, requiredDuringInsert: false);
+  @override
+  List<GeneratedColumn> get $columns =>
+      [kudosId, fromProfileId, toProfileId, message, sentAt, seenAt];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'kudos';
+  @override
+  VerificationContext validateIntegrity(Insertable<KudosRow> instance,
+      {bool isInserting = false}) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('kudos_id')) {
+      context.handle(_kudosIdMeta,
+          kudosId.isAcceptableOrUnknown(data['kudos_id']!, _kudosIdMeta));
+    } else if (isInserting) {
+      context.missing(_kudosIdMeta);
+    }
+    if (data.containsKey('from_profile_id')) {
+      context.handle(
+          _fromProfileIdMeta,
+          fromProfileId.isAcceptableOrUnknown(
+              data['from_profile_id']!, _fromProfileIdMeta));
+    } else if (isInserting) {
+      context.missing(_fromProfileIdMeta);
+    }
+    if (data.containsKey('to_profile_id')) {
+      context.handle(
+          _toProfileIdMeta,
+          toProfileId.isAcceptableOrUnknown(
+              data['to_profile_id']!, _toProfileIdMeta));
+    } else if (isInserting) {
+      context.missing(_toProfileIdMeta);
+    }
+    if (data.containsKey('sent_at')) {
+      context.handle(_sentAtMeta,
+          sentAt.isAcceptableOrUnknown(data['sent_at']!, _sentAtMeta));
+    } else if (isInserting) {
+      context.missing(_sentAtMeta);
+    }
+    if (data.containsKey('seen_at')) {
+      context.handle(_seenAtMeta,
+          seenAt.isAcceptableOrUnknown(data['seen_at']!, _seenAtMeta));
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {kudosId};
+  @override
+  KudosRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return KudosRow(
+      kudosId: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}kudos_id'])!,
+      fromProfileId: attachedDatabase.typeMapping.read(
+          DriftSqlType.string, data['${effectivePrefix}from_profile_id'])!,
+      toProfileId: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}to_profile_id'])!,
+      message: $KudosTable.$convertermessage.fromSql(attachedDatabase
+          .typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}message'])!),
+      sentAt: attachedDatabase.typeMapping
+          .read(DriftSqlType.int, data['${effectivePrefix}sent_at'])!,
+      seenAt: attachedDatabase.typeMapping
+          .read(DriftSqlType.int, data['${effectivePrefix}seen_at']),
+    );
+  }
+
+  @override
+  $KudosTable createAlias(String alias) {
+    return $KudosTable(attachedDatabase, alias);
+  }
+
+  static TypeConverter<KudosMessage, String> $convertermessage =
+      KudosMessage.converter;
+}
+
+class KudosRow extends DataClass implements Insertable<KudosRow> {
+  final String kudosId;
+  final String fromProfileId;
+  final String toProfileId;
+  final KudosMessage message;
+  final int sentAt;
+  final int? seenAt;
+  const KudosRow(
+      {required this.kudosId,
+      required this.fromProfileId,
+      required this.toProfileId,
+      required this.message,
+      required this.sentAt,
+      this.seenAt});
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['kudos_id'] = Variable<String>(kudosId);
+    map['from_profile_id'] = Variable<String>(fromProfileId);
+    map['to_profile_id'] = Variable<String>(toProfileId);
+    {
+      map['message'] =
+          Variable<String>($KudosTable.$convertermessage.toSql(message));
+    }
+    map['sent_at'] = Variable<int>(sentAt);
+    if (!nullToAbsent || seenAt != null) {
+      map['seen_at'] = Variable<int>(seenAt);
+    }
+    return map;
+  }
+
+  KudosCompanion toCompanion(bool nullToAbsent) {
+    return KudosCompanion(
+      kudosId: Value(kudosId),
+      fromProfileId: Value(fromProfileId),
+      toProfileId: Value(toProfileId),
+      message: Value(message),
+      sentAt: Value(sentAt),
+      seenAt:
+          seenAt == null && nullToAbsent ? const Value.absent() : Value(seenAt),
+    );
+  }
+
+  factory KudosRow.fromJson(Map<String, dynamic> json,
+      {ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return KudosRow(
+      kudosId: serializer.fromJson<String>(json['kudosId']),
+      fromProfileId: serializer.fromJson<String>(json['fromProfileId']),
+      toProfileId: serializer.fromJson<String>(json['toProfileId']),
+      message: serializer.fromJson<KudosMessage>(json['message']),
+      sentAt: serializer.fromJson<int>(json['sentAt']),
+      seenAt: serializer.fromJson<int?>(json['seenAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'kudosId': serializer.toJson<String>(kudosId),
+      'fromProfileId': serializer.toJson<String>(fromProfileId),
+      'toProfileId': serializer.toJson<String>(toProfileId),
+      'message': serializer.toJson<KudosMessage>(message),
+      'sentAt': serializer.toJson<int>(sentAt),
+      'seenAt': serializer.toJson<int?>(seenAt),
+    };
+  }
+
+  KudosRow copyWith(
+          {String? kudosId,
+          String? fromProfileId,
+          String? toProfileId,
+          KudosMessage? message,
+          int? sentAt,
+          Value<int?> seenAt = const Value.absent()}) =>
+      KudosRow(
+        kudosId: kudosId ?? this.kudosId,
+        fromProfileId: fromProfileId ?? this.fromProfileId,
+        toProfileId: toProfileId ?? this.toProfileId,
+        message: message ?? this.message,
+        sentAt: sentAt ?? this.sentAt,
+        seenAt: seenAt.present ? seenAt.value : this.seenAt,
+      );
+  KudosRow copyWithCompanion(KudosCompanion data) {
+    return KudosRow(
+      kudosId: data.kudosId.present ? data.kudosId.value : this.kudosId,
+      fromProfileId: data.fromProfileId.present
+          ? data.fromProfileId.value
+          : this.fromProfileId,
+      toProfileId:
+          data.toProfileId.present ? data.toProfileId.value : this.toProfileId,
+      message: data.message.present ? data.message.value : this.message,
+      sentAt: data.sentAt.present ? data.sentAt.value : this.sentAt,
+      seenAt: data.seenAt.present ? data.seenAt.value : this.seenAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('KudosRow(')
+          ..write('kudosId: $kudosId, ')
+          ..write('fromProfileId: $fromProfileId, ')
+          ..write('toProfileId: $toProfileId, ')
+          ..write('message: $message, ')
+          ..write('sentAt: $sentAt, ')
+          ..write('seenAt: $seenAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode =>
+      Object.hash(kudosId, fromProfileId, toProfileId, message, sentAt, seenAt);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is KudosRow &&
+          other.kudosId == this.kudosId &&
+          other.fromProfileId == this.fromProfileId &&
+          other.toProfileId == this.toProfileId &&
+          other.message == this.message &&
+          other.sentAt == this.sentAt &&
+          other.seenAt == this.seenAt);
+}
+
+class KudosCompanion extends UpdateCompanion<KudosRow> {
+  final Value<String> kudosId;
+  final Value<String> fromProfileId;
+  final Value<String> toProfileId;
+  final Value<KudosMessage> message;
+  final Value<int> sentAt;
+  final Value<int?> seenAt;
+  final Value<int> rowid;
+  const KudosCompanion({
+    this.kudosId = const Value.absent(),
+    this.fromProfileId = const Value.absent(),
+    this.toProfileId = const Value.absent(),
+    this.message = const Value.absent(),
+    this.sentAt = const Value.absent(),
+    this.seenAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  KudosCompanion.insert({
+    required String kudosId,
+    required String fromProfileId,
+    required String toProfileId,
+    required KudosMessage message,
+    required int sentAt,
+    this.seenAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  })  : kudosId = Value(kudosId),
+        fromProfileId = Value(fromProfileId),
+        toProfileId = Value(toProfileId),
+        message = Value(message),
+        sentAt = Value(sentAt);
+  static Insertable<KudosRow> custom({
+    Expression<String>? kudosId,
+    Expression<String>? fromProfileId,
+    Expression<String>? toProfileId,
+    Expression<String>? message,
+    Expression<int>? sentAt,
+    Expression<int>? seenAt,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (kudosId != null) 'kudos_id': kudosId,
+      if (fromProfileId != null) 'from_profile_id': fromProfileId,
+      if (toProfileId != null) 'to_profile_id': toProfileId,
+      if (message != null) 'message': message,
+      if (sentAt != null) 'sent_at': sentAt,
+      if (seenAt != null) 'seen_at': seenAt,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  KudosCompanion copyWith(
+      {Value<String>? kudosId,
+      Value<String>? fromProfileId,
+      Value<String>? toProfileId,
+      Value<KudosMessage>? message,
+      Value<int>? sentAt,
+      Value<int?>? seenAt,
+      Value<int>? rowid}) {
+    return KudosCompanion(
+      kudosId: kudosId ?? this.kudosId,
+      fromProfileId: fromProfileId ?? this.fromProfileId,
+      toProfileId: toProfileId ?? this.toProfileId,
+      message: message ?? this.message,
+      sentAt: sentAt ?? this.sentAt,
+      seenAt: seenAt ?? this.seenAt,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (kudosId.present) {
+      map['kudos_id'] = Variable<String>(kudosId.value);
+    }
+    if (fromProfileId.present) {
+      map['from_profile_id'] = Variable<String>(fromProfileId.value);
+    }
+    if (toProfileId.present) {
+      map['to_profile_id'] = Variable<String>(toProfileId.value);
+    }
+    if (message.present) {
+      map['message'] =
+          Variable<String>($KudosTable.$convertermessage.toSql(message.value));
+    }
+    if (sentAt.present) {
+      map['sent_at'] = Variable<int>(sentAt.value);
+    }
+    if (seenAt.present) {
+      map['seen_at'] = Variable<int>(seenAt.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('KudosCompanion(')
+          ..write('kudosId: $kudosId, ')
+          ..write('fromProfileId: $fromProfileId, ')
+          ..write('toProfileId: $toProfileId, ')
+          ..write('message: $message, ')
+          ..write('sentAt: $sentAt, ')
+          ..write('seenAt: $seenAt, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
 abstract class _$AppDatabase extends GeneratedDatabase {
   _$AppDatabase(QueryExecutor e) : super(e);
   $AppDatabaseManager get managers => $AppDatabaseManager(this);
@@ -4499,6 +4912,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
   late final $AttemptEventsTable attemptEvents = $AttemptEventsTable(this);
   late final $ActiveSessionSnapshotsTable activeSessionSnapshots =
       $ActiveSessionSnapshotsTable(this);
+  late final $KudosTable kudos = $KudosTable(this);
   late final ConceptGraphDao conceptGraphDao =
       ConceptGraphDao(this as AppDatabase);
   @override
@@ -4516,7 +4930,8 @@ abstract class _$AppDatabase extends GeneratedDatabase {
         glossaryTerms,
         reviewStates,
         attemptEvents,
-        activeSessionSnapshots
+        activeSessionSnapshots,
+        kudos
       ];
   @override
   StreamQueryUpdateRules get streamUpdateRules => const StreamQueryUpdateRules(
@@ -4598,6 +5013,20 @@ abstract class _$AppDatabase extends GeneratedDatabase {
               TableUpdate('active_session_snapshots', kind: UpdateKind.delete),
             ],
           ),
+          WritePropagation(
+            on: TableUpdateQuery.onTableName('learner_profiles',
+                limitUpdateKind: UpdateKind.delete),
+            result: [
+              TableUpdate('kudos', kind: UpdateKind.delete),
+            ],
+          ),
+          WritePropagation(
+            on: TableUpdateQuery.onTableName('learner_profiles',
+                limitUpdateKind: UpdateKind.delete),
+            result: [
+              TableUpdate('kudos', kind: UpdateKind.delete),
+            ],
+          ),
         ],
       );
 }
@@ -4608,6 +5037,7 @@ typedef $$ParentSettingsTableCreateCompanionBuilder = ParentSettingsCompanion
   required String pinHash,
   required AppLocale parentLocale,
   required int createdAt,
+  Value<int?> weeklyFamilyGoal,
 });
 typedef $$ParentSettingsTableUpdateCompanionBuilder = ParentSettingsCompanion
     Function({
@@ -4615,6 +5045,7 @@ typedef $$ParentSettingsTableUpdateCompanionBuilder = ParentSettingsCompanion
   Value<String> pinHash,
   Value<AppLocale> parentLocale,
   Value<int> createdAt,
+  Value<int?> weeklyFamilyGoal,
 });
 
 class $$ParentSettingsTableFilterComposer
@@ -4639,6 +5070,10 @@ class $$ParentSettingsTableFilterComposer
 
   ColumnFilters<int> get createdAt => $composableBuilder(
       column: $table.createdAt, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<int> get weeklyFamilyGoal => $composableBuilder(
+      column: $table.weeklyFamilyGoal,
+      builder: (column) => ColumnFilters(column));
 }
 
 class $$ParentSettingsTableOrderingComposer
@@ -4662,6 +5097,10 @@ class $$ParentSettingsTableOrderingComposer
 
   ColumnOrderings<int> get createdAt => $composableBuilder(
       column: $table.createdAt, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<int> get weeklyFamilyGoal => $composableBuilder(
+      column: $table.weeklyFamilyGoal,
+      builder: (column) => ColumnOrderings(column));
 }
 
 class $$ParentSettingsTableAnnotationComposer
@@ -4685,6 +5124,9 @@ class $$ParentSettingsTableAnnotationComposer
 
   GeneratedColumn<int> get createdAt =>
       $composableBuilder(column: $table.createdAt, builder: (column) => column);
+
+  GeneratedColumn<int> get weeklyFamilyGoal => $composableBuilder(
+      column: $table.weeklyFamilyGoal, builder: (column) => column);
 }
 
 class $$ParentSettingsTableTableManager extends RootTableManager<
@@ -4718,24 +5160,28 @@ class $$ParentSettingsTableTableManager extends RootTableManager<
             Value<String> pinHash = const Value.absent(),
             Value<AppLocale> parentLocale = const Value.absent(),
             Value<int> createdAt = const Value.absent(),
+            Value<int?> weeklyFamilyGoal = const Value.absent(),
           }) =>
               ParentSettingsCompanion(
             id: id,
             pinHash: pinHash,
             parentLocale: parentLocale,
             createdAt: createdAt,
+            weeklyFamilyGoal: weeklyFamilyGoal,
           ),
           createCompanionCallback: ({
             Value<int> id = const Value.absent(),
             required String pinHash,
             required AppLocale parentLocale,
             required int createdAt,
+            Value<int?> weeklyFamilyGoal = const Value.absent(),
           }) =>
               ParentSettingsCompanion.insert(
             id: id,
             pinHash: pinHash,
             parentLocale: parentLocale,
             createdAt: createdAt,
+            weeklyFamilyGoal: weeklyFamilyGoal,
           ),
           withReferenceMapper: (p0) => p0
               .map((e) => (e.readTable(table), BaseReferences(db, table, e)))
@@ -8756,6 +9202,373 @@ typedef $$ActiveSessionSnapshotsTableProcessedTableManager
         (ActiveSessionSnapshotRow, $$ActiveSessionSnapshotsTableReferences),
         ActiveSessionSnapshotRow,
         PrefetchHooks Function({bool profileId, bool itemId})>;
+typedef $$KudosTableCreateCompanionBuilder = KudosCompanion Function({
+  required String kudosId,
+  required String fromProfileId,
+  required String toProfileId,
+  required KudosMessage message,
+  required int sentAt,
+  Value<int?> seenAt,
+  Value<int> rowid,
+});
+typedef $$KudosTableUpdateCompanionBuilder = KudosCompanion Function({
+  Value<String> kudosId,
+  Value<String> fromProfileId,
+  Value<String> toProfileId,
+  Value<KudosMessage> message,
+  Value<int> sentAt,
+  Value<int?> seenAt,
+  Value<int> rowid,
+});
+
+final class $$KudosTableReferences
+    extends BaseReferences<_$AppDatabase, $KudosTable, KudosRow> {
+  $$KudosTableReferences(super.$_db, super.$_table, super.$_typedResult);
+
+  static $LearnerProfilesTable _fromProfileIdTable(_$AppDatabase db) =>
+      db.learnerProfiles.createAlias($_aliasNameGenerator(
+          db.kudos.fromProfileId, db.learnerProfiles.profileId));
+
+  $$LearnerProfilesTableProcessedTableManager get fromProfileId {
+    final $_column = $_itemColumn<String>('from_profile_id')!;
+
+    final manager =
+        $$LearnerProfilesTableTableManager($_db, $_db.learnerProfiles)
+            .filter((f) => f.profileId.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_fromProfileIdTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(
+        manager.$state.copyWith(prefetchedData: [item]));
+  }
+
+  static $LearnerProfilesTable _toProfileIdTable(_$AppDatabase db) =>
+      db.learnerProfiles.createAlias($_aliasNameGenerator(
+          db.kudos.toProfileId, db.learnerProfiles.profileId));
+
+  $$LearnerProfilesTableProcessedTableManager get toProfileId {
+    final $_column = $_itemColumn<String>('to_profile_id')!;
+
+    final manager =
+        $$LearnerProfilesTableTableManager($_db, $_db.learnerProfiles)
+            .filter((f) => f.profileId.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_toProfileIdTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(
+        manager.$state.copyWith(prefetchedData: [item]));
+  }
+}
+
+class $$KudosTableFilterComposer extends Composer<_$AppDatabase, $KudosTable> {
+  $$KudosTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get kudosId => $composableBuilder(
+      column: $table.kudosId, builder: (column) => ColumnFilters(column));
+
+  ColumnWithTypeConverterFilters<KudosMessage, KudosMessage, String>
+      get message => $composableBuilder(
+          column: $table.message,
+          builder: (column) => ColumnWithTypeConverterFilters(column));
+
+  ColumnFilters<int> get sentAt => $composableBuilder(
+      column: $table.sentAt, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<int> get seenAt => $composableBuilder(
+      column: $table.seenAt, builder: (column) => ColumnFilters(column));
+
+  $$LearnerProfilesTableFilterComposer get fromProfileId {
+    final $$LearnerProfilesTableFilterComposer composer = $composerBuilder(
+        composer: this,
+        getCurrentColumn: (t) => t.fromProfileId,
+        referencedTable: $db.learnerProfiles,
+        getReferencedColumn: (t) => t.profileId,
+        builder: (joinBuilder,
+                {$addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer}) =>
+            $$LearnerProfilesTableFilterComposer(
+              $db: $db,
+              $table: $db.learnerProfiles,
+              $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+              joinBuilder: joinBuilder,
+              $removeJoinBuilderFromRootComposer:
+                  $removeJoinBuilderFromRootComposer,
+            ));
+    return composer;
+  }
+
+  $$LearnerProfilesTableFilterComposer get toProfileId {
+    final $$LearnerProfilesTableFilterComposer composer = $composerBuilder(
+        composer: this,
+        getCurrentColumn: (t) => t.toProfileId,
+        referencedTable: $db.learnerProfiles,
+        getReferencedColumn: (t) => t.profileId,
+        builder: (joinBuilder,
+                {$addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer}) =>
+            $$LearnerProfilesTableFilterComposer(
+              $db: $db,
+              $table: $db.learnerProfiles,
+              $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+              joinBuilder: joinBuilder,
+              $removeJoinBuilderFromRootComposer:
+                  $removeJoinBuilderFromRootComposer,
+            ));
+    return composer;
+  }
+}
+
+class $$KudosTableOrderingComposer
+    extends Composer<_$AppDatabase, $KudosTable> {
+  $$KudosTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get kudosId => $composableBuilder(
+      column: $table.kudosId, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get message => $composableBuilder(
+      column: $table.message, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<int> get sentAt => $composableBuilder(
+      column: $table.sentAt, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<int> get seenAt => $composableBuilder(
+      column: $table.seenAt, builder: (column) => ColumnOrderings(column));
+
+  $$LearnerProfilesTableOrderingComposer get fromProfileId {
+    final $$LearnerProfilesTableOrderingComposer composer = $composerBuilder(
+        composer: this,
+        getCurrentColumn: (t) => t.fromProfileId,
+        referencedTable: $db.learnerProfiles,
+        getReferencedColumn: (t) => t.profileId,
+        builder: (joinBuilder,
+                {$addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer}) =>
+            $$LearnerProfilesTableOrderingComposer(
+              $db: $db,
+              $table: $db.learnerProfiles,
+              $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+              joinBuilder: joinBuilder,
+              $removeJoinBuilderFromRootComposer:
+                  $removeJoinBuilderFromRootComposer,
+            ));
+    return composer;
+  }
+
+  $$LearnerProfilesTableOrderingComposer get toProfileId {
+    final $$LearnerProfilesTableOrderingComposer composer = $composerBuilder(
+        composer: this,
+        getCurrentColumn: (t) => t.toProfileId,
+        referencedTable: $db.learnerProfiles,
+        getReferencedColumn: (t) => t.profileId,
+        builder: (joinBuilder,
+                {$addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer}) =>
+            $$LearnerProfilesTableOrderingComposer(
+              $db: $db,
+              $table: $db.learnerProfiles,
+              $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+              joinBuilder: joinBuilder,
+              $removeJoinBuilderFromRootComposer:
+                  $removeJoinBuilderFromRootComposer,
+            ));
+    return composer;
+  }
+}
+
+class $$KudosTableAnnotationComposer
+    extends Composer<_$AppDatabase, $KudosTable> {
+  $$KudosTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get kudosId =>
+      $composableBuilder(column: $table.kudosId, builder: (column) => column);
+
+  GeneratedColumnWithTypeConverter<KudosMessage, String> get message =>
+      $composableBuilder(column: $table.message, builder: (column) => column);
+
+  GeneratedColumn<int> get sentAt =>
+      $composableBuilder(column: $table.sentAt, builder: (column) => column);
+
+  GeneratedColumn<int> get seenAt =>
+      $composableBuilder(column: $table.seenAt, builder: (column) => column);
+
+  $$LearnerProfilesTableAnnotationComposer get fromProfileId {
+    final $$LearnerProfilesTableAnnotationComposer composer = $composerBuilder(
+        composer: this,
+        getCurrentColumn: (t) => t.fromProfileId,
+        referencedTable: $db.learnerProfiles,
+        getReferencedColumn: (t) => t.profileId,
+        builder: (joinBuilder,
+                {$addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer}) =>
+            $$LearnerProfilesTableAnnotationComposer(
+              $db: $db,
+              $table: $db.learnerProfiles,
+              $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+              joinBuilder: joinBuilder,
+              $removeJoinBuilderFromRootComposer:
+                  $removeJoinBuilderFromRootComposer,
+            ));
+    return composer;
+  }
+
+  $$LearnerProfilesTableAnnotationComposer get toProfileId {
+    final $$LearnerProfilesTableAnnotationComposer composer = $composerBuilder(
+        composer: this,
+        getCurrentColumn: (t) => t.toProfileId,
+        referencedTable: $db.learnerProfiles,
+        getReferencedColumn: (t) => t.profileId,
+        builder: (joinBuilder,
+                {$addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer}) =>
+            $$LearnerProfilesTableAnnotationComposer(
+              $db: $db,
+              $table: $db.learnerProfiles,
+              $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+              joinBuilder: joinBuilder,
+              $removeJoinBuilderFromRootComposer:
+                  $removeJoinBuilderFromRootComposer,
+            ));
+    return composer;
+  }
+}
+
+class $$KudosTableTableManager extends RootTableManager<
+    _$AppDatabase,
+    $KudosTable,
+    KudosRow,
+    $$KudosTableFilterComposer,
+    $$KudosTableOrderingComposer,
+    $$KudosTableAnnotationComposer,
+    $$KudosTableCreateCompanionBuilder,
+    $$KudosTableUpdateCompanionBuilder,
+    (KudosRow, $$KudosTableReferences),
+    KudosRow,
+    PrefetchHooks Function({bool fromProfileId, bool toProfileId})> {
+  $$KudosTableTableManager(_$AppDatabase db, $KudosTable table)
+      : super(TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$KudosTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$KudosTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$KudosTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback: ({
+            Value<String> kudosId = const Value.absent(),
+            Value<String> fromProfileId = const Value.absent(),
+            Value<String> toProfileId = const Value.absent(),
+            Value<KudosMessage> message = const Value.absent(),
+            Value<int> sentAt = const Value.absent(),
+            Value<int?> seenAt = const Value.absent(),
+            Value<int> rowid = const Value.absent(),
+          }) =>
+              KudosCompanion(
+            kudosId: kudosId,
+            fromProfileId: fromProfileId,
+            toProfileId: toProfileId,
+            message: message,
+            sentAt: sentAt,
+            seenAt: seenAt,
+            rowid: rowid,
+          ),
+          createCompanionCallback: ({
+            required String kudosId,
+            required String fromProfileId,
+            required String toProfileId,
+            required KudosMessage message,
+            required int sentAt,
+            Value<int?> seenAt = const Value.absent(),
+            Value<int> rowid = const Value.absent(),
+          }) =>
+              KudosCompanion.insert(
+            kudosId: kudosId,
+            fromProfileId: fromProfileId,
+            toProfileId: toProfileId,
+            message: message,
+            sentAt: sentAt,
+            seenAt: seenAt,
+            rowid: rowid,
+          ),
+          withReferenceMapper: (p0) => p0
+              .map((e) =>
+                  (e.readTable(table), $$KudosTableReferences(db, table, e)))
+              .toList(),
+          prefetchHooksCallback: (
+              {fromProfileId = false, toProfileId = false}) {
+            return PrefetchHooks(
+              db: db,
+              explicitlyWatchedTables: [],
+              addJoins: <
+                  T extends TableManagerState<
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic>>(state) {
+                if (fromProfileId) {
+                  state = state.withJoin(
+                    currentTable: table,
+                    currentColumn: table.fromProfileId,
+                    referencedTable:
+                        $$KudosTableReferences._fromProfileIdTable(db),
+                    referencedColumn: $$KudosTableReferences
+                        ._fromProfileIdTable(db)
+                        .profileId,
+                  ) as T;
+                }
+                if (toProfileId) {
+                  state = state.withJoin(
+                    currentTable: table,
+                    currentColumn: table.toProfileId,
+                    referencedTable:
+                        $$KudosTableReferences._toProfileIdTable(db),
+                    referencedColumn:
+                        $$KudosTableReferences._toProfileIdTable(db).profileId,
+                  ) as T;
+                }
+
+                return state;
+              },
+              getPrefetchedDataCallback: (items) async {
+                return [];
+              },
+            );
+          },
+        ));
+}
+
+typedef $$KudosTableProcessedTableManager = ProcessedTableManager<
+    _$AppDatabase,
+    $KudosTable,
+    KudosRow,
+    $$KudosTableFilterComposer,
+    $$KudosTableOrderingComposer,
+    $$KudosTableAnnotationComposer,
+    $$KudosTableCreateCompanionBuilder,
+    $$KudosTableUpdateCompanionBuilder,
+    (KudosRow, $$KudosTableReferences),
+    KudosRow,
+    PrefetchHooks Function({bool fromProfileId, bool toProfileId})>;
 
 class $AppDatabaseManager {
   final _$AppDatabase _db;
@@ -8783,4 +9596,6 @@ class $AppDatabaseManager {
   $$ActiveSessionSnapshotsTableTableManager get activeSessionSnapshots =>
       $$ActiveSessionSnapshotsTableTableManager(
           _db, _db.activeSessionSnapshots);
+  $$KudosTableTableManager get kudos =>
+      $$KudosTableTableManager(_db, _db.kudos);
 }

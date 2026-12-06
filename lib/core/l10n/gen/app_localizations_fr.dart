@@ -15,8 +15,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get whoIsLearning => 'Qui apprend aujourd\'hui ?';
 
   @override
-  String get noProfilesYet =>
-      'Aucun profil pour l\'instant. Demande à un parent d\'en créer un.';
+  String get noProfilesYet => 'Aucun profil pour l\'instant. Demande à un parent d\'en créer un.';
 
   @override
   String get parentArea => 'Espace parent';
@@ -77,8 +76,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get displayNameHelper => 'Ni nom de famille, ni e-mail.';
 
   @override
-  String get displayNameRequired =>
-      'Saisis un prénom ou un pseudo (30 caractères max).';
+  String get displayNameRequired => 'Saisis un prénom ou un pseudo (30 caractères max).';
 
   @override
   String get avatar => 'Avatar';
@@ -149,8 +147,7 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get earlyLimitInfo =>
-      'Les séances Éveil s\'arrêtent automatiquement après 10 minutes. Aucune réponse n\'est enregistrée.';
+  String get earlyLimitInfo => 'Les séances Éveil s\'arrêtent automatiquement après 10 minutes. Aucune réponse n\'est enregistrée.';
 
   @override
   String get ttsEnabled => 'Lire les consignes à voix haute';
@@ -182,8 +179,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get backup => 'Sauvegarde';
 
   @override
-  String get backupInfo =>
-      'Les sauvegardes sont chiffrées avec le code PIN parent et restent sur l\'appareil. Copie le fichier .omni par câble USB pour le transférer.';
+  String get backupInfo => 'Les sauvegardes sont chiffrées avec le code PIN parent et restent sur l\'appareil. Copie le fichier .omni par câble USB pour le transférer.';
 
   @override
   String backupFolder(String path) {
@@ -202,8 +198,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get backupRestore => 'Restaurer';
 
   @override
-  String get backupRestoreConfirm =>
-      'Remplacer tous les profils et la progression de cet appareil par cette sauvegarde ?';
+  String get backupRestoreConfirm => 'Remplacer tous les profils et la progression de cet appareil par cette sauvegarde ?';
 
   @override
   String backupRestoreDone(int count) {
@@ -214,19 +209,16 @@ class AppLocalizationsFr extends AppLocalizations {
   String get backupWrongPin => 'Code PIN incorrect ou fichier endommagé.';
 
   @override
-  String get backupInvalidFile =>
-      'Ce fichier n\'est pas une sauvegarde OmniLearn valide.';
+  String get backupInvalidFile => 'Ce fichier n\'est pas une sauvegarde OmniLearn valide.';
 
   @override
   String get backupNoFiles => 'Aucune sauvegarde dans ce dossier.';
 
   @override
-  String get backupEnterBackupPin =>
-      'Saisis le code PIN parent de cette sauvegarde';
+  String get backupEnterBackupPin => 'Saisis le code PIN parent de cette sauvegarde';
 
   @override
-  String get fmPromptRepresent =>
-      'Découpe la forme en parts égales et colorie cette fraction.';
+  String get fmPromptRepresent => 'Découpe la forme en parts égales et colorie cette fraction.';
 
   @override
   String get fmPromptEquivalent => 'Construis une fraction égale au modèle.';
@@ -282,15 +274,13 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get fmAddNumDen =>
-      'Attention : on n\'additionne pas les dénominateurs ! Découpe d\'abord les deux fractions en parts de même taille, puis compte les parts.';
+  String get fmAddNumDen => 'Attention : on n\'additionne pas les dénominateurs ! Découpe d\'abord les deux fractions en parts de même taille, puis compte les parts.';
 
   @override
   String get fmTooMuch => 'Tu as trop colorié. Compare avec le modèle.';
 
   @override
-  String get fmTooLittle =>
-      'Tu n\'as pas assez colorié. Compare avec le modèle.';
+  String get fmTooLittle => 'Tu n\'as pas assez colorié. Compare avec le modèle.';
 
   @override
   String get kpBackspace => 'Effacer';
@@ -318,8 +308,7 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get ssChooseOperation =>
-      'Construis l\'opération à appliquer aux deux membres :';
+  String get ssChooseOperation => 'Construis l\'opération à appliquer aux deux membres :';
 
   @override
   String get ssOperatorAdd => 'Ajouter';
@@ -384,8 +373,7 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get ssFbOperationAccepted =>
-      'Bon choix ! Calcule maintenant le résultat.';
+  String get ssFbOperationAccepted => 'Bon choix ! Calcule maintenant le résultat.';
 
   @override
   String get ssFbStepCompleted => 'Juste ! Passons à l\'étape suivante.';
@@ -399,12 +387,10 @@ class AppLocalizationsFr extends AppLocalizations {
   String get ssFbIncomplete => 'Complète le bloc avant de vérifier.';
 
   @override
-  String get ssFbInverse =>
-      'Cela refait l\'opération au lieu de l\'annuler. Utilise l\'opération réciproque.';
+  String get ssFbInverse => 'Cela refait l\'opération au lieu de l\'annuler. Utilise l\'opération réciproque.';
 
   @override
-  String get ssFbWrongOperand =>
-      'Le type d\'opération est bon, vérifie le nombre.';
+  String get ssFbWrongOperand => 'Le type d\'opération est bon, vérifie le nombre.';
 
   @override
   String ssFbNotStrategic(String variable) {
@@ -412,12 +398,10 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get ssFbZero =>
-      'On ne peut pas multiplier ni diviser les deux membres par 0.';
+  String get ssFbZero => 'On ne peut pas multiplier ni diviser les deux membres par 0.';
 
   @override
-  String get ssFbOneSide =>
-      'Ce que tu fais à un membre, fais-le aussi à l\'autre !';
+  String get ssFbOneSide => 'Ce que tu fais à un membre, fais-le aussi à l\'autre !';
 
   @override
   String ssFbDivideAsSubtract(String variable) {
@@ -461,19 +445,16 @@ class AppLocalizationsFr extends AppLocalizations {
   String get daCheckUnits => 'Vérifier les unités';
 
   @override
-  String get daComputeValue =>
-      'Les unités sont bonnes. Calcule maintenant la valeur :';
+  String get daComputeValue => 'Les unités sont bonnes. Calcule maintenant la valeur :';
 
   @override
   String get daEditChain => 'Modifier la chaîne';
 
   @override
-  String get daFbInverted =>
-      'Ce facteur est à l\'envers : ses unités ne se simplifient pas. Retourne-le !';
+  String get daFbInverted => 'Ce facteur est à l\'envers : ses unités ne se simplifient pas. Retourne-le !';
 
   @override
-  String get daFbUnrelated =>
-      'Ce facteur ne simplifie aucune unité. Est-il utile ici ?';
+  String get daFbUnrelated => 'Ce facteur ne simplifie aucune unité. Est-il utile ici ?';
 
   @override
   String get daFbEmpty => 'Ajoute au moins un facteur de conversion.';
@@ -487,8 +468,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get daFbUnitsOk => 'Bravo, les unités se simplifient correctement !';
 
   @override
-  String get daFbWrongValue =>
-      'La valeur n\'est pas juste. Multiplie les numérateurs, puis divise par les dénominateurs.';
+  String get daFbWrongValue => 'La valeur n\'est pas juste. Multiplie les numérateurs, puis divise par les dénominateurs.';
 
   @override
   String daFbWrongSigFigs(int count) {
@@ -521,12 +501,10 @@ class AppLocalizationsFr extends AppLocalizations {
   String get sessionBackHome => 'Retour à mon accueil';
 
   @override
-  String get sessionTimeUp =>
-      'Le temps d\'écran du jour est écoulé. Ta progression est enregistrée : à demain !';
+  String get sessionTimeUp => 'Le temps d\'écran du jour est écoulé. Ta progression est enregistrée : à demain !';
 
   @override
-  String get sessionWarmUpExpired =>
-      'Les 60 secondes de cette révision sont écoulées. On la reverra bientôt.';
+  String get sessionWarmUpExpired => 'Les 60 secondes de cette révision sont écoulées. On la reverra bientôt.';
 
   @override
   String get sessionLoadError => 'Cette activité ne peut pas être ouverte.';
@@ -557,8 +535,7 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get homeTimeUp =>
-      'Le temps d\'écran est terminé pour aujourd\'hui. À demain !';
+  String get homeTimeUp => 'Le temps d\'écran est terminé pour aujourd\'hui. À demain !';
 
   @override
   String get homePath => 'Mon parcours';
@@ -577,8 +554,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get readAloud => 'Écouter';
 
   @override
-  String get readAloudUnavailable =>
-      'Aucune voix hors-ligne n\'est installée pour cette langue sur cet appareil.';
+  String get readAloudUnavailable => 'Aucune voix hors-ligne n\'est installée pour cette langue sur cet appareil.';
 
   @override
   String get tutorGuideSection => 'Guider un plus jeune';
@@ -589,8 +565,7 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get tutorNoTutees =>
-      'Aucun apprenant ne t\'est encore confié. Demande à un parent.';
+  String get tutorNoTutees => 'Aucun apprenant ne t\'est encore confié. Demande à un parent.';
 
   @override
   String tutorSessionBanner(String name) {
@@ -611,8 +586,7 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get tutorNoError =>
-      'Aucune erreur type détectée pour l\'instant. Laisse-le essayer avant d\'aider.';
+  String get tutorNoError => 'Aucune erreur type détectée pour l\'instant. Laisse-le essayer avant d\'aider.';
 
   @override
   String tutorDetectedError(String description) {
@@ -651,23 +625,19 @@ class AppLocalizationsFr extends AppLocalizations {
   String get earlyCountPrompt => 'Combien y en a-t-il ? Compte avec ton doigt.';
 
   @override
-  String get earlyCompareMore =>
-      'Où y en a-t-il le plus ? Touche le groupe, ou dis autant.';
+  String get earlyCompareMore => 'Où y en a-t-il le plus ? Touche le groupe, ou dis autant.';
 
   @override
-  String get earlyCompareFewer =>
-      'Où y en a-t-il le moins ? Touche le groupe, ou dis autant.';
+  String get earlyCompareFewer => 'Où y en a-t-il le moins ? Touche le groupe, ou dis autant.';
 
   @override
   String get earlySame => 'Autant !';
 
   @override
-  String get earlySortSize =>
-      'Range les petits dans le petit panier et les gros dans le grand panier.';
+  String get earlySortSize => 'Range les petits dans le petit panier et les gros dans le grand panier.';
 
   @override
-  String get earlySortColor =>
-      'Range les rouges dans le panier rouge et les bleus dans le panier bleu.';
+  String get earlySortColor => 'Range les rouges dans le panier rouge et les bleus dans le panier bleu.';
 
   @override
   String get earlySortPickFirst => 'Touche d\'abord un objet, puis un panier.';
@@ -694,8 +664,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get earlyAgain => 'Encore !';
 
   @override
-  String get earlySessionOver =>
-      'C\'est fini pour aujourd\'hui. Bravo d\'avoir joué !';
+  String get earlySessionOver => 'C\'est fini pour aujourd\'hui. Bravo d\'avoir joué !';
 
   @override
   String sessionPlacementTitle(int position, int total) {
@@ -703,8 +672,7 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get assessmentNoHints =>
-      'Petit test : pas d\'indice, fais de ton mieux !';
+  String get assessmentNoHints => 'Petit test : pas d\'indice, fais de ton mieux !';
 
   @override
   String get assessmentRecall => 'T\'en souviens-tu encore ? Pas d\'indice.';
@@ -713,12 +681,10 @@ class AppLocalizationsFr extends AppLocalizations {
   String get assessmentSkip => 'Passer à la suite';
 
   @override
-  String get homePlacement =>
-      'Commence par un petit test pour trouver ton niveau';
+  String get homePlacement => 'Commence par un petit test pour trouver ton niveau';
 
   @override
-  String get homePlacementSkipInfo =>
-      'Tu peux aussi choisir directement un thème ci-dessous.';
+  String get homePlacementSkipInfo => 'Tu peux aussi choisir directement un thème ci-dessous.';
 
   @override
   String get progressOpen => 'Voir la progression';
@@ -758,8 +724,7 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get progressNoMisconception =>
-      'Aucune erreur type détectée pour l\'instant.';
+  String get progressNoMisconception => 'Aucune erreur type détectée pour l\'instant.';
 
   @override
   String get progressTests => 'Tests avant / après';
@@ -784,8 +749,7 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get progressEarly =>
-      'Les activités Éveil n\'enregistrent aucune donnée : rien à afficher ici.';
+  String get progressEarly => 'Les activités Éveil n\'enregistrent aucune donnée : rien à afficher ici.';
 
   @override
   String get progressNoData => 'Pas encore d\'activité.';
@@ -856,8 +820,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get fxEmpty => 'Place d\'abord des grandeurs.';
 
   @override
-  String get fxInverted =>
-      'C\'est à l\'envers : ce qui est en haut devrait être en bas.';
+  String get fxInverted => 'C\'est à l\'envers : ce qui est en haut devrait être en bas.';
 
   @override
   String get fxMissing => 'Il manque une grandeur.';
@@ -866,8 +829,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get fxExtra => 'Une grandeur est en trop.';
 
   @override
-  String get fxWrongPlacement =>
-      'Bonnes grandeurs, mais l\'une est mal placée ou a la mauvaise puissance.';
+  String get fxWrongPlacement => 'Bonnes grandeurs, mais l\'une est mal placée ou a la mauvaise puissance.';
 
   @override
   String fxCorrect(String formula) {
@@ -922,16 +884,13 @@ class AppLocalizationsFr extends AppLocalizations {
   String get dbCheck => 'Vérifier';
 
   @override
-  String get dbUnbalanced =>
-      'Pas encore équilibrée : regarde les lignes en rouge.';
+  String get dbUnbalanced => 'Pas encore équilibrée : regarde les lignes en rouge.';
 
   @override
-  String get dbNotLowest =>
-      'Équilibrée, mais tous les coefficients peuvent être divisés par un même nombre.';
+  String get dbNotLowest => 'Équilibrée, mais tous les coefficients peuvent être divisés par un même nombre.';
 
   @override
-  String get dbChangeSubscript =>
-      'Les petits chiffres font partie de la substance : les changer en fait une autre. Change plutôt le coefficient devant.';
+  String get dbChangeSubscript => 'Les petits chiffres font partie de la substance : les changer en fait une autre. Change plutôt le coefficient devant.';
 
   @override
   String dbCorrect(String equation) {
@@ -939,8 +898,7 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get dbHint1 =>
-      'Compte chaque élément des deux côtés. Commence par l\'élément présent dans le moins de substances.';
+  String get dbHint1 => 'Compte chaque élément des deux côtés. Commence par l\'élément présent dans le moins de substances.';
 
   @override
   String dbHint2(String element, int left, int right) {
@@ -948,8 +906,7 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get dbHint2Done =>
-      'Chaque élément est équilibré : les coefficients peuvent-ils être plus petits ?';
+  String get dbHint2Done => 'Chaque élément est équilibré : les coefficients peuvent-ils être plus petits ?';
 
   @override
   String dbHint3(String coefficients) {
@@ -960,8 +917,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get reviewPreview => 'Aperçu relecteur';
 
   @override
-  String get reviewPreviewNotice =>
-      'Version de développement uniquement : chaque item, signé ou non, peut être joué ici. Rien n\'est enregistré.';
+  String get reviewPreviewNotice => 'Version de développement uniquement : chaque item, signé ou non, peut être joué ici. Rien n\'est enregistré.';
 
   @override
   String get reviewSigned => 'signé';
@@ -1053,4 +1009,116 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get earlyCountObjects => 'Objets à compter';
+
+  @override
+  String get clubTitle => 'Club Famille';
+
+  @override
+  String get clubChallengeTitle => 'Défi familial de la semaine';
+
+  @override
+  String clubChallengeProgress(int progress, int goal) {
+    return '$progress / $goal activités réussies ensemble';
+  }
+
+  @override
+  String get clubChallengeReached => 'Défi réussi — bravo à toute la famille !';
+
+  @override
+  String get clubWallTitle => 'Exploits de la famille';
+
+  @override
+  String get clubWallEmpty => 'Les exploits apparaîtront ici.';
+
+  @override
+  String clubMastered(String name, String concept) {
+    return '$name maîtrise $concept';
+  }
+
+  @override
+  String clubPostTest(String name, String concept) {
+    return '$name a réussi le test « $concept »';
+  }
+
+  @override
+  String clubStreak(String name, int days) {
+    return '$name : série de $days jours';
+  }
+
+  @override
+  String get clubFamilyGoal => 'Toute la famille a atteint le défi de la semaine';
+
+  @override
+  String clubStreakBadge(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days jours d\'affilée',
+      one: '1 jour d\'affilée',
+      zero: 'Pas encore de série',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get clubSendKudos => 'Envoyer un kudos';
+
+  @override
+  String clubKudosTo(String name) {
+    return 'Kudos pour $name';
+  }
+
+  @override
+  String get clubKudosFrom => 'Qui l\'envoie ?';
+
+  @override
+  String get clubKudosPick => 'Choisis un encouragement';
+
+  @override
+  String clubKudosSent(String name) {
+    return 'Kudos envoyé à $name !';
+  }
+
+  @override
+  String get kudosWellDone => 'Bravo !';
+
+  @override
+  String get kudosKeepGoing => 'Continue comme ça !';
+
+  @override
+  String get kudosProudOfYou => 'Quelle fierté !';
+
+  @override
+  String get kudosGreatTeamwork => 'Super travail d\'équipe !';
+
+  @override
+  String get kudosNiceStreak => 'Quelle régularité !';
+
+  @override
+  String get kudosYouCanDoIt => 'Tu vas y arriver !';
+
+  @override
+  String get kudosReceivedTitle => 'Des kudos pour toi';
+
+  @override
+  String kudosReceivedFrom(String name, String message) {
+    return '$name : $message';
+  }
+
+  @override
+  String get kudosThanks => 'Merci !';
+
+  @override
+  String get parentWeeklyGoal => 'Défi familial hebdomadaire';
+
+  @override
+  String parentWeeklyGoalValue(int goal) {
+    return '$goal activités';
+  }
+
+  @override
+  String get parentGoalLess => 'Baisser l\'objectif';
+
+  @override
+  String get parentGoalMore => 'Augmenter l\'objectif';
 }

@@ -35,6 +35,15 @@ The first time, a short optional **placement test** suggests a starting point. T
 - To restore (new device, reinstall): copy the file into that same folder, tap *Restore* and enter the PIN **used for the backup**. Restoring replaces every profile on the device.
 - Uninstalling the app erases its data: export a backup first.
 
+## 4b. Family Club
+On the shared home screen:
+- **Weekly challenge**: one shared goal of completed activities, Monday to Sunday, with a single progress bar for the whole family. Children are never compared. You set the goal in the parent area (*Weekly family challenge*).
+- **Achievements wall**: concepts mastered, tests passed, day streaks, challenge reached.
+- **Kudos**: a child sends another child an encouragement **picked from a list** ("Well done!", "You can do it!"…). There are no free-text messages. The recipient sees it on their home screen.
+- **Streak** (🔥): number of days in a row with at least one activity.
+
+This information stays on the device, in the encrypted database, and is included in backups. Early profiles do not take part.
+
 ## 5. Privacy
 - No Internet connection, no account, no ads, no analytics.
 - The database is encrypted (AES-256) with a key kept in the phone's secure keystore.

@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../family_club/data/family_club_repository.dart';
+import '../../family_club/domain/family_club.dart';
 import '../../../core/config/feature_flags.dart';
 import '../../../core/database/app_database.dart';
 import '../../../core/l10n/l10n.dart';
@@ -66,6 +68,14 @@ class ParentDashboardScreen extends ConsumerWidget {
     final l10n = context.l10n;
     final profiles = ref.watch(profilesProvider).valueOrNull ?? const [];
     final parentLocale = ref.watch(appLocaleProvider);
+    final learners = profiles.where((p) => FamilyClub.takesPart(p.role)).length;
+    final goal =
+        ref.watch(parentSettingsProvider).valueOrNull?.weeklyFamilyGoal ??
+            FamilyClub.defaultWeeklyGoal(learners);
+    Future<void> setGoal(int value) =>
+        ref.read(familyClubRepositoryProvider).setWeeklyGoal(
+              value.clamp(FamilyClub.minGoal, FamilyClub.maxGoal),
+            );
 
     return PopScope(
       onPopInvokedWithResult: (didPop, _) {
@@ -129,6 +139,39 @@ class ParentDashboardScreen extends ConsumerWidget {
               onSelectionChanged: (selection) => ref
                   .read(parentSettingsRepositoryProvider)
                   .setParentLocale(selection.single),
+            ),
+            const SizedBox(height: 24),
+            // Objectif du défi familial : réglé par pas, sans saisie libre.
+            Text(
+              l10n.parentWeeklyGoal,
+              style: Theme.of(context).textTheme.titleMedium,
+            ),
+            Row(
+              children: [
+                IconButton.outlined(
+                  key: const Key('family_goal_less'),
+                  tooltip: l10n.parentGoalLess,
+                  onPressed: goal > FamilyClub.minGoal
+                      ? () => setGoal(goal - FamilyClub.goalStep)
+                      : null,
+                  icon: const Icon(Icons.remove),
+                ),
+                Expanded(
+                  child: Text(
+                    l10n.parentWeeklyGoalValue(goal),
+                    key: const Key('family_goal_value'),
+                    textAlign: TextAlign.center,
+                  ),
+                ),
+                IconButton.outlined(
+                  key: const Key('family_goal_more'),
+                  tooltip: l10n.parentGoalMore,
+                  onPressed: goal < FamilyClub.maxGoal
+                      ? () => setGoal(goal + FamilyClub.goalStep)
+                      : null,
+                  icon: const Icon(Icons.add),
+                ),
+              ],
             ),
             const SizedBox(height: 24),
             Text(l10n.profiles, style: Theme.of(context).textTheme.titleMedium),

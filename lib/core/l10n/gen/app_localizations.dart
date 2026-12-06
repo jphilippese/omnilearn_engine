@@ -63,8 +63,7 @@ import 'app_localizations_fr.dart';
 /// be consistent with the languages listed in the AppLocalizations.supportedLocales
 /// property.
 abstract class AppLocalizations {
-  AppLocalizations(String locale)
-      : localeName = intl.Intl.canonicalizedLocale(locale.toString());
+  AppLocalizations(String locale) : localeName = intl.Intl.canonicalizedLocale(locale.toString());
 
   final String localeName;
 
@@ -72,8 +71,7 @@ abstract class AppLocalizations {
     return Localizations.of<AppLocalizations>(context, AppLocalizations)!;
   }
 
-  static const LocalizationsDelegate<AppLocalizations> delegate =
-      _AppLocalizationsDelegate();
+  static const LocalizationsDelegate<AppLocalizations> delegate = _AppLocalizationsDelegate();
 
   /// A list of this localizations delegate along with the default localizations
   /// delegates.
@@ -85,8 +83,7 @@ abstract class AppLocalizations {
   /// Additional delegates can be added by appending to this list in
   /// MaterialApp. This list does not have to be used at all if a custom list
   /// of delegates is preferred or required.
-  static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
-      <LocalizationsDelegate<dynamic>>[
+  static const List<LocalizationsDelegate<dynamic>> localizationsDelegates = <LocalizationsDelegate<dynamic>>[
     delegate,
     GlobalMaterialLocalizations.delegate,
     GlobalCupertinoLocalizations.delegate,
@@ -1761,10 +1758,183 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Objects to count'**
   String get earlyCountObjects;
+
+  /// No description provided for @clubTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Family Club'**
+  String get clubTitle;
+
+  /// No description provided for @clubChallengeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'This week\'s family challenge'**
+  String get clubChallengeTitle;
+
+  /// No description provided for @clubChallengeProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'{progress} / {goal} activities completed together'**
+  String clubChallengeProgress(int progress, int goal);
+
+  /// No description provided for @clubChallengeReached.
+  ///
+  /// In en, this message translates to:
+  /// **'Challenge completed — well done, everyone!'**
+  String get clubChallengeReached;
+
+  /// No description provided for @clubWallTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Family achievements'**
+  String get clubWallTitle;
+
+  /// No description provided for @clubWallEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Achievements will appear here.'**
+  String get clubWallEmpty;
+
+  /// No description provided for @clubMastered.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} mastered {concept}'**
+  String clubMastered(String name, String concept);
+
+  /// No description provided for @clubPostTest.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} passed the {concept} test'**
+  String clubPostTest(String name, String concept);
+
+  /// No description provided for @clubStreak.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}: {days}-day streak'**
+  String clubStreak(String name, int days);
+
+  /// No description provided for @clubFamilyGoal.
+  ///
+  /// In en, this message translates to:
+  /// **'The whole family reached the weekly challenge'**
+  String get clubFamilyGoal;
+
+  /// No description provided for @clubStreakBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'{days, plural, =0{No streak yet} =1{1 day in a row} other{{days} days in a row}}'**
+  String clubStreakBadge(int days);
+
+  /// No description provided for @clubSendKudos.
+  ///
+  /// In en, this message translates to:
+  /// **'Send kudos'**
+  String get clubSendKudos;
+
+  /// No description provided for @clubKudosTo.
+  ///
+  /// In en, this message translates to:
+  /// **'Kudos for {name}'**
+  String clubKudosTo(String name);
+
+  /// No description provided for @clubKudosFrom.
+  ///
+  /// In en, this message translates to:
+  /// **'Who is sending it?'**
+  String get clubKudosFrom;
+
+  /// No description provided for @clubKudosPick.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose an encouragement'**
+  String get clubKudosPick;
+
+  /// No description provided for @clubKudosSent.
+  ///
+  /// In en, this message translates to:
+  /// **'Kudos sent to {name}!'**
+  String clubKudosSent(String name);
+
+  /// No description provided for @kudosWellDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Well done!'**
+  String get kudosWellDone;
+
+  /// No description provided for @kudosKeepGoing.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep going!'**
+  String get kudosKeepGoing;
+
+  /// No description provided for @kudosProudOfYou.
+  ///
+  /// In en, this message translates to:
+  /// **'So proud of you!'**
+  String get kudosProudOfYou;
+
+  /// No description provided for @kudosGreatTeamwork.
+  ///
+  /// In en, this message translates to:
+  /// **'Great teamwork!'**
+  String get kudosGreatTeamwork;
+
+  /// No description provided for @kudosNiceStreak.
+  ///
+  /// In en, this message translates to:
+  /// **'What a streak!'**
+  String get kudosNiceStreak;
+
+  /// No description provided for @kudosYouCanDoIt.
+  ///
+  /// In en, this message translates to:
+  /// **'You can do it!'**
+  String get kudosYouCanDoIt;
+
+  /// No description provided for @kudosReceivedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Kudos for you'**
+  String get kudosReceivedTitle;
+
+  /// No description provided for @kudosReceivedFrom.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}: {message}'**
+  String kudosReceivedFrom(String name, String message);
+
+  /// No description provided for @kudosThanks.
+  ///
+  /// In en, this message translates to:
+  /// **'Thanks!'**
+  String get kudosThanks;
+
+  /// No description provided for @parentWeeklyGoal.
+  ///
+  /// In en, this message translates to:
+  /// **'Weekly family challenge'**
+  String get parentWeeklyGoal;
+
+  /// No description provided for @parentWeeklyGoalValue.
+  ///
+  /// In en, this message translates to:
+  /// **'{goal} activities'**
+  String parentWeeklyGoalValue(int goal);
+
+  /// No description provided for @parentGoalLess.
+  ///
+  /// In en, this message translates to:
+  /// **'Lower the goal'**
+  String get parentGoalLess;
+
+  /// No description provided for @parentGoalMore.
+  ///
+  /// In en, this message translates to:
+  /// **'Raise the goal'**
+  String get parentGoalMore;
 }
 
-class _AppLocalizationsDelegate
-    extends LocalizationsDelegate<AppLocalizations> {
+class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {
   const _AppLocalizationsDelegate();
 
   @override
@@ -1773,27 +1943,26 @@ class _AppLocalizationsDelegate
   }
 
   @override
-  bool isSupported(Locale locale) =>
-      <String>['en', 'es', 'fr'].contains(locale.languageCode);
+  bool isSupported(Locale locale) => <String>['en', 'es', 'fr'].contains(locale.languageCode);
 
   @override
   bool shouldReload(_AppLocalizationsDelegate old) => false;
 }
 
 AppLocalizations lookupAppLocalizations(Locale locale) {
+
+
   // Lookup logic when only language code is specified.
   switch (locale.languageCode) {
-    case 'en':
-      return AppLocalizationsEn();
-    case 'es':
-      return AppLocalizationsEs();
-    case 'fr':
-      return AppLocalizationsFr();
+    case 'en': return AppLocalizationsEn();
+    case 'es': return AppLocalizationsEs();
+    case 'fr': return AppLocalizationsFr();
   }
 
   throw FlutterError(
-      'AppLocalizations.delegate failed to load unsupported locale "$locale". This is likely '
-      'an issue with the localizations generation tool. Please file an issue '
-      'on GitHub with a reproducible sample app and the gen-l10n configuration '
-      'that was used.');
+    'AppLocalizations.delegate failed to load unsupported locale "$locale". This is likely '
+    'an issue with the localizations generation tool. Please file an issue '
+    'on GitHub with a reproducible sample app and the gen-l10n configuration '
+    'that was used.'
+  );
 }

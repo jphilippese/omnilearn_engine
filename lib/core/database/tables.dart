@@ -25,6 +25,11 @@ class ParentSettings extends Table {
       .check(parentLocale.isIn(AppLocale.converter.codes))();
   IntColumn get createdAt => integer()();
 
+  /// Objectif du défi familial hebdomadaire (activités réussies ensemble) ;
+  /// null = objectif par défaut selon le nombre de profils (T4.7).
+  IntColumn get weeklyFamilyGoal =>
+      integer().nullable().check(weeklyFamilyGoal.isBetweenValues(1, 500))();
+
   @override
   Set<Column<Object>> get primaryKey => {id};
 }
@@ -273,4 +278,31 @@ class ActiveSessionSnapshots extends Table {
 
   @override
   Set<Column<Object>> get primaryKey => {profileId};
+}
+
+/// 12. Club Famille (T4.7) : encouragements prédéfinis entre profils.
+/// Aucun texte libre : seul le code du catalogue est stocké.
+@DataClassName('KudosRow')
+class Kudos extends Table {
+  @override
+  String get tableName => 'kudos';
+
+  TextColumn get kudosId => text()();
+  TextColumn get fromProfileId => text()
+      .references(LearnerProfiles, #profileId, onDelete: KeyAction.cascade)();
+  TextColumn get toProfileId => text()
+      .references(LearnerProfiles, #profileId, onDelete: KeyAction.cascade)();
+  TextColumn get message => text()
+      .map(KudosMessage.converter)
+      .check(message.isIn(KudosMessage.converter.codes))();
+  IntColumn get sentAt => integer()();
+  IntColumn get seenAt => integer().nullable()();
+
+  @override
+  Set<Column<Object>> get primaryKey => {kudosId};
+
+  @override
+  List<String> get customConstraints => [
+        'CHECK (from_profile_id <> to_profile_id)',
+      ];
 }

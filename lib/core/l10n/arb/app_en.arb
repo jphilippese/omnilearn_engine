@@ -829,5 +829,112 @@
   "earlyBlock": "block",
   "earlyLeftGroup": "Left group",
   "earlyRightGroup": "Right group",
-  "earlyCountObjects": "Objects to count"
+  "earlyCountObjects": "Objects to count",
+  "clubTitle": "Family Club",
+  "clubChallengeTitle": "This week's family challenge",
+  "clubChallengeProgress": "{progress} / {goal} activities completed together",
+  "@clubChallengeProgress": {
+    "placeholders": {
+      "progress": {
+        "type": "int"
+      },
+      "goal": {
+        "type": "int"
+      }
+    }
+  },
+  "clubChallengeReached": "Challenge completed — well done, everyone!",
+  "clubWallTitle": "Family achievements",
+  "clubWallEmpty": "Achievements will appear here.",
+  "clubMastered": "{name} mastered {concept}",
+  "@clubMastered": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "concept": {
+        "type": "String"
+      }
+    }
+  },
+  "clubPostTest": "{name} passed the {concept} test",
+  "@clubPostTest": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "concept": {
+        "type": "String"
+      }
+    }
+  },
+  "clubStreak": "{name}: {days}-day streak",
+  "@clubStreak": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "clubFamilyGoal": "The whole family reached the weekly challenge",
+  "clubStreakBadge": "{days, plural, =0{No streak yet} =1{1 day in a row} other{{days} days in a row}}",
+  "@clubStreakBadge": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "clubSendKudos": "Send kudos",
+  "clubKudosTo": "Kudos for {name}",
+  "@clubKudosTo": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "clubKudosFrom": "Who is sending it?",
+  "clubKudosPick": "Choose an encouragement",
+  "clubKudosSent": "Kudos sent to {name}!",
+  "@clubKudosSent": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "kudosWellDone": "Well done!",
+  "kudosKeepGoing": "Keep going!",
+  "kudosProudOfYou": "So proud of you!",
+  "kudosGreatTeamwork": "Great teamwork!",
+  "kudosNiceStreak": "What a streak!",
+  "kudosYouCanDoIt": "You can do it!",
+  "kudosReceivedTitle": "Kudos for you",
+  "kudosReceivedFrom": "{name}: {message}",
+  "@kudosReceivedFrom": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "message": {
+        "type": "String"
+      }
+    }
+  },
+  "kudosThanks": "Thanks!",
+  "parentWeeklyGoal": "Weekly family challenge",
+  "parentWeeklyGoalValue": "{goal} activities",
+  "@parentWeeklyGoalValue": {
+    "placeholders": {
+      "goal": {
+        "type": "int"
+      }
+    }
+  },
+  "parentGoalLess": "Lower the goal",
+  "parentGoalMore": "Raise the goal"
 }

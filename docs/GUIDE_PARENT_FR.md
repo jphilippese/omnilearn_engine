@@ -35,6 +35,15 @@ Le **suivi** (icône graphique à côté de chaque profil) montre la maîtrise p
 - Pour restaurer (nouvel appareil, réinstallation) : copiez le fichier dans ce même dossier, puis *Restaurer* et saisissez le PIN **de la sauvegarde**. La restauration remplace tous les profils de l'appareil.
 - Désinstaller l'application efface ses données : exportez d'abord une sauvegarde.
 
+## 4 bis. Club Famille
+Sur l'écran d'accueil partagé :
+- **Défi de la semaine** : un objectif commun d'activités réussies, du lundi au dimanche, avec une seule barre de progression pour toute la famille. Les enfants ne sont jamais comparés. Vous réglez l'objectif dans l'espace parent (*Défi familial hebdomadaire*).
+- **Mur des exploits** : concepts maîtrisés, tests réussis, séries de jours d'affilée, défi atteint.
+- **Kudos** : un enfant envoie à un autre un encouragement **choisi dans une liste** (« Bravo ! », « Tu vas y arriver ! »…). Il n'y a aucun message libre. Le destinataire le voit sur son accueil.
+- **Série** (🔥) : nombre de jours d'affilée avec au moins une activité.
+
+Ces informations restent sur l'appareil, dans la base chiffrée, et sont incluses dans les sauvegardes. Les profils Éveil n'y participent pas.
+
 ## 5. Confidentialité
 - Aucune connexion Internet, aucun compte, aucune publicité, aucune mesure d'audience.
 - La base de données est chiffrée (AES-256) avec une clé gardée dans le coffre sécurisé du téléphone.

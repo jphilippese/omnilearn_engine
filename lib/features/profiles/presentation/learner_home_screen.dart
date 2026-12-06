@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../family_club/domain/family_club.dart';
+import '../../family_club/presentation/family_club_section.dart';
 import '../../../core/database/app_database.dart';
 import '../../../core/l10n/l10n.dart';
 import '../../assessment/data/assessment_repository.dart';
@@ -139,6 +141,9 @@ class LearnerHomeScreen extends ConsumerWidget {
                     style: theme.textTheme.headlineMedium,
                   ),
                   const SizedBox(height: 16),
+                  // Club Famille : encouragements reçus (jamais en Éveil).
+                  if (FamilyClub.takesPart(profile.role))
+                    KudosInbox(profileId: profile.profileId),
                   ...dashboard.when(
                     loading: () => const [
                       Center(child: CircularProgressIndicator()),

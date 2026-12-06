@@ -32,6 +32,7 @@ class BackupService {
   /// Tables utilisateur sauvegardées, dans l'ordre d'insertion (FK).
   static const userTables = [
     'learner_profiles',
+    'kudos',
     'review_states',
     'attempt_events',
     'active_session_snapshots',
@@ -58,6 +59,7 @@ class BackupService {
           : {
               'pin_hash': settings.pinHash,
               'parent_locale': settings.parentLocale.code,
+              'weekly_family_goal': settings.weeklyFamilyGoal,
             },
       'tables': tables,
     }, pin);
@@ -128,6 +130,8 @@ class BackupService {
       if (settings is Map<String, Object?>) {
         final hash = settings['pin_hash'];
         final locale = settings['parent_locale'];
+        // Absent des sauvegardes antérieures au Club Famille (schéma 1).
+        final goal = settings['weekly_family_goal'];
         if (hash is String && locale is String) {
           await _db.into(_db.parentSettings).insertOnConflictUpdate(
                 ParentSettingsCompanion.insert(
@@ -135,6 +139,9 @@ class BackupService {
                   pinHash: hash,
                   parentLocale: AppLocale.converter.fromSql(locale),
                   createdAt: _now().millisecondsSinceEpoch,
+                  weeklyFamilyGoal: Value(
+                    goal is int && goal >= 1 && goal <= 500 ? goal : null,
+                  ),
                 ),
               );
         }

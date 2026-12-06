@@ -156,3 +156,22 @@ enum ReviewStatus implements CodedEnum {
 
   static const converter = CodedEnumConverter(ReviewStatus.values);
 }
+
+/// Encouragement prédéfini du Club Famille (T4.7) : jamais de texte libre,
+/// le libellé vient du catalogue localisé (EN/FR/ES).
+enum KudosMessage implements CodedEnum {
+  wellDone('WELL_DONE', '👏'),
+  keepGoing('KEEP_GOING', '💪'),
+  proudOfYou('PROUD_OF_YOU', '🌟'),
+  greatTeamwork('GREAT_TEAMWORK', '🤝'),
+  niceStreak('NICE_STREAK', '🔥'),
+  youCanDoIt('YOU_CAN_DO_IT', '🚀');
+
+  const KudosMessage(this.code, this.emoji);
+
+  @override
+  final String code;
+  final String emoji;
+
+  static const converter = CodedEnumConverter(KudosMessage.values);
+}

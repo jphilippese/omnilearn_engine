@@ -3,6 +3,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/database/app_database.dart';
 import '../../../core/l10n/l10n.dart';
+import '../../family_club/data/family_club_repository.dart';
+import '../../family_club/presentation/family_club_section.dart';
 import '../../parent/data/parent_settings_repository.dart';
 import '../../parent/presentation/pin_screen.dart';
 import '../../session/app_session.dart';
@@ -16,13 +18,15 @@ class ProfileSelectionScreen extends ConsumerWidget {
 
   void _openParentArea(BuildContext context, WidgetRef ref) {
     final hasPin = ref.read(parentSettingsProvider).valueOrNull != null;
-    Navigator.of(context).push(
-      MaterialPageRoute<void>(
-        builder: (_) => PinScreen(
-          mode: hasPin ? PinScreenMode.verify : PinScreenMode.setup,
-        ),
-      ),
-    );
+    Navigator.of(context)
+        .push(
+          MaterialPageRoute<void>(
+            builder: (_) => PinScreen(
+              mode: hasPin ? PinScreenMode.verify : PinScreenMode.setup,
+            ),
+          ),
+        )
+        .then((_) => ref.invalidate(familyClubBoardProvider));
   }
 
   void _openProfile(
@@ -31,11 +35,13 @@ class ProfileSelectionScreen extends ConsumerWidget {
     LearnerProfileRow profile,
   ) {
     ref.read(activeProfileIdProvider.notifier).state = profile.profileId;
-    Navigator.of(context).push(
-      MaterialPageRoute<void>(
-        builder: (_) => LearnerHomeScreen(profileId: profile.profileId),
-      ),
-    );
+    Navigator.of(context)
+        .push(
+          MaterialPageRoute<void>(
+            builder: (_) => LearnerHomeScreen(profileId: profile.profileId),
+          ),
+        )
+        .then((_) => ref.invalidate(familyClubBoardProvider));
   }
 
   @override
@@ -56,44 +62,52 @@ class ProfileSelectionScreen extends ConsumerWidget {
         ],
       ),
       body: SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.all(16),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              Text(
-                l10n.whoIsLearning,
-                style: Theme.of(context).textTheme.headlineSmall,
-                textAlign: TextAlign.center,
-              ),
-              const SizedBox(height: 16),
-              Expanded(
-                child: profilesAsync.when(
-                  loading: () =>
-                      const Center(child: CircularProgressIndicator()),
-                  error: (e, _) => Center(child: Text('$e')),
-                  data: (profiles) => profiles.isEmpty
-                      ? Center(
-                          child: Text(
-                            l10n.noProfilesYet,
-                            key: const Key('no_profiles'),
-                            textAlign: TextAlign.center,
-                          ),
-                        )
-                      : GridView.extent(
-                          maxCrossAxisExtent: 180,
-                          mainAxisSpacing: 12,
-                          crossAxisSpacing: 12,
-                          children: [
-                            for (final profile in profiles)
-                              _ProfileTile(
-                                profile: profile,
-                                onTap: () =>
-                                    _openProfile(context, ref, profile),
-                              ),
-                          ],
-                        ),
+        child: profilesAsync.when(
+          loading: () => const Center(child: CircularProgressIndicator()),
+          error: (e, _) => Center(child: Text('$e')),
+          data: (profiles) => CustomScrollView(
+            slivers: [
+              SliverPadding(
+                padding: const EdgeInsets.fromLTRB(16, 16, 16, 0),
+                sliver: SliverToBoxAdapter(
+                  child: Text(
+                    l10n.whoIsLearning,
+                    style: Theme.of(context).textTheme.headlineSmall,
+                    textAlign: TextAlign.center,
+                  ),
                 ),
+              ),
+              if (profiles.isEmpty)
+                SliverPadding(
+                  padding: const EdgeInsets.all(32),
+                  sliver: SliverToBoxAdapter(
+                    child: Text(
+                      l10n.noProfilesYet,
+                      key: const Key('no_profiles'),
+                      textAlign: TextAlign.center,
+                    ),
+                  ),
+                )
+              else
+                SliverPadding(
+                  padding: const EdgeInsets.all(16),
+                  sliver: SliverGrid.extent(
+                    maxCrossAxisExtent: 180,
+                    mainAxisSpacing: 12,
+                    crossAxisSpacing: 12,
+                    children: [
+                      for (final profile in profiles)
+                        _ProfileTile(
+                          profile: profile,
+                          onTap: () => _openProfile(context, ref, profile),
+                        ),
+                    ],
+                  ),
+                ),
+              // Club Famille (T4.7) : défi coopératif et mur des exploits.
+              const SliverPadding(
+                padding: EdgeInsets.fromLTRB(16, 0, 16, 16),
+                sliver: SliverToBoxAdapter(child: FamilyClubSection()),
               ),
             ],
           ),
@@ -131,6 +145,7 @@ class _ProfileTile extends StatelessWidget {
                     profile.displayName,
                     style: Theme.of(context).textTheme.titleMedium,
                   ),
+                  StreakBadge(profileId: profile.profileId),
                 ],
               ),
             ),
