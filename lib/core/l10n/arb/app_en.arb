@@ -752,5 +752,48 @@
         "type": "String"
       }
     }
+  },
+  "reviewPreview": "Reviewer preview",
+  "reviewPreviewNotice": "Development build only: every item can be played here, signed or not. Nothing is recorded.",
+  "reviewSigned": "signed",
+  "reviewDraft": "draft",
+  "reviewExpected": "Expected answer: {answer}",
+  "@reviewExpected": {
+    "placeholders": {
+      "answer": {
+        "type": "String"
+      }
+    }
+  },
+  "reviewContentLanguage": "Content language",
+  "reviewRestart": "Start again",
+  "reviewSource": "Licence {license} · {source}",
+  "@reviewSource": {
+    "placeholders": {
+      "license": {
+        "type": "String"
+      },
+      "source": {
+        "type": "String"
+      }
+    }
+  },
+  "reviewAttempt": "Last answer: {result}",
+  "@reviewAttempt": {
+    "placeholders": {
+      "result": {
+        "type": "String"
+      }
+    }
+  },
+  "reviewCorrect": "correct",
+  "reviewWrong": "wrong",
+  "reviewLoadError": "This item cannot be loaded: {error}",
+  "@reviewLoadError": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
   }
 }

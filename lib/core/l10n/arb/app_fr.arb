@@ -250,5 +250,17 @@
   "dbHint1": "Compte chaque élément des deux côtés. Commence par l'élément présent dans le moins de substances.",
   "dbHint2": "Regarde {element} : {left} à gauche, {right} à droite.",
   "dbHint2Done": "Chaque élément est équilibré : les coefficients peuvent-ils être plus petits ?",
-  "dbHint3": "Les coefficients sont {coefficients}."
+  "dbHint3": "Les coefficients sont {coefficients}.",
+  "reviewPreview": "Aperçu relecteur",
+  "reviewPreviewNotice": "Version de développement uniquement : chaque item, signé ou non, peut être joué ici. Rien n'est enregistré.",
+  "reviewSigned": "signé",
+  "reviewDraft": "brouillon",
+  "reviewExpected": "Réponse attendue : {answer}",
+  "reviewContentLanguage": "Langue du contenu",
+  "reviewRestart": "Recommencer",
+  "reviewSource": "Licence {license} · {source}",
+  "reviewAttempt": "Dernière réponse : {result}",
+  "reviewCorrect": "juste",
+  "reviewWrong": "fausse",
+  "reviewLoadError": "Cet item ne peut pas être chargé : {error}"
 }

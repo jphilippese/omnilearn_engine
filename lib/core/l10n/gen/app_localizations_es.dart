@@ -960,4 +960,49 @@ class AppLocalizationsEs extends AppLocalizations {
   String dbHint3(String coefficients) {
     return 'Los coeficientes son $coefficients.';
   }
+
+  @override
+  String get reviewPreview => 'Vista previa del revisor';
+
+  @override
+  String get reviewPreviewNotice =>
+      'Solo en la versión de desarrollo: aquí se puede jugar cualquier ítem, firmado o no. No se guarda nada.';
+
+  @override
+  String get reviewSigned => 'firmado';
+
+  @override
+  String get reviewDraft => 'borrador';
+
+  @override
+  String reviewExpected(String answer) {
+    return 'Respuesta esperada: $answer';
+  }
+
+  @override
+  String get reviewContentLanguage => 'Idioma del contenido';
+
+  @override
+  String get reviewRestart => 'Empezar de nuevo';
+
+  @override
+  String reviewSource(String license, String source) {
+    return 'Licencia $license · $source';
+  }
+
+  @override
+  String reviewAttempt(String result) {
+    return 'Última respuesta: $result';
+  }
+
+  @override
+  String get reviewCorrect => 'correcta';
+
+  @override
+  String get reviewWrong => 'incorrecta';
+
+  @override
+  String reviewLoadError(String error) {
+    return 'Este ítem no se puede cargar: $error';
+  }
 }

@@ -65,3 +65,13 @@
 - `params_json` : `{"reactants": ["CH4", "O2"], "products": ["CO2", "H2O"], "maxCoefficient"?: 2–20}`. Formules avec parenthèses (`Ca(OH)2`, `Fe2(SO4)3`).
 - Les plus petits coefficients entiers sont calculés par élimination exacte (rationnels) ; le contenu est rejeté si l'équation n'a pas exactement un équilibrage (noyau de dimension 1), si un élément manque d'un côté ou si un coefficient dépasse `maxCoefficient`. `answer_json` = `{"coefficients": [1, 2, 1, 2]}` doit être cette solution.
 - `attempt_events` : `step_id = "balance"`, `submitted_blocks_json = {"coefficients": […]}` (+ `"subscript": [espèce, partie]` quand l'élève touche un indice → `MC_CHANGE_SUBSCRIPT`). Coefficients équilibrés mais divisibles → `MC_NOT_LOWEST_TERMS`. État de reprise : `{"coefficients", "hintLevel", "feedback", "done"}`.
+
+## Relecture et signature du contenu (T4.3)
+- En release (`LearningRepository.allowDraftContent = false`), seuls les items `signed` sont servis ; un concept sans item signé disparaît du parcours. L'espagnol du glossaire n'est servi que si sa traduction porte un `reviewer` ; sinon repli anglais.
+- Outil en ligne de commande (Dart pur, hors APK) :
+  - `dart run tool/review_content.dart validate` — valide le seed comme à l'import.
+  - `dart run tool/review_content.dart report [--concept ID] [--out docs/review/RAPPORT_RELECTURE.md]` — rapport Markdown par concept : consignes EN/FR/ES, réponse et étapes **calculées par les moteurs**, erreurs types, licence, source, case « Approuvé ».
+  - `dart run tool/review_content.dart sign --reviewer "Nom" (--items ID,ID | --concept ID,ID) [--date AAAA-MM-JJ]` — `reviewStatus = signed` et `source` complétée par « · relu par Nom le AAAA-MM-JJ ».
+  - `dart run tool/review_content.dart sign-glossary --reviewer "Nom" --lang en|fr|es (--terms ID,ID | --all)` — `reviewer = "Nom (AAAA-MM-JJ)"` sur la traduction.
+- Le seed est revalidé avant et après chaque signature ; rien n'est écrit en cas d'échec, et le JSON est réécrit à l'identique hors champs modifiés. La signature reste un acte humain : l'outil n'approuve jamais rien seul.
+- Aperçu relecteur (debug uniquement, `reviewPreviewEnabledProvider = !kReleaseMode`, espace parent derrière le PIN) : chaque item, signé ou non, jouable dans la langue de contenu choisie avec la réponse attendue affichée ; aucune tentative enregistrée.

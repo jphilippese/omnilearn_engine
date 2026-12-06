@@ -1605,6 +1605,78 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The coefficients are {coefficients}.'**
   String dbHint3(String coefficients);
+
+  /// No description provided for @reviewPreview.
+  ///
+  /// In en, this message translates to:
+  /// **'Reviewer preview'**
+  String get reviewPreview;
+
+  /// No description provided for @reviewPreviewNotice.
+  ///
+  /// In en, this message translates to:
+  /// **'Development build only: every item can be played here, signed or not. Nothing is recorded.'**
+  String get reviewPreviewNotice;
+
+  /// No description provided for @reviewSigned.
+  ///
+  /// In en, this message translates to:
+  /// **'signed'**
+  String get reviewSigned;
+
+  /// No description provided for @reviewDraft.
+  ///
+  /// In en, this message translates to:
+  /// **'draft'**
+  String get reviewDraft;
+
+  /// No description provided for @reviewExpected.
+  ///
+  /// In en, this message translates to:
+  /// **'Expected answer: {answer}'**
+  String reviewExpected(String answer);
+
+  /// No description provided for @reviewContentLanguage.
+  ///
+  /// In en, this message translates to:
+  /// **'Content language'**
+  String get reviewContentLanguage;
+
+  /// No description provided for @reviewRestart.
+  ///
+  /// In en, this message translates to:
+  /// **'Start again'**
+  String get reviewRestart;
+
+  /// No description provided for @reviewSource.
+  ///
+  /// In en, this message translates to:
+  /// **'Licence {license} · {source}'**
+  String reviewSource(String license, String source);
+
+  /// No description provided for @reviewAttempt.
+  ///
+  /// In en, this message translates to:
+  /// **'Last answer: {result}'**
+  String reviewAttempt(String result);
+
+  /// No description provided for @reviewCorrect.
+  ///
+  /// In en, this message translates to:
+  /// **'correct'**
+  String get reviewCorrect;
+
+  /// No description provided for @reviewWrong.
+  ///
+  /// In en, this message translates to:
+  /// **'wrong'**
+  String get reviewWrong;
+
+  /// No description provided for @reviewLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'This item cannot be loaded: {error}'**
+  String reviewLoadError(String error);
 }
 
 class _AppLocalizationsDelegate

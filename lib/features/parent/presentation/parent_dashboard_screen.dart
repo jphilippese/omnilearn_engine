@@ -9,6 +9,8 @@ import '../../profiles/data/profile_repository.dart';
 import '../../profiles/domain/avatars.dart';
 import '../../profiles/presentation/profile_editor_screen.dart';
 import '../../progress/presentation/progress_screen.dart';
+import '../../review/data/review_repository.dart';
+import '../../review/presentation/review_preview_screen.dart';
 import '../../session/app_session.dart';
 import '../data/parent_settings_repository.dart';
 import '../domain/parent_auth_controller.dart';
@@ -81,6 +83,17 @@ class ParentDashboardScreen extends ConsumerWidget {
                 MaterialPageRoute<void>(builder: (_) => const BackupScreen()),
               ),
             ),
+            if (ref.watch(reviewPreviewEnabledProvider))
+              IconButton(
+                key: const Key('open_review_preview'),
+                tooltip: l10n.reviewPreview,
+                icon: const Icon(Icons.fact_check_outlined),
+                onPressed: () => Navigator.of(context).push(
+                  MaterialPageRoute<void>(
+                    builder: (_) => const ReviewPreviewScreen(),
+                  ),
+                ),
+              ),
             IconButton(
               key: const Key('lock_parent'),
               tooltip: l10n.lockParentArea,

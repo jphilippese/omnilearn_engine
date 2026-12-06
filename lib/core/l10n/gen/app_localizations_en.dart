@@ -949,4 +949,49 @@ class AppLocalizationsEn extends AppLocalizations {
   String dbHint3(String coefficients) {
     return 'The coefficients are $coefficients.';
   }
+
+  @override
+  String get reviewPreview => 'Reviewer preview';
+
+  @override
+  String get reviewPreviewNotice =>
+      'Development build only: every item can be played here, signed or not. Nothing is recorded.';
+
+  @override
+  String get reviewSigned => 'signed';
+
+  @override
+  String get reviewDraft => 'draft';
+
+  @override
+  String reviewExpected(String answer) {
+    return 'Expected answer: $answer';
+  }
+
+  @override
+  String get reviewContentLanguage => 'Content language';
+
+  @override
+  String get reviewRestart => 'Start again';
+
+  @override
+  String reviewSource(String license, String source) {
+    return 'Licence $license · $source';
+  }
+
+  @override
+  String reviewAttempt(String result) {
+    return 'Last answer: $result';
+  }
+
+  @override
+  String get reviewCorrect => 'correct';
+
+  @override
+  String get reviewWrong => 'wrong';
+
+  @override
+  String reviewLoadError(String error) {
+    return 'This item cannot be loaded: $error';
+  }
 }
