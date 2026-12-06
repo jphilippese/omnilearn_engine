@@ -3,6 +3,7 @@ import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:omnilearn_engine/core/content/glossary.dart';
+import 'package:omnilearn_engine/core/content/misconception_ids.dart';
 import 'package:omnilearn_engine/core/content/seed/seed_bundle.dart';
 import 'package:omnilearn_engine/core/content/seed/seed_importer.dart';
 import 'package:omnilearn_engine/core/database/app_database.dart';
@@ -51,35 +52,84 @@ void main() {
     late SeedBundle seed;
     setUpAll(() => seed = parseSeed());
 
-    test('valide : fil des fractions jusqu\'aux moles de NaCl', () {
+    test('valide : fil des fractions jusqu\'à la stœchiométrie et au SAT', () {
       expect(
         seed.concepts.map((c) => c.conceptId),
         [
           'frac_represent',
           'frac_equivalent',
+          'frac_simplify',
+          'frac_add_like',
           'frac_add',
           'ratio_proportion',
+          'unit_rate',
+          'percent',
           'eq_one_step',
           'eq_two_step',
+          'eq_negative',
+          'eq_fraction_coeff',
+          'slope_proportional',
           'unit_conversion',
+          'unit_speed',
+          'density',
           'mole_mass',
+          'molar_mass_other',
+          'molarity',
+          'stoichiometry',
+          'sat_rates',
+          'sat_linear',
         ],
       );
+      expect(seed.items.length, greaterThanOrEqualTo(80));
+      // Chaque concept : ≥ 2 items de pratique, un pré-test, un post-test
+      // et un rappel J+7 (T3.4).
       for (final c in seed.concepts) {
+        final purposes = [
+          for (final i in seed.items)
+            if (i.conceptId == c.conceptId) i.itemPurpose,
+        ];
         expect(
-          seed.items.where((i) => i.conceptId == c.conceptId),
-          isNotEmpty,
+          purposes.where((p) => p == ItemPurpose.practice).length,
+          greaterThanOrEqualTo(2),
           reason: c.conceptId,
         );
+        for (final p in [
+          ItemPurpose.preTest,
+          ItemPurpose.postTest,
+          ItemPurpose.jPlus7,
+        ]) {
+          expect(purposes, contains(p), reason: '${c.conceptId} $p');
+        }
       }
+      // Positionnement : au moins un item par tranche d'âge (hors Éveil).
+      final placementBands = {
+        for (final i in seed.items)
+          if (i.itemPurpose == ItemPurpose.placement)
+            seed.concepts
+                .firstWhere((c) => c.conceptId == i.conceptId)
+                .gradeBand,
+      };
+      expect(
+        placementBands,
+        {'PRIMARY_6_10', 'MIDDLE_11_14', 'HIGH_15_18'},
+      );
       expect(seed.items.map((i) => i.template).toSet(), {
         ItemTemplate.fractionModel,
         ItemTemplate.stepSolver,
         ItemTemplate.dimensionalAnalysisBuilder,
       });
       expect(
-        seed.items.where((i) => i.itemId.startsWith('mole_mass')),
+        seed.items.where(
+          (i) =>
+              i.conceptId == 'mole_mass' &&
+              i.itemPurpose == ItemPurpose.practice,
+        ),
         hasLength(3),
+      );
+      // Toutes les erreurs types du moteur ont indices et question tuteur.
+      expect(
+        seed.misconceptions.map((m) => m.misconceptionId).toSet(),
+        MisconceptionIds.all,
       );
     });
 
@@ -92,7 +142,7 @@ void main() {
         expect(LearningItem.decodeI18n(c.nameI18nJson).keys,
             containsAll(['en', 'fr', 'es']));
       }
-      expect(seed.glossary, hasLength(14));
+      expect(seed.glossary, hasLength(26));
       for (final g in seed.glossary) {
         final t = GlossaryTranslations.decode(g.translationsJson);
         expect(t.entries.keys, containsAll(AppLocale.values));
@@ -201,11 +251,11 @@ void main() {
       await importer.import(seed);
       await importer.import(seed);
 
-      expect(await db.select(db.concepts).get(), hasLength(8));
+      expect(await db.select(db.concepts).get(), hasLength(22));
       expect(await db.select(db.items).get(), hasLength(seed.items.length));
       expect(await db.select(db.itemSteps).get(), hasLength(seed.steps.length));
-      expect(await db.select(db.glossaryTerms).get(), hasLength(14));
-      expect(await db.select(db.misconceptions).get(), hasLength(5));
+      expect(await db.select(db.glossaryTerms).get(), hasLength(26));
+      expect(await db.select(db.misconceptions).get(), hasLength(7));
 
       final prereqs = await db.conceptGraphDao.allPrerequisites('mole_mass');
       expect(
@@ -233,7 +283,8 @@ void main() {
       expect(eq.nameFor(AppLocale.fr), 'Équations à deux étapes');
 
       final high = await repo.conceptPath('p1', AgeBand.high15to18);
-      expect(high.last.conceptId, 'mole_mass');
+      expect(high.last.conceptId, 'sat_linear');
+      expect(high.map((c) => c.conceptId), contains('mole_mass'));
       expect(
         await repo.practiceItemIds('p1', 'mole_mass'),
         ['mole_mass_001', 'mole_mass_002', 'mole_mass_003'],

@@ -36,6 +36,7 @@ class ProfileRepository {
     if (errors.isNotEmpty) throw ProfileValidationException(errors);
 
     final id = draft.profileId ?? _uuid.v4();
+    final tutees = await _eligibleTutees(draft, id);
     final companion = LearnerProfilesCompanion(
       profileId: Value(id),
       displayName: Value(draft.displayName.trim()),
@@ -47,9 +48,7 @@ class ProfileRepository {
       interestsJson: Value(jsonEncode(draft.interests)),
       dailyLimitMinutes: Value(draft.dailyLimitMinutes),
       ttsEnabled: Value(draft.ttsEnabled),
-      tutoredProfileIdsJson: Value(
-        jsonEncode(draft.tutoredProfileIds.where((t) => t != id).toList()),
-      ),
+      tutoredProfileIdsJson: Value(jsonEncode(tutees)),
     );
 
     await _db.transaction(() async {
@@ -69,6 +68,52 @@ class ProfileRepository {
       }
     });
     return id;
+  }
+
+  /// Liens de tutorat conservés : profils existants, plus jeunes que le
+  /// tuteur et apprenants (jamais lui-même ni un profil Éveil).
+  Future<List<String>> _eligibleTutees(ProfileDraft draft, String id) async {
+    if (draft.role != LearnerRole.tutor || draft.tutoredProfileIds.isEmpty) {
+      return const [];
+    }
+    final rows = await (_db.select(_db.learnerProfiles)
+          ..where((p) => p.profileId.isIn(draft.tutoredProfileIds)))
+        .get();
+    final eligible = {
+      for (final r in rows)
+        if (r.profileId != id &&
+            ProfileDraft.canBeTutoredBy(
+              tuteeBand: r.ageBand,
+              tuteeRole: r.role,
+              tutorBand: draft.ageBand,
+            ))
+          r.profileId,
+    };
+    return [
+      for (final t in draft.tutoredProfileIds)
+        if (eligible.contains(t)) t,
+    ];
+  }
+
+  /// Profils qu'un tuteur peut guider (liens valides uniquement).
+  Future<List<LearnerProfileRow>> tutoredProfiles(String tutorId) async {
+    final tutor = await findById(tutorId);
+    if (tutor == null || tutor.role != LearnerRole.tutor) return const [];
+    final ids = decodeIds(tutor.tutoredProfileIdsJson);
+    if (ids.isEmpty) return const [];
+    final rows = await (_db.select(_db.learnerProfiles)
+          ..where((p) => p.profileId.isIn(ids))
+          ..orderBy([(p) => OrderingTerm.asc(p.createdAt)]))
+        .get();
+    return [
+      for (final r in rows)
+        if (ProfileDraft.canBeTutoredBy(
+          tuteeBand: r.ageBand,
+          tuteeRole: r.role,
+          tutorBand: tutor.ageBand,
+        ))
+          r,
+    ];
   }
 
   /// Supprime un profil, sa progression (cascade) et les liens de tutorat

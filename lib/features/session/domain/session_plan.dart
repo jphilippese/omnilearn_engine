@@ -5,8 +5,11 @@ enum SessionMode {
   /// 1 à 3 révisions espacées de 60 s à l'ouverture du profil (FR-7).
   warmUp('warm_up'),
 
-  /// Pratique d'un concept du fil.
-  practice('practice');
+  /// Pratique d'un concept du fil (encadrée par pré- et post-tests).
+  practice('practice'),
+
+  /// Test de positionnement de la première séance (adaptatif).
+  placement('placement');
 
   const SessionMode(this.code);
 

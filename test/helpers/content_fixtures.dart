@@ -61,6 +61,8 @@ Future<String> insertProfile(
   AgeBand ageBand = AgeBand.middle11to14,
   AppLocale locale = AppLocale.fr,
   int dailyLimitMinutes = 15,
+  bool ttsEnabled = true,
+  List<String> tutoredProfileIds = const [],
 }) async {
   await db.into(db.learnerProfiles).insert(
         LearnerProfilesCompanion.insert(
@@ -72,6 +74,8 @@ Future<String> insertProfile(
           learningLocale: locale,
           decimalSeparator: locale.defaultDecimalSeparator,
           dailyLimitMinutes: Value(dailyLimitMinutes),
+          ttsEnabled: Value(ttsEnabled),
+          tutoredProfileIdsJson: Value(jsonEncode(tutoredProfileIds)),
           createdAt: 0,
         ),
       );

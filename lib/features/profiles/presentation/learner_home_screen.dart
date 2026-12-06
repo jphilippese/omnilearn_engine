@@ -3,12 +3,16 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/database/app_database.dart';
 import '../../../core/l10n/l10n.dart';
+import '../../assessment/data/assessment_repository.dart';
+import '../../early/domain/early_activity.dart';
+import '../../early/presentation/early_activity_screen.dart';
 import '../../session/app_session.dart';
 import '../../session/data/learning_repository.dart';
 import '../../session/domain/learning_item.dart';
 import '../../session/domain/screen_time.dart';
 import '../../session/domain/session_plan.dart';
 import '../../session/presentation/learning_session_screen.dart';
+import '../../tutor/presentation/tutor_path_screen.dart';
 import '../data/profile_repository.dart';
 import '../domain/avatars.dart';
 
@@ -19,6 +23,7 @@ class LearnerDashboard {
     required this.warmUpItemIds,
     required this.budget,
     this.path = const [],
+    this.placementItemIds = const [],
   });
 
   /// Séance interrompue à reprendre (null = aucune).
@@ -30,12 +35,16 @@ class LearnerDashboard {
 
   /// Concepts du fil accessibles à la tranche d'âge, dans l'ordre.
   final List<ConceptProgress> path;
+
+  /// Test de positionnement proposé à la première séance (vide = non).
+  final List<String> placementItemIds;
 }
 
 final learnerDashboardProvider =
     FutureProvider.autoDispose.family<LearnerDashboard, String>(
   (ref, profileId) async {
     final repo = ref.watch(learningRepositoryProvider);
+    final assessments = ref.watch(assessmentRepositoryProvider);
     final profile =
         await ref.watch(profileRepositoryProvider).findById(profileId);
     final limit = Duration(minutes: profile?.dailyLimitMinutes ?? 15);
@@ -47,17 +56,21 @@ final learnerDashboardProvider =
         budget: ScreenTimeBudget(limit: limit, used: Duration.zero),
       );
     }
-    final (snapshot, warmUp, used, path) = await (
+    final (snapshot, warmUp, used, path, needsPlacement) = await (
       repo.loadSnapshot(profileId),
-      repo.warmUpItemIds(profileId),
+      assessments.warmUpItemIds(profileId),
       repo.screenTimeToday(profileId),
       repo.conceptPath(profileId, profile.ageBand),
+      assessments.needsPlacement(profileId, profile.ageBand),
     ).wait;
     return LearnerDashboard(
       snapshot: snapshot,
       warmUpItemIds: warmUp,
       budget: ScreenTimeBudget(limit: limit, used: used),
       path: path,
+      placementItemIds: needsPlacement
+          ? await assessments.placementItemIds(profile.ageBand)
+          : const [],
     );
   },
 );
@@ -131,12 +144,62 @@ class LearnerHomeScreen extends ConsumerWidget {
                       Center(child: CircularProgressIndicator()),
                     ],
                     error: (e, _) => [Text('$e')],
-                    data: (data) => _actions(context, ref, data),
+                    data: (data) => profile.role == LearnerRole.early
+                        ? _earlyActions(context)
+                        : _actions(context, ref, data),
                   ),
+                  // Le tuteur peut guider même quand son propre temps est
+                  // épuisé : c'est le temps de l'enfant guidé qui compte.
+                  if (profile.role == LearnerRole.tutor)
+                    TutorSection(tutorId: profile.profileId),
                 ],
               ),
       ),
     );
+  }
+
+  /// Éveil : trois activités accompagnées, sans aucune donnée enregistrée.
+  List<Widget> _earlyActions(BuildContext context) {
+    final l10n = context.l10n;
+    final theme = Theme.of(context);
+    Widget card(EarlyActivityKind kind, IconData icon, String label) => Card(
+          child: InkWell(
+            key: Key('early_${kind.name}'),
+            borderRadius: BorderRadius.circular(12),
+            onTap: () => Navigator.of(context).push(
+              MaterialPageRoute<void>(
+                builder: (_) =>
+                    EarlyActivityScreen(profileId: profileId, kind: kind),
+              ),
+            ),
+            child: Padding(
+              padding: const EdgeInsets.all(20),
+              child: Row(
+                children: [
+                  Icon(icon, size: 48),
+                  const SizedBox(width: 16),
+                  Text(label, style: theme.textTheme.headlineSmall),
+                ],
+              ),
+            ),
+          ),
+        );
+    return [
+      Text(
+        l10n.earlyActivities,
+        textAlign: TextAlign.center,
+        style: theme.textTheme.titleLarge,
+      ),
+      Text(
+        l10n.earlyWithAdult,
+        key: const Key('early_with_adult'),
+        textAlign: TextAlign.center,
+      ),
+      const SizedBox(height: 12),
+      card(EarlyActivityKind.count, Icons.looks_one_outlined, l10n.earlyCount),
+      card(EarlyActivityKind.compare, Icons.balance, l10n.earlyCompare),
+      card(EarlyActivityKind.sort, Icons.category_outlined, l10n.earlySort),
+    ];
   }
 
   List<Widget> _actions(
@@ -178,6 +241,29 @@ class LearnerHomeScreen extends ConsumerWidget {
             label: Text(l10n.homeResume),
           ),
         ),
+      if (data.placementItemIds.isNotEmpty && snapshot == null) ...[
+        FilledButton.icon(
+          key: const Key('start_placement'),
+          onPressed: () => _open(
+            context,
+            ref,
+            SessionPlan(
+              mode: SessionMode.placement,
+              itemIds: data.placementItemIds,
+            ),
+          ),
+          icon: const Icon(Icons.flag_outlined),
+          label: Text(l10n.homePlacement),
+        ),
+        Padding(
+          padding: const EdgeInsets.only(top: 4, bottom: 12),
+          child: Text(
+            l10n.homePlacementSkipInfo,
+            textAlign: TextAlign.center,
+            style: theme.textTheme.bodySmall,
+          ),
+        ),
+      ],
       if (data.warmUpItemIds.isNotEmpty && snapshot == null)
         Padding(
           padding: const EdgeInsets.only(bottom: 12),
@@ -209,15 +295,15 @@ class LearnerHomeScreen extends ConsumerWidget {
           _ConceptTile(
             concept: concept,
             onTap: () async {
-              final ids = await ref
-                  .read(learningRepositoryProvider)
-                  .practiceItemIds(profileId, concept.conceptId);
-              if (ids.isEmpty || !context.mounted) return;
-              await _open(
-                context,
-                ref,
-                SessionPlan(mode: SessionMode.practice, itemIds: ids),
-              );
+              // Pré-test → pratique, puis post-test une fois maîtrisé.
+              final plan =
+                  await ref.read(assessmentRepositoryProvider).conceptPlan(
+                        profileId,
+                        concept.conceptId,
+                        masteryPct: concept.masteryPct,
+                      );
+              if (plan == null || !context.mounted) return;
+              await _open(context, ref, plan);
             },
           ),
       ],

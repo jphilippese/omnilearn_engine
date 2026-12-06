@@ -70,7 +70,15 @@ class _ProfileEditorScreenState extends ConsumerState<ProfileEditorScreen> {
             .contains(ProfileValidationError.displayNameInvalid);
     final maxLimit = ProfileDraft.maxDailyLimitFor(_draft.ageBand);
     final otherProfiles = (ref.watch(profilesProvider).valueOrNull ?? const [])
-        .where((p) => p.profileId != _draft.profileId)
+        .where(
+          (p) =>
+              p.profileId != _draft.profileId &&
+              ProfileDraft.canBeTutoredBy(
+                tuteeBand: p.ageBand,
+                tuteeRole: p.role,
+                tutorBand: _draft.ageBand,
+              ),
+        )
         .toList();
 
     Widget section(String title, Widget child) => Padding(

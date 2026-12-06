@@ -354,7 +354,7 @@ abstract final class DaEngine {
       DaAnalysis(matchesTarget: true) => (DaFeedback.unitsOk, null),
       DaAnalysis(unrelatedSlots: [_, ...]) => (
           DaFeedback.unrelatedFactor,
-          null,
+          MisconceptionIds.unrelatedFactor,
         ),
       _ => (DaFeedback.unitsMismatch, null),
     };
@@ -398,6 +398,9 @@ abstract final class DaEngine {
         stepId: valueStepId,
         submitted: {'value': state.answer.toCanonical()},
         feedback: feedback,
+        misconceptionId: feedback == DaFeedback.wrongSigFigs
+            ? MisconceptionIds.significantFigures
+            : null,
       ),
     );
   }

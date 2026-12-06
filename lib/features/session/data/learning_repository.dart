@@ -150,15 +150,17 @@ class LearningRepository {
     return LearningItem.fromRows(row, steps);
   }
 
-  /// Items jouables d'un concept (pratique et J+7), dans un ordre stable.
-  Future<List<ItemRow>> playableItems(String conceptId) =>
+  /// Items jouables d'un concept pour les usages [purposes] (pratique par
+  /// défaut), dans un ordre stable.
+  Future<List<ItemRow>> playableItems(
+    String conceptId, {
+    List<ItemPurpose> purposes = const [ItemPurpose.practice],
+  }) =>
       (_db.select(_db.items)
             ..where(
               (i) =>
                   i.conceptId.equals(conceptId) &
-                  i.itemPurpose.isInValues(
-                    const [ItemPurpose.practice, ItemPurpose.jPlus7],
-                  ) &
+                  i.itemPurpose.isInValues(purposes) &
                   i.template.isInValues(supportedTemplates) &
                   i.reviewStatus.isInValues(_playableStatuses),
             )
@@ -289,6 +291,43 @@ class LearningRepository {
               ),
             );
         return (await reviewState(profileId, conceptId))!;
+      });
+
+  /// Maîtrise initiale posée par un item de positionnement réussi.
+  static const placementMasteryPct = 80.0;
+
+  /// Concept réussi au positionnement : maîtrise initiale à
+  /// [placementMasteryPct] et premier passage FSRS « good », sans écraser
+  /// un état existant (le positionnement ne fait jamais régresser).
+  Future<void> applyPlacementSuccess({
+    required String profileId,
+    required String conceptId,
+  }) =>
+      _db.transaction(() async {
+        if (await reviewState(profileId, conceptId) != null) return;
+        final now = _now();
+        final schedule = scheduler.review(
+          memory: FsrsMemory.unseen,
+          rating: FsrsRating.good,
+          now: now,
+        );
+        final memory = schedule.memory;
+        await _db.into(_db.reviewStates).insert(
+              ReviewStatesCompanion.insert(
+                profileId: profileId,
+                conceptId: conceptId,
+                proceduralMasteryPct: const Value(placementMasteryPct),
+                conceptualMasteryPct: const Value(placementMasteryPct),
+                fsrsStability: Value(memory.stability),
+                fsrsDifficulty: Value(memory.difficulty),
+                fsrsReps: Value(memory.reps),
+                fsrsLapses: Value(memory.lapses),
+                nextReviewAt: Value(
+                  schedule.nextReviewAt.millisecondsSinceEpoch,
+                ),
+                lastReviewedAt: Value(now.millisecondsSinceEpoch),
+              ),
+            );
       });
 
   /// Révisions dues à l'ouverture : 1 à [max] items (un par concept échu,

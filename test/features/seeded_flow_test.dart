@@ -71,15 +71,34 @@ void main() {
   testWidgets('collège (FR) : parcours, équation, glossaire', (tester) async {
     await pumpHome(tester, ageBand: AgeBand.middle11to14);
     expect(find.text('Mon parcours'), findsOneWidget);
+    // Premier lancement : test de positionnement proposé (non bloquant).
+    expect(find.byKey(const Key('start_placement')), findsOneWidget);
     expect(find.text('Fractions équivalentes'), findsOneWidget);
+    await tester.scrollUntilVisible(find.text('Conversions d\'unités'), 300);
     expect(find.text('Conversions d\'unités'), findsOneWidget);
     expect(find.byKey(const Key('concept_mole_mass')), findsNothing);
-    expect(find.byKey(const Key('concept_hint_eq_one_step')), findsOneWidget);
+    await tester.scrollUntilVisible(
+      find.byKey(const Key('concept_hint_eq_one_step')),
+      -300,
+    );
 
     await tapKey(tester, 'concept_eq_one_step');
     await tester.pumpAndSettle();
+    // Pré-test d'abord, sans indice.
+    expect(find.text('Résous x − 4 = 9.'), findsOneWidget);
+    expect(find.text('Activité 1/3'), findsOneWidget);
+    expect(find.byKey(const Key('ss_hint')), findsNothing);
+    await tapKey(tester, 'ss_op_add');
+    await typeNumber(tester, '4');
+    await tapKey(tester, 'ss_apply');
+    await typeNumber(tester, '13');
+    await tapKey(tester, 'ss_check');
+    await tester.pumpAndSettle();
+    await tapKey(tester, 'session_next');
+    await tester.pumpAndSettle();
+
     expect(find.text('Résous x + 7 = 12.'), findsOneWidget);
-    expect(find.text('Activité 1/2'), findsOneWidget);
+    expect(find.text('Activité 2/3'), findsOneWidget);
 
     await tapKey(tester, 'glossary_inverse_operation');
     await tester.pumpAndSettle();
@@ -100,16 +119,32 @@ void main() {
     await tapKey(tester, 'ss_check');
     await tester.pumpAndSettle();
     expect(find.text('Résolu : x = 5'), findsOneWidget);
-    expect(await db.select(db.attemptEvents).get(), hasLength(2));
+    expect(await db.select(db.attemptEvents).get(), hasLength(4));
     await dispose(tester);
   });
 
   testWidgets('lycée (EN) : 2.50 mol NaCl → 146 g NaCl', (tester) async {
     await pumpHome(tester, ageBand: AgeBand.high15to18, locale: AppLocale.en);
+    await tester.scrollUntilVisible(find.text('Moles and grams (NaCl)'), 300);
     expect(find.text('Moles and grams (NaCl)'), findsOneWidget);
 
     await tapKey(tester, 'concept_mole_mass');
     await tester.pumpAndSettle();
+    // Pré-test : 1.00 mol → 58.4 g (3 chiffres significatifs).
+    expect(
+      find.text('What is the mass of 1.00 mol of NaCl (M = 58.44 g/mol)?'),
+      findsOneWidget,
+    );
+    await tapKey(tester, 'da_tray_nacl_molar_mass');
+    await tapKey(tester, 'da_check_chain');
+    await tester.pumpAndSettle();
+    await typeNumber(tester, '58.4');
+    await tapKey(tester, 'da_check_value');
+    await tester.pumpAndSettle();
+    expect(await db.select(db.reviewStates).get(), isEmpty);
+    await tapKey(tester, 'session_next');
+    await tester.pumpAndSettle();
+
     expect(
       find.text('What is the mass of 2.50 mol of sodium chloride '
           '(NaCl, M = 58.44 g/mol)?'),

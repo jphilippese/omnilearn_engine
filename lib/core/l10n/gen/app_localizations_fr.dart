@@ -572,4 +572,221 @@ class AppLocalizationsFr extends AppLocalizations {
   String homeRecommendedFirst(String concepts) {
     return 'Conseillé avant : $concepts';
   }
+
+  @override
+  String get readAloud => 'Écouter';
+
+  @override
+  String get readAloudUnavailable =>
+      'Aucune voix hors-ligne n\'est installée pour cette langue sur cet appareil.';
+
+  @override
+  String get tutorGuideSection => 'Guider un plus jeune';
+
+  @override
+  String tutorGuideOne(String name) {
+    return 'Guider $name';
+  }
+
+  @override
+  String get tutorNoTutees =>
+      'Aucun apprenant ne t\'est encore confié. Demande à un parent.';
+
+  @override
+  String tutorSessionBanner(String name) {
+    return 'Séance accompagnée : $name manipule, tu guides.';
+  }
+
+  @override
+  String get tutorPanel => 'Notes du tuteur';
+
+  @override
+  String tutorExpectedAnswer(String answer) {
+    return 'Réponse attendue : $answer';
+  }
+
+  @override
+  String tutorExpectedStep(String step) {
+    return 'Geste attendu : $step';
+  }
+
+  @override
+  String get tutorNoError =>
+      'Aucune erreur type détectée pour l\'instant. Laisse-le essayer avant d\'aider.';
+
+  @override
+  String tutorDetectedError(String description) {
+    return 'Erreur détectée : $description';
+  }
+
+  @override
+  String tutorAsk(String question) {
+    return 'Demande : $question';
+  }
+
+  @override
+  String get tutorHints => 'Indices à donner un par un :';
+
+  @override
+  String tutorTuteeTimeUp(String name) {
+    return '$name a utilisé son temps d\'écran du jour.';
+  }
+
+  @override
+  String get earlyActivities => 'Jouons ensemble';
+
+  @override
+  String get earlyWithAdult => 'À faire avec un adulte à côté.';
+
+  @override
+  String get earlyCount => 'Compter';
+
+  @override
+  String get earlyCompare => 'Comparer';
+
+  @override
+  String get earlySort => 'Trier';
+
+  @override
+  String get earlyCountPrompt => 'Combien y en a-t-il ? Compte avec ton doigt.';
+
+  @override
+  String get earlyCompareMore =>
+      'Où y en a-t-il le plus ? Touche le groupe, ou dis autant.';
+
+  @override
+  String get earlyCompareFewer =>
+      'Où y en a-t-il le moins ? Touche le groupe, ou dis autant.';
+
+  @override
+  String get earlySame => 'Autant !';
+
+  @override
+  String get earlySortSize =>
+      'Range les petits dans le petit panier et les gros dans le grand panier.';
+
+  @override
+  String get earlySortColor =>
+      'Range les rouges dans le panier rouge et les bleus dans le panier bleu.';
+
+  @override
+  String get earlySortPickFirst => 'Touche d\'abord un objet, puis un panier.';
+
+  @override
+  String get earlyBasketSmall => 'Petits';
+
+  @override
+  String get earlyBasketBig => 'Gros';
+
+  @override
+  String get earlyBasketRed => 'Rouges';
+
+  @override
+  String get earlyBasketBlue => 'Bleus';
+
+  @override
+  String get earlyWellDone => 'Bravo !';
+
+  @override
+  String get earlyTryAgain => 'Presque ! Essaie encore.';
+
+  @override
+  String get earlyAgain => 'Encore !';
+
+  @override
+  String get earlySessionOver =>
+      'C\'est fini pour aujourd\'hui. Bravo d\'avoir joué !';
+
+  @override
+  String sessionPlacementTitle(int position, int total) {
+    return 'Par où commencer ? $position/$total';
+  }
+
+  @override
+  String get assessmentNoHints =>
+      'Petit test : pas d\'indice, fais de ton mieux !';
+
+  @override
+  String get assessmentRecall => 'T\'en souviens-tu encore ? Pas d\'indice.';
+
+  @override
+  String get assessmentSkip => 'Passer à la suite';
+
+  @override
+  String get homePlacement =>
+      'Commence par un petit test pour trouver ton niveau';
+
+  @override
+  String get homePlacementSkipInfo =>
+      'Tu peux aussi choisir directement un thème ci-dessous.';
+
+  @override
+  String get progressOpen => 'Voir la progression';
+
+  @override
+  String progressTitle(String name) {
+    return 'Progression de $name';
+  }
+
+  @override
+  String get progressLocalOnly => 'Calculé sur cet appareil uniquement.';
+
+  @override
+  String progressScreenTime(int minutes) {
+    return 'Temps d\'écran des 7 derniers jours : $minutes min';
+  }
+
+  @override
+  String get progressMastery => 'Maîtrise le long du parcours';
+
+  @override
+  String progressMasteryDetail(int procedural, int conceptual) {
+    return 'Procédurale $procedural % · Conceptuelle $conceptual %';
+  }
+
+  @override
+  String get progressMisconceptions => 'Erreurs types les plus fréquentes';
+
+  @override
+  String progressMisconceptionCount(int count) {
+    return '$count fois';
+  }
+
+  @override
+  String progressRemediation(String concept) {
+    return 'À revoir : $concept';
+  }
+
+  @override
+  String get progressNoMisconception =>
+      'Aucune erreur type détectée pour l\'instant.';
+
+  @override
+  String get progressTests => 'Tests avant / après';
+
+  @override
+  String progressTestRow(String pre, String post, String gain) {
+    return 'Avant $pre · Après $post · Gain $gain';
+  }
+
+  @override
+  String get progressMastered => 'Maîtrise confirmée';
+
+  @override
+  String progressTutored(int count, int minutes) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count réponses',
+      one: '1 réponse',
+    );
+    return 'Séances accompagnées : $_temp0, $minutes min';
+  }
+
+  @override
+  String get progressEarly =>
+      'Les activités Éveil n\'enregistrent aucune donnée : rien à afficher ici.';
+
+  @override
+  String get progressNoData => 'Pas encore d\'activité.';
 }

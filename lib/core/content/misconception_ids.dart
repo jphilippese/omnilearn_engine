@@ -17,6 +17,14 @@ abstract final class MisconceptionIds {
   /// pas (`g × g/mol` au lieu de `g × mol/g`).
   static const invertedFactor = 'MC_INVERTED_FACTOR';
 
+  /// Facteur de conversion sans rapport avec les unités en jeu (`L → mL`
+  /// dans une conversion de masse).
+  static const unrelatedFactor = 'MC_UNRELATED_FACTOR';
+
+  /// Valeur juste mais nombre de chiffres significatifs incorrect
+  /// (`146.1 g` au lieu de `146 g` pour une donnée à 3 chiffres).
+  static const significantFigures = 'MC_SIG_FIGS';
+
   /// Tous les identifiants connus du moteur (contrôle du seed).
   static const all = {
     addNumeratorsAndDenominators,
@@ -24,5 +32,7 @@ abstract final class MisconceptionIds {
     oneSideOnly,
     divideAsSubtract,
     invertedFactor,
+    unrelatedFactor,
+    significantFigures,
   };
 }

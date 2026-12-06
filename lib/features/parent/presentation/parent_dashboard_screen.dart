@@ -8,6 +8,7 @@ import '../../backup/presentation/backup_screen.dart';
 import '../../profiles/data/profile_repository.dart';
 import '../../profiles/domain/avatars.dart';
 import '../../profiles/presentation/profile_editor_screen.dart';
+import '../../progress/presentation/progress_screen.dart';
 import '../../session/app_session.dart';
 import '../data/parent_settings_repository.dart';
 import '../domain/parent_auth_controller.dart';
@@ -133,11 +134,26 @@ class ParentDashboardScreen extends ConsumerWidget {
                     '${l10n.localeLabel(profile.learningLocale)}',
                   ),
                   onTap: () => _openEditor(context, profile),
-                  trailing: IconButton(
-                    key: Key('delete_${profile.profileId}'),
-                    tooltip: l10n.deleteProfile,
-                    icon: const Icon(Icons.delete_outline),
-                    onPressed: () => _confirmDelete(context, ref, profile),
+                  trailing: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      IconButton(
+                        key: Key('progress_${profile.profileId}'),
+                        tooltip: l10n.progressOpen,
+                        icon: const Icon(Icons.insights_outlined),
+                        onPressed: () => Navigator.of(context).push(
+                          MaterialPageRoute<void>(
+                            builder: (_) => ProgressScreen(profile: profile),
+                          ),
+                        ),
+                      ),
+                      IconButton(
+                        key: Key('delete_${profile.profileId}'),
+                        tooltip: l10n.deleteProfile,
+                        icon: const Icon(Icons.delete_outline),
+                        onPressed: () => _confirmDelete(context, ref, profile),
+                      ),
+                    ],
                   ),
                 ),
               ),

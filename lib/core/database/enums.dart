@@ -115,6 +115,13 @@ enum ItemPurpose implements CodedEnum {
   final String code;
 
   static const converter = CodedEnumConverter(ItemPurpose.values);
+
+  /// Items d'évaluation : aucun indice, score au premier essai.
+  bool get isAssessment => this != practice;
+
+  /// Items qui mettent à jour l'état FSRS et les maîtrises du concept
+  /// (pratique et rappel J+7 ; les tests mesurent sans entraîner).
+  bool get updatesMemory => this == practice || this == jPlus7;
 }
 
 /// Licences autorisées (Section 8). `CC_BY_SA` et `CC_BY_NC_SA` sont

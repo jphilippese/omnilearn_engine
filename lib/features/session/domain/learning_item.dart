@@ -36,7 +36,9 @@ class LearningItem {
     required Map<String, String> prompt,
     required this.task,
     List<String> glossaryIds = const [],
+    Map<String, Object?> answer = const {},
   })  : prompt = Map.unmodifiable(prompt),
+        answer = Map.unmodifiable(answer),
         glossaryIds = List.unmodifiable(glossaryIds);
 
   /// Décode et valide un item. Lève [FormatException] si le contenu est
@@ -73,6 +75,7 @@ class LearningItem {
       prompt: decodeI18n(row.promptI18nJson),
       task: task,
       glossaryIds: _decodeStrings(row.glossaryIdsJson),
+      answer: _decodeMap(row.answerJson),
     );
   }
 
@@ -91,6 +94,9 @@ class LearningItem {
   final TemplateTask task;
   final List<String> glossaryIds;
 
+  /// Réponse déclarée (`answer_json`), montrée au tuteur uniquement.
+  final Map<String, Object?> answer;
+
   /// Consigne dans la langue demandée, repli sur l'anglais.
   String promptFor(AppLocale locale) =>
       prompt[locale.code] ?? prompt[AppLocale.en.code] ?? '';
@@ -108,6 +114,12 @@ class LearningItem {
       }
     }
     return map;
+  }
+
+  static Map<String, Object?> _decodeMap(String json) {
+    final decoded = jsonDecode(json);
+    if (decoded is! Map) throw FormatException('Objet JSON attendu : $json');
+    return decoded.cast<String, Object?>();
   }
 
   static List<String> _decodeStrings(String json) {

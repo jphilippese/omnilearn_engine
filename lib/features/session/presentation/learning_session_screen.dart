@@ -6,6 +6,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/content/glossary.dart';
 import '../../../core/database/app_database.dart';
 import '../../../core/l10n/l10n.dart';
+import '../../../core/tts/read_aloud.dart';
+import '../../../core/tts/speech_service.dart';
+import '../../assessment/data/assessment_repository.dart';
 import '../../dimensional_analysis/domain/da_engine.dart';
 import '../../dimensional_analysis/presentation/da_builder_view.dart';
 import '../../fraction_model/domain/fraction_model_state.dart';
@@ -13,6 +16,7 @@ import '../../fraction_model/presentation/fraction_model_view.dart';
 import '../../profiles/data/profile_repository.dart';
 import '../../step_solver/domain/step_solver_engine.dart';
 import '../../step_solver/presentation/step_solver_view.dart';
+import '../../tutor/presentation/tutor_panel.dart';
 import '../app_session.dart';
 import '../data/learning_repository.dart';
 import '../domain/learning_item.dart';
@@ -28,10 +32,18 @@ class LearningSessionScreen extends ConsumerStatefulWidget {
     required this.profileId,
     required this.plan,
     this.resume,
+    this.tutorProfileId,
   });
 
+  /// Profil qui manipule (en Mode Tuteur : l'enfant guidé).
   final String profileId;
   final SessionPlan plan;
+
+  /// Mode Tuteur : profil du tuteur qui guide (null = séance ordinaire).
+  /// Les tentatives sont écrites sur [profileId] avec
+  /// `is_tutored_session = true` et comptent dans sa limite quotidienne ;
+  /// aucun instantané de reprise n'est écrit.
+  final String? tutorProfileId;
 
   /// Instantané à restaurer (reprise après fermeture de l'application).
   final SessionSnapshot? resume;
@@ -70,6 +82,26 @@ class _LearningSessionScreenState extends ConsumerState<LearningSessionScreen> {
   /// Profil chargé une fois au démarrage (rôle, limite, séparateur).
   LearnerProfileRow? _profile;
 
+  /// Lecture vocale (null = `tts_enabled` désactivé pour ce profil).
+  ReadAloudController? _readAloud;
+
+  /// Dernière erreur type détectée sur l'item (panneau tuteur).
+  String? _lastMisconceptionId;
+
+  bool get _tutored => widget.tutorProfileId != null;
+
+  /// Positionnement : échecs consécutifs (arrêt adaptatif).
+  int _placementFailures = 0;
+
+  /// Item de test (pas d'indice) : on peut passer à la suite après une
+  /// erreur, l'item compte alors comme échoué.
+  bool get _canSkip =>
+      _item != null &&
+      _item!.purpose.isAssessment &&
+      !_itemDone &&
+      !_warmUpExpired &&
+      _outcome.errors > 0;
+
   /// Profils Éveil : aucune donnée enregistrée.
   bool get _recordsData => _profile?.role != LearnerRole.early;
 
@@ -92,7 +124,15 @@ class _LearningSessionScreenState extends ConsumerState<LearningSessionScreen> {
     final profile =
         await ref.read(profileRepositoryProvider).findById(widget.profileId);
     if (!mounted) return;
-    setState(() => _profile = profile);
+    setState(() {
+      _profile = profile;
+      if (profile != null && profile.ttsEnabled) {
+        _readAloud = ReadAloudController(
+          service: ref.read(speechServiceProvider),
+          locale: effectiveLocale(profile.learningLocale),
+        );
+      }
+    });
     await _startScreenTimeGuard();
     if (!mounted || _timeUp) return;
     await _loadCurrentItem();
@@ -103,6 +143,7 @@ class _LearningSessionScreenState extends ConsumerState<LearningSessionScreen> {
     _warmUpTimer?.cancel();
     _limitTimer?.cancel();
     _ticker?.cancel();
+    unawaited(_readAloud?.stop());
     super.dispose();
   }
 
@@ -168,6 +209,11 @@ class _LearningSessionScreenState extends ConsumerState<LearningSessionScreen> {
       ..reset()
       ..start();
     if (_plan.mode == SessionMode.warmUp && !_itemDone) _startWarmUpTimer();
+    final reader = _readAloud;
+    if (reader != null && !_itemDone) {
+      // Consigne lue automatiquement à l'ouverture de l'item.
+      unawaited(reader.read(item.promptFor(reader.locale)));
+    }
     if (_initialTemplateState == null) _saveSnapshot();
   }
 
@@ -226,6 +272,9 @@ class _LearningSessionScreenState extends ConsumerState<LearningSessionScreen> {
       misconceptionId: misconceptionId,
       hintLevel: hintLevel,
     );
+    if (_tutored && misconceptionId != null) {
+      setState(() => _lastMisconceptionId = misconceptionId);
+    }
     if (_recordsData) {
       _enqueue(
         () => _repo.recordAttempt(
@@ -236,8 +285,13 @@ class _LearningSessionScreenState extends ConsumerState<LearningSessionScreen> {
           isCorrect: isCorrect,
           misconceptionId: misconceptionId,
           durationMs: duration,
+          isTutoredSession: _tutored,
         ),
       );
+    }
+    if (!isCorrect && item.purpose.isAssessment && !completesItem) {
+      // Affiche « Passer » dès la première erreur d'un test.
+      setState(() {});
     }
     if (completesItem) {
       _outcome.completed = true;
@@ -253,25 +307,51 @@ class _LearningSessionScreenState extends ConsumerState<LearningSessionScreen> {
     final item = _item;
     if (item == null || !_recordsData) return;
     final outcome = _outcome;
-    _enqueue(
-      () => _repo
-          .applyOutcome(
-            profileId: widget.profileId,
-            conceptId: item.conceptId,
-            outcome: outcome,
-          )
-          .then((_) {}),
-    );
+    final perfect = outcome.completed &&
+        !outcome.timedOut &&
+        outcome.errors == 0 &&
+        outcome.maxHintLevel == 0;
+    if (item.purpose == ItemPurpose.placement) {
+      _placementFailures = perfect ? 0 : _placementFailures + 1;
+    }
+    if (_tutored && item.purpose.isAssessment) return;
+    if (item.purpose.updatesMemory) {
+      _enqueue(
+        () => _repo
+            .applyOutcome(
+              profileId: widget.profileId,
+              conceptId: item.conceptId,
+              outcome: outcome,
+            )
+            .then((_) {}),
+      );
+    } else if (item.purpose == ItemPurpose.placement && perfect) {
+      _enqueue(
+        () => _repo.applyPlacementSuccess(
+          profileId: widget.profileId,
+          conceptId: item.conceptId,
+        ),
+      );
+    }
+  }
+
+  void _skip() {
+    _finishItem();
+    _next();
   }
 
   void _onStateChanged(Map<String, Object?> state, int stepIndex) {
     _lastTemplateState = state;
-    _stepIndex = stepIndex;
+    if (_tutored && stepIndex != _stepIndex) {
+      setState(() => _stepIndex = stepIndex);
+    } else {
+      _stepIndex = stepIndex;
+    }
     _saveSnapshot();
   }
 
   void _saveSnapshot() {
-    if (!_recordsData || _item == null) return;
+    if (!_recordsData || _tutored || _item == null) return;
     final snapshot = SessionSnapshot(
       profileId: widget.profileId,
       plan: _plan,
@@ -283,8 +363,12 @@ class _LearningSessionScreenState extends ConsumerState<LearningSessionScreen> {
   }
 
   void _next() {
-    if (_plan.isLast) {
-      if (_recordsData) _enqueue(() => _repo.clearSnapshot(widget.profileId));
+    final placementOver = _plan.mode == SessionMode.placement &&
+        _placementFailures >= AssessmentRepository.placementStopAfterFailures;
+    if (_plan.isLast || placementOver) {
+      if (_recordsData && !_tutored) {
+        _enqueue(() => _repo.clearSnapshot(widget.profileId));
+      }
       setState(() => _sessionDone = true);
       return;
     }
@@ -295,6 +379,7 @@ class _LearningSessionScreenState extends ConsumerState<LearningSessionScreen> {
       _lastTemplateState = null;
       _stepIndex = 0;
       _outcome = ItemOutcome();
+      _lastMisconceptionId = null;
       _itemDone = false;
       _warmUpExpired = false;
       _itemElapsedBaseMs = 0;
@@ -307,8 +392,11 @@ class _LearningSessionScreenState extends ConsumerState<LearningSessionScreen> {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final locale = ref.watch(appLocaleProvider);
+    final uiLocale = ref.watch(appLocaleProvider);
     final profile = _profile;
+    // Contenu dans la langue de l'enfant, même guidé par un tuteur.
+    final locale =
+        profile == null ? uiLocale : effectiveLocale(profile.learningLocale);
     final separator =
         profile?.decimalSeparator ?? locale.defaultDecimalSeparator;
 
@@ -340,19 +428,28 @@ class _LearningSessionScreenState extends ConsumerState<LearningSessionScreen> {
     } else if (_item == null) {
       body = const Center(child: CircularProgressIndicator());
     } else {
-      body = _itemBody(context, _item!, locale, separator);
+      body = _itemBody(context, _item!, locale, uiLocale, separator);
     }
 
     return Scaffold(
       appBar: AppBar(
         title: Text(
-          _plan.mode == SessionMode.warmUp
-              ? l10n.sessionWarmUpTitle(_plan.position, _plan.length)
-              : l10n.sessionPracticeTitle(_plan.position, _plan.length),
+          switch (_plan.mode) {
+            SessionMode.warmUp =>
+              l10n.sessionWarmUpTitle(_plan.position, _plan.length),
+            SessionMode.practice =>
+              l10n.sessionPracticeTitle(_plan.position, _plan.length),
+            SessionMode.placement =>
+              l10n.sessionPlacementTitle(_plan.position, _plan.length),
+          },
           key: const Key('session_title'),
         ),
       ),
-      body: SafeArea(child: body),
+      body: SafeArea(
+        child: _readAloud == null
+            ? body
+            : ReadAloud(controller: _readAloud!, child: body),
+      ),
     );
   }
 
@@ -360,6 +457,7 @@ class _LearningSessionScreenState extends ConsumerState<LearningSessionScreen> {
     BuildContext context,
     LearningItem item,
     AppLocale locale,
+    AppLocale uiLocale,
     DecimalSeparator separator,
   ) {
     final l10n = context.l10n;
@@ -367,7 +465,7 @@ class _LearningSessionScreenState extends ConsumerState<LearningSessionScreen> {
     final key = ValueKey('${_plan.index}:${item.itemId}');
     final initial = _initialTemplateState;
 
-    final Widget template = switch (item.task) {
+    final Widget rawTemplate = switch (item.task) {
       FractionModelItemTask(:final task) => FractionModelView(
           key: key,
           task: task,
@@ -398,6 +496,7 @@ class _LearningSessionScreenState extends ConsumerState<LearningSessionScreen> {
               ? null
               : _tryParse(() => StepSolverState.fromJson(initial)),
           onStateChanged: (s) => _onStateChanged(s.toJson(), s.stepIndex),
+          allowHints: !item.purpose.isAssessment,
           onAttempt: (a) => _onAttempt(
             stepId: a.stepId,
             submitted: a.submitted,
@@ -426,6 +525,15 @@ class _LearningSessionScreenState extends ConsumerState<LearningSessionScreen> {
         ),
     };
 
+    // En Mode Tuteur, le gabarit (manipulé par l'enfant) parle sa langue.
+    final template = _tutored && locale != uiLocale
+        ? Localizations.override(
+            context: context,
+            locale: toFlutterLocale(locale),
+            child: rawTemplate,
+          )
+        : rawTemplate;
+
     final warmUpLeft = _plan.mode == SessionMode.warmUp && !_itemDone
         ? SessionPlan.warmUpItemDuration -
             Duration(milliseconds: _itemElapsedMs)
@@ -435,6 +543,28 @@ class _LearningSessionScreenState extends ConsumerState<LearningSessionScreen> {
       key: const Key('session_item'),
       padding: const EdgeInsets.all(16),
       children: [
+        if (_tutored && _profile != null)
+          Padding(
+            padding: const EdgeInsets.only(bottom: 8),
+            child: Text(
+              l10n.tutorSessionBanner(_profile!.displayName),
+              key: const Key('tutor_banner'),
+              style: theme.textTheme.labelLarge,
+            ),
+          ),
+        if (item.purpose.isAssessment)
+          Padding(
+            padding: const EdgeInsets.only(bottom: 8),
+            child: Chip(
+              key: const Key('assessment_badge'),
+              avatar: const Icon(Icons.assignment_outlined, size: 18),
+              label: Text(
+                item.purpose == ItemPurpose.jPlus7
+                    ? l10n.assessmentRecall
+                    : l10n.assessmentNoHints,
+              ),
+            ),
+          ),
         if (warmUpLeft != null && !_warmUpExpired)
           Padding(
             padding: const EdgeInsets.only(bottom: 8),
@@ -446,10 +576,21 @@ class _LearningSessionScreenState extends ConsumerState<LearningSessionScreen> {
                   .toDouble(),
             ),
           ),
-        Text(
-          item.promptFor(locale),
-          key: const Key('item_prompt'),
-          style: theme.textTheme.titleLarge,
+        Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Expanded(
+              child: Text(
+                item.promptFor(locale),
+                key: const Key('item_prompt'),
+                style: theme.textTheme.titleLarge,
+              ),
+            ),
+            SpeakButton(
+              key: const Key('speak_prompt'),
+              text: item.promptFor(locale),
+            ),
+          ],
         ),
         if (_glossary.isNotEmpty) ...[
           const SizedBox(height: 8),
@@ -467,6 +608,27 @@ class _LearningSessionScreenState extends ConsumerState<LearningSessionScreen> {
           Text(l10n.sessionWarmUpExpired, key: const Key('warm_up_expired'))
         else
           template,
+        if (_tutored) ...[
+          const SizedBox(height: 12),
+          TutorPanel(
+            item: item,
+            stepIndex: _stepIndex,
+            separator: separator,
+            tutorLocale: uiLocale,
+            misconceptionId: _lastMisconceptionId,
+          ),
+        ],
+        if (_canSkip) ...[
+          const SizedBox(height: 16),
+          Center(
+            child: OutlinedButton.icon(
+              key: const Key('assessment_skip'),
+              onPressed: _skip,
+              icon: const Icon(Icons.skip_next),
+              label: Text(l10n.assessmentSkip),
+            ),
+          ),
+        ],
         if (_itemDone || _warmUpExpired) ...[
           const SizedBox(height: 16),
           Center(
@@ -505,25 +667,45 @@ class _GlossaryChip extends StatelessWidget {
   Widget build(BuildContext context) {
     final entry =
         GlossaryTranslations.decode(term.translationsJson).forLocale(locale);
+    final reader = ReadAloud.maybeOf(context);
     return ActionChip(
       key: Key('glossary_${term.termId}'),
       avatar: const Icon(Icons.menu_book_outlined, size: 18),
       label: Text(entry.title),
       onPressed: () => showModalBottomSheet<void>(
         context: context,
-        builder: (context) => Padding(
-          padding: const EdgeInsets.all(24),
-          child: Column(
-            key: const Key('glossary_sheet'),
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(entry.title, style: Theme.of(context).textTheme.titleLarge),
-              const SizedBox(height: 8),
-              Text(entry.definition),
-            ],
-          ),
-        ),
+        builder: (context) {
+          final sheet = Padding(
+            padding: const EdgeInsets.all(24),
+            child: Column(
+              key: const Key('glossary_sheet'),
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Row(
+                  children: [
+                    Expanded(
+                      child: Text(
+                        entry.title,
+                        style: Theme.of(context).textTheme.titleLarge,
+                      ),
+                    ),
+                    SpeakButton(
+                      key: const Key('speak_glossary'),
+                      text: '${entry.title}. ${entry.definition}',
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 8),
+                Text(entry.definition),
+              ],
+            ),
+          );
+          // La feuille est une nouvelle route : on y propage le lecteur.
+          return reader == null
+              ? sheet
+              : ReadAloud(controller: reader, child: sheet);
+        },
       ),
     );
   }

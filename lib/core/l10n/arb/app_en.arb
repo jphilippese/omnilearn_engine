@@ -410,5 +410,181 @@
         "type": "String"
       }
     }
-  }
+  },
+  "readAloud": "Listen",
+  "readAloudUnavailable": "No offline voice is installed for this language on this device.",
+  "tutorGuideSection": "Guide a younger learner",
+  "tutorGuideOne": "Guide {name}",
+  "@tutorGuideOne": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "tutorNoTutees": "No learner is linked to you yet. Ask a parent.",
+  "tutorSessionBanner": "Tutored session: {name} works, you guide.",
+  "@tutorSessionBanner": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "tutorPanel": "Tutor notes",
+  "tutorExpectedAnswer": "Expected answer: {answer}",
+  "@tutorExpectedAnswer": {
+    "placeholders": {
+      "answer": {
+        "type": "String"
+      }
+    }
+  },
+  "tutorExpectedStep": "Expected move: {step}",
+  "@tutorExpectedStep": {
+    "placeholders": {
+      "step": {
+        "type": "String"
+      }
+    }
+  },
+  "tutorNoError": "No typical error detected yet. Let them try before helping.",
+  "tutorDetectedError": "Detected error: {description}",
+  "@tutorDetectedError": {
+    "placeholders": {
+      "description": {
+        "type": "String"
+      }
+    }
+  },
+  "tutorAsk": "Ask: {question}",
+  "@tutorAsk": {
+    "placeholders": {
+      "question": {
+        "type": "String"
+      }
+    }
+  },
+  "tutorHints": "Hints to give one at a time:",
+  "tutorTuteeTimeUp": "{name} has used today's screen time.",
+  "@tutorTuteeTimeUp": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "earlyActivities": "Let's play together",
+  "earlyWithAdult": "Play with an adult nearby.",
+  "earlyCount": "Count",
+  "earlyCompare": "Compare",
+  "earlySort": "Sort",
+  "earlyCountPrompt": "How many are there? Count them with your finger.",
+  "earlyCompareMore": "Where are there more? Touch the group, or say the same.",
+  "earlyCompareFewer": "Where are there fewer? Touch the group, or say the same.",
+  "earlySame": "The same!",
+  "earlySortSize": "Put the small ones in the small basket and the big ones in the big basket.",
+  "earlySortColor": "Put the red ones in the red basket and the blue ones in the blue basket.",
+  "earlySortPickFirst": "Touch an object first, then a basket.",
+  "earlyBasketSmall": "Small",
+  "earlyBasketBig": "Big",
+  "earlyBasketRed": "Red",
+  "earlyBasketBlue": "Blue",
+  "earlyWellDone": "Well done!",
+  "earlyTryAgain": "Almost! Try again.",
+  "earlyAgain": "Again!",
+  "earlySessionOver": "That's all for today. Well done for playing!",
+  "sessionPlacementTitle": "Where to start? {position}/{total}",
+  "@sessionPlacementTitle": {
+    "placeholders": {
+      "position": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "assessmentNoHints": "Quick check: no hints, do your best!",
+  "assessmentRecall": "Do you still remember? No hints.",
+  "assessmentSkip": "Skip to the next one",
+  "homePlacement": "Start with a short quiz to find your level",
+  "homePlacementSkipInfo": "You can also choose a topic directly below.",
+  "progressOpen": "View progress",
+  "progressTitle": "{name}'s progress",
+  "@progressTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "progressLocalOnly": "Calculated on this device only.",
+  "progressScreenTime": "Screen time, last 7 days: {minutes} min",
+  "@progressScreenTime": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "progressMastery": "Mastery along the path",
+  "progressMasteryDetail": "Procedural {procedural} % · Conceptual {conceptual} %",
+  "@progressMasteryDetail": {
+    "placeholders": {
+      "procedural": {
+        "type": "int"
+      },
+      "conceptual": {
+        "type": "int"
+      }
+    }
+  },
+  "progressMisconceptions": "Most frequent typical errors",
+  "progressMisconceptionCount": "{count, plural, =1{once} other{{count} times}}",
+  "@progressMisconceptionCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "progressRemediation": "Suggested review: {concept}",
+  "@progressRemediation": {
+    "placeholders": {
+      "concept": {
+        "type": "String"
+      }
+    }
+  },
+  "progressNoMisconception": "No typical error detected yet.",
+  "progressTests": "Before / after tests",
+  "progressTestRow": "Before {pre} · After {post} · Gain {gain}",
+  "@progressTestRow": {
+    "placeholders": {
+      "pre": {
+        "type": "String"
+      },
+      "post": {
+        "type": "String"
+      },
+      "gain": {
+        "type": "String"
+      }
+    }
+  },
+  "progressMastered": "Mastery confirmed",
+  "progressTutored": "Tutored sessions: {count, plural, =1{1 answer} other{{count} answers}}, {minutes} min",
+  "@progressTutored": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "progressEarly": "Early years activities record no data: nothing to show here.",
+  "progressNoData": "No activity yet."
 }

@@ -5,7 +5,10 @@ import 'package:omnilearn_engine/app/app.dart';
 import 'package:omnilearn_engine/core/database/app_database.dart';
 import 'package:omnilearn_engine/core/providers.dart';
 import 'package:omnilearn_engine/core/security/pin_hasher.dart';
+import 'package:omnilearn_engine/core/tts/speech_service.dart';
 import 'package:omnilearn_engine/features/session/app_session.dart';
+
+import 'fake_speech.dart';
 
 /// Hachage rapide et synchrone pour les tests.
 const testPinHasher = PinHasher(iterations: 500, useIsolate: false);
@@ -14,8 +17,10 @@ List<Override> testOverrides(
   AppDatabase db, {
   AppLocale deviceLocale = AppLocale.fr,
   DateTime Function()? clock,
+  SpeechService? speech,
 }) =>
     [
+      speechServiceProvider.overrideWithValue(speech ?? FakeSpeechService()),
       appDatabaseProvider.overrideWithValue(db),
       pinHasherProvider.overrideWithValue(testPinHasher),
       deviceLocaleProvider.overrideWithValue(deviceLocale),

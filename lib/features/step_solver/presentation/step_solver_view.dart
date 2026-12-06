@@ -4,6 +4,7 @@ import 'package:flutter_math_fork/flutter_math.dart';
 import '../../../core/database/enums.dart';
 import '../../../core/l10n/l10n.dart';
 import '../../../core/math/number_entry.dart';
+import '../../../core/tts/read_aloud.dart';
 import '../../../core/widgets/math_keypad.dart';
 import '../domain/linear_equation.dart';
 import '../domain/step_solver_engine.dart';
@@ -21,9 +22,13 @@ class StepSolverView extends StatefulWidget {
     required this.onAttempt,
     this.initialState,
     this.onStateChanged,
+    this.allowHints = true,
   });
 
   final StepSolverTask task;
+
+  /// `false` pendant un test (positionnement, pré-/post-test, J+7).
+  final bool allowHints;
 
   /// Séparateur décimal du profil (`,` en FR, `.` en EN).
   final DecimalSeparator separator;
@@ -141,21 +146,22 @@ class _StepSolverViewState extends State<StepSolverView> {
             spacing: 8,
             runSpacing: 8,
             children: [
-              OutlinedButton.icon(
-                key: const Key('ss_hint'),
-                onPressed: state.hintLevel < StepSolverState.maxHintLevel
-                    ? () => _commit(StepSolverEngine.revealHint(state))
-                    : null,
-                icon: const Icon(Icons.lightbulb_outline),
-                label: Text(
-                  state.hintLevel == 0
-                      ? l10n.ssHint
-                      : l10n.ssHintLevel(
-                          state.hintLevel,
-                          StepSolverState.maxHintLevel,
-                        ),
+              if (widget.allowHints)
+                OutlinedButton.icon(
+                  key: const Key('ss_hint'),
+                  onPressed: state.hintLevel < StepSolverState.maxHintLevel
+                      ? () => _commit(StepSolverEngine.revealHint(state))
+                      : null,
+                  icon: const Icon(Icons.lightbulb_outline),
+                  label: Text(
+                    state.hintLevel == 0
+                        ? l10n.ssHint
+                        : l10n.ssHintLevel(
+                            state.hintLevel,
+                            StepSolverState.maxHintLevel,
+                          ),
+                  ),
                 ),
-              ),
               FilledButton(
                 key: Key(
                   state.phase == StepPhase.operation ? 'ss_apply' : 'ss_check',
@@ -438,9 +444,20 @@ class _HintPanel extends StatelessWidget {
               for (var i = 0; i < state.hintLevel; i++)
                 Padding(
                   padding: const EdgeInsets.symmetric(vertical: 2),
-                  child: Text(
-                    '${i + 1}. ${hints[i]}',
-                    key: Key('ss_hint_text_${i + 1}'),
+                  child: Row(
+                    children: [
+                      Expanded(
+                        child: Text(
+                          '${i + 1}. ${hints[i]}',
+                          key: Key('ss_hint_text_${i + 1}'),
+                        ),
+                      ),
+                      SpeakButton(
+                        key: Key('speak_hint_${i + 1}'),
+                        text: hints[i],
+                        size: 20,
+                      ),
+                    ],
                   ),
                 ),
             ],

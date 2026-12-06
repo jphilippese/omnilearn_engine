@@ -38,6 +38,7 @@
 - Fichiers : `assets/seed/curriculum_v1.json` (concepts + prérequis, erreurs types, items + étapes) et `assets/seed/glossary_v1.json` (termes EN/FR/ES).
 - Validation stricte avant toute écriture (`SeedBundle.parse`) : licences (`LicensePolicy`), textes `en` + `fr` obligatoires, termes de glossaire et erreurs types référencés existants, prérequis placés avant le concept sur le fil (graphe acyclique), consignes décodées par les moteurs des gabarits et réponse déclarée vérifiée par ces moteurs (tolérance et chiffres significatifs compris).
 - Import idempotent à chaque démarrage (`SeedImporter`, une transaction, upsert ; étapes d'un item remplacées en bloc) : les profils, tentatives et états FSRS ne sont jamais modifiés.
+- Version 2 (T3.5) : 22 concepts, 123 items (pratique, pré-/post-tests, J+7, positionnement), 7 erreurs types, 26 termes de glossaire.
 - `review_status` : le seed est livré en `draft`. Les builds release ne servent que les items `signed` ; les traductions du glossaire ont `reviewer = null` (l'espagnol non relu se replie sur l'anglais).
 
 ## Séances, reprise et FSRS (T2.4)
@@ -45,3 +46,9 @@
 - `active_session_snapshots.serialized_state_json` : `{"plan": {"mode", "itemIds", "index"}, "state": <état du gabarit>, "itemElapsedMs"}` ; réécrit après chaque action validée, supprimé en fin de séance.
 - `review_states` : FSRS-4.5 (poids par défaut, rétention 0,9) ; maîtrises procédurale/conceptuelle en moyenne mobile (poids 0,4).
 - Profils `EARLY` : aucune ligne écrite dans ces trois tables.
+
+## Évaluations, Mode Tuteur et Éveil (Sprint 3)
+- Aucune table ni colonne ajoutée : positionnement, pré-/post-tests et rappels J+7 sont dérivés de `attempt_events` joint à `items.item_purpose` (`AssessmentRepository`), en excluant `is_tutored_session = 1`. Un item de test est réussi si toutes ses tentatives sont justes ; un post-test repassé n'est évalué que sur les tentatives postérieures à la dernière pratique du concept.
+- Positionnement réussi : `review_states` initialisé à 80 % de maîtrise et un premier passage FSRS « good », sans jamais écraser un état existant. Les tests (`PLACEMENT`, `PRE_TEST`, `POST_TEST`) ne modifient pas FSRS ; `PRACTICE` et `J_PLUS_7` oui.
+- Mode Tuteur : les tentatives sont écrites sur le profil de l'enfant guidé avec `is_tutored_session = 1` (comptées dans son temps d'écran) ; aucun `active_session_snapshots` n'est écrit pour une séance accompagnée. `tutored_profile_ids_json` ne retient que des profils `LEARNER` d'une tranche d'âge inférieure à celle du tuteur.
+- Éveil : activités générées à la volée, aucune lecture ni écriture de contenu ou de progression.

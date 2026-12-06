@@ -1011,6 +1011,342 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Recommended first: {concepts}'**
   String homeRecommendedFirst(String concepts);
+
+  /// No description provided for @readAloud.
+  ///
+  /// In en, this message translates to:
+  /// **'Listen'**
+  String get readAloud;
+
+  /// No description provided for @readAloudUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'No offline voice is installed for this language on this device.'**
+  String get readAloudUnavailable;
+
+  /// No description provided for @tutorGuideSection.
+  ///
+  /// In en, this message translates to:
+  /// **'Guide a younger learner'**
+  String get tutorGuideSection;
+
+  /// No description provided for @tutorGuideOne.
+  ///
+  /// In en, this message translates to:
+  /// **'Guide {name}'**
+  String tutorGuideOne(String name);
+
+  /// No description provided for @tutorNoTutees.
+  ///
+  /// In en, this message translates to:
+  /// **'No learner is linked to you yet. Ask a parent.'**
+  String get tutorNoTutees;
+
+  /// No description provided for @tutorSessionBanner.
+  ///
+  /// In en, this message translates to:
+  /// **'Tutored session: {name} works, you guide.'**
+  String tutorSessionBanner(String name);
+
+  /// No description provided for @tutorPanel.
+  ///
+  /// In en, this message translates to:
+  /// **'Tutor notes'**
+  String get tutorPanel;
+
+  /// No description provided for @tutorExpectedAnswer.
+  ///
+  /// In en, this message translates to:
+  /// **'Expected answer: {answer}'**
+  String tutorExpectedAnswer(String answer);
+
+  /// No description provided for @tutorExpectedStep.
+  ///
+  /// In en, this message translates to:
+  /// **'Expected move: {step}'**
+  String tutorExpectedStep(String step);
+
+  /// No description provided for @tutorNoError.
+  ///
+  /// In en, this message translates to:
+  /// **'No typical error detected yet. Let them try before helping.'**
+  String get tutorNoError;
+
+  /// No description provided for @tutorDetectedError.
+  ///
+  /// In en, this message translates to:
+  /// **'Detected error: {description}'**
+  String tutorDetectedError(String description);
+
+  /// No description provided for @tutorAsk.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask: {question}'**
+  String tutorAsk(String question);
+
+  /// No description provided for @tutorHints.
+  ///
+  /// In en, this message translates to:
+  /// **'Hints to give one at a time:'**
+  String get tutorHints;
+
+  /// No description provided for @tutorTuteeTimeUp.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} has used today\'s screen time.'**
+  String tutorTuteeTimeUp(String name);
+
+  /// No description provided for @earlyActivities.
+  ///
+  /// In en, this message translates to:
+  /// **'Let\'s play together'**
+  String get earlyActivities;
+
+  /// No description provided for @earlyWithAdult.
+  ///
+  /// In en, this message translates to:
+  /// **'Play with an adult nearby.'**
+  String get earlyWithAdult;
+
+  /// No description provided for @earlyCount.
+  ///
+  /// In en, this message translates to:
+  /// **'Count'**
+  String get earlyCount;
+
+  /// No description provided for @earlyCompare.
+  ///
+  /// In en, this message translates to:
+  /// **'Compare'**
+  String get earlyCompare;
+
+  /// No description provided for @earlySort.
+  ///
+  /// In en, this message translates to:
+  /// **'Sort'**
+  String get earlySort;
+
+  /// No description provided for @earlyCountPrompt.
+  ///
+  /// In en, this message translates to:
+  /// **'How many are there? Count them with your finger.'**
+  String get earlyCountPrompt;
+
+  /// No description provided for @earlyCompareMore.
+  ///
+  /// In en, this message translates to:
+  /// **'Where are there more? Touch the group, or say the same.'**
+  String get earlyCompareMore;
+
+  /// No description provided for @earlyCompareFewer.
+  ///
+  /// In en, this message translates to:
+  /// **'Where are there fewer? Touch the group, or say the same.'**
+  String get earlyCompareFewer;
+
+  /// No description provided for @earlySame.
+  ///
+  /// In en, this message translates to:
+  /// **'The same!'**
+  String get earlySame;
+
+  /// No description provided for @earlySortSize.
+  ///
+  /// In en, this message translates to:
+  /// **'Put the small ones in the small basket and the big ones in the big basket.'**
+  String get earlySortSize;
+
+  /// No description provided for @earlySortColor.
+  ///
+  /// In en, this message translates to:
+  /// **'Put the red ones in the red basket and the blue ones in the blue basket.'**
+  String get earlySortColor;
+
+  /// No description provided for @earlySortPickFirst.
+  ///
+  /// In en, this message translates to:
+  /// **'Touch an object first, then a basket.'**
+  String get earlySortPickFirst;
+
+  /// No description provided for @earlyBasketSmall.
+  ///
+  /// In en, this message translates to:
+  /// **'Small'**
+  String get earlyBasketSmall;
+
+  /// No description provided for @earlyBasketBig.
+  ///
+  /// In en, this message translates to:
+  /// **'Big'**
+  String get earlyBasketBig;
+
+  /// No description provided for @earlyBasketRed.
+  ///
+  /// In en, this message translates to:
+  /// **'Red'**
+  String get earlyBasketRed;
+
+  /// No description provided for @earlyBasketBlue.
+  ///
+  /// In en, this message translates to:
+  /// **'Blue'**
+  String get earlyBasketBlue;
+
+  /// No description provided for @earlyWellDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Well done!'**
+  String get earlyWellDone;
+
+  /// No description provided for @earlyTryAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Almost! Try again.'**
+  String get earlyTryAgain;
+
+  /// No description provided for @earlyAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Again!'**
+  String get earlyAgain;
+
+  /// No description provided for @earlySessionOver.
+  ///
+  /// In en, this message translates to:
+  /// **'That\'s all for today. Well done for playing!'**
+  String get earlySessionOver;
+
+  /// No description provided for @sessionPlacementTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Where to start? {position}/{total}'**
+  String sessionPlacementTitle(int position, int total);
+
+  /// No description provided for @assessmentNoHints.
+  ///
+  /// In en, this message translates to:
+  /// **'Quick check: no hints, do your best!'**
+  String get assessmentNoHints;
+
+  /// No description provided for @assessmentRecall.
+  ///
+  /// In en, this message translates to:
+  /// **'Do you still remember? No hints.'**
+  String get assessmentRecall;
+
+  /// No description provided for @assessmentSkip.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip to the next one'**
+  String get assessmentSkip;
+
+  /// No description provided for @homePlacement.
+  ///
+  /// In en, this message translates to:
+  /// **'Start with a short quiz to find your level'**
+  String get homePlacement;
+
+  /// No description provided for @homePlacementSkipInfo.
+  ///
+  /// In en, this message translates to:
+  /// **'You can also choose a topic directly below.'**
+  String get homePlacementSkipInfo;
+
+  /// No description provided for @progressOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'View progress'**
+  String get progressOpen;
+
+  /// No description provided for @progressTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}\'s progress'**
+  String progressTitle(String name);
+
+  /// No description provided for @progressLocalOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'Calculated on this device only.'**
+  String get progressLocalOnly;
+
+  /// No description provided for @progressScreenTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Screen time, last 7 days: {minutes} min'**
+  String progressScreenTime(int minutes);
+
+  /// No description provided for @progressMastery.
+  ///
+  /// In en, this message translates to:
+  /// **'Mastery along the path'**
+  String get progressMastery;
+
+  /// No description provided for @progressMasteryDetail.
+  ///
+  /// In en, this message translates to:
+  /// **'Procedural {procedural} % · Conceptual {conceptual} %'**
+  String progressMasteryDetail(int procedural, int conceptual);
+
+  /// No description provided for @progressMisconceptions.
+  ///
+  /// In en, this message translates to:
+  /// **'Most frequent typical errors'**
+  String get progressMisconceptions;
+
+  /// No description provided for @progressMisconceptionCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{once} other{{count} times}}'**
+  String progressMisconceptionCount(int count);
+
+  /// No description provided for @progressRemediation.
+  ///
+  /// In en, this message translates to:
+  /// **'Suggested review: {concept}'**
+  String progressRemediation(String concept);
+
+  /// No description provided for @progressNoMisconception.
+  ///
+  /// In en, this message translates to:
+  /// **'No typical error detected yet.'**
+  String get progressNoMisconception;
+
+  /// No description provided for @progressTests.
+  ///
+  /// In en, this message translates to:
+  /// **'Before / after tests'**
+  String get progressTests;
+
+  /// No description provided for @progressTestRow.
+  ///
+  /// In en, this message translates to:
+  /// **'Before {pre} · After {post} · Gain {gain}'**
+  String progressTestRow(String pre, String post, String gain);
+
+  /// No description provided for @progressMastered.
+  ///
+  /// In en, this message translates to:
+  /// **'Mastery confirmed'**
+  String get progressMastered;
+
+  /// No description provided for @progressTutored.
+  ///
+  /// In en, this message translates to:
+  /// **'Tutored sessions: {count, plural, =1{1 answer} other{{count} answers}}, {minutes} min'**
+  String progressTutored(int count, int minutes);
+
+  /// No description provided for @progressEarly.
+  ///
+  /// In en, this message translates to:
+  /// **'Early years activities record no data: nothing to show here.'**
+  String get progressEarly;
+
+  /// No description provided for @progressNoData.
+  ///
+  /// In en, this message translates to:
+  /// **'No activity yet.'**
+  String get progressNoData;
 }
 
 class _AppLocalizationsDelegate

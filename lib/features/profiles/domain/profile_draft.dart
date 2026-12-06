@@ -77,6 +77,15 @@ class ProfileDraft {
         _ => const [LearnerRole.learner],
       };
 
+  /// Mode Tuteur : un tuteur (15–18 ans) ne guide que des apprenants plus
+  /// jeunes que lui (les profils Éveil restent accompagnés par un adulte).
+  static bool canBeTutoredBy({
+    required AgeBand tuteeBand,
+    required LearnerRole tuteeRole,
+    required AgeBand tutorBand,
+  }) =>
+      tuteeRole == LearnerRole.learner && tuteeBand.index < tutorBand.index;
+
   static int maxDailyLimitFor(AgeBand band) =>
       band == AgeBand.early3to5 ? 10 : 120;
 

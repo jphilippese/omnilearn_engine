@@ -208,6 +208,36 @@ void main() {
       expect(s.chain, isEmpty);
     });
 
+    test('erreurs types : facteur sans rapport, chiffres significatifs', () {
+      final task = naclTask();
+      // L → mL n'a rien à voir avec une conversion mol → g.
+      final unrelated = DaState(chain: [
+        PlacedFactor.parse('molar_mass'),
+        PlacedFactor.parse('litre'),
+      ]);
+      final chain = DaEngine.checkChain(task, unrelated).attempt!;
+      expect(chain.feedback, DaFeedback.unrelatedFactor);
+      expect(chain.misconceptionId, MisconceptionIds.unrelatedFactor);
+
+      final compute = DaState(
+        chain: task.solution,
+        phase: DaPhase.compute,
+        answer: entry('146.1'),
+      );
+      final value = DaEngine.submitAnswer(task, compute).attempt!;
+      expect(value.feedback, DaFeedback.wrongSigFigs);
+      expect(value.misconceptionId, MisconceptionIds.significantFigures);
+      final wrong = DaEngine.submitAnswer(
+        task,
+        DaState(
+          chain: task.solution,
+          phase: DaPhase.compute,
+          answer: entry('23.4'),
+        ),
+      ).attempt!;
+      expect(wrong.misconceptionId, isNull);
+    });
+
     test('vérification de la chaîne : vide, incomplète, correcte', () {
       final task = speedTask();
       expect(DaEngine.checkChain(task, const DaState()).attempt?.feedback,
