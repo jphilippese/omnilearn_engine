@@ -177,15 +177,18 @@ void main() {
       }
     });
 
-    test('licences autorisées uniquement, contenu en brouillon à signer', () {
+    test('licences autorisées uniquement, signatures tracées', () {
       expect(
         seed.items.map((i) => i.licenseType).toSet(),
         {LicenseType.internalOriginal},
       );
-      expect(
-        seed.items.map((i) => i.reviewStatus).toSet(),
-        {ReviewStatus.draft},
-      );
+      // Un item signé garde la trace de son relecteur (T4.3).
+      for (final item in seed.items) {
+        if (item.reviewStatus == ReviewStatus.signed) {
+          expect(item.sourceReference, contains(' · relu par '),
+              reason: item.itemId);
+        }
+      }
     });
   });
 

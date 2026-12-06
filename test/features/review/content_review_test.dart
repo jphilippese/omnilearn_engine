@@ -16,7 +16,19 @@ import '../../helpers/app_harness.dart';
 import '../../helpers/screen_harness.dart';
 import '../../helpers/test_database.dart';
 
-final curriculumText = File(SeedAssets.curriculum).readAsStringSync();
+/// Seed tel que livré (signé pour le pilote depuis le commit 2035ab6).
+final seedCurriculumText = File(SeedAssets.curriculum).readAsStringSync();
+
+/// Même seed remis en brouillon : les tests de signature partent d'un
+/// contenu non relu, indépendamment de l'état des assets.
+final curriculumText = () {
+  final json = ContentReview.decode(seedCurriculumText);
+  for (final item in (json['items']! as List).cast<Map<String, Object?>>()) {
+    item['reviewStatus'] = ReviewStatus.draft.code;
+    item['source'] = '${item['source']}'.split(' · relu par ').first;
+  }
+  return ContentReview.encode(json);
+}();
 final glossaryText = File(SeedAssets.glossary).readAsStringSync();
 final day = DateTime(2026, 12, 6);
 
@@ -32,8 +44,8 @@ void main() {
   group('rapport et signature', () {
     test('réencodage identique octet pour octet (diffs minimaux)', () {
       expect(
-        ContentReview.encode(ContentReview.decode(curriculumText)),
-        curriculumText,
+        ContentReview.encode(ContentReview.decode(seedCurriculumText)),
+        seedCurriculumText,
       );
       expect(
         ContentReview.encode(ContentReview.decode(glossaryText)),

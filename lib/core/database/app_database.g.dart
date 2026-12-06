@@ -1040,9 +1040,44 @@ class $ConceptsTable extends Concepts
   late final GeneratedColumn<String> nameI18nJson = GeneratedColumn<String>(
       'name_i18n_json', aliasedName, false,
       type: DriftSqlType.string, requiredDuringInsert: true);
+  static const VerificationMeta _keyIdeaI18nJsonMeta =
+      const VerificationMeta('keyIdeaI18nJson');
   @override
-  List<GeneratedColumn> get $columns =>
-      [conceptId, sequenceOrder, gradeBand, nameI18nJson];
+  late final GeneratedColumn<String> keyIdeaI18nJson = GeneratedColumn<String>(
+      'key_idea_i18n_json', aliasedName, true,
+      type: DriftSqlType.string, requiredDuringInsert: false);
+  static const VerificationMeta _workedExampleI18nJsonMeta =
+      const VerificationMeta('workedExampleI18nJson');
+  @override
+  late final GeneratedColumn<String> workedExampleI18nJson =
+      GeneratedColumn<String>('worked_example_i18n_json', aliasedName, true,
+          type: DriftSqlType.string, requiredDuringInsert: false);
+  static const VerificationMeta _commonPitfallI18nJsonMeta =
+      const VerificationMeta('commonPitfallI18nJson');
+  @override
+  late final GeneratedColumn<String> commonPitfallI18nJson =
+      GeneratedColumn<String>('common_pitfall_i18n_json', aliasedName, true,
+          type: DriftSqlType.string, requiredDuringInsert: false);
+  @override
+  late final GeneratedColumnWithTypeConverter<ReviewStatus,
+      String> lessonReviewStatus = GeneratedColumn<String>(
+          'lesson_review_status', aliasedName, false,
+          check: () => lessonReviewStatus.isIn(ReviewStatus.converter.codes),
+          type: DriftSqlType.string,
+          requiredDuringInsert: false,
+          defaultValue: const Constant('draft'))
+      .withConverter<ReviewStatus>($ConceptsTable.$converterlessonReviewStatus);
+  @override
+  List<GeneratedColumn> get $columns => [
+        conceptId,
+        sequenceOrder,
+        gradeBand,
+        nameI18nJson,
+        keyIdeaI18nJson,
+        workedExampleI18nJson,
+        commonPitfallI18nJson,
+        lessonReviewStatus
+      ];
   @override
   String get aliasedName => _alias ?? actualTableName;
   @override
@@ -1081,6 +1116,24 @@ class $ConceptsTable extends Concepts
     } else if (isInserting) {
       context.missing(_nameI18nJsonMeta);
     }
+    if (data.containsKey('key_idea_i18n_json')) {
+      context.handle(
+          _keyIdeaI18nJsonMeta,
+          keyIdeaI18nJson.isAcceptableOrUnknown(
+              data['key_idea_i18n_json']!, _keyIdeaI18nJsonMeta));
+    }
+    if (data.containsKey('worked_example_i18n_json')) {
+      context.handle(
+          _workedExampleI18nJsonMeta,
+          workedExampleI18nJson.isAcceptableOrUnknown(
+              data['worked_example_i18n_json']!, _workedExampleI18nJsonMeta));
+    }
+    if (data.containsKey('common_pitfall_i18n_json')) {
+      context.handle(
+          _commonPitfallI18nJsonMeta,
+          commonPitfallI18nJson.isAcceptableOrUnknown(
+              data['common_pitfall_i18n_json']!, _commonPitfallI18nJsonMeta));
+    }
     return context;
   }
 
@@ -1098,6 +1151,17 @@ class $ConceptsTable extends Concepts
           .read(DriftSqlType.string, data['${effectivePrefix}grade_band'])!,
       nameI18nJson: attachedDatabase.typeMapping
           .read(DriftSqlType.string, data['${effectivePrefix}name_i18n_json'])!,
+      keyIdeaI18nJson: attachedDatabase.typeMapping.read(
+          DriftSqlType.string, data['${effectivePrefix}key_idea_i18n_json']),
+      workedExampleI18nJson: attachedDatabase.typeMapping.read(
+          DriftSqlType.string,
+          data['${effectivePrefix}worked_example_i18n_json']),
+      commonPitfallI18nJson: attachedDatabase.typeMapping.read(
+          DriftSqlType.string,
+          data['${effectivePrefix}common_pitfall_i18n_json']),
+      lessonReviewStatus: $ConceptsTable.$converterlessonReviewStatus.fromSql(
+          attachedDatabase.typeMapping.read(DriftSqlType.string,
+              data['${effectivePrefix}lesson_review_status'])!),
     );
   }
 
@@ -1105,6 +1169,9 @@ class $ConceptsTable extends Concepts
   $ConceptsTable createAlias(String alias) {
     return $ConceptsTable(attachedDatabase, alias);
   }
+
+  static TypeConverter<ReviewStatus, String> $converterlessonReviewStatus =
+      ReviewStatus.converter;
 }
 
 class ConceptRow extends DataClass implements Insertable<ConceptRow> {
@@ -1112,11 +1179,28 @@ class ConceptRow extends DataClass implements Insertable<ConceptRow> {
   final int sequenceOrder;
   final String gradeBand;
   final String nameI18nJson;
+
+  /// `{"text": {en, fr, es?}, "analogy": {en, fr, es?}}`.
+  final String? keyIdeaI18nJson;
+
+  /// `{"problem": {…}, "steps": [{"text": {…}, "tex"?: "…"}]}` (3–4 étapes).
+  final String? workedExampleI18nJson;
+
+  /// `{"mistake": {…}, "fix": {…}, "wrongTex"?, "rightTex"?}`.
+  final String? commonPitfallI18nJson;
+
+  /// Relecture de la leçon, indépendante de celle des items : en release,
+  /// seule une leçon `signed` est montrée.
+  final ReviewStatus lessonReviewStatus;
   const ConceptRow(
       {required this.conceptId,
       required this.sequenceOrder,
       required this.gradeBand,
-      required this.nameI18nJson});
+      required this.nameI18nJson,
+      this.keyIdeaI18nJson,
+      this.workedExampleI18nJson,
+      this.commonPitfallI18nJson,
+      required this.lessonReviewStatus});
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
     final map = <String, Expression>{};
@@ -1124,6 +1208,20 @@ class ConceptRow extends DataClass implements Insertable<ConceptRow> {
     map['sequence_order'] = Variable<int>(sequenceOrder);
     map['grade_band'] = Variable<String>(gradeBand);
     map['name_i18n_json'] = Variable<String>(nameI18nJson);
+    if (!nullToAbsent || keyIdeaI18nJson != null) {
+      map['key_idea_i18n_json'] = Variable<String>(keyIdeaI18nJson);
+    }
+    if (!nullToAbsent || workedExampleI18nJson != null) {
+      map['worked_example_i18n_json'] = Variable<String>(workedExampleI18nJson);
+    }
+    if (!nullToAbsent || commonPitfallI18nJson != null) {
+      map['common_pitfall_i18n_json'] = Variable<String>(commonPitfallI18nJson);
+    }
+    {
+      map['lesson_review_status'] = Variable<String>($ConceptsTable
+          .$converterlessonReviewStatus
+          .toSql(lessonReviewStatus));
+    }
     return map;
   }
 
@@ -1133,6 +1231,16 @@ class ConceptRow extends DataClass implements Insertable<ConceptRow> {
       sequenceOrder: Value(sequenceOrder),
       gradeBand: Value(gradeBand),
       nameI18nJson: Value(nameI18nJson),
+      keyIdeaI18nJson: keyIdeaI18nJson == null && nullToAbsent
+          ? const Value.absent()
+          : Value(keyIdeaI18nJson),
+      workedExampleI18nJson: workedExampleI18nJson == null && nullToAbsent
+          ? const Value.absent()
+          : Value(workedExampleI18nJson),
+      commonPitfallI18nJson: commonPitfallI18nJson == null && nullToAbsent
+          ? const Value.absent()
+          : Value(commonPitfallI18nJson),
+      lessonReviewStatus: Value(lessonReviewStatus),
     );
   }
 
@@ -1144,6 +1252,13 @@ class ConceptRow extends DataClass implements Insertable<ConceptRow> {
       sequenceOrder: serializer.fromJson<int>(json['sequenceOrder']),
       gradeBand: serializer.fromJson<String>(json['gradeBand']),
       nameI18nJson: serializer.fromJson<String>(json['nameI18nJson']),
+      keyIdeaI18nJson: serializer.fromJson<String?>(json['keyIdeaI18nJson']),
+      workedExampleI18nJson:
+          serializer.fromJson<String?>(json['workedExampleI18nJson']),
+      commonPitfallI18nJson:
+          serializer.fromJson<String?>(json['commonPitfallI18nJson']),
+      lessonReviewStatus:
+          serializer.fromJson<ReviewStatus>(json['lessonReviewStatus']),
     );
   }
   @override
@@ -1154,6 +1269,12 @@ class ConceptRow extends DataClass implements Insertable<ConceptRow> {
       'sequenceOrder': serializer.toJson<int>(sequenceOrder),
       'gradeBand': serializer.toJson<String>(gradeBand),
       'nameI18nJson': serializer.toJson<String>(nameI18nJson),
+      'keyIdeaI18nJson': serializer.toJson<String?>(keyIdeaI18nJson),
+      'workedExampleI18nJson':
+          serializer.toJson<String?>(workedExampleI18nJson),
+      'commonPitfallI18nJson':
+          serializer.toJson<String?>(commonPitfallI18nJson),
+      'lessonReviewStatus': serializer.toJson<ReviewStatus>(lessonReviewStatus),
     };
   }
 
@@ -1161,12 +1282,26 @@ class ConceptRow extends DataClass implements Insertable<ConceptRow> {
           {String? conceptId,
           int? sequenceOrder,
           String? gradeBand,
-          String? nameI18nJson}) =>
+          String? nameI18nJson,
+          Value<String?> keyIdeaI18nJson = const Value.absent(),
+          Value<String?> workedExampleI18nJson = const Value.absent(),
+          Value<String?> commonPitfallI18nJson = const Value.absent(),
+          ReviewStatus? lessonReviewStatus}) =>
       ConceptRow(
         conceptId: conceptId ?? this.conceptId,
         sequenceOrder: sequenceOrder ?? this.sequenceOrder,
         gradeBand: gradeBand ?? this.gradeBand,
         nameI18nJson: nameI18nJson ?? this.nameI18nJson,
+        keyIdeaI18nJson: keyIdeaI18nJson.present
+            ? keyIdeaI18nJson.value
+            : this.keyIdeaI18nJson,
+        workedExampleI18nJson: workedExampleI18nJson.present
+            ? workedExampleI18nJson.value
+            : this.workedExampleI18nJson,
+        commonPitfallI18nJson: commonPitfallI18nJson.present
+            ? commonPitfallI18nJson.value
+            : this.commonPitfallI18nJson,
+        lessonReviewStatus: lessonReviewStatus ?? this.lessonReviewStatus,
       );
   ConceptRow copyWithCompanion(ConceptsCompanion data) {
     return ConceptRow(
@@ -1178,6 +1313,18 @@ class ConceptRow extends DataClass implements Insertable<ConceptRow> {
       nameI18nJson: data.nameI18nJson.present
           ? data.nameI18nJson.value
           : this.nameI18nJson,
+      keyIdeaI18nJson: data.keyIdeaI18nJson.present
+          ? data.keyIdeaI18nJson.value
+          : this.keyIdeaI18nJson,
+      workedExampleI18nJson: data.workedExampleI18nJson.present
+          ? data.workedExampleI18nJson.value
+          : this.workedExampleI18nJson,
+      commonPitfallI18nJson: data.commonPitfallI18nJson.present
+          ? data.commonPitfallI18nJson.value
+          : this.commonPitfallI18nJson,
+      lessonReviewStatus: data.lessonReviewStatus.present
+          ? data.lessonReviewStatus.value
+          : this.lessonReviewStatus,
     );
   }
 
@@ -1187,14 +1334,25 @@ class ConceptRow extends DataClass implements Insertable<ConceptRow> {
           ..write('conceptId: $conceptId, ')
           ..write('sequenceOrder: $sequenceOrder, ')
           ..write('gradeBand: $gradeBand, ')
-          ..write('nameI18nJson: $nameI18nJson')
+          ..write('nameI18nJson: $nameI18nJson, ')
+          ..write('keyIdeaI18nJson: $keyIdeaI18nJson, ')
+          ..write('workedExampleI18nJson: $workedExampleI18nJson, ')
+          ..write('commonPitfallI18nJson: $commonPitfallI18nJson, ')
+          ..write('lessonReviewStatus: $lessonReviewStatus')
           ..write(')'))
         .toString();
   }
 
   @override
-  int get hashCode =>
-      Object.hash(conceptId, sequenceOrder, gradeBand, nameI18nJson);
+  int get hashCode => Object.hash(
+      conceptId,
+      sequenceOrder,
+      gradeBand,
+      nameI18nJson,
+      keyIdeaI18nJson,
+      workedExampleI18nJson,
+      commonPitfallI18nJson,
+      lessonReviewStatus);
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
@@ -1202,7 +1360,11 @@ class ConceptRow extends DataClass implements Insertable<ConceptRow> {
           other.conceptId == this.conceptId &&
           other.sequenceOrder == this.sequenceOrder &&
           other.gradeBand == this.gradeBand &&
-          other.nameI18nJson == this.nameI18nJson);
+          other.nameI18nJson == this.nameI18nJson &&
+          other.keyIdeaI18nJson == this.keyIdeaI18nJson &&
+          other.workedExampleI18nJson == this.workedExampleI18nJson &&
+          other.commonPitfallI18nJson == this.commonPitfallI18nJson &&
+          other.lessonReviewStatus == this.lessonReviewStatus);
 }
 
 class ConceptsCompanion extends UpdateCompanion<ConceptRow> {
@@ -1210,12 +1372,20 @@ class ConceptsCompanion extends UpdateCompanion<ConceptRow> {
   final Value<int> sequenceOrder;
   final Value<String> gradeBand;
   final Value<String> nameI18nJson;
+  final Value<String?> keyIdeaI18nJson;
+  final Value<String?> workedExampleI18nJson;
+  final Value<String?> commonPitfallI18nJson;
+  final Value<ReviewStatus> lessonReviewStatus;
   final Value<int> rowid;
   const ConceptsCompanion({
     this.conceptId = const Value.absent(),
     this.sequenceOrder = const Value.absent(),
     this.gradeBand = const Value.absent(),
     this.nameI18nJson = const Value.absent(),
+    this.keyIdeaI18nJson = const Value.absent(),
+    this.workedExampleI18nJson = const Value.absent(),
+    this.commonPitfallI18nJson = const Value.absent(),
+    this.lessonReviewStatus = const Value.absent(),
     this.rowid = const Value.absent(),
   });
   ConceptsCompanion.insert({
@@ -1223,6 +1393,10 @@ class ConceptsCompanion extends UpdateCompanion<ConceptRow> {
     required int sequenceOrder,
     required String gradeBand,
     required String nameI18nJson,
+    this.keyIdeaI18nJson = const Value.absent(),
+    this.workedExampleI18nJson = const Value.absent(),
+    this.commonPitfallI18nJson = const Value.absent(),
+    this.lessonReviewStatus = const Value.absent(),
     this.rowid = const Value.absent(),
   })  : conceptId = Value(conceptId),
         sequenceOrder = Value(sequenceOrder),
@@ -1233,6 +1407,10 @@ class ConceptsCompanion extends UpdateCompanion<ConceptRow> {
     Expression<int>? sequenceOrder,
     Expression<String>? gradeBand,
     Expression<String>? nameI18nJson,
+    Expression<String>? keyIdeaI18nJson,
+    Expression<String>? workedExampleI18nJson,
+    Expression<String>? commonPitfallI18nJson,
+    Expression<String>? lessonReviewStatus,
     Expression<int>? rowid,
   }) {
     return RawValuesInsertable({
@@ -1240,6 +1418,13 @@ class ConceptsCompanion extends UpdateCompanion<ConceptRow> {
       if (sequenceOrder != null) 'sequence_order': sequenceOrder,
       if (gradeBand != null) 'grade_band': gradeBand,
       if (nameI18nJson != null) 'name_i18n_json': nameI18nJson,
+      if (keyIdeaI18nJson != null) 'key_idea_i18n_json': keyIdeaI18nJson,
+      if (workedExampleI18nJson != null)
+        'worked_example_i18n_json': workedExampleI18nJson,
+      if (commonPitfallI18nJson != null)
+        'common_pitfall_i18n_json': commonPitfallI18nJson,
+      if (lessonReviewStatus != null)
+        'lesson_review_status': lessonReviewStatus,
       if (rowid != null) 'rowid': rowid,
     });
   }
@@ -1249,12 +1434,22 @@ class ConceptsCompanion extends UpdateCompanion<ConceptRow> {
       Value<int>? sequenceOrder,
       Value<String>? gradeBand,
       Value<String>? nameI18nJson,
+      Value<String?>? keyIdeaI18nJson,
+      Value<String?>? workedExampleI18nJson,
+      Value<String?>? commonPitfallI18nJson,
+      Value<ReviewStatus>? lessonReviewStatus,
       Value<int>? rowid}) {
     return ConceptsCompanion(
       conceptId: conceptId ?? this.conceptId,
       sequenceOrder: sequenceOrder ?? this.sequenceOrder,
       gradeBand: gradeBand ?? this.gradeBand,
       nameI18nJson: nameI18nJson ?? this.nameI18nJson,
+      keyIdeaI18nJson: keyIdeaI18nJson ?? this.keyIdeaI18nJson,
+      workedExampleI18nJson:
+          workedExampleI18nJson ?? this.workedExampleI18nJson,
+      commonPitfallI18nJson:
+          commonPitfallI18nJson ?? this.commonPitfallI18nJson,
+      lessonReviewStatus: lessonReviewStatus ?? this.lessonReviewStatus,
       rowid: rowid ?? this.rowid,
     );
   }
@@ -1274,6 +1469,22 @@ class ConceptsCompanion extends UpdateCompanion<ConceptRow> {
     if (nameI18nJson.present) {
       map['name_i18n_json'] = Variable<String>(nameI18nJson.value);
     }
+    if (keyIdeaI18nJson.present) {
+      map['key_idea_i18n_json'] = Variable<String>(keyIdeaI18nJson.value);
+    }
+    if (workedExampleI18nJson.present) {
+      map['worked_example_i18n_json'] =
+          Variable<String>(workedExampleI18nJson.value);
+    }
+    if (commonPitfallI18nJson.present) {
+      map['common_pitfall_i18n_json'] =
+          Variable<String>(commonPitfallI18nJson.value);
+    }
+    if (lessonReviewStatus.present) {
+      map['lesson_review_status'] = Variable<String>($ConceptsTable
+          .$converterlessonReviewStatus
+          .toSql(lessonReviewStatus.value));
+    }
     if (rowid.present) {
       map['rowid'] = Variable<int>(rowid.value);
     }
@@ -1287,6 +1498,10 @@ class ConceptsCompanion extends UpdateCompanion<ConceptRow> {
           ..write('sequenceOrder: $sequenceOrder, ')
           ..write('gradeBand: $gradeBand, ')
           ..write('nameI18nJson: $nameI18nJson, ')
+          ..write('keyIdeaI18nJson: $keyIdeaI18nJson, ')
+          ..write('workedExampleI18nJson: $workedExampleI18nJson, ')
+          ..write('commonPitfallI18nJson: $commonPitfallI18nJson, ')
+          ..write('lessonReviewStatus: $lessonReviewStatus, ')
           ..write('rowid: $rowid')
           ..write(')'))
         .toString();
@@ -5768,6 +5983,10 @@ typedef $$ConceptsTableCreateCompanionBuilder = ConceptsCompanion Function({
   required int sequenceOrder,
   required String gradeBand,
   required String nameI18nJson,
+  Value<String?> keyIdeaI18nJson,
+  Value<String?> workedExampleI18nJson,
+  Value<String?> commonPitfallI18nJson,
+  Value<ReviewStatus> lessonReviewStatus,
   Value<int> rowid,
 });
 typedef $$ConceptsTableUpdateCompanionBuilder = ConceptsCompanion Function({
@@ -5775,6 +5994,10 @@ typedef $$ConceptsTableUpdateCompanionBuilder = ConceptsCompanion Function({
   Value<int> sequenceOrder,
   Value<String> gradeBand,
   Value<String> nameI18nJson,
+  Value<String?> keyIdeaI18nJson,
+  Value<String?> workedExampleI18nJson,
+  Value<String?> commonPitfallI18nJson,
+  Value<ReviewStatus> lessonReviewStatus,
   Value<int> rowid,
 });
 
@@ -5886,6 +6109,23 @@ class $$ConceptsTableFilterComposer
 
   ColumnFilters<String> get nameI18nJson => $composableBuilder(
       column: $table.nameI18nJson, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get keyIdeaI18nJson => $composableBuilder(
+      column: $table.keyIdeaI18nJson,
+      builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get workedExampleI18nJson => $composableBuilder(
+      column: $table.workedExampleI18nJson,
+      builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get commonPitfallI18nJson => $composableBuilder(
+      column: $table.commonPitfallI18nJson,
+      builder: (column) => ColumnFilters(column));
+
+  ColumnWithTypeConverterFilters<ReviewStatus, ReviewStatus, String>
+      get lessonReviewStatus => $composableBuilder(
+          column: $table.lessonReviewStatus,
+          builder: (column) => ColumnWithTypeConverterFilters(column));
 
   Expression<bool> dependentLinks(
       Expression<bool> Function($$ConceptDependenciesTableFilterComposer f) f) {
@@ -6015,6 +6255,22 @@ class $$ConceptsTableOrderingComposer
   ColumnOrderings<String> get nameI18nJson => $composableBuilder(
       column: $table.nameI18nJson,
       builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get keyIdeaI18nJson => $composableBuilder(
+      column: $table.keyIdeaI18nJson,
+      builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get workedExampleI18nJson => $composableBuilder(
+      column: $table.workedExampleI18nJson,
+      builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get commonPitfallI18nJson => $composableBuilder(
+      column: $table.commonPitfallI18nJson,
+      builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get lessonReviewStatus => $composableBuilder(
+      column: $table.lessonReviewStatus,
+      builder: (column) => ColumnOrderings(column));
 }
 
 class $$ConceptsTableAnnotationComposer
@@ -6037,6 +6293,19 @@ class $$ConceptsTableAnnotationComposer
 
   GeneratedColumn<String> get nameI18nJson => $composableBuilder(
       column: $table.nameI18nJson, builder: (column) => column);
+
+  GeneratedColumn<String> get keyIdeaI18nJson => $composableBuilder(
+      column: $table.keyIdeaI18nJson, builder: (column) => column);
+
+  GeneratedColumn<String> get workedExampleI18nJson => $composableBuilder(
+      column: $table.workedExampleI18nJson, builder: (column) => column);
+
+  GeneratedColumn<String> get commonPitfallI18nJson => $composableBuilder(
+      column: $table.commonPitfallI18nJson, builder: (column) => column);
+
+  GeneratedColumnWithTypeConverter<ReviewStatus, String>
+      get lessonReviewStatus => $composableBuilder(
+          column: $table.lessonReviewStatus, builder: (column) => column);
 
   Expression<T> dependentLinks<T extends Object>(
       Expression<T> Function($$ConceptDependenciesTableAnnotationComposer a)
@@ -6180,6 +6449,10 @@ class $$ConceptsTableTableManager extends RootTableManager<
             Value<int> sequenceOrder = const Value.absent(),
             Value<String> gradeBand = const Value.absent(),
             Value<String> nameI18nJson = const Value.absent(),
+            Value<String?> keyIdeaI18nJson = const Value.absent(),
+            Value<String?> workedExampleI18nJson = const Value.absent(),
+            Value<String?> commonPitfallI18nJson = const Value.absent(),
+            Value<ReviewStatus> lessonReviewStatus = const Value.absent(),
             Value<int> rowid = const Value.absent(),
           }) =>
               ConceptsCompanion(
@@ -6187,6 +6460,10 @@ class $$ConceptsTableTableManager extends RootTableManager<
             sequenceOrder: sequenceOrder,
             gradeBand: gradeBand,
             nameI18nJson: nameI18nJson,
+            keyIdeaI18nJson: keyIdeaI18nJson,
+            workedExampleI18nJson: workedExampleI18nJson,
+            commonPitfallI18nJson: commonPitfallI18nJson,
+            lessonReviewStatus: lessonReviewStatus,
             rowid: rowid,
           ),
           createCompanionCallback: ({
@@ -6194,6 +6471,10 @@ class $$ConceptsTableTableManager extends RootTableManager<
             required int sequenceOrder,
             required String gradeBand,
             required String nameI18nJson,
+            Value<String?> keyIdeaI18nJson = const Value.absent(),
+            Value<String?> workedExampleI18nJson = const Value.absent(),
+            Value<String?> commonPitfallI18nJson = const Value.absent(),
+            Value<ReviewStatus> lessonReviewStatus = const Value.absent(),
             Value<int> rowid = const Value.absent(),
           }) =>
               ConceptsCompanion.insert(
@@ -6201,6 +6482,10 @@ class $$ConceptsTableTableManager extends RootTableManager<
             sequenceOrder: sequenceOrder,
             gradeBand: gradeBand,
             nameI18nJson: nameI18nJson,
+            keyIdeaI18nJson: keyIdeaI18nJson,
+            workedExampleI18nJson: workedExampleI18nJson,
+            commonPitfallI18nJson: commonPitfallI18nJson,
+            lessonReviewStatus: lessonReviewStatus,
             rowid: rowid,
           ),
           withReferenceMapper: (p0) => p0

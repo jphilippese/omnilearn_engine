@@ -6,6 +6,8 @@
 //       (--items ID,ID | --concept ID,ID) [--date AAAA-MM-JJ]
 //   dart run tool/review_content.dart sign-glossary --reviewer "NOM"
 //       --lang en|fr|es (--terms ID,ID | --all) [--date AAAA-MM-JJ]
+//   dart run tool/review_content.dart sign-lesson --reviewer "NOM"
+//       (--concept ID,ID | --all) [--date AAAA-MM-JJ]
 //
 // Le seed est validé (SeedBundle) avant et après chaque signature ; rien
 // n'est écrit si la validation échoue. La signature reste un acte humain :
@@ -63,7 +65,7 @@ SeedBundle validate(String curriculum, String glossary) {
 void main(List<String> args) {
   if (args.isEmpty) {
     stdout.writeln(
-      'Commandes : validate | report | sign | sign-glossary '
+      'Commandes : validate | report | sign | sign-glossary | sign-lesson '
       '(voir l\'en-tête de tool/review_content.dart)',
     );
     exit(64);
@@ -77,7 +79,8 @@ void main(List<String> args) {
   switch (command) {
     case 'validate':
       stdout.writeln('Seed valide : ${seed.concepts.length} concepts, '
-          '${seed.items.length} items, ${seed.glossary.length} termes.');
+          '${seed.items.length} items, ${seed.glossary.length} termes, '
+          '${seed.lessons.length} micro-leçons.');
     case 'report':
       final text = ContentReview.report(seed, conceptId: opts['concept']);
       final out = opts['out'];
@@ -104,6 +107,24 @@ void main(List<String> args) {
           '${result.signed.join(', ')}');
       if (result.alreadySigned.isNotEmpty) {
         stdout.writeln('Déjà signés : ${result.alreadySigned.join(', ')}');
+      }
+    case 'sign-lesson':
+      final all = opts['all'] == 'true';
+      final concepts = ids(opts['concept']);
+      if (!all && concepts.isEmpty) fail('--concept ID,ID ou --all requis');
+      final result = ContentReview.signLessons(
+        ContentReview.decode(curriculum),
+        reviewer: opts['reviewer'] ?? '',
+        date: date(opts['date']),
+        conceptIds: all ? null : concepts,
+      );
+      final updated = ContentReview.encode(result.document);
+      validate(updated, glossary);
+      File(curriculumPath).writeAsStringSync(updated);
+      stdout.writeln('Leçons signées (${result.signed.length}) : '
+          '${result.signed.join(', ')}');
+      if (result.alreadySigned.isNotEmpty) {
+        stdout.writeln('Déjà signées : ${result.alreadySigned.join(', ')}');
       }
     case 'sign-glossary':
       final lang =

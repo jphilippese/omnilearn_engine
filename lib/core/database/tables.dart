@@ -88,6 +88,25 @@ class Concepts extends Table {
   TextColumn get gradeBand => text()();
   TextColumn get nameI18nJson => text()();
 
+  // Micro-leçon « Comprendre le concept » (T5.1, schéma 3) : null tant que
+  // le concept n'a pas de leçon.
+
+  /// `{"text": {en, fr, es?}, "analogy": {en, fr, es?}}`.
+  TextColumn get keyIdeaI18nJson => text().nullable()();
+
+  /// `{"problem": {…}, "steps": [{"text": {…}, "tex"?: "…"}]}` (3–4 étapes).
+  TextColumn get workedExampleI18nJson => text().nullable()();
+
+  /// `{"mistake": {…}, "fix": {…}, "wrongTex"?, "rightTex"?}`.
+  TextColumn get commonPitfallI18nJson => text().nullable()();
+
+  /// Relecture de la leçon, indépendante de celle des items : en release,
+  /// seule une leçon `signed` est montrée.
+  TextColumn get lessonReviewStatus => text()
+      .map(ReviewStatus.converter)
+      .withDefault(const Constant('draft'))
+      .check(lessonReviewStatus.isIn(ReviewStatus.converter.codes))();
+
   @override
   Set<Column<Object>> get primaryKey => {conceptId};
 }

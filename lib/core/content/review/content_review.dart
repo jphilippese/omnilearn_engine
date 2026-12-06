@@ -1,5 +1,6 @@
 import 'dart:convert';
 
+import '../../../features/lesson/domain/concept_lesson.dart';
 import '../../../features/session/domain/learning_item.dart';
 import '../../../features/tutor/domain/tutor_guide.dart';
 import '../../database/app_database.dart';
@@ -78,6 +79,12 @@ abstract final class ContentReview {
             .length,
     };
 
+    final lessons = {for (final l in seed.lessons) l.conceptId: l};
+    final lessonCount =
+        concepts.where((c) => lessons.containsKey(c.conceptId)).length;
+    final lessonSigned =
+        concepts.where((c) => lessons[c.conceptId]?.isSigned ?? false).length;
+
     final b = StringBuffer()
       ..writeln('# Rapport de relecture du contenu OmniLearn')
       ..writeln()
@@ -88,6 +95,9 @@ abstract final class ContentReview {
           'EN ${glossaryReviewed[AppLocale.en]} · '
           'FR ${glossaryReviewed[AppLocale.fr]} · '
           'ES ${glossaryReviewed[AppLocale.es]}')
+      ..writeln('- Micro-leçons : $lessonCount / ${concepts.length} '
+          '(signées : $lessonSigned, brouillons : '
+          '${lessonCount - lessonSigned})')
       ..writeln()
       ..writeln('Pour chaque item, vérifier la consigne dans chaque langue, '
           'la réponse attendue et les erreurs types, puis cocher. Signer '
@@ -102,6 +112,7 @@ abstract final class ContentReview {
         ..writeln('- EN : ${name['en']} · ES : ${name['es'] ?? '—'}')
         ..writeln('- Tranche : ${c.gradeBand}')
         ..writeln();
+      _writeLesson(b, lessons[c.conceptId]);
       for (final row in items.where((i) => i.conceptId == c.conceptId)) {
         final steps = stepsByItem[row.itemId] ?? const [];
         final item = LearningItem.fromRows(row, steps);
@@ -149,7 +160,93 @@ abstract final class ContentReview {
     return b.toString();
   }
 
+  static void _writeLesson(StringBuffer b, ConceptLesson? lesson) {
+    if (lesson == null) {
+      b
+        ..writeln('### Micro-leçon : absente')
+        ..writeln();
+      return;
+    }
+    final status = lesson.isSigned ? 'signée' : 'brouillon';
+    void texts(String label, LessonText text) {
+      b.writeln('- $label');
+      for (final locale in AppLocale.values) {
+        b.writeln('  - ${locale.code.toUpperCase()} : '
+            '${text.has(locale) ? text.of(locale) : '— (repli anglais)'}');
+      }
+    }
+
+    b
+      ..writeln('### Micro-leçon · $status')
+      ..writeln();
+    texts('Idée clé', lesson.keyIdea.text);
+    texts('Analogie', lesson.keyIdea.analogy);
+    texts('Exemple', lesson.workedExample.problem);
+    for (final (i, step) in lesson.workedExample.steps.indexed) {
+      texts('Étape ${i + 1}${step.tex == null ? '' : ' : `${step.tex}`'}',
+          step.text);
+    }
+    texts(
+      'Piège${lesson.pitfall.wrongTex == null ? '' : ' : '
+          '~~`${lesson.pitfall.wrongTex}`~~'}',
+      lesson.pitfall.mistake,
+    );
+    texts(
+      'Correction${lesson.pitfall.rightTex == null ? '' : ' : '
+          '`${lesson.pitfall.rightTex}`'}',
+      lesson.pitfall.fix,
+    );
+    b
+      ..writeln('- [ ] Leçon approuvée')
+      ..writeln();
+  }
+
   // --- Signature ---------------------------------------------------------
+
+  /// Signe les micro-leçons des concepts [conceptIds] (toutes si `null`) :
+  /// `lesson.reviewStatus = signed` et `lesson.reviewer = "Nom (date)"`.
+  /// Les leçons déjà signées sont laissées telles quelles.
+  static SigningResult signLessons(
+    Map<String, Object?> curriculum, {
+    required String reviewer,
+    required DateTime date,
+    Set<String>? conceptIds,
+  }) {
+    final name = _checkedReviewer(reviewer);
+    if (conceptIds != null && conceptIds.isEmpty) {
+      throw const FormatException('Aucun concept désigné (--concept ou --all)');
+    }
+    final copy = decode(jsonEncode(curriculum));
+    final concepts = (copy['concepts'] as List).cast<Map<String, Object?>>();
+    final byId = {for (final c in concepts) c['id']: c};
+    final problems = [
+      for (final id in conceptIds ?? const <String>{})
+        if (!byId.containsKey(id))
+          'inconnu $id'
+        else if (byId[id]!['lesson'] == null)
+          'sans leçon $id',
+    ];
+    if (problems.isNotEmpty) {
+      throw FormatException('Concepts refusés : ${problems.join(', ')}');
+    }
+    final signed = <String>[];
+    final already = <String>[];
+    for (final concept in concepts) {
+      final id = '${concept['id']}';
+      if (conceptIds != null && !conceptIds.contains(id)) continue;
+      final lesson = concept['lesson'];
+      if (lesson is! Map<String, Object?>) continue;
+      if (lesson['reviewStatus'] == ReviewStatus.signed.code) {
+        already.add(id);
+        continue;
+      }
+      lesson
+        ..['reviewStatus'] = ReviewStatus.signed.code
+        ..['reviewer'] = '$name (${_day(date)})';
+      signed.add(id);
+    }
+    return SigningResult(copy, signed: signed, alreadySigned: already);
+  }
 
   /// Signe les items [itemIds] et tous ceux des concepts [conceptIds] :
   /// `reviewStatus = signed`, et la source garde la trace du relecteur et

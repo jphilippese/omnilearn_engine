@@ -4,6 +4,7 @@ import '../../../features/dimensional_analysis/domain/da_engine.dart';
 import '../../../features/formula_rebuilder/domain/formula.dart';
 import '../../../features/fraction_model/domain/fraction.dart';
 import '../../../features/fraction_model/domain/fraction_model_task.dart';
+import '../../../features/lesson/domain/concept_lesson.dart';
 import '../../../features/session/domain/learning_item.dart';
 import '../../database/app_database.dart';
 import '../../math/number_entry.dart';
@@ -31,6 +32,7 @@ class SeedBundle {
   SeedBundle._({
     required this.version,
     required this.concepts,
+    required this.lessons,
     required this.dependencies,
     required this.misconceptions,
     required this.glossary,
@@ -75,6 +77,7 @@ class SeedBundle {
 
     // --- Concepts et prérequis ------------------------------------------
     final concepts = <ConceptRow>[];
+    final lessons = <ConceptLesson>[];
     final dependencies = <ConceptDependencyRow>[];
     final orderOf = <String, int>{};
     final rawConcepts = _list(curriculum['concepts'], 'concepts');
@@ -92,12 +95,25 @@ class SeedBundle {
           throw FormatException('ordre $order dupliqué');
         }
         orderOf[id] = order;
+        // Micro-leçon facultative (T5.1), validée entièrement.
+        final lesson = c['lesson'] == null
+            ? null
+            : ConceptLesson.fromSeed(id, c['lesson'], '$path.lesson');
+        if (lesson != null) lessons.add(lesson);
         concepts.add(
           ConceptRow(
             conceptId: id,
             sequenceOrder: order,
             gradeBand: band,
             nameI18nJson: jsonEncode(_i18n(c['name'], '$path.name')),
+            keyIdeaI18nJson:
+                lesson == null ? null : jsonEncode(lesson.keyIdea.toJson()),
+            workedExampleI18nJson: lesson == null
+                ? null
+                : jsonEncode(lesson.workedExample.toJson()),
+            commonPitfallI18nJson:
+                lesson == null ? null : jsonEncode(lesson.pitfall.toJson()),
+            lessonReviewStatus: lesson?.reviewStatus ?? ReviewStatus.draft,
           ),
         );
       } on FormatException catch (e) {
@@ -248,6 +264,7 @@ class SeedBundle {
     return SeedBundle._(
       version: version is int ? version : 0,
       concepts: concepts,
+      lessons: lessons,
       dependencies: dependencies,
       misconceptions: misconceptions,
       glossary: glossary,
@@ -258,6 +275,9 @@ class SeedBundle {
 
   final int version;
   final List<ConceptRow> concepts;
+
+  /// Micro-leçons décodées (une au plus par concept, T5.1).
+  final List<ConceptLesson> lessons;
   final List<ConceptDependencyRow> dependencies;
   final List<MisconceptionRow> misconceptions;
   final List<GlossaryTermRow> glossary;

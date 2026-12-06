@@ -10,7 +10,7 @@
 ## Schéma des Tables Drift
 1. `parent_settings` : `id` (PK fixe = 1), `pin_hash` (TEXT PBKDF2/SHA-256 + salt), `parent_locale` (`en` | `fr` | `es`), `created_at` (INT).
 2. `learner_profiles` : `profile_id` (PK), `display_name` (TEXT — prénom ou pseudo uniquement), `avatar_id` (TEXT), `age_band` (`EARLY_3_5` | `PRIMARY_6_10` | `MIDDLE_11_14` | `HIGH_15_18`), `role` (`LEARNER` | `TUTOR` | `EARLY`), `learning_locale` (`en` | `fr` | `es`), `decimal_separator` (`.` | `,`), `interests_json` (TEXT — max 3), `goals_text` (TEXT nullable), `daily_limit_minutes` (INT, défaut 15, max 10 en `EARLY`), `tts_enabled` (BOOL), `tutored_profile_ids_json` (TEXT), `created_at` (INT).
-3. `concepts` : `concept_id` (PK), `sequence_order` (INT — ordre sur le fil unique des ~45 concepts), `grade_band` (TEXT), `name_i18n_json` (TEXT).
+3. `concepts` : `concept_id` (PK), `sequence_order` (INT — ordre sur le fil unique des ~45 concepts), `grade_band` (TEXT), `name_i18n_json` (TEXT), micro-leçon (schéma 3) : `key_idea_i18n_json`, `worked_example_i18n_json`, `common_pitfall_i18n_json` (TEXT nullables), `lesson_review_status` (`draft` | `signed`, défaut `draft`).
 4. `concept_dependencies` : `concept_id` (FK), `prerequisite_concept_id` (FK). PK composite `(concept_id, prerequisite_concept_id)`.
 5. `items` : `item_id` (PK), `concept_id` (FK), `template` (`FRACTION_MODEL` | `STEP_SOLVER` | `DIMENSIONAL_ANALYSIS_BUILDER` | `FORMULA_REBUILDER` | `DYNAMIC_BALANCER`), `item_purpose` (`PLACEMENT` | `PRE_TEST` | `PRACTICE` | `POST_TEST` | `J_PLUS_7`), `prompt_i18n_json` (TEXT), `glossary_ids_json` (TEXT), `params_json` (TEXT), `answer_json` (TEXT), `license_type` (CHECK IN `'INTERNAL_ORIGINAL'`, `'PUBLIC_DOMAIN'`, `'CC_BY_4_0'`, `'CC_BY_NC'` — **interdire `'CC_BY_SA'`**), `source_reference` (TEXT), `review_status` (`signed` uniquement en production).
    - **5 bis. `item_steps`** (normalisation des étapes, remplace l'ancien `items.steps_json`) : `item_id` (FK → `items`, CASCADE), `step_index` (INT ≥ 0), `step_id` (TEXT, unique par item), `expected_blocks_json` (TEXT), `hints_i18n_json` (TEXT — indices gradués), `misconception_ids_json` (TEXT). PK `(item_id, step_index)`.
@@ -92,3 +92,14 @@
   - mur des exploits (concept maîtrisé ≥ 80 %, post-test réussi ≥ 80 %, paliers de série 3/7/14/30/60/100 jours, défi atteint), en ordre chronologique, sans classement.
 - Les profils Éveil sont exclus de tout : ni série, ni kudos, ni mur.
 - Sauvegarde `.omni` : `kudos` est ajoutée aux tables utilisateur et `weekly_family_goal` aux réglages parent. Les sauvegardes au schéma 1 restent restaurables.
+
+## Micro-leçons et schéma v3 (T5.1)
+- `schemaVersion = 3`. La migration `onUpgrade` (depuis 1 ou 2) ajoute à `concepts` les colonnes `key_idea_i18n_json`, `worked_example_i18n_json`, `common_pitfall_i18n_json` (nullables) et `lesson_review_status` (`CHECK IN ('draft','signed')`, défaut `draft`) ; le contenu est réimporté depuis les assets au démarrage. Testée sur des bases aux schémas 1 et 2.
+- Les sauvegardes `.omni` ne contiennent pas de contenu pédagogique : celles des schémas 1 et 2 se restaurent sans changement.
+- Seed : bloc `lesson` facultatif par concept, décodé par `ConceptLesson` (`lib/features/lesson/domain/`) :
+  - `keyIdea` : `{"text": {en, fr, es?}, "analogy": {en, fr, es?}}` ;
+  - `workedExample` : `{"problem": {…}, "steps": [{"text": {…}, "tex"?: "…"}]}`, 3 à 4 étapes ; le texte de chaque étape est lu à voix haute, la formule TeX est commune aux langues, écrite avec `.` et localisée à l'affichage (`localizeTex` : `2.5` → `2{,}5`) ;
+  - `commonPitfall` : `{"mistake": {…}, "fix": {…}, "wrongTex"?, "rightTex"?}` ;
+  - `reviewStatus` (`draft` | `signed`) et `reviewer` (« Nom (AAAA-MM-JJ) », obligatoire si signée).
+- Validation : `en` + `fr` obligatoires, langues connues uniquement, 3–4 étapes, TeX non vide à accolades équilibrées (l'analyse complète par `flutter_math_fork` est faite par les tests de rendu).
+- Relecture : `dart run tool/review_content.dart sign-lesson --reviewer "Nom" (--concept ID,ID | --all) [--date AAAA-MM-JJ]` ; le rapport comporte une section « Micro-leçon » par concept. La relecture d'une leçon est indépendante de celle des items.

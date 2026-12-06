@@ -33,7 +33,7 @@ class AppDatabase extends _$AppDatabase {
   AppDatabase(super.executor);
 
   @override
-  int get schemaVersion => 2;
+  int get schemaVersion => 3;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -62,6 +62,14 @@ class AppDatabase extends _$AppDatabase {
             await customStatement(
               'CREATE INDEX idx_kudos_to ON kudos (to_profile_id, seen_at)',
             );
+          }
+          // v3 (T5.1) : micro-leçons sur `concepts` ; le contenu est
+          // réimporté depuis les assets au démarrage suivant.
+          if (from < 3) {
+            await m.addColumn(concepts, concepts.keyIdeaI18nJson);
+            await m.addColumn(concepts, concepts.workedExampleI18nJson);
+            await m.addColumn(concepts, concepts.commonPitfallI18nJson);
+            await m.addColumn(concepts, concepts.lessonReviewStatus);
           }
         },
         beforeOpen: (details) async {

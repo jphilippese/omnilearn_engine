@@ -300,7 +300,7 @@ void main() {
     });
   });
 
-  test('migration v1 → v2 : base existante conservée, Club Famille ajouté',
+  test('migration v1 → v3 : base existante conservée, Club Famille ajouté',
       () async {
     final dir = await Directory.systemTemp.createTemp('omni_mig_');
     addTearDown(() => dir.delete(recursive: true));
@@ -321,6 +321,11 @@ void main() {
           'FROM parent_settings',
       'DROP TABLE parent_settings',
       'ALTER TABLE ps_v1 RENAME TO parent_settings',
+      // Colonnes des micro-leçons (schéma 3, T5.1).
+      'ALTER TABLE concepts DROP COLUMN key_idea_i18n_json',
+      'ALTER TABLE concepts DROP COLUMN worked_example_i18n_json',
+      'ALTER TABLE concepts DROP COLUMN common_pitfall_i18n_json',
+      'ALTER TABLE concepts DROP COLUMN lesson_review_status',
       'PRAGMA user_version = 1',
     ]) {
       await db.customStatement(sql);
@@ -346,6 +351,6 @@ void main() {
     await repo.setWeeklyGoal(20);
     expect((await repo.challenge()).goal, 20);
     final version = await db.customSelect('PRAGMA user_version').getSingle();
-    expect(version.data.values.single, 2);
+    expect(version.data.values.single, db.schemaVersion);
   });
 }
