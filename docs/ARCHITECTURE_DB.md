@@ -39,6 +39,7 @@
 - Validation stricte avant toute écriture (`SeedBundle.parse`) : licences (`LicensePolicy`), textes `en` + `fr` obligatoires, termes de glossaire et erreurs types référencés existants, prérequis placés avant le concept sur le fil (graphe acyclique), consignes décodées par les moteurs des gabarits et réponse déclarée vérifiée par ces moteurs (tolérance et chiffres significatifs compris).
 - Import idempotent à chaque démarrage (`SeedImporter`, une transaction, upsert ; étapes d'un item remplacées en bloc) : les profils, tentatives et états FSRS ne sont jamais modifiés.
 - Version 2 (T3.5) : 22 concepts, 123 items (pratique, pré-/post-tests, J+7, positionnement), 7 erreurs types, 26 termes de glossaire.
+- Version 3 (T4.1) : + concept `formula_rearrange` (6 items `FORMULA_REBUILDER`) et erreur type `MC_INVERTED_FORMULA` — 23 concepts, 8 erreurs types.
 - `review_status` : le seed est livré en `draft`. Les builds release ne servent que les items `signed` ; les traductions du glossaire ont `reviewer = null` (l'espagnol non relu se replie sur l'anglais).
 
 ## Séances, reprise et FSRS (T2.4)
@@ -52,3 +53,9 @@
 - Positionnement réussi : `review_states` initialisé à 80 % de maîtrise et un premier passage FSRS « good », sans jamais écraser un état existant. Les tests (`PLACEMENT`, `PRE_TEST`, `POST_TEST`) ne modifient pas FSRS ; `PRACTICE` et `J_PLUS_7` oui.
 - Mode Tuteur : les tentatives sont écrites sur le profil de l'enfant guidé avec `is_tutored_session = 1` (comptées dans son temps d'écran) ; aucun `active_session_snapshots` n'est écrit pour une séance accompagnée. `tutored_profile_ids_json` ne retient que des profils `LEARNER` d'une tranche d'âge inférieure à celle du tuteur.
 - Éveil : activités générées à la volée, aucune lecture ni écriture de contenu ou de progression.
+
+## Gabarit `FORMULA_REBUILDER` (T4.1)
+- `params_json` : `{"task": "rebuild" | "isolate", "target": "m", "variables": [{"symbol", "tex"?, "name": {en, fr, es?}, "unit"?}], "given"?: {"target", "num", "den"}, "expected": {"num": ["n", "M"], "den": []}, "maxPower"?: 1–3}`. Un terme s'écrit `symbole` ou `symbole^p`.
+- `answer_json` : `{"target", "num", "den"}` ; le validateur du seed exige qu'elle soit équivalente à `expected`, et pour `isolate` que `expected` soit bien `given` résolue pour la cible (sinon l'import échoue).
+- Équivalence par monômes (`{symbole: exposant}`) : l'ordre et la répartition haut/bas réécrite sont indifférents ; formule à l'envers → `MC_INVERTED_FORMULA`.
+- `attempt_events` : `step_id = "formula"`, `submitted_blocks_json = {"num", "den"}`. État de reprise : `{"num", "den", "hintLevel", "feedback", "done"}`.

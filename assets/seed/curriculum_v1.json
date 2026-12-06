@@ -1,5 +1,5 @@
 {
- "version": 2,
+ "version": 3,
  "concepts": [
   {
    "id": "frac_represent",
@@ -230,6 +230,19 @@
     "en": "Molar mass of other compounds (H₂O, CO₂)",
     "fr": "Masse molaire d'autres composés (H₂O, CO₂)",
     "es": "Masa molar de otros compuestos (H₂O, CO₂)"
+   },
+   "prerequisites": [
+    "mole_mass"
+   ]
+  },
+  {
+   "id": "formula_rearrange",
+   "order": 83,
+   "gradeBand": "HIGH_15_18",
+   "name": {
+    "en": "Building and rearranging formulas",
+    "fr": "Construire et transformer une formule",
+    "es": "Construir y despejar fórmulas"
    },
    "prerequisites": [
     "mole_mass"
@@ -469,6 +482,37 @@
     "en": "If the scale only shows 3 digits, can you know the 4th one?",
     "fr": "Si la balance n'affiche que 3 chiffres, peux-tu connaître le 4e ?",
     "es": "Si la balanza solo muestra 3 cifras, ¿puedes conocer la 4.ª?"
+   }
+  },
+  {
+   "id": "MC_INVERTED_FORMULA",
+   "remediationConcept": "formula_rearrange",
+   "description": {
+    "en": "Writes a formula upside down: n = M / m instead of n = m / M.",
+    "fr": "Écrit une formule à l'envers : n = M / m au lieu de n = m / M.",
+    "es": "Escribe una fórmula al revés: n = M / m en lugar de n = m / M."
+   },
+   "learnerHints": {
+    "en": [
+     "If the mass doubles, should the number of moles double or halve?",
+     "Quantities that grow together go on the same level.",
+     "Check the units: g ÷ (g/mol) gives mol."
+    ],
+    "fr": [
+     "Si la masse double, le nombre de moles double-t-il ou est-il divisé par deux ?",
+     "Les grandeurs qui augmentent ensemble sont au même niveau.",
+     "Vérifie les unités : g ÷ (g/mol) donne des mol."
+    ],
+    "es": [
+     "Si la masa se duplica, ¿el número de moles se duplica o se reduce a la mitad?",
+     "Las magnitudes que crecen juntas van al mismo nivel.",
+     "Comprueba las unidades: g ÷ (g/mol) da mol."
+    ]
+   },
+   "tutorQuestion": {
+    "en": "What happens to your result if the top quantity doubles? Is that what should happen?",
+    "fr": "Que devient ton résultat si la grandeur du haut double ? Est-ce ce qui devrait arriver ?",
+    "es": "¿Qué le pasa a tu resultado si la magnitud de arriba se duplica? ¿Es lo que debería pasar?"
    }
   }
  ],
@@ -7697,6 +7741,545 @@
      },
      "misconceptions": [
       "MC_DIVIDE_AS_SUBTRACT"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "formula_pre",
+   "concept": "formula_rearrange",
+   "template": "FORMULA_REBUILDER",
+   "purpose": "PRE_TEST",
+   "prompt": {
+    "en": "Moles from a mass: build the formula for n.",
+    "fr": "Moles à partir d'une masse : construis la formule de n.",
+    "es": "Moles a partir de una masa: construye la fórmula de n."
+   },
+   "glossary": [
+    "molar_mass",
+    "mole"
+   ],
+   "params": {
+    "task": "rebuild",
+    "target": "n",
+    "variables": [
+     {
+      "symbol": "n",
+      "name": {
+       "en": "amount of substance",
+       "fr": "quantité de matière",
+       "es": "cantidad de sustancia"
+      },
+      "unit": "mol"
+     },
+     {
+      "symbol": "m",
+      "name": {
+       "en": "mass",
+       "fr": "masse",
+       "es": "masa"
+      },
+      "unit": "g"
+     },
+     {
+      "symbol": "M",
+      "name": {
+       "en": "molar mass",
+       "fr": "masse molaire",
+       "es": "masa molar"
+      },
+      "unit": "g/mol"
+     }
+    ],
+    "expected": {
+     "num": [
+      "m"
+     ],
+     "den": [
+      "M"
+     ]
+    }
+   },
+   "answer": {
+    "target": "n",
+    "num": [
+     "m"
+    ],
+    "den": [
+     "M"
+    ]
+   },
+   "license": "INTERNAL_ORIGINAL",
+   "source": "OmniLearn V0 — contenu original",
+   "reviewStatus": "draft",
+   "steps": [
+    {
+     "id": "formula",
+     "blocks": {
+      "target": "n",
+      "num": [
+       "m"
+      ],
+      "den": [
+       "M"
+      ]
+     },
+     "misconceptions": [
+      "MC_INVERTED_FORMULA"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "formula_001",
+   "concept": "formula_rearrange",
+   "template": "FORMULA_REBUILDER",
+   "purpose": "PRACTICE",
+   "prompt": {
+    "en": "A solution's concentration: build the formula for C.",
+    "fr": "Concentration d'une solution : construis la formule de C.",
+    "es": "Concentración de una disolución: construye la fórmula de C."
+   },
+   "glossary": [
+    "molarity",
+    "mole"
+   ],
+   "params": {
+    "task": "rebuild",
+    "target": "C",
+    "variables": [
+     {
+      "symbol": "C",
+      "name": {
+       "en": "concentration",
+       "fr": "concentration",
+       "es": "concentración"
+      },
+      "unit": "mol/L"
+     },
+     {
+      "symbol": "n",
+      "name": {
+       "en": "amount of substance",
+       "fr": "quantité de matière",
+       "es": "cantidad de sustancia"
+      },
+      "unit": "mol"
+     },
+     {
+      "symbol": "V",
+      "name": {
+       "en": "volume",
+       "fr": "volume",
+       "es": "volumen"
+      },
+      "unit": "L"
+     }
+    ],
+    "expected": {
+     "num": [
+      "n"
+     ],
+     "den": [
+      "V"
+     ]
+    }
+   },
+   "answer": {
+    "target": "C",
+    "num": [
+     "n"
+    ],
+    "den": [
+     "V"
+    ]
+   },
+   "license": "INTERNAL_ORIGINAL",
+   "source": "OmniLearn V0 — contenu original",
+   "reviewStatus": "draft",
+   "steps": [
+    {
+     "id": "formula",
+     "blocks": {
+      "target": "C",
+      "num": [
+       "n"
+      ],
+      "den": [
+       "V"
+      ]
+     },
+     "misconceptions": [
+      "MC_INVERTED_FORMULA"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "formula_002",
+   "concept": "formula_rearrange",
+   "template": "FORMULA_REBUILDER",
+   "purpose": "PRACTICE",
+   "prompt": {
+    "en": "You know n and M. Isolate m in n = m / M.",
+    "fr": "Tu connais n et M. Isole m dans n = m / M.",
+    "es": "Conoces n y M. Despeja m en n = m / M."
+   },
+   "glossary": [
+    "molar_mass",
+    "mole"
+   ],
+   "params": {
+    "task": "isolate",
+    "target": "m",
+    "variables": [
+     {
+      "symbol": "n",
+      "name": {
+       "en": "amount of substance",
+       "fr": "quantité de matière",
+       "es": "cantidad de sustancia"
+      },
+      "unit": "mol"
+     },
+     {
+      "symbol": "m",
+      "name": {
+       "en": "mass",
+       "fr": "masse",
+       "es": "masa"
+      },
+      "unit": "g"
+     },
+     {
+      "symbol": "M",
+      "name": {
+       "en": "molar mass",
+       "fr": "masse molaire",
+       "es": "masa molar"
+      },
+      "unit": "g/mol"
+     }
+    ],
+    "expected": {
+     "num": [
+      "n",
+      "M"
+     ],
+     "den": []
+    },
+    "given": {
+     "target": "n",
+     "num": [
+      "m"
+     ],
+     "den": [
+      "M"
+     ]
+    }
+   },
+   "answer": {
+    "target": "m",
+    "num": [
+     "n",
+     "M"
+    ],
+    "den": []
+   },
+   "license": "INTERNAL_ORIGINAL",
+   "source": "OmniLearn V0 — contenu original",
+   "reviewStatus": "draft",
+   "steps": [
+    {
+     "id": "formula",
+     "blocks": {
+      "target": "m",
+      "num": [
+       "n",
+       "M"
+      ],
+      "den": []
+     },
+     "misconceptions": [
+      "MC_INVERTED_FORMULA"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "formula_003",
+   "concept": "formula_rearrange",
+   "template": "FORMULA_REBUILDER",
+   "purpose": "PRACTICE",
+   "prompt": {
+    "en": "You know the mass and the density. Isolate V in ρ = m / V.",
+    "fr": "Tu connais la masse et la masse volumique. Isole V dans ρ = m / V.",
+    "es": "Conoces la masa y la densidad. Despeja V en ρ = m / V."
+   },
+   "glossary": [
+    "density"
+   ],
+   "params": {
+    "task": "isolate",
+    "target": "V",
+    "variables": [
+     {
+      "symbol": "ρ",
+      "tex": "\\rho",
+      "name": {
+       "en": "density",
+       "fr": "masse volumique",
+       "es": "densidad"
+      },
+      "unit": "g/mL"
+     },
+     {
+      "symbol": "m",
+      "name": {
+       "en": "mass",
+       "fr": "masse",
+       "es": "masa"
+      },
+      "unit": "g"
+     },
+     {
+      "symbol": "V",
+      "name": {
+       "en": "volume",
+       "fr": "volume",
+       "es": "volumen"
+      },
+      "unit": "mL"
+     }
+    ],
+    "expected": {
+     "num": [
+      "m"
+     ],
+     "den": [
+      "ρ"
+     ]
+    },
+    "given": {
+     "target": "ρ",
+     "num": [
+      "m"
+     ],
+     "den": [
+      "V"
+     ]
+    }
+   },
+   "answer": {
+    "target": "V",
+    "num": [
+     "m"
+    ],
+    "den": [
+     "ρ"
+    ]
+   },
+   "license": "INTERNAL_ORIGINAL",
+   "source": "OmniLearn V0 — contenu original",
+   "reviewStatus": "draft",
+   "steps": [
+    {
+     "id": "formula",
+     "blocks": {
+      "target": "V",
+      "num": [
+       "m"
+      ],
+      "den": [
+       "ρ"
+      ]
+     },
+     "misconceptions": [
+      "MC_INVERTED_FORMULA"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "formula_post",
+   "concept": "formula_rearrange",
+   "template": "FORMULA_REBUILDER",
+   "purpose": "POST_TEST",
+   "prompt": {
+    "en": "Isolate n in C = n / V.",
+    "fr": "Isole n dans C = n / V.",
+    "es": "Despeja n en C = n / V."
+   },
+   "glossary": [
+    "molarity",
+    "mole"
+   ],
+   "params": {
+    "task": "isolate",
+    "target": "n",
+    "variables": [
+     {
+      "symbol": "C",
+      "name": {
+       "en": "concentration",
+       "fr": "concentration",
+       "es": "concentración"
+      },
+      "unit": "mol/L"
+     },
+     {
+      "symbol": "n",
+      "name": {
+       "en": "amount of substance",
+       "fr": "quantité de matière",
+       "es": "cantidad de sustancia"
+      },
+      "unit": "mol"
+     },
+     {
+      "symbol": "V",
+      "name": {
+       "en": "volume",
+       "fr": "volume",
+       "es": "volumen"
+      },
+      "unit": "L"
+     }
+    ],
+    "expected": {
+     "num": [
+      "C",
+      "V"
+     ],
+     "den": []
+    },
+    "given": {
+     "target": "C",
+     "num": [
+      "n"
+     ],
+     "den": [
+      "V"
+     ]
+    }
+   },
+   "answer": {
+    "target": "n",
+    "num": [
+     "C",
+     "V"
+    ],
+    "den": []
+   },
+   "license": "INTERNAL_ORIGINAL",
+   "source": "OmniLearn V0 — contenu original",
+   "reviewStatus": "draft",
+   "steps": [
+    {
+     "id": "formula",
+     "blocks": {
+      "target": "n",
+      "num": [
+       "C",
+       "V"
+      ],
+      "den": []
+     },
+     "misconceptions": [
+      "MC_INVERTED_FORMULA"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "formula_j7",
+   "concept": "formula_rearrange",
+   "template": "FORMULA_REBUILDER",
+   "purpose": "J_PLUS_7",
+   "prompt": {
+    "en": "Isolate t in v = d / t.",
+    "fr": "Isole t dans v = d / t.",
+    "es": "Despeja t en v = d / t."
+   },
+   "glossary": [
+    "unit_rate"
+   ],
+   "params": {
+    "task": "isolate",
+    "target": "t",
+    "variables": [
+     {
+      "symbol": "v",
+      "name": {
+       "en": "speed",
+       "fr": "vitesse",
+       "es": "rapidez"
+      },
+      "unit": "m/s"
+     },
+     {
+      "symbol": "d",
+      "name": {
+       "en": "distance",
+       "fr": "distance",
+       "es": "distancia"
+      },
+      "unit": "m"
+     },
+     {
+      "symbol": "t",
+      "name": {
+       "en": "time",
+       "fr": "durée",
+       "es": "tiempo"
+      },
+      "unit": "s"
+     }
+    ],
+    "expected": {
+     "num": [
+      "d"
+     ],
+     "den": [
+      "v"
+     ]
+    },
+    "given": {
+     "target": "v",
+     "num": [
+      "d"
+     ],
+     "den": [
+      "t"
+     ]
+    }
+   },
+   "answer": {
+    "target": "t",
+    "num": [
+     "d"
+    ],
+    "den": [
+     "v"
+    ]
+   },
+   "license": "INTERNAL_ORIGINAL",
+   "source": "OmniLearn V0 — contenu original",
+   "reviewStatus": "draft",
+   "steps": [
+    {
+     "id": "formula",
+     "blocks": {
+      "target": "t",
+      "num": [
+       "d"
+      ],
+      "den": [
+       "v"
+      ]
+     },
+     "misconceptions": [
+      "MC_INVERTED_FORMULA"
      ]
     }
    ]

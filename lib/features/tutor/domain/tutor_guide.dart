@@ -45,6 +45,13 @@ class TutorExpectation {
                     '${NumberFormatting.plain(result, separator, preferDecimal: decimal)}',
           );
         }(),
+      FormulaItemTask(:final task) => TutorExpectation(
+          answer: task.expectedPlain,
+          currentStep: task.given == null
+              ? null
+              : '${task.given!.target} = ${task.given!.expression.toPlain()}'
+                  ' → ${task.expectedPlain}',
+        ),
       DimensionalAnalysisItemTask(:final task) => TutorExpectation(
           answer: [
             localized('${item.answer['value'] ?? '?'}'),

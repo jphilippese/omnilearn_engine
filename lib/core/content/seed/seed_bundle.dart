@@ -1,6 +1,7 @@
 import 'dart:convert';
 
 import '../../../features/dimensional_analysis/domain/da_engine.dart';
+import '../../../features/formula_rebuilder/domain/formula.dart';
 import '../../../features/fraction_model/domain/fraction.dart';
 import '../../../features/fraction_model/domain/fraction_model_task.dart';
 import '../../../features/session/domain/learning_item.dart';
@@ -283,6 +284,15 @@ class SeedBundle {
         final declared = Rational.parse(_string(answer['value'], 'value'));
         if (declared != task.solution) {
           throw FormatException('réponse $declared ≠ ${task.solution}');
+        }
+      case FormulaItemTask(:final task):
+        final target = _string(answer['target'], 'answer.target');
+        final declared = FormulaExpression.fromJson(answer);
+        if (target != task.target ||
+            !sameMonomial(declared.monomial, task.expected.monomial)) {
+          throw FormatException(
+            'réponse $target = ${declared.toPlain()} ≠ ${task.expectedPlain}',
+          );
         }
       case DimensionalAnalysisItemTask(:final task):
         final value = _string(answer['value'], 'answer.value');

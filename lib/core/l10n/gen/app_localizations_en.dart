@@ -784,4 +784,88 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get progressNoData => 'No activity yet.';
+
+  @override
+  String fxPromptRebuild(String target, String name) {
+    return 'Build the formula for $target ($name).';
+  }
+
+  @override
+  String fxPromptIsolate(String target) {
+    return 'Isolate $target in the given formula.';
+  }
+
+  @override
+  String get fxGiven => 'Given formula:';
+
+  @override
+  String get fxTop => 'Top (numerator)';
+
+  @override
+  String get fxBottom => 'Bottom (denominator)';
+
+  @override
+  String get fxEmptySide => 'Nothing here yet';
+
+  @override
+  String get fxTiles => 'Quantities';
+
+  @override
+  String fxAddTop(String symbol) {
+    return 'Put $symbol on top';
+  }
+
+  @override
+  String fxAddBottom(String symbol) {
+    return 'Put $symbol at the bottom';
+  }
+
+  @override
+  String get fxPower => 'Change the power';
+
+  @override
+  String get fxMove => 'Move to the other side';
+
+  @override
+  String get fxRemove => 'Remove';
+
+  @override
+  String get fxCheck => 'Check';
+
+  @override
+  String fxHint1(String target) {
+    return 'When $target gets bigger, which quantities get bigger too? They go on top.';
+  }
+
+  @override
+  String fxHint2(String top) {
+    return 'On top: $top.';
+  }
+
+  @override
+  String fxHint3(String formula) {
+    return 'The formula is $formula.';
+  }
+
+  @override
+  String get fxEmpty => 'Place some quantities first.';
+
+  @override
+  String get fxInverted =>
+      'It is upside down: what is on top should be at the bottom.';
+
+  @override
+  String get fxMissing => 'A quantity is missing.';
+
+  @override
+  String get fxExtra => 'One quantity is not needed.';
+
+  @override
+  String get fxWrongPlacement =>
+      'Right quantities, but one is in the wrong place or has the wrong power.';
+
+  @override
+  String fxCorrect(String formula) {
+    return 'Well done! $formula';
+  }
 }

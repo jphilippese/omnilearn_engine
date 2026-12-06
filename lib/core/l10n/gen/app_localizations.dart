@@ -1347,6 +1347,138 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No activity yet.'**
   String get progressNoData;
+
+  /// No description provided for @fxPromptRebuild.
+  ///
+  /// In en, this message translates to:
+  /// **'Build the formula for {target} ({name}).'**
+  String fxPromptRebuild(String target, String name);
+
+  /// No description provided for @fxPromptIsolate.
+  ///
+  /// In en, this message translates to:
+  /// **'Isolate {target} in the given formula.'**
+  String fxPromptIsolate(String target);
+
+  /// No description provided for @fxGiven.
+  ///
+  /// In en, this message translates to:
+  /// **'Given formula:'**
+  String get fxGiven;
+
+  /// No description provided for @fxTop.
+  ///
+  /// In en, this message translates to:
+  /// **'Top (numerator)'**
+  String get fxTop;
+
+  /// No description provided for @fxBottom.
+  ///
+  /// In en, this message translates to:
+  /// **'Bottom (denominator)'**
+  String get fxBottom;
+
+  /// No description provided for @fxEmptySide.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing here yet'**
+  String get fxEmptySide;
+
+  /// No description provided for @fxTiles.
+  ///
+  /// In en, this message translates to:
+  /// **'Quantities'**
+  String get fxTiles;
+
+  /// No description provided for @fxAddTop.
+  ///
+  /// In en, this message translates to:
+  /// **'Put {symbol} on top'**
+  String fxAddTop(String symbol);
+
+  /// No description provided for @fxAddBottom.
+  ///
+  /// In en, this message translates to:
+  /// **'Put {symbol} at the bottom'**
+  String fxAddBottom(String symbol);
+
+  /// No description provided for @fxPower.
+  ///
+  /// In en, this message translates to:
+  /// **'Change the power'**
+  String get fxPower;
+
+  /// No description provided for @fxMove.
+  ///
+  /// In en, this message translates to:
+  /// **'Move to the other side'**
+  String get fxMove;
+
+  /// No description provided for @fxRemove.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove'**
+  String get fxRemove;
+
+  /// No description provided for @fxCheck.
+  ///
+  /// In en, this message translates to:
+  /// **'Check'**
+  String get fxCheck;
+
+  /// No description provided for @fxHint1.
+  ///
+  /// In en, this message translates to:
+  /// **'When {target} gets bigger, which quantities get bigger too? They go on top.'**
+  String fxHint1(String target);
+
+  /// No description provided for @fxHint2.
+  ///
+  /// In en, this message translates to:
+  /// **'On top: {top}.'**
+  String fxHint2(String top);
+
+  /// No description provided for @fxHint3.
+  ///
+  /// In en, this message translates to:
+  /// **'The formula is {formula}.'**
+  String fxHint3(String formula);
+
+  /// No description provided for @fxEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Place some quantities first.'**
+  String get fxEmpty;
+
+  /// No description provided for @fxInverted.
+  ///
+  /// In en, this message translates to:
+  /// **'It is upside down: what is on top should be at the bottom.'**
+  String get fxInverted;
+
+  /// No description provided for @fxMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'A quantity is missing.'**
+  String get fxMissing;
+
+  /// No description provided for @fxExtra.
+  ///
+  /// In en, this message translates to:
+  /// **'One quantity is not needed.'**
+  String get fxExtra;
+
+  /// No description provided for @fxWrongPlacement.
+  ///
+  /// In en, this message translates to:
+  /// **'Right quantities, but one is in the wrong place or has the wrong power.'**
+  String get fxWrongPlacement;
+
+  /// No description provided for @fxCorrect.
+  ///
+  /// In en, this message translates to:
+  /// **'Well done! {formula}'**
+  String fxCorrect(String formula);
 }
 
 class _AppLocalizationsDelegate

@@ -3,6 +3,7 @@ import 'dart:convert';
 import '../../../core/database/app_database.dart';
 import '../../dimensional_analysis/domain/da_engine.dart';
 import '../../dimensional_analysis/domain/da_task.dart';
+import '../../formula_rebuilder/domain/formula_task.dart';
 import '../../fraction_model/domain/fraction_model_task.dart';
 import '../../step_solver/domain/step_solver_task.dart';
 
@@ -24,6 +25,11 @@ final class StepSolverItemTask extends TemplateTask {
 final class DimensionalAnalysisItemTask extends TemplateTask {
   const DimensionalAnalysisItemTask(this.task);
   final DaTask task;
+}
+
+final class FormulaItemTask extends TemplateTask {
+  const FormulaItemTask(this.task);
+  final FormulaTask task;
 }
 
 /// Item prêt à jouer : ligne `items` + étapes `item_steps` décodées.
@@ -63,7 +69,9 @@ class LearningItem {
       ItemTemplate.dimensionalAnalysisBuilder => DimensionalAnalysisItemTask(
           _checkedDa(DaTask.fromParamsJson(row.paramsJson)),
         ),
-      ItemTemplate.formulaRebuilder ||
+      ItemTemplate.formulaRebuilder => FormulaItemTask(
+          FormulaTask.fromParamsJson(row.paramsJson),
+        ),
       ItemTemplate.dynamicBalancer =>
         throw FormatException('Gabarit non pris en charge : ${row.template}'),
     };

@@ -586,5 +586,86 @@
     }
   },
   "progressEarly": "Early years activities record no data: nothing to show here.",
-  "progressNoData": "No activity yet."
+  "progressNoData": "No activity yet.",
+  "fxPromptRebuild": "Build the formula for {target} ({name}).",
+  "@fxPromptRebuild": {
+    "placeholders": {
+      "target": {
+        "type": "String"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "fxPromptIsolate": "Isolate {target} in the given formula.",
+  "@fxPromptIsolate": {
+    "placeholders": {
+      "target": {
+        "type": "String"
+      }
+    }
+  },
+  "fxGiven": "Given formula:",
+  "fxTop": "Top (numerator)",
+  "fxBottom": "Bottom (denominator)",
+  "fxEmptySide": "Nothing here yet",
+  "fxTiles": "Quantities",
+  "fxAddTop": "Put {symbol} on top",
+  "@fxAddTop": {
+    "placeholders": {
+      "symbol": {
+        "type": "String"
+      }
+    }
+  },
+  "fxAddBottom": "Put {symbol} at the bottom",
+  "@fxAddBottom": {
+    "placeholders": {
+      "symbol": {
+        "type": "String"
+      }
+    }
+  },
+  "fxPower": "Change the power",
+  "fxMove": "Move to the other side",
+  "fxRemove": "Remove",
+  "fxCheck": "Check",
+  "fxHint1": "When {target} gets bigger, which quantities get bigger too? They go on top.",
+  "@fxHint1": {
+    "placeholders": {
+      "target": {
+        "type": "String"
+      }
+    }
+  },
+  "fxHint2": "On top: {top}.",
+  "@fxHint2": {
+    "placeholders": {
+      "top": {
+        "type": "String"
+      }
+    }
+  },
+  "fxHint3": "The formula is {formula}.",
+  "@fxHint3": {
+    "placeholders": {
+      "formula": {
+        "type": "String"
+      }
+    }
+  },
+  "fxEmpty": "Place some quantities first.",
+  "fxInverted": "It is upside down: what is on top should be at the bottom.",
+  "fxMissing": "A quantity is missing.",
+  "fxExtra": "One quantity is not needed.",
+  "fxWrongPlacement": "Right quantities, but one is in the wrong place or has the wrong power.",
+  "fxCorrect": "Well done! {formula}",
+  "@fxCorrect": {
+    "placeholders": {
+      "formula": {
+        "type": "String"
+      }
+    }
+  }
 }

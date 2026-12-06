@@ -789,4 +789,88 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get progressNoData => 'Pas encore d\'activité.';
+
+  @override
+  String fxPromptRebuild(String target, String name) {
+    return 'Construis la formule de $target ($name).';
+  }
+
+  @override
+  String fxPromptIsolate(String target) {
+    return 'Isole $target dans la formule donnée.';
+  }
+
+  @override
+  String get fxGiven => 'Formule donnée :';
+
+  @override
+  String get fxTop => 'En haut (numérateur)';
+
+  @override
+  String get fxBottom => 'En bas (dénominateur)';
+
+  @override
+  String get fxEmptySide => 'Rien pour l\'instant';
+
+  @override
+  String get fxTiles => 'Grandeurs';
+
+  @override
+  String fxAddTop(String symbol) {
+    return 'Mettre $symbol en haut';
+  }
+
+  @override
+  String fxAddBottom(String symbol) {
+    return 'Mettre $symbol en bas';
+  }
+
+  @override
+  String get fxPower => 'Changer la puissance';
+
+  @override
+  String get fxMove => 'Changer de côté';
+
+  @override
+  String get fxRemove => 'Retirer';
+
+  @override
+  String get fxCheck => 'Vérifier';
+
+  @override
+  String fxHint1(String target) {
+    return 'Quand $target augmente, quelles grandeurs augmentent avec lui ? Elles vont en haut.';
+  }
+
+  @override
+  String fxHint2(String top) {
+    return 'En haut : $top.';
+  }
+
+  @override
+  String fxHint3(String formula) {
+    return 'La formule est $formula.';
+  }
+
+  @override
+  String get fxEmpty => 'Place d\'abord des grandeurs.';
+
+  @override
+  String get fxInverted =>
+      'C\'est à l\'envers : ce qui est en haut devrait être en bas.';
+
+  @override
+  String get fxMissing => 'Il manque une grandeur.';
+
+  @override
+  String get fxExtra => 'Une grandeur est en trop.';
+
+  @override
+  String get fxWrongPlacement =>
+      'Bonnes grandeurs, mais l\'une est mal placée ou a la mauvaise puissance.';
+
+  @override
+  String fxCorrect(String formula) {
+    return 'Bravo ! $formula';
+  }
 }

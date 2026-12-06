@@ -794,4 +794,88 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get progressNoData => 'Todavía no hay actividad.';
+
+  @override
+  String fxPromptRebuild(String target, String name) {
+    return 'Construye la fórmula de $target ($name).';
+  }
+
+  @override
+  String fxPromptIsolate(String target) {
+    return 'Despeja $target en la fórmula dada.';
+  }
+
+  @override
+  String get fxGiven => 'Fórmula dada:';
+
+  @override
+  String get fxTop => 'Arriba (numerador)';
+
+  @override
+  String get fxBottom => 'Abajo (denominador)';
+
+  @override
+  String get fxEmptySide => 'Nada por ahora';
+
+  @override
+  String get fxTiles => 'Magnitudes';
+
+  @override
+  String fxAddTop(String symbol) {
+    return 'Poner $symbol arriba';
+  }
+
+  @override
+  String fxAddBottom(String symbol) {
+    return 'Poner $symbol abajo';
+  }
+
+  @override
+  String get fxPower => 'Cambiar la potencia';
+
+  @override
+  String get fxMove => 'Cambiar de lado';
+
+  @override
+  String get fxRemove => 'Quitar';
+
+  @override
+  String get fxCheck => 'Comprobar';
+
+  @override
+  String fxHint1(String target) {
+    return 'Cuando $target aumenta, ¿qué magnitudes aumentan también? Van arriba.';
+  }
+
+  @override
+  String fxHint2(String top) {
+    return 'Arriba: $top.';
+  }
+
+  @override
+  String fxHint3(String formula) {
+    return 'La fórmula es $formula.';
+  }
+
+  @override
+  String get fxEmpty => 'Coloca primero algunas magnitudes.';
+
+  @override
+  String get fxInverted =>
+      'Está al revés: lo que está arriba debería estar abajo.';
+
+  @override
+  String get fxMissing => 'Falta una magnitud.';
+
+  @override
+  String get fxExtra => 'Sobra una magnitud.';
+
+  @override
+  String get fxWrongPlacement =>
+      'Magnitudes correctas, pero una está mal colocada o tiene la potencia equivocada.';
+
+  @override
+  String fxCorrect(String formula) {
+    return '¡Muy bien! $formula';
+  }
 }

@@ -11,6 +11,8 @@ import '../../../core/tts/speech_service.dart';
 import '../../assessment/data/assessment_repository.dart';
 import '../../dimensional_analysis/domain/da_engine.dart';
 import '../../dimensional_analysis/presentation/da_builder_view.dart';
+import '../../formula_rebuilder/domain/formula_engine.dart';
+import '../../formula_rebuilder/presentation/formula_rebuilder_view.dart';
 import '../../fraction_model/domain/fraction_model_state.dart';
 import '../../fraction_model/presentation/fraction_model_view.dart';
 import '../../profiles/data/profile_repository.dart';
@@ -224,6 +226,7 @@ class _LearningSessionScreenState extends ConsumerState<LearningSessionScreen> {
         StepSolverItemTask() => StepSolverState.fromJson(state).isDone,
         DimensionalAnalysisItemTask() => DaState.fromJson(state).isDone,
         FractionModelItemTask() => state['done'] == true,
+        FormulaItemTask() => FormulaState.fromJson(state).done,
       };
     } on Object {
       return false;
@@ -504,6 +507,23 @@ class _LearningSessionScreenState extends ConsumerState<LearningSessionScreen> {
             misconceptionId: a.misconceptionId,
             hintLevel: a.hintLevel,
             completesItem: a.feedback == StepFeedback.solved,
+          ),
+        ),
+      FormulaItemTask(:final task) => FormulaRebuilderView(
+          key: key,
+          task: task,
+          initialState: initial == null
+              ? null
+              : _tryParse(() => FormulaState.fromJson(initial)),
+          onStateChanged: (s) => _onStateChanged(s.toJson(), 0),
+          allowHints: !item.purpose.isAssessment,
+          onAttempt: (a) => _onAttempt(
+            stepId: FormulaAttempt.stepId,
+            submitted: a.submitted,
+            isCorrect: a.isCorrect,
+            misconceptionId: a.misconceptionId,
+            hintLevel: a.hintLevel,
+            completesItem: a.isCorrect,
           ),
         ),
       DimensionalAnalysisItemTask(:final task) => DaBuilderView(

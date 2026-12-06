@@ -25,6 +25,9 @@ abstract final class MisconceptionIds {
   /// (`146.1 g` au lieu de `146 g` pour une donnée à 3 chiffres).
   static const significantFigures = 'MC_SIG_FIGS';
 
+  /// Formule reconstruite à l'envers (`n = M / m` au lieu de `n = m / M`).
+  static const invertedFormula = 'MC_INVERTED_FORMULA';
+
   /// Tous les identifiants connus du moteur (contrôle du seed).
   static const all = {
     addNumeratorsAndDenominators,
@@ -34,5 +37,6 @@ abstract final class MisconceptionIds {
     invertedFactor,
     unrelatedFactor,
     significantFigures,
+    invertedFormula,
   };
 }
