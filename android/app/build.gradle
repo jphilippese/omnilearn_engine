@@ -8,7 +8,9 @@ plugins {
 android {
     namespace = "com.omnilearn.omnilearn_engine"
     compileSdk = 36
-    ndkVersion = flutter.ndkVersion
+    // NDK 27 requis par sqlcipher_flutter_libs, flutter_secure_storage,
+    // flutter_tts et path_provider_android (rétrocompatible).
+    ndkVersion = "27.0.12077973"
 
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_1_8
