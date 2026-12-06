@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_math_fork/flutter_math.dart';
 
+import '../../../core/widgets/fitted_math.dart';
 import '../../../core/l10n/l10n.dart';
 import '../../../core/tts/read_aloud.dart';
 import '../domain/formula.dart';
@@ -85,7 +86,7 @@ class _FormulaRebuilderViewState extends State<FormulaRebuilderView> {
           const SizedBox(height: 8),
           Text(l10n.fxGiven),
           Center(
-            child: Math.tex(
+            child: fittedMath(
               '${task.texOf(given.target)} = '
               '${given.expression.toTex(task.texOf)}',
               key: const Key('fx_given'),
@@ -97,7 +98,7 @@ class _FormulaRebuilderViewState extends State<FormulaRebuilderView> {
         Center(
           child: Semantics(
             label: '${task.target} = ${state.expression.toPlain()}',
-            child: Math.tex(
+            child: fittedMath(
               '${target.texSymbol} = ${state.expression.toTex(task.texOf)}',
               key: const Key('fx_preview'),
               textStyle: theme.textTheme.headlineSmall,

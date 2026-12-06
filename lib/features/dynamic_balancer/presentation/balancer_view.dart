@@ -298,46 +298,50 @@ class _SpeciesCard extends StatelessWidget {
               icon: const Icon(Icons.add_circle_outline),
               onPressed: enabled && canIncrease ? () => onAdjust(1) : null,
             ),
-            Row(
-              mainAxisSize: MainAxisSize.min,
-              crossAxisAlignment: CrossAxisAlignment.end,
-              children: [
-                Text(
-                  '$coefficient',
-                  key: Key('db_coef_$index'),
-                  style: big?.copyWith(
-                    color: theme.colorScheme.primary,
-                    fontWeight: FontWeight.bold,
+            // Réduite plutôt que de déborder (texte agrandi, Ca(OH)2…).
+            FittedBox(
+              fit: BoxFit.scaleDown,
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.end,
+                children: [
+                  Text(
+                    '$coefficient',
+                    key: Key('db_coef_$index'),
+                    style: big?.copyWith(
+                      color: theme.colorScheme.primary,
+                      fontWeight: FontWeight.bold,
+                    ),
                   ),
-                ),
-                const SizedBox(width: 6),
-                for (final (p, part) in formula.parts.indexed) ...[
-                  Text(part.text, style: big),
-                  if (part.subscript case final n?)
-                    Semantics(
-                      button: true,
-                      label: l10n.dbSubscriptLabel(n, formula.source),
-                      excludeSemantics: true,
-                      child: InkWell(
-                        key: Key('db_sub_${index}_$p'),
-                        onTap: enabled ? () => onSubscript(p) : null,
-                        borderRadius: BorderRadius.circular(6),
-                        child: ConstrainedBox(
-                          constraints: const BoxConstraints(
-                            minWidth: 24,
-                            minHeight: 32,
-                          ),
-                          child: Align(
-                            alignment: Alignment.bottomCenter,
-                            widthFactor: 1,
-                            heightFactor: 1,
-                            child: Text('$n', style: small),
+                  const SizedBox(width: 6),
+                  for (final (p, part) in formula.parts.indexed) ...[
+                    Text(part.text, style: big),
+                    if (part.subscript case final n?)
+                      Semantics(
+                        button: true,
+                        label: l10n.dbSubscriptLabel(n, formula.source),
+                        excludeSemantics: true,
+                        child: InkWell(
+                          key: Key('db_sub_${index}_$p'),
+                          onTap: enabled ? () => onSubscript(p) : null,
+                          borderRadius: BorderRadius.circular(6),
+                          child: ConstrainedBox(
+                            constraints: const BoxConstraints(
+                              minWidth: 24,
+                              minHeight: 32,
+                            ),
+                            child: Align(
+                              alignment: Alignment.bottomCenter,
+                              widthFactor: 1,
+                              heightFactor: 1,
+                              child: Text('$n', style: small),
+                            ),
                           ),
                         ),
                       ),
-                    ),
+                  ],
                 ],
-              ],
+              ),
             ),
             IconButton(
               key: Key('db_minus_$index'),

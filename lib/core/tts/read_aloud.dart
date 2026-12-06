@@ -52,7 +52,8 @@ class SpeakButton extends StatelessWidget {
     return IconButton(
       tooltip: l10n.readAloud,
       iconSize: size,
-      visualDensity: VisualDensity.compact,
+      // Cible tactile d'au moins 48 dp (T4.5), même avec une petite icône.
+      constraints: const BoxConstraints(minWidth: 48, minHeight: 48),
       icon: const Icon(Icons.volume_up_outlined),
       onPressed: () async {
         final messenger = ScaffoldMessenger.maybeOf(context);

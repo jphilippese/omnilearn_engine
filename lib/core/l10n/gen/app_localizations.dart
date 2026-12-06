@@ -1677,6 +1677,90 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'This item cannot be loaded: {error}'**
   String reviewLoadError(String error);
+
+  /// No description provided for @fmShadeMore.
+  ///
+  /// In en, this message translates to:
+  /// **'Color one more part'**
+  String get fmShadeMore;
+
+  /// No description provided for @fmShadeLess.
+  ///
+  /// In en, this message translates to:
+  /// **'Uncolor one part'**
+  String get fmShadeLess;
+
+  /// No description provided for @fmShaded.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No part colored} =1{1 part colored} other{{count} parts colored}}'**
+  String fmShaded(int count);
+
+  /// No description provided for @earlyObjectLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'{size} {color} {shape}'**
+  String earlyObjectLabel(String size, String color, String shape);
+
+  /// No description provided for @earlySmall.
+  ///
+  /// In en, this message translates to:
+  /// **'small'**
+  String get earlySmall;
+
+  /// No description provided for @earlyBig.
+  ///
+  /// In en, this message translates to:
+  /// **'big'**
+  String get earlyBig;
+
+  /// No description provided for @earlyRed.
+  ///
+  /// In en, this message translates to:
+  /// **'red'**
+  String get earlyRed;
+
+  /// No description provided for @earlyBlue.
+  ///
+  /// In en, this message translates to:
+  /// **'blue'**
+  String get earlyBlue;
+
+  /// No description provided for @earlyApple.
+  ///
+  /// In en, this message translates to:
+  /// **'apple'**
+  String get earlyApple;
+
+  /// No description provided for @earlyStar.
+  ///
+  /// In en, this message translates to:
+  /// **'star'**
+  String get earlyStar;
+
+  /// No description provided for @earlyBlock.
+  ///
+  /// In en, this message translates to:
+  /// **'block'**
+  String get earlyBlock;
+
+  /// No description provided for @earlyLeftGroup.
+  ///
+  /// In en, this message translates to:
+  /// **'Left group'**
+  String get earlyLeftGroup;
+
+  /// No description provided for @earlyRightGroup.
+  ///
+  /// In en, this message translates to:
+  /// **'Right group'**
+  String get earlyRightGroup;
+
+  /// No description provided for @earlyCountObjects.
+  ///
+  /// In en, this message translates to:
+  /// **'Objects to count'**
+  String get earlyCountObjects;
 }
 
 class _AppLocalizationsDelegate

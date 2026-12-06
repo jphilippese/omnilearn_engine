@@ -43,24 +43,34 @@ void main() {
     (steps[s.itemId] ??= []).add(s);
   }
 
-  testWidgets('chaque item du seed s\'affiche sur un téléphone de 360 dp',
-      (tester) async {
-    tester.view.physicalSize = const Size(1080, 2340);
-    tester.view.devicePixelRatio = 3.0;
-    addTearDown(tester.view.reset);
-    for (final row in seed.items) {
-      final item = LearningItem.fromRows(row, steps[row.itemId] ?? const []);
-      await tester.pumpWidget(
-        localizedApp(
-          SingleChildScrollView(
-            padding: const EdgeInsets.all(16),
-            child: view(item),
+  for (final scale in [1.0, 2.0]) {
+    testWidgets(
+        'chaque item du seed s\'affiche sur un téléphone de 360 dp '
+        '(texte ×$scale)', (tester) async {
+      tester.view.physicalSize = const Size(1080, 2340);
+      tester.view.devicePixelRatio = 3.0;
+      tester.platformDispatcher.textScaleFactorTestValue = scale;
+      addTearDown(tester.view.reset);
+      addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+      final failures = <String>[];
+      for (final row in seed.items) {
+        final item = LearningItem.fromRows(row, steps[row.itemId] ?? const []);
+        await tester.pumpWidget(
+          localizedApp(
+            SingleChildScrollView(
+              padding: const EdgeInsets.all(16),
+              child: view(item),
+            ),
+            locale: const Locale('fr'),
           ),
-          locale: const Locale('fr'),
-        ),
-      );
-      await tester.pump();
-      expect(tester.takeException(), isNull, reason: row.itemId);
-    }
-  });
+        );
+        await tester.pump();
+        final error = tester.takeException();
+        if (error != null) {
+          failures.add('${row.itemId} : ${'$error'.split('\n').first}');
+        }
+      }
+      expect(failures, isEmpty, reason: failures.join('\n'));
+    });
+  }
 }

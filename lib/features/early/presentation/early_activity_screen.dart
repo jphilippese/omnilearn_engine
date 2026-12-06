@@ -243,12 +243,17 @@ class _EarlyActivityScreenState extends ConsumerState<EarlyActivityScreen> {
 
   Widget _countView(CountRound r) => Column(
         children: [
-          SizedBox(
-            height: 220,
-            child: CustomPaint(
-              key: const Key('early_count_objects'),
-              size: Size.infinite,
-              painter: EarlyObjectsPainter(count: r.count, shape: r.shape),
+          // Le nombre n'est pas annoncé : c'est la question posée.
+          Semantics(
+            label: context.l10n.earlyCountObjects,
+            image: true,
+            child: SizedBox(
+              height: 220,
+              child: CustomPaint(
+                key: const Key('early_count_objects'),
+                size: Size.infinite,
+                painter: EarlyObjectsPainter(count: r.count, shape: r.shape),
+              ),
             ),
           ),
           const SizedBox(height: 16),
@@ -277,26 +282,32 @@ class _EarlyActivityScreenState extends ConsumerState<EarlyActivityScreen> {
 
   Widget _compareView(CompareRound r, AppLocalizations l10n) {
     Widget group(int count, CompareAnswer side) => Expanded(
-          child: InkWell(
-            key: Key('early_${side.name}'),
-            onTap: _locked ? null : () => _answer(r.isCorrect(side)),
-            borderRadius: BorderRadius.circular(16),
-            child: Container(
-              height: 220,
-              padding: const EdgeInsets.all(8),
-              decoration: BoxDecoration(
-                border: Border.all(color: Colors.black26, width: 2),
-                borderRadius: BorderRadius.circular(16),
-              ),
-              child: CustomPaint(
-                size: Size.infinite,
-                painter: EarlyObjectsPainter(
-                  count: count,
-                  shape: r.shape,
-                  columns: 3,
-                  color: side == CompareAnswer.left
-                      ? EarlyColor.red
-                      : EarlyColor.blue,
+          child: Semantics(
+            button: true,
+            label: side == CompareAnswer.left
+                ? l10n.earlyLeftGroup
+                : l10n.earlyRightGroup,
+            child: InkWell(
+              key: Key('early_${side.name}'),
+              onTap: _locked ? null : () => _answer(r.isCorrect(side)),
+              borderRadius: BorderRadius.circular(16),
+              child: Container(
+                height: 220,
+                padding: const EdgeInsets.all(8),
+                decoration: BoxDecoration(
+                  border: Border.all(color: Colors.black26, width: 2),
+                  borderRadius: BorderRadius.circular(16),
+                ),
+                child: CustomPaint(
+                  size: Size.infinite,
+                  painter: EarlyObjectsPainter(
+                    count: count,
+                    shape: r.shape,
+                    columns: 3,
+                    color: side == CompareAnswer.left
+                        ? EarlyColor.red
+                        : EarlyColor.blue,
+                  ),
                 ),
               ),
             ),
@@ -321,6 +332,17 @@ class _EarlyActivityScreenState extends ConsumerState<EarlyActivityScreen> {
       ],
     );
   }
+
+  String _objectLabel(AppLocalizations l10n, SortObject o) =>
+      l10n.earlyObjectLabel(
+        o.size == EarlySize.small ? l10n.earlySmall : l10n.earlyBig,
+        o.color == EarlyColor.red ? l10n.earlyRed : l10n.earlyBlue,
+        switch (o.shape) {
+          EarlyShape.apple => l10n.earlyApple,
+          EarlyShape.star => l10n.earlyStar,
+          EarlyShape.block => l10n.earlyBlock,
+        },
+      );
 
   Widget _sortView(SortRound r, AppLocalizations l10n) {
     final waiting = [
@@ -353,26 +375,32 @@ class _EarlyActivityScreenState extends ConsumerState<EarlyActivityScreen> {
           alignment: WrapAlignment.center,
           children: [
             for (final o in waiting)
-              InkWell(
-                key: Key('early_obj_${o.id}'),
-                onTap: _locked
-                    ? null
-                    : () => setState(() {
-                          _selected = o.id;
-                          _feedback = _Feedback.none;
-                        }),
-                borderRadius: BorderRadius.circular(12),
-                child: Container(
-                  decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(12),
-                    border: Border.all(
-                      color: _selected == o.id
-                          ? Theme.of(context).colorScheme.primary
-                          : Colors.transparent,
-                      width: 3,
+              Semantics(
+                button: true,
+                selected: _selected == o.id,
+                label: _objectLabel(l10n, o),
+                excludeSemantics: true,
+                child: InkWell(
+                  key: Key('early_obj_${o.id}'),
+                  onTap: _locked
+                      ? null
+                      : () => setState(() {
+                            _selected = o.id;
+                            _feedback = _Feedback.none;
+                          }),
+                  borderRadius: BorderRadius.circular(12),
+                  child: Container(
+                    decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(12),
+                      border: Border.all(
+                        color: _selected == o.id
+                            ? Theme.of(context).colorScheme.primary
+                            : Colors.transparent,
+                        width: 3,
+                      ),
                     ),
+                    child: objectTile(o),
                   ),
-                  child: objectTile(o),
                 ),
               ),
           ],

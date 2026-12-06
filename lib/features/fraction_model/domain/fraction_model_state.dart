@@ -72,6 +72,24 @@ class FractionModelState {
     );
   }
 
+  bool get canShadeMore => shaded.length < parts;
+  bool get canShadeLess => shaded.isNotEmpty;
+
+  /// Alternative au toucher du dessin (lecteur d'écran, clavier) : colorie
+  /// la première part libre.
+  FractionModelState shadeOneMore() {
+    for (var i = 0; i < parts; i++) {
+      if (!shaded.contains(i)) return toggle(i);
+    }
+    return this;
+  }
+
+  /// Retire la dernière part coloriée.
+  FractionModelState shadeOneLess() {
+    if (shaded.isEmpty) return this;
+    return toggle(shaded.reduce((a, b) => a > b ? a : b));
+  }
+
   FractionModelState toggle(int index) {
     if (index < 0 || index >= parts) return this;
     final next = Set<int>.of(shaded);

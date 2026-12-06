@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:omnilearn_engine/core/config/feature_flags.dart';
 import 'package:omnilearn_engine/core/content/seed/seed_bundle.dart';
 import 'package:omnilearn_engine/core/content/seed/seed_importer.dart';
 import 'package:omnilearn_engine/core/database/app_database.dart';
@@ -217,5 +218,50 @@ void main() {
     };
     expect(steps, {'formula_pre': 'formula', 'balance_pre': 'balance'});
     await dispose(tester);
+  });
+
+  testWidgets(
+      'espagnol activé (OMNI_ENABLE_ES) : parcours, consigne, indice, '
+      'glossaire replié sur l\'anglais', (tester) async {
+    FeatureFlags.debugSpanishEnabled = true;
+    addTearDown(() => FeatureFlags.debugSpanishEnabled = null);
+    await pumpHome(tester, ageBand: AgeBand.middle11to14, locale: AppLocale.es);
+    expect(find.text('Mi recorrido'), findsOneWidget);
+    await tester.scrollUntilVisible(
+      find.byKey(const Key('concept_hint_eq_one_step')),
+      300,
+    );
+    await tapKey(tester, 'concept_eq_one_step');
+    await tester.pumpAndSettle();
+    expect(find.text('Resuelve x − 4 = 9.'), findsOneWidget);
+    await tapKey(tester, 'ss_op_add');
+    await typeNumber(tester, '4');
+    await tapKey(tester, 'ss_apply');
+    await typeNumber(tester, '13');
+    await tapKey(tester, 'ss_check');
+    await tester.pumpAndSettle();
+    await tapKey(tester, 'session_next');
+    await tester.pumpAndSettle();
+    expect(find.text('Resuelve x + 7 = 12.'), findsOneWidget);
+
+    // Indice de l'item en espagnol (contenu du seed).
+    await tapKey(tester, 'ss_hint');
+    expect(find.text('1. ¿Qué se le suma a x?'), findsOneWidget);
+
+    // Glossaire : espagnol non relu → repli sur l'anglais.
+    await tapKey(tester, 'glossary_inverse_operation');
+    await tester.pumpAndSettle();
+    expect(find.text('Inverse operation'), findsWidgets);
+    await tester.tapAt(const Offset(20, 20));
+    await tester.pumpAndSettle();
+    await dispose(tester);
+  });
+
+  test('espagnol désactivé par défaut : repli sur l\'anglais', () {
+    expect(FeatureFlags.spanishEnabled, isFalse);
+    expect(effectiveLocale(AppLocale.es), AppLocale.en);
+    FeatureFlags.debugSpanishEnabled = true;
+    addTearDown(() => FeatureFlags.debugSpanishEnabled = null);
+    expect(effectiveLocale(AppLocale.es), AppLocale.es);
   });
 }

@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_math_fork/flutter_math.dart';
 
+import '../../../core/widgets/fitted_math.dart';
 import '../../../core/l10n/l10n.dart';
 import '../domain/fraction.dart';
 import '../domain/fraction_model_evaluator.dart';
@@ -96,7 +96,8 @@ class _FractionModelViewState extends State<FractionModelView> {
         Text(prompt, style: theme.textTheme.titleMedium),
         const SizedBox(height: 12),
         Center(
-          child: Math.tex(
+          // Réduite à la largeur de l'écran quand le texte est agrandi.
+          child: fittedMath(
             _formula(task),
             key: const Key('fm_formula'),
             textStyle: theme.textTheme.headlineSmall,
@@ -135,12 +136,15 @@ class _FractionModelViewState extends State<FractionModelView> {
                   : null,
               icon: const Icon(Icons.remove),
             ),
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 16),
-              child: Text(
-                l10n.fmParts(_model.parts),
-                key: const Key('fm_parts_label'),
-                style: theme.textTheme.titleMedium,
+            Flexible(
+              child: Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 16),
+                child: Text(
+                  l10n.fmParts(_model.parts),
+                  key: const Key('fm_parts_label'),
+                  textAlign: TextAlign.center,
+                  style: theme.textTheme.titleMedium,
+                ),
               ),
             ),
             IconButton.filledTonal(
@@ -150,6 +154,38 @@ class _FractionModelViewState extends State<FractionModelView> {
                   ? () => _update(_model.split(_model.parts + 1))
                   : null,
               icon: const Icon(Icons.add),
+            ),
+          ],
+        ),
+        // Colorier sans toucher le dessin (lecteur d'écran, motricité fine).
+        Row(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            IconButton.outlined(
+              key: const Key('fm_shade_less'),
+              tooltip: l10n.fmShadeLess,
+              onPressed: _model.canShadeLess
+                  ? () => _update(_model.shadeOneLess())
+                  : null,
+              icon: const Icon(Icons.format_color_reset_outlined),
+            ),
+            Flexible(
+              child: Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 16),
+                child: Text(
+                  l10n.fmShaded(_model.shaded.length),
+                  key: const Key('fm_shaded_label'),
+                  textAlign: TextAlign.center,
+                ),
+              ),
+            ),
+            IconButton.outlined(
+              key: const Key('fm_shade_more'),
+              tooltip: l10n.fmShadeMore,
+              onPressed: _model.canShadeMore
+                  ? () => _update(_model.shadeOneMore())
+                  : null,
+              icon: const Icon(Icons.format_color_fill),
             ),
           ],
         ),

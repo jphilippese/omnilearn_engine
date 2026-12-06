@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_math_fork/flutter_math.dart';
 
+import '../../../core/widgets/fitted_math.dart';
 import '../../../core/database/enums.dart';
 import '../../../core/l10n/l10n.dart';
 import '../../../core/math/number_entry.dart';
@@ -108,7 +109,7 @@ class _StepSolverViewState extends State<StepSolverView> {
         ),
         if (!state.isDone) ...[
           Center(
-            child: Math.tex(
+            child: fittedMath(
               _tex(StepSolverEngine.currentEquation(task, state)),
               key: const Key('ss_current_equation'),
               textStyle: theme.textTheme.headlineSmall,
@@ -219,27 +220,30 @@ class _History extends StatelessWidget {
       key: const Key('ss_history'),
       children: [
         for (var i = 0; i < done; i++) ...[
-          Row(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              Math.tex(
-                task.equations[i].toTex(
-                  separator,
-                  preferDecimal: task.preferDecimal,
+          FittedBox(
+            fit: BoxFit.scaleDown,
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Math.tex(
+                  task.equations[i].toTex(
+                    separator,
+                    preferDecimal: task.preferDecimal,
+                  ),
+                  textStyle: style,
                 ),
-                textStyle: style,
-              ),
-              const SizedBox(width: 12),
-              Text(
-                '| ${task.steps[i].operation.display(separator, preferDecimal: task.preferDecimal)}',
-                style: style,
-              ),
-            ],
+                const SizedBox(width: 12),
+                Text(
+                  '| ${task.steps[i].operation.display(separator, preferDecimal: task.preferDecimal)}',
+                  style: style,
+                ),
+              ],
+            ),
           ),
           const SizedBox(height: 4),
         ],
         if (done == task.steps.length)
-          Math.tex(
+          fittedMath(
             task.equations.last.toTex(
               separator,
               preferDecimal: task.preferDecimal,
@@ -286,9 +290,15 @@ class _OperationBuilder extends StatelessWidget {
             for (final op in StepOperator.values)
               Tooltip(
                 message: label(op),
+                excludeFromSemantics: true,
                 child: ChoiceChip(
                   key: Key('ss_op_${op.code}'),
-                  label: Text(op.symbol, style: const TextStyle(fontSize: 22)),
+                  label: Semantics(
+                    label: label(op),
+                    excludeSemantics: true,
+                    child:
+                        Text(op.symbol, style: const TextStyle(fontSize: 22)),
+                  ),
                   selected: state.selectedOperator == op,
                   onSelected: (_) => onOperator(op),
                 ),
@@ -370,7 +380,7 @@ class _Slot extends StatelessWidget {
             border: Border.all(color: scheme.primary, width: 2),
             borderRadius: BorderRadius.circular(12),
           ),
-          child: Math.tex(
+          child: fittedMath(
             tex,
             textStyle: Theme.of(context).textTheme.headlineSmall,
           ),

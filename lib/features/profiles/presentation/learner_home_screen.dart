@@ -178,7 +178,9 @@ class LearnerHomeScreen extends ConsumerWidget {
                 children: [
                   Icon(icon, size: 48),
                   const SizedBox(width: 16),
-                  Text(label, style: theme.textTheme.headlineSmall),
+                  Expanded(
+                    child: Text(label, style: theme.textTheme.headlineSmall),
+                  ),
                 ],
               ),
             ),

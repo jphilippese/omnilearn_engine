@@ -50,16 +50,22 @@ class MathKeypad extends StatelessWidget {
       bool available = true,
     }) {
       final onPressed = enabled && available ? () => _press(k) : null;
-      final child = icon != null
-          ? Icon(icon)
-          : Text(label!, style: const TextStyle(fontSize: 22));
+      // Libellé parlé : le nom de la touche (« Effacer », « Virgule »…)
+      // plutôt que son symbole.
+      final child = Semantics(
+        label: tooltip ?? label,
+        excludeSemantics: true,
+        child: icon != null
+            ? Icon(icon)
+            : Text(label!, style: const TextStyle(fontSize: 22)),
+      );
       return Padding(
         padding: const EdgeInsets.all(3),
         child: SizedBox(
           height: 48,
           child: Tooltip(
             message: tooltip ?? label ?? '',
-            excludeFromSemantics: tooltip == null,
+            excludeFromSemantics: true,
             child: k.digit != null
                 ? FilledButton.tonal(
                     key: Key(keyId),

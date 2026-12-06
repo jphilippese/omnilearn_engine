@@ -76,3 +76,8 @@
   - `dart run tool/review_content.dart sign-glossary --reviewer "Nom" --lang en|fr|es (--terms ID,ID | --all)` — `reviewer = "Nom (AAAA-MM-JJ)"` sur la traduction.
 - Le seed est revalidé avant et après chaque signature ; rien n'est écrit en cas d'échec, et le JSON est réécrit à l'identique hors champs modifiés. La signature reste un acte humain : l'outil n'approuve jamais rien seul.
 - Aperçu relecteur (debug uniquement, `reviewPreviewEnabledProvider = !kReleaseMode`, espace parent derrière le PIN) : chaque item, signé ou non, jouable dans la langue de contenu choisie avec la réponse attendue affichée ; aucune tentative enregistrée.
+
+## Accessibilité et espagnol (T4.5)
+- Audits automatiques : `test/accessibility/template_a11y_test.dart` (gabarits) et `screen_a11y_test.dart` (écrans principaux, texte ×1 et ×2) vérifient `androidTapTargetGuideline`, `iOSTapTargetGuideline`, `labeledTapTargetGuideline` et `textContrastGuideline`.
+- Les formules (`fittedMath`), les lignes d'unités et les formules chimiques se réduisent à la largeur disponible au lieu de déborder ; `seed_render_test` rend les 240 items en texte ×2.
+- Espagnol activé à la compilation par `--dart-define=OMNI_ENABLE_ES=true` (`FeatureFlags.spanishEnabled`) ; `test/l10n/spanish_coverage_test.dart` échoue si une clé d'interface, une consigne, un indice, une erreur type, un nom de concept ou un terme du glossaire manque en `es`. Le glossaire ES n'est servi qu'une fois relu (repli sur l'anglais).

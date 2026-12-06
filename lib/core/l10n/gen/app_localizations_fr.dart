@@ -1000,4 +1000,57 @@ class AppLocalizationsFr extends AppLocalizations {
   String reviewLoadError(String error) {
     return 'Cet item ne peut pas être chargé : $error';
   }
+
+  @override
+  String get fmShadeMore => 'Colorier une part de plus';
+
+  @override
+  String get fmShadeLess => 'Retirer une part coloriée';
+
+  @override
+  String fmShaded(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count parts coloriées',
+      one: '1 part coloriée',
+      zero: 'Aucune part coloriée',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String earlyObjectLabel(String size, String color, String shape) {
+    return '$shape, couleur $color, taille $size';
+  }
+
+  @override
+  String get earlySmall => 'petite';
+
+  @override
+  String get earlyBig => 'grande';
+
+  @override
+  String get earlyRed => 'rouge';
+
+  @override
+  String get earlyBlue => 'bleue';
+
+  @override
+  String get earlyApple => 'Pomme';
+
+  @override
+  String get earlyStar => 'Étoile';
+
+  @override
+  String get earlyBlock => 'Cube';
+
+  @override
+  String get earlyLeftGroup => 'Groupe de gauche';
+
+  @override
+  String get earlyRightGroup => 'Groupe de droite';
+
+  @override
+  String get earlyCountObjects => 'Objets à compter';
 }

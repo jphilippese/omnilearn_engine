@@ -262,5 +262,19 @@
   "reviewAttempt": "Dernière réponse : {result}",
   "reviewCorrect": "juste",
   "reviewWrong": "fausse",
-  "reviewLoadError": "Cet item ne peut pas être chargé : {error}"
+  "reviewLoadError": "Cet item ne peut pas être chargé : {error}",
+  "fmShadeMore": "Colorier une part de plus",
+  "fmShadeLess": "Retirer une part coloriée",
+  "fmShaded": "{count, plural, =0{Aucune part coloriée} =1{1 part coloriée} other{{count} parts coloriées}}",
+  "earlyObjectLabel": "{shape}, couleur {color}, taille {size}",
+  "earlySmall": "petite",
+  "earlyBig": "grande",
+  "earlyRed": "rouge",
+  "earlyBlue": "bleue",
+  "earlyApple": "Pomme",
+  "earlyStar": "Étoile",
+  "earlyBlock": "Cube",
+  "earlyLeftGroup": "Groupe de gauche",
+  "earlyRightGroup": "Groupe de droite",
+  "earlyCountObjects": "Objets à compter"
 }

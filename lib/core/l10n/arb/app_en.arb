@@ -795,5 +795,39 @@
         "type": "String"
       }
     }
-  }
+  },
+  "fmShadeMore": "Color one more part",
+  "fmShadeLess": "Uncolor one part",
+  "fmShaded": "{count, plural, =0{No part colored} =1{1 part colored} other{{count} parts colored}}",
+  "@fmShaded": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "earlyObjectLabel": "{size} {color} {shape}",
+  "@earlyObjectLabel": {
+    "placeholders": {
+      "size": {
+        "type": "String"
+      },
+      "color": {
+        "type": "String"
+      },
+      "shape": {
+        "type": "String"
+      }
+    }
+  },
+  "earlySmall": "small",
+  "earlyBig": "big",
+  "earlyRed": "red",
+  "earlyBlue": "blue",
+  "earlyApple": "apple",
+  "earlyStar": "star",
+  "earlyBlock": "block",
+  "earlyLeftGroup": "Left group",
+  "earlyRightGroup": "Right group",
+  "earlyCountObjects": "Objects to count"
 }

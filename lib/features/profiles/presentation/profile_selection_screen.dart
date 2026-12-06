@@ -115,20 +115,25 @@ class _ProfileTile extends StatelessWidget {
         child: InkWell(
           key: Key('profile_${profile.profileId}'),
           onTap: onTap,
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              Text(
-                Avatars.glyph(profile.avatarId),
-                style: const TextStyle(fontSize: 56),
+          // Réduit plutôt que de déborder quand le texte est agrandi.
+          child: Padding(
+            padding: const EdgeInsets.all(8),
+            child: FittedBox(
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Text(
+                    Avatars.glyph(profile.avatarId),
+                    style: const TextStyle(fontSize: 56),
+                  ),
+                  const SizedBox(height: 8),
+                  Text(
+                    profile.displayName,
+                    style: Theme.of(context).textTheme.titleMedium,
+                  ),
+                ],
               ),
-              const SizedBox(height: 8),
-              Text(
-                profile.displayName,
-                style: Theme.of(context).textTheme.titleMedium,
-                overflow: TextOverflow.ellipsis,
-              ),
-            ],
+            ),
           ),
         ),
       );

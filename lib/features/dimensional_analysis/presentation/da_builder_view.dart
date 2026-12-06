@@ -331,22 +331,26 @@ class _FactorCard extends StatelessWidget {
   Widget _line(BuildContext context, (String, List<String>) part, bool num) {
     final style = Theme.of(context).textTheme.titleMedium;
     final (text, units) = part;
-    return Row(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        Text(text.replaceAll('.', separator.code), style: style),
-        const SizedBox(width: 4),
-        for (final (i, unit) in units.indexed)
-          StrikableUnit(
-            key: slot == null
-                ? null
-                : Key('da_unit_${slot}_${num ? 'n' : 'd'}_$i'),
-            unit: unit,
-            style: style,
-            struck: slot != null &&
-                struck.contains((slot: slot!, numerator: num, index: i)),
-          ),
-      ],
+    // Réduite plutôt que de déborder (texte agrandi, unités longues).
+    return FittedBox(
+      fit: BoxFit.scaleDown,
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Text(text.replaceAll('.', separator.code), style: style),
+          const SizedBox(width: 4),
+          for (final (i, unit) in units.indexed)
+            StrikableUnit(
+              key: slot == null
+                  ? null
+                  : Key('da_unit_${slot}_${num ? 'n' : 'd'}_$i'),
+              unit: unit,
+              style: style,
+              struck: slot != null &&
+                  struck.contains((slot: slot!, numerator: num, index: i)),
+            ),
+        ],
+      ),
     );
   }
 

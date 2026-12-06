@@ -596,7 +596,8 @@
    "remediationConcept": "frac_equivalent",
    "description": {
     "en": "Adds numerators and denominators: 1/4 + 1/2 = 2/6.",
-    "fr": "Additionne numérateurs et dénominateurs : 1/4 + 1/2 = 2/6."
+    "fr": "Additionne numérateurs et dénominateurs : 1/4 + 1/2 = 2/6.",
+    "es": "Suma numeradores y denominadores: 1/4 + 1/2 = 2/6."
    },
    "learnerHints": {
     "en": [
@@ -608,11 +609,17 @@
      "2/6 est-il plus grand que 1/2 tout seul ? Regarde le modèle.",
      "Découpe les deux fractions en parts de même taille.",
      "1/2 = 2/4, donc 1/4 + 2/4 = 3/4."
+    ],
+    "es": [
+     "¿2/6 es mayor que 1/2 solo? Mira el modelo.",
+     "Divide las dos fracciones en partes del mismo tamaño.",
+     "1/2 = 2/4, así que 1/4 + 2/4 = 3/4."
     ]
    },
    "tutorQuestion": {
     "en": "Can a sum be smaller than one of the numbers added?",
-    "fr": "Une somme peut-elle être plus petite qu'un des nombres ajoutés ?"
+    "fr": "Une somme peut-elle être plus petite qu'un des nombres ajoutés ?",
+    "es": "¿Puede una suma ser menor que uno de los números sumados?"
    }
   },
   {
@@ -620,7 +627,8 @@
    "remediationConcept": "eq_one_step",
    "description": {
     "en": "Repeats the operation instead of undoing it (3x + 5 = 20 → 3x = 25).",
-    "fr": "Refait l'opération au lieu de l'annuler (3x + 5 = 20 → 3x = 25)."
+    "fr": "Refait l'opération au lieu de l'annuler (3x + 5 = 20 → 3x = 25).",
+    "es": "Repite la operación en lugar de deshacerla (3x + 5 = 20 → 3x = 25)."
    },
    "learnerHints": {
     "en": [
@@ -632,11 +640,17 @@
      "Que fait-on subir à x ?",
      "Quelle opération l'annule ?",
      "Annule + 5 avec − 5 des deux côtés."
+    ],
+    "es": [
+     "¿Qué se le hace a x?",
+     "¿Qué operación lo deshace?",
+     "Deshaz + 5 con − 5 en ambos lados."
     ]
    },
    "tutorQuestion": {
     "en": "If you add 5 and then add 5 again, are you back where you started?",
-    "fr": "Si tu ajoutes 5 puis encore 5, reviens-tu au départ ?"
+    "fr": "Si tu ajoutes 5 puis encore 5, reviens-tu au départ ?",
+    "es": "Si sumas 5 y luego vuelves a sumar 5, ¿vuelves al punto de partida?"
    }
   },
   {
@@ -644,7 +658,8 @@
    "remediationConcept": "eq_one_step",
    "description": {
     "en": "Changes only one side of the equation.",
-    "fr": "Ne transforme qu'un seul membre de l'équation."
+    "fr": "Ne transforme qu'un seul membre de l'équation.",
+    "es": "Solo cambia un lado de la ecuación."
    },
    "learnerHints": {
     "en": [
@@ -656,11 +671,17 @@
      "Une équation est comme une balance en équilibre.",
      "Que se passe-t-il si on retire un poids d'un seul plateau ?",
      "Applique l'opération aux deux membres."
+    ],
+    "es": [
+     "Una ecuación es como una balanza en equilibrio.",
+     "¿Qué pasa si quitas peso de un solo platillo?",
+     "Aplica la operación a ambos lados."
     ]
    },
    "tutorQuestion": {
     "en": "Is the scale still balanced after your step?",
-    "fr": "La balance est-elle encore en équilibre après ton étape ?"
+    "fr": "La balance est-elle encore en équilibre après ton étape ?",
+    "es": "¿Sigue equilibrada la balanza después de tu paso?"
    }
   },
   {
@@ -668,7 +689,8 @@
    "remediationConcept": "eq_one_step",
    "description": {
     "en": "Subtracts the coefficient instead of dividing (3x = 15 → x = 12).",
-    "fr": "Soustrait le coefficient au lieu de diviser (3x = 15 → x = 12)."
+    "fr": "Soustrait le coefficient au lieu de diviser (3x = 15 → x = 12).",
+    "es": "Resta el coeficiente en lugar de dividir (3x = 15 → x = 12)."
    },
    "learnerHints": {
     "en": [
@@ -680,11 +702,17 @@
      "3x veut dire 3 fois x.",
      "Quelle opération annule « fois 3 » ?",
      "Divise les deux membres par 3."
+    ],
+    "es": [
+     "3x significa 3 por x.",
+     "¿Qué operación deshace «por 3»?",
+     "Divide ambos lados entre 3."
     ]
    },
    "tutorQuestion": {
     "en": "If 3 bags weigh 15 kg, how much does one bag weigh?",
-    "fr": "Si 3 sacs pèsent 15 kg, combien pèse un sac ?"
+    "fr": "Si 3 sacs pèsent 15 kg, combien pèse un sac ?",
+    "es": "Si 3 bolsas pesan 15 kg, ¿cuánto pesa una bolsa?"
    }
   },
   {
@@ -692,7 +720,8 @@
    "remediationConcept": "unit_conversion",
    "description": {
     "en": "Places a conversion factor upside down, so units do not cancel.",
-    "fr": "Place un facteur de conversion à l'envers : les unités ne se simplifient pas."
+    "fr": "Place un facteur de conversion à l'envers : les unités ne se simplifient pas.",
+    "es": "Coloca un factor de conversión al revés, así que las unidades no se cancelan."
    },
    "learnerHints": {
     "en": [
@@ -704,11 +733,17 @@
      "Quelle unité veux-tu faire disparaître ?",
      "Cette unité doit être au dénominateur du facteur.",
      "Retourne le facteur pour que l'unité se simplifie."
+    ],
+    "es": [
+     "¿Qué unidad quieres eliminar?",
+     "Esa unidad debe estar en el denominador del factor.",
+     "Da la vuelta al factor para que la unidad se cancele."
     ]
    },
    "tutorQuestion": {
     "en": "Which units are crossed out? Which ones are left?",
-    "fr": "Quelles unités sont rayées ? Lesquelles restent ?"
+    "fr": "Quelles unités sont rayées ? Lesquelles restent ?",
+    "es": "¿Qué unidades están tachadas? ¿Cuáles quedan?"
    }
   },
   {
@@ -2858,6 +2893,11 @@
        "x est divisé par 4.",
        "Quelle opération annule « divisé par 4 » ?",
        "Multiplie les deux membres par 4."
+      ],
+      "es": [
+       "x está dividido entre 4.",
+       "¿Qué operación deshace «dividido entre 4»?",
+       "Multiplica ambos lados por 4."
       ]
      }
     }
@@ -4143,6 +4183,11 @@
        "Qu'ajoute-t-on à x ?",
        "Annule + 7 avec l'opération réciproque.",
        "Soustrais 7 aux deux membres."
+      ],
+      "es": [
+       "¿Qué se le suma a x?",
+       "Deshaz + 7 con la operación inversa.",
+       "Resta 7 a ambos lados."
       ]
      }
     }
@@ -4426,6 +4471,11 @@
        "On fait deux choses à x : × 3, puis + 5. Annule d'abord la dernière.",
        "Annule + 5 avec l'opération réciproque.",
        "Soustrais 5 aux deux membres."
+      ],
+      "es": [
+       "A x le pasan dos cosas: × 3 y luego + 5. Deshaz primero la última.",
+       "Deshaz + 5 con su operación inversa.",
+       "Resta 5 a ambos lados."
       ]
      }
     },
