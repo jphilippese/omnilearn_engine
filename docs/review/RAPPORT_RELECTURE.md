@@ -3,7 +3,7 @@
 - Version du seed : 5
 - Concepts : 45 · items : 240 (signés : 240, brouillons : 0)
 - Glossaire : 38 termes, relus EN 38 · FR 38 · ES 0
-- Micro-leçons : 45 / 45 (signées : 0, brouillons : 45)
+- Micro-leçons : 45 / 45 (signées : 45, brouillons : 0)
 
 Pour chaque item, vérifier la consigne dans chaque langue, la réponse attendue et les erreurs types, puis cocher. Signer ensuite avec `dart run tool/review_content.dart sign`.
 
@@ -12,7 +12,7 @@ Pour chaque item, vérifier la consigne dans chaque langue, la réponse attendue
 - EN : Representing fractions · ES : Representar una fracción
 - Tranche : PRIMARY_6_10
 
-### Micro-leçon · brouillon
+### Micro-leçon · signée
 
 - Idée clé
   - EN : A fraction names equal parts of one whole: the bottom number says how many equal parts, the top number says how many we take.
@@ -107,7 +107,7 @@ Pour chaque item, vérifier la consigne dans chaque langue, la réponse attendue
 - EN : Equivalent fractions · ES : Fracciones equivalentes
 - Tranche : PRIMARY_6_10
 
-### Micro-leçon · brouillon
+### Micro-leçon · signée
 
 - Idée clé
   - EN : Equivalent fractions show the same amount with a different number of parts: multiply (or divide) the top and the bottom by the same number.
@@ -211,7 +211,7 @@ Pour chaque item, vérifier la consigne dans chaque langue, la réponse attendue
 - EN : Comparing fractions · ES : Comparar fracciones
 - Tranche : PRIMARY_6_10
 
-### Micro-leçon · brouillon
+### Micro-leçon · signée
 
 - Idée clé
   - EN : To compare two fractions, write them with the same number of parts (the same denominator), then compare the tops.
@@ -301,7 +301,7 @@ Pour chaque item, vérifier la consigne dans chaque langue, la réponse attendue
 - EN : Simplifying fractions · ES : Simplificar fracciones
 - Tranche : PRIMARY_6_10
 
-### Micro-leçon · brouillon
+### Micro-leçon · signée
 
 - Idée clé
   - EN : Simplifying a fraction means writing the same amount with fewer, bigger parts: divide the top and the bottom by the same number.
@@ -396,7 +396,7 @@ Pour chaque item, vérifier la consigne dans chaque langue, la réponse attendue
 - EN : Adding fractions with the same denominator · ES : Sumar fracciones con el mismo denominador
 - Tranche : PRIMARY_6_10
 
-### Micro-leçon · brouillon
+### Micro-leçon · signée
 
 - Idée clé
   - EN : When the parts are the same size (same denominator), add the tops and keep the bottom.
@@ -491,7 +491,7 @@ Pour chaque item, vérifier la consigne dans chaque langue, la réponse attendue
 - EN : Adding fractions · ES : Sumar fracciones
 - Tranche : PRIMARY_6_10
 
-### Micro-leçon · brouillon
+### Micro-leçon · signée
 
 - Idée clé
   - EN : To add fractions with different denominators, first cut them into parts of the same size, then add the tops.
@@ -586,7 +586,7 @@ Pour chaque item, vérifier la consigne dans chaque langue, la réponse attendue
 - EN : Multiplying a fraction by a whole number · ES : Multiplicar una fracción por un número entero
 - Tranche : PRIMARY_6_10
 
-### Micro-leçon · brouillon
+### Micro-leçon · signée
 
 - Idée clé
   - EN : Multiplying a fraction by a whole number means adding it several times: multiply the top, keep the bottom.
@@ -672,7 +672,7 @@ Pour chaque item, vérifier la consigne dans chaque langue, la réponse attendue
 - EN : Fractions and decimals (tenths) · ES : Fracciones y decimales (décimas)
 - Tranche : PRIMARY_6_10
 
-### Micro-leçon · brouillon
+### Micro-leçon · signée
 
 - Idée clé
   - EN : Tenths link fractions and decimals: 1/10 = 0.1. Write the fraction with 10 parts, then read it as a decimal.
@@ -758,7 +758,7 @@ Pour chaque item, vérifier la consigne dans chaque langue, la réponse attendue
 - EN : Making a whole · ES : Completar la unidad
 - Tranche : PRIMARY_6_10
 
-### Micro-leçon · brouillon
+### Micro-leçon · signée
 
 - Idée clé
   - EN : A whole is all the parts together: 7/7 = 1. To complete the whole, count the missing parts.
@@ -844,7 +844,7 @@ Pour chaque item, vérifier la consigne dans chaque langue, la réponse attendue
 - EN : Fraction word problems · ES : Problemas con fracciones
 - Tranche : PRIMARY_6_10
 
-### Micro-leçon · brouillon
+### Micro-leçon · signée
 
 - Idée clé
   - EN : Read the story, find the whole and the parts, then choose the operation: putting together means adding, taking away means subtracting.
@@ -934,7 +934,7 @@ Pour chaque item, vérifier la consigne dans chaque langue, la réponse attendue
 - EN : Ratios and proportions · ES : Razones y proporciones
 - Tranche : MIDDLE_11_14
 
-### Micro-leçon · brouillon
+### Micro-leçon · signée
 
 - Idée clé
   - EN : A proportion says that two ratios are equal: a/b = c/d. To find a missing value, multiply both sides to get it alone.
@@ -1047,7 +1047,7 @@ Pour chaque item, vérifier la consigne dans chaque langue, la réponse attendue
 - EN : Unit rates · ES : Tasas unitarias
 - Tranche : MIDDLE_11_14
 
-### Micro-leçon · brouillon
+### Micro-leçon · signée
 
 - Idée clé
   - EN : A unit rate is the amount for ONE unit: the price of 1 item, the distance in 1 hour. Divide the total by the number of units.
@@ -1143,7 +1143,7 @@ Pour chaque item, vérifier la consigne dans chaque langue, la réponse attendue
 - EN : Percentages · ES : Porcentajes
 - Tranche : MIDDLE_11_14
 
-### Micro-leçon · brouillon
+### Micro-leçon · signée
 
 - Idée clé
   - EN : A percentage is a fraction out of 100: 30 % = 30/100 = 0.3. Taking 30 % of a number means multiplying it by 0.3.
@@ -1243,7 +1243,7 @@ Pour chaque item, vérifier la consigne dans chaque langue, la réponse attendue
 - EN : Scales on maps and plans · ES : Escalas de mapas y planos
 - Tranche : MIDDLE_11_14
 
-### Micro-leçon · brouillon
+### Micro-leçon · signée
 
 - Idée clé
   - EN : A scale links a length on the map to the real length: multiply the map length by the scale ratio, and keep track of the units.
@@ -1334,7 +1334,7 @@ Pour chaque item, vérifier la consigne dans chaque langue, la réponse attendue
 - EN : Percent increase and decrease · ES : Aumentos y descuentos porcentuales
 - Tranche : MIDDLE_11_14
 
-### Micro-leçon · brouillon
+### Micro-leçon · signée
 
 - Idée clé
   - EN : An increase of x % multiplies by (1 + x/100); a decrease of x % multiplies by (1 − x/100). To go back to the starting value, divide.
@@ -1434,7 +1434,7 @@ Pour chaque item, vérifier la consigne dans chaque langue, la réponse attendue
 - EN : One-step equations · ES : Ecuaciones de un paso
 - Tranche : MIDDLE_11_14
 
-### Micro-leçon · brouillon
+### Micro-leçon · signée
 
 - Idée clé
   - EN : An equation is a balance: do the same operation on both sides to get x alone. Undo + with −, and × with ÷.
@@ -1534,7 +1534,7 @@ Pour chaque item, vérifier la consigne dans chaque langue, la réponse attendue
 - EN : Two-step equations · ES : Ecuaciones de dos pasos
 - Tranche : MIDDLE_11_14
 
-### Micro-leçon · brouillon
+### Micro-leçon · signée
 
 - Idée clé
   - EN : With two operations, undo them in reverse order: first the + or −, then the × or ÷.
@@ -1677,7 +1677,7 @@ Pour chaque item, vérifier la consigne dans chaque langue, la réponse attendue
 - EN : Equations with negative numbers · ES : Ecuaciones con números negativos
 - Tranche : MIDDLE_11_14
 
-### Micro-leçon · brouillon
+### Micro-leçon · signée
 
 - Idée clé
   - EN : Negative numbers follow the same balance rules, but watch the signs: dividing by a negative number changes the sign.
@@ -1789,7 +1789,7 @@ Pour chaque item, vérifier la consigne dans chaque langue, la réponse attendue
 - EN : Equations with fractional coefficients · ES : Ecuaciones con coeficientes fraccionarios
 - Tranche : MIDDLE_11_14
 
-### Micro-leçon · brouillon
+### Micro-leçon · signée
 
 - Idée clé
   - EN : If x is multiplied by a fraction a/b, multiply both sides by the inverse fraction b/a.
@@ -1895,7 +1895,7 @@ Pour chaque item, vérifier la consigne dans chaque langue, la réponse attendue
 - EN : Writing and solving equations from a story · ES : Plantear y resolver ecuaciones a partir de un problema
 - Tranche : MIDDLE_11_14
 
-### Micro-leçon · brouillon
+### Micro-leçon · signée
 
 - Idée clé
   - EN : To turn a problem into an equation: name the unknown with a letter, translate each sentence, then solve.
@@ -2010,7 +2010,7 @@ Pour chaque item, vérifier la consigne dans chaque langue, la réponse attendue
 - EN : Proportional relationships and slope (y = kx) · ES : Proporcionalidad y pendiente (y = kx)
 - Tranche : MIDDLE_11_14
 
-### Micro-leçon · brouillon
+### Micro-leçon · signée
 
 - Idée clé
   - EN : In a proportional situation, y = kx: the slope k is the amount of y for 1 unit of x, so k = y ÷ x.
@@ -2106,7 +2106,7 @@ Pour chaque item, vérifier la consigne dans chaque langue, la réponse attendue
 - EN : Linear functions f(x) = mx + b · ES : Funciones lineales f(x) = mx + b
 - Tranche : MIDDLE_11_14
 
-### Micro-leçon · brouillon
+### Micro-leçon · signée
 
 - Idée clé
   - EN : In f(x) = mx + b, b is the starting value and m is how much f changes when x grows by 1. To find x for a given output, solve mx + b = that output.
@@ -2220,7 +2220,7 @@ Pour chaque item, vérifier la consigne dans chaque langue, la réponse attendue
 - EN : Simple systems by substitution · ES : Sistemas sencillos por sustitución
 - Tranche : MIDDLE_11_14
 
-### Micro-leçon · brouillon
+### Micro-leçon · signée
 
 - Idée clé
   - EN : If one equation gives y in terms of x, replace y in the other equation: you get an equation with x only.
@@ -2329,7 +2329,7 @@ Pour chaque item, vérifier la consigne dans chaque langue, la réponse attendue
 - EN : Unit conversions · ES : Conversiones de unidades
 - Tranche : MIDDLE_11_14
 
-### Micro-leçon · brouillon
+### Micro-leçon · signée
 
 - Idée clé
   - EN : To convert, multiply by a conversion factor equal to 1, such as 1000 m / 1 km: the old unit cancels, the new one remains.
@@ -2430,7 +2430,7 @@ Pour chaque item, vérifier la consigne dans chaque langue, la réponse attendue
 - EN : Converting rates (km/h, m/s, L/min) · ES : Convertir velocidades y caudales
 - Tranche : MIDDLE_11_14
 
-### Micro-leçon · brouillon
+### Micro-leçon · signée
 
 - Idée clé
   - EN : A rate has two units, like m/s or L/min. Convert the unit on top and the unit underneath, one at a time.
@@ -2521,7 +2521,7 @@ Pour chaque item, vérifier la consigne dans chaque langue, la réponse attendue
 - EN : Density · ES : Densidad
 - Tranche : MIDDLE_11_14
 
-### Micro-leçon · brouillon
+### Micro-leçon · signée
 
 - Idée clé
   - EN : Density ρ = m / V is the mass of one unit of volume. So m = ρ × V and V = m / ρ.
@@ -2612,7 +2612,7 @@ Pour chaque item, vérifier la consigne dans chaque langue, la réponse attendue
 - EN : Converting areas · ES : Conversión de áreas
 - Tranche : MIDDLE_11_14
 
-### Micro-leçon · brouillon
+### Micro-leçon · signée
 
 - Idée clé
   - EN : An area has squared units: 1 m = 100 cm, so 1 m² = 100 × 100 = 10 000 cm².
@@ -2703,7 +2703,7 @@ Pour chaque item, vérifier la consigne dans chaque langue, la réponse attendue
 - EN : Converting volumes and capacities · ES : Conversión de volúmenes y capacidades
 - Tranche : MIDDLE_11_14
 
-### Micro-leçon · brouillon
+### Micro-leçon · signée
 
 - Idée clé
   - EN : Volumes have cubed units: 1 dm = 10 cm, so 1 dm³ = 1000 cm³. And 1 L = 1 dm³ = 1000 cm³, so 1 mL = 1 cm³.
@@ -2794,7 +2794,7 @@ Pour chaque item, vérifier la consigne dans chaque langue, la réponse attendue
 - EN : Very large and very small numbers (powers of 10) · ES : Números muy grandes y muy pequeños (potencias de 10)
 - Tranche : MIDDLE_11_14
 
-### Micro-leçon · brouillon
+### Micro-leçon · signée
 
 - Idée clé
   - EN : Very big or very small numbers use powers of 10: 3 600 000 = 3.6 × 10⁶. Converting often means multiplying or dividing by a power of 10.
@@ -2885,7 +2885,7 @@ Pour chaque item, vérifier la consigne dans chaque langue, la réponse attendue
 - EN : Moles and grams (NaCl) · ES : Moles y gramos (NaCl)
 - Tranche : HIGH_15_18
 
-### Micro-leçon · brouillon
+### Micro-leçon · signée
 
 - Idée clé
   - EN : The mole counts particles in packs. The molar mass M (in g/mol) converts between moles and grams: m = n × M and n = m / M.
@@ -2996,7 +2996,7 @@ Pour chaque item, vérifier la consigne dans chaque langue, la réponse attendue
 - EN : Molar mass of other compounds (H₂O, CO₂) · ES : Masa molar de otros compuestos (H₂O, CO₂)
 - Tranche : HIGH_15_18
 
-### Micro-leçon · brouillon
+### Micro-leçon · signée
 
 - Idée clé
   - EN : The molar mass of a compound is the sum of the molar masses of all its atoms: for H₂O, 2 × 1.008 + 16.00 = 18.02 g/mol.
@@ -3087,7 +3087,7 @@ Pour chaque item, vérifier la consigne dans chaque langue, la réponse attendue
 - EN : Building and rearranging formulas · ES : Construir y despejar fórmulas
 - Tranche : HIGH_15_18
 
-### Micro-leçon · brouillon
+### Micro-leçon · signée
 
 - Idée clé
   - EN : To isolate a variable in a formula, use the same balance moves as in an equation: multiply or divide both sides by the same quantity.
@@ -3192,7 +3192,7 @@ Pour chaque item, vérifier la consigne dans chaque langue, la réponse attendue
 - EN : Molar concentration · ES : Concentración molar
 - Tranche : HIGH_15_18
 
-### Micro-leçon · brouillon
+### Micro-leçon · signée
 
 - Idée clé
   - EN : Molar concentration C = n / V, in mol/L: the moles of solute per litre of solution. So n = C × V.
@@ -3283,7 +3283,7 @@ Pour chaque item, vérifier la consigne dans chaque langue, la réponse attendue
 - EN : Balancing chemical equations · ES : Ajustar ecuaciones químicas
 - Tranche : HIGH_15_18
 
-### Micro-leçon · brouillon
+### Micro-leçon · signée
 
 - Idée clé
   - EN : Atoms are neither created nor destroyed: each kind of atom must appear the same number of times on both sides. Change only the coefficients, the big numbers in front.
@@ -3394,7 +3394,7 @@ Pour chaque item, vérifier la consigne dans chaque langue, la réponse attendue
 - EN : Simple stoichiometry (2 H₂ + O₂ → 2 H₂O) · ES : Estequiometría simple (2 H₂ + O₂ → 2 H₂O)
 - Tranche : HIGH_15_18
 
-### Micro-leçon · brouillon
+### Micro-leçon · signée
 
 - Idée clé
   - EN : The coefficients of a balanced equation give the mole ratio: 2 H₂ + O₂ → 2 H₂O means 2 mol of H₂ react with 1 mol of O₂ to give 2 mol of H₂O.
@@ -3495,7 +3495,7 @@ Pour chaque item, vérifier la consigne dans chaque langue, la réponse attendue
 - EN : Limiting reagent · ES : Reactivo limitante
 - Tranche : HIGH_15_18
 
-### Micro-leçon · brouillon
+### Micro-leçon · signée
 
 - Idée clé
   - EN : The limiting reagent runs out first and decides how much product forms. Compare what each reactant needs with what is available.
@@ -3586,7 +3586,7 @@ Pour chaque item, vérifier la consigne dans chaque langue, la réponse attendue
 - EN : Percent yield · ES : Rendimiento de una reacción
 - Tranche : HIGH_15_18
 
-### Micro-leçon · brouillon
+### Micro-leçon · signée
 
 - Idée clé
   - EN : Percent yield = actual mass ÷ theoretical mass × 100 %. The actual mass is never larger than the theoretical mass.
@@ -3682,7 +3682,7 @@ Pour chaque item, vérifier la consigne dans chaque langue, la réponse attendue
 - EN : Dilution (C₁V₁ = C₂V₂) · ES : Dilución (C₁V₁ = C₂V₂)
 - Tranche : HIGH_15_18
 
-### Micro-leçon · brouillon
+### Micro-leçon · signée
 
 - Idée clé
   - EN : When you dilute, the amount of solute does not change: C₁V₁ = C₂V₂. Isolate the unknown.
@@ -3778,7 +3778,7 @@ Pour chaque item, vérifier la consigne dans chaque langue, la réponse attendue
 - EN : SAT: rates and proportions · ES : SAT: tasas y proporciones
 - Tranche : HIGH_15_18
 
-### Micro-leçon · brouillon
+### Micro-leçon · signée
 
 - Idée clé
   - EN : Rate problems are proportions: write two equal ratios, with the same units in the same positions.
@@ -3874,7 +3874,7 @@ Pour chaque item, vérifier la consigne dans chaque langue, la réponse attendue
 - EN : Ideal gas law (PV = nRT) · ES : Ley de los gases ideales (PV = nRT)
 - Tranche : HIGH_15_18
 
-### Micro-leçon · brouillon
+### Micro-leçon · signée
 
 - Idée clé
   - EN : PV = nRT links pressure, volume, amount of gas and temperature in kelvin. Isolate the unknown as in any equation.
@@ -3969,7 +3969,7 @@ Pour chaque item, vérifier la consigne dans chaque langue, la réponse attendue
 - EN : SAT: linear equations in context · ES : SAT: ecuaciones lineales en contexto
 - Tranche : HIGH_15_18
 
-### Micro-leçon · brouillon
+### Micro-leçon · signée
 
 - Idée clé
   - EN : In context, a linear equation often reads 'starting amount + rate × quantity = total'. Find each part in the text.
@@ -4080,7 +4080,7 @@ Pour chaque item, vérifier la consigne dans chaque langue, la réponse attendue
 - EN : Balancing combustions and decompositions · ES : Ajustar combustiones y descomposiciones
 - Tranche : HIGH_15_18
 
-### Micro-leçon · brouillon
+### Micro-leçon · signée
 
 - Idée clé
   - EN : For a combustion, balance carbon first, then hydrogen, and oxygen last because O₂ stands alone. If you get a half, multiply everything by 2.
@@ -4180,7 +4180,7 @@ Pour chaque item, vérifier la consigne dans chaque langue, la réponse attendue
 - EN : SAT: percentages · ES : SAT: porcentajes
 - Tranche : HIGH_15_18
 
-### Micro-leçon · brouillon
+### Micro-leçon · signée
 
 - Idée clé
   - EN : Percent change: new value = original × (1 ± rate). To find the original value, divide the new value by that multiplier.
@@ -4276,7 +4276,7 @@ Pour chaque item, vérifier la consigne dans chaque langue, la réponse attendue
 - EN : SAT: systems of equations · ES : SAT: sistemas de ecuaciones
 - Tranche : HIGH_15_18
 
-### Micro-leçon · brouillon
+### Micro-leçon · signée
 
 - Idée clé
   - EN : In a system, use one equation to express one variable, then substitute it into the other equation.
@@ -4385,7 +4385,7 @@ Pour chaque item, vérifier la consigne dans chaque langue, la réponse attendue
 - EN : SAT: units and rates · ES : SAT: unidades y tasas
 - Tranche : HIGH_15_18
 
-### Micro-leçon · brouillon
+### Micro-leçon · signée
 
 - Idée clé
   - EN : Chain the rates so that the units cancel: (words per minute) × minutes = words.
