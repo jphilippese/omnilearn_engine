@@ -346,5 +346,52 @@
       }
     }
   },
-  "daFbCorrect": "Excellent! Conversion complete."
+  "daFbCorrect": "Excellent! Conversion complete.",
+  "sessionWarmUpTitle": "Warm-up {position}/{total}",
+  "@sessionWarmUpTitle": {
+    "placeholders": {
+      "position": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "sessionPracticeTitle": "Activity {position}/{total}",
+  "@sessionPracticeTitle": {
+    "placeholders": {
+      "position": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "sessionNext": "Next",
+  "sessionFinish": "Finish",
+  "sessionDone": "Session complete! Great work.",
+  "sessionBackHome": "Back to my home",
+  "sessionTimeUp": "That's all the screen time for today. Your progress is saved: see you tomorrow!",
+  "sessionWarmUpExpired": "60 seconds are up for this review. We'll see it again soon.",
+  "sessionLoadError": "This activity can't be opened.",
+  "homeResume": "Resume where I left off",
+  "homeWarmUp": "{count, plural, =1{Warm-up: 1 quick review} other{Warm-up: {count} quick reviews}}",
+  "@homeWarmUp": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "homeTimeLeft": "{minutes, plural, =1{1 minute left today} other{{minutes} minutes left today}}",
+  "@homeTimeLeft": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "homeTimeUp": "Screen time is over for today. See you tomorrow!"
 }

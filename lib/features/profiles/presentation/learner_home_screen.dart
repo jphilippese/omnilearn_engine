@@ -1,10 +1,59 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/database/app_database.dart';
 import '../../../core/l10n/l10n.dart';
 import '../../session/app_session.dart';
+import '../../session/data/learning_repository.dart';
+import '../../session/domain/screen_time.dart';
+import '../../session/domain/session_plan.dart';
+import '../../session/presentation/learning_session_screen.dart';
 import '../data/profile_repository.dart';
 import '../domain/avatars.dart';
+
+/// Données de l'accueil apprenant, lues en une fois à l'ouverture.
+class LearnerDashboard {
+  const LearnerDashboard({
+    required this.snapshot,
+    required this.warmUpItemIds,
+    required this.budget,
+  });
+
+  /// Séance interrompue à reprendre (null = aucune).
+  final SessionSnapshot? snapshot;
+
+  /// 1 à 3 révisions espacées dues (FSRS).
+  final List<String> warmUpItemIds;
+  final ScreenTimeBudget budget;
+}
+
+final learnerDashboardProvider =
+    FutureProvider.autoDispose.family<LearnerDashboard, String>(
+  (ref, profileId) async {
+    final repo = ref.watch(learningRepositoryProvider);
+    final profile =
+        await ref.watch(profileRepositoryProvider).findById(profileId);
+    final limit = Duration(minutes: profile?.dailyLimitMinutes ?? 15);
+    if (profile == null || profile.role == LearnerRole.early) {
+      // Éveil : aucune donnée enregistrée, donc ni reprise ni révision.
+      return LearnerDashboard(
+        snapshot: null,
+        warmUpItemIds: const [],
+        budget: ScreenTimeBudget(limit: limit, used: Duration.zero),
+      );
+    }
+    final (snapshot, warmUp, used) = await (
+      repo.loadSnapshot(profileId),
+      repo.warmUpItemIds(profileId),
+      repo.screenTimeToday(profileId),
+    ).wait;
+    return LearnerDashboard(
+      snapshot: snapshot,
+      warmUpItemIds: warmUp,
+      budget: ScreenTimeBudget(limit: limit, used: used),
+    );
+  },
+);
 
 /// Accueil d'un apprenant, affiché dans SA langue d'apprentissage.
 class LearnerHomeScreen extends ConsumerWidget {
@@ -12,12 +61,32 @@ class LearnerHomeScreen extends ConsumerWidget {
 
   final String profileId;
 
+  Future<void> _open(
+    BuildContext context,
+    WidgetRef ref,
+    SessionPlan plan, {
+    SessionSnapshot? resume,
+  }) async {
+    await Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (_) => LearningSessionScreen(
+          profileId: profileId,
+          plan: plan,
+          resume: resume,
+        ),
+      ),
+    );
+    ref.invalidate(learnerDashboardProvider(profileId));
+  }
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
+    final theme = Theme.of(context);
     final profiles = ref.watch(profilesProvider).valueOrNull ?? const [];
     final matches = profiles.where((p) => p.profileId == profileId);
     final profile = matches.isEmpty ? null : matches.first;
+    final dashboard = ref.watch(learnerDashboardProvider(profileId));
 
     return PopScope(
       onPopInvokedWithResult: (didPop, _) {
@@ -31,28 +100,94 @@ class LearnerHomeScreen extends ConsumerWidget {
           ),
           title: Text(l10n.appTitle),
         ),
-        body: Center(
-          child: profile == null
-              ? const CircularProgressIndicator()
-              : Column(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Text(
+        body: profile == null
+            ? const Center(child: CircularProgressIndicator())
+            : ListView(
+                padding: const EdgeInsets.all(16),
+                children: [
+                  Center(
+                    child: Text(
                       Avatars.glyph(profile.avatarId),
-                      style: const TextStyle(fontSize: 72),
+                      style: const TextStyle(fontSize: 64),
                     ),
-                    const SizedBox(height: 12),
-                    Text(
-                      l10n.hello(profile.displayName),
-                      key: const Key('learner_greeting'),
-                      style: Theme.of(context).textTheme.headlineMedium,
-                    ),
-                    const SizedBox(height: 8),
-                    Text(l10n.learnerHomeSoon),
-                  ],
-                ),
-        ),
+                  ),
+                  const SizedBox(height: 8),
+                  Text(
+                    l10n.hello(profile.displayName),
+                    key: const Key('learner_greeting'),
+                    textAlign: TextAlign.center,
+                    style: theme.textTheme.headlineMedium,
+                  ),
+                  const SizedBox(height: 16),
+                  ...dashboard.when(
+                    loading: () => const [
+                      Center(child: CircularProgressIndicator()),
+                    ],
+                    error: (e, _) => [Text('$e')],
+                    data: (data) => _actions(context, ref, data),
+                  ),
+                ],
+              ),
       ),
     );
+  }
+
+  List<Widget> _actions(
+    BuildContext context,
+    WidgetRef ref,
+    LearnerDashboard data,
+  ) {
+    final l10n = context.l10n;
+    final theme = Theme.of(context);
+    if (data.budget.isExhausted) {
+      return [
+        Card(
+          key: const Key('home_time_up'),
+          color: theme.colorScheme.secondaryContainer,
+          child: ListTile(
+            leading: const Icon(Icons.bedtime_outlined),
+            title: Text(l10n.homeTimeUp),
+          ),
+        ),
+      ];
+    }
+    final snapshot = data.snapshot;
+    return [
+      Text(
+        l10n.homeTimeLeft(data.budget.remainingMinutes),
+        key: const Key('home_time_left'),
+        textAlign: TextAlign.center,
+        style: theme.textTheme.bodyMedium,
+      ),
+      const SizedBox(height: 16),
+      if (snapshot != null)
+        Padding(
+          padding: const EdgeInsets.only(bottom: 12),
+          child: FilledButton.icon(
+            key: const Key('resume_session'),
+            onPressed: () =>
+                _open(context, ref, snapshot.plan, resume: snapshot),
+            icon: const Icon(Icons.play_arrow),
+            label: Text(l10n.homeResume),
+          ),
+        ),
+      if (data.warmUpItemIds.isNotEmpty && snapshot == null)
+        Padding(
+          padding: const EdgeInsets.only(bottom: 12),
+          child: FilledButton.tonalIcon(
+            key: const Key('start_warm_up'),
+            onPressed: () => _open(
+              context,
+              ref,
+              SessionPlan(
+                mode: SessionMode.warmUp,
+                itemIds: data.warmUpItemIds,
+              ),
+            ),
+            icon: const Icon(Icons.bolt),
+            label: Text(l10n.homeWarmUp(data.warmUpItemIds.length)),
+          ),
+        ),
+    ];
   }
 }

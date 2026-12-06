@@ -136,5 +136,18 @@
   "daFbUnitsOk": "¡Muy bien, las unidades se simplifican correctamente!",
   "daFbWrongValue": "El valor no es correcto. Multiplica los numeradores y luego divide entre los denominadores.",
   "daFbWrongSigFigs": "Valor correcto, pero redondéalo a {count} cifras significativas.",
-  "daFbCorrect": "¡Excelente! Conversión completada."
+  "daFbCorrect": "¡Excelente! Conversión completada.",
+  "sessionWarmUpTitle": "Calentamiento {position}/{total}",
+  "sessionPracticeTitle": "Actividad {position}/{total}",
+  "sessionNext": "Siguiente",
+  "sessionFinish": "Terminar",
+  "sessionDone": "¡Sesión terminada! Buen trabajo.",
+  "sessionBackHome": "Volver a mi inicio",
+  "sessionTimeUp": "Se acabó el tiempo de pantalla de hoy. Tu progreso está guardado: ¡hasta mañana!",
+  "sessionWarmUpExpired": "Se acabaron los 60 segundos de este repaso. Lo veremos pronto otra vez.",
+  "sessionLoadError": "No se puede abrir esta actividad.",
+  "homeResume": "Seguir donde lo dejé",
+  "homeWarmUp": "{count, plural, =1{Calentamiento: 1 repaso rápido} other{Calentamiento: {count} repasos rápidos}}",
+  "homeTimeLeft": "{minutes, plural, =1{Queda 1 minuto hoy} other{Quedan {minutes} minutos hoy}}",
+  "homeTimeUp": "El tiempo de pantalla terminó por hoy. ¡Hasta mañana!"
 }

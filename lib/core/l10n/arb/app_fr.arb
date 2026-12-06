@@ -135,5 +135,18 @@
   "daFbUnitsOk": "Bravo, les unités se simplifient correctement !",
   "daFbWrongValue": "La valeur n'est pas juste. Multiplie les numérateurs, puis divise par les dénominateurs.",
   "daFbWrongSigFigs": "Bonne valeur, mais arrondis-la à {count} chiffres significatifs.",
-  "daFbCorrect": "Excellent ! Conversion réussie."
+  "daFbCorrect": "Excellent ! Conversion réussie.",
+  "sessionWarmUpTitle": "Échauffement {position}/{total}",
+  "sessionPracticeTitle": "Activité {position}/{total}",
+  "sessionNext": "Suivant",
+  "sessionFinish": "Terminer",
+  "sessionDone": "Séance terminée ! Beau travail.",
+  "sessionBackHome": "Retour à mon accueil",
+  "sessionTimeUp": "Le temps d'écran du jour est écoulé. Ta progression est enregistrée : à demain !",
+  "sessionWarmUpExpired": "Les 60 secondes de cette révision sont écoulées. On la reverra bientôt.",
+  "sessionLoadError": "Cette activité ne peut pas être ouverte.",
+  "homeResume": "Reprendre là où j'en étais",
+  "homeWarmUp": "{count, plural, =1{Échauffement : 1 révision express} other{Échauffement : {count} révisions express}}",
+  "homeTimeLeft": "{minutes, plural, =1{Encore 1 minute aujourd'hui} other{Encore {minutes} minutes aujourd'hui}}",
+  "homeTimeUp": "Le temps d'écran est terminé pour aujourd'hui. À demain !"
 }

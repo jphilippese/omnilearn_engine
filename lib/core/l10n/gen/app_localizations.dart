@@ -915,6 +915,84 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Excellent! Conversion complete.'**
   String get daFbCorrect;
+
+  /// No description provided for @sessionWarmUpTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Warm-up {position}/{total}'**
+  String sessionWarmUpTitle(int position, int total);
+
+  /// No description provided for @sessionPracticeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Activity {position}/{total}'**
+  String sessionPracticeTitle(int position, int total);
+
+  /// No description provided for @sessionNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Next'**
+  String get sessionNext;
+
+  /// No description provided for @sessionFinish.
+  ///
+  /// In en, this message translates to:
+  /// **'Finish'**
+  String get sessionFinish;
+
+  /// No description provided for @sessionDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Session complete! Great work.'**
+  String get sessionDone;
+
+  /// No description provided for @sessionBackHome.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to my home'**
+  String get sessionBackHome;
+
+  /// No description provided for @sessionTimeUp.
+  ///
+  /// In en, this message translates to:
+  /// **'That\'s all the screen time for today. Your progress is saved: see you tomorrow!'**
+  String get sessionTimeUp;
+
+  /// No description provided for @sessionWarmUpExpired.
+  ///
+  /// In en, this message translates to:
+  /// **'60 seconds are up for this review. We\'ll see it again soon.'**
+  String get sessionWarmUpExpired;
+
+  /// No description provided for @sessionLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'This activity can\'t be opened.'**
+  String get sessionLoadError;
+
+  /// No description provided for @homeResume.
+  ///
+  /// In en, this message translates to:
+  /// **'Resume where I left off'**
+  String get homeResume;
+
+  /// No description provided for @homeWarmUp.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Warm-up: 1 quick review} other{Warm-up: {count} quick reviews}}'**
+  String homeWarmUp(int count);
+
+  /// No description provided for @homeTimeLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'{minutes, plural, =1{1 minute left today} other{{minutes} minutes left today}}'**
+  String homeTimeLeft(int minutes);
+
+  /// No description provided for @homeTimeUp.
+  ///
+  /// In en, this message translates to:
+  /// **'Screen time is over for today. See you tomorrow!'**
+  String get homeTimeUp;
 }
 
 class _AppLocalizationsDelegate

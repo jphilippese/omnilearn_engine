@@ -22,6 +22,20 @@ class FractionModelState {
         shaded: {for (var i = 0; i < fraction.numerator; i++) i},
       );
 
+  /// Relit un état sauvegardé (`active_session_snapshots`).
+  factory FractionModelState.fromJson(Map<String, Object?> json) {
+    final parts = json['parts'];
+    final shaded = json['shaded'];
+    if (parts is! int ||
+        parts < minParts ||
+        parts > maxParts ||
+        shaded is! List ||
+        shaded.any((i) => i is! int || i < 0 || i >= parts)) {
+      throw FormatException('État FRACTION_MODEL invalide : $json');
+    }
+    return FractionModelState(parts: parts, shaded: shaded.cast<int>().toSet());
+  }
+
   static const minParts = 1;
   static const maxParts = 12;
 
@@ -64,6 +78,11 @@ class FractionModelState {
     if (!next.remove(index)) next.add(index);
     return FractionModelState(parts: parts, shaded: next);
   }
+
+  Map<String, Object?> toJson() => {
+        'parts': parts,
+        'shaded': [...shaded]..sort(),
+      };
 
   FractionModelState cleared() => FractionModelState(parts: parts);
 }

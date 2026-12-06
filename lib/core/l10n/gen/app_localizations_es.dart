@@ -497,4 +497,66 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get daFbCorrect => '¡Excelente! Conversión completada.';
+
+  @override
+  String sessionWarmUpTitle(int position, int total) {
+    return 'Calentamiento $position/$total';
+  }
+
+  @override
+  String sessionPracticeTitle(int position, int total) {
+    return 'Actividad $position/$total';
+  }
+
+  @override
+  String get sessionNext => 'Siguiente';
+
+  @override
+  String get sessionFinish => 'Terminar';
+
+  @override
+  String get sessionDone => '¡Sesión terminada! Buen trabajo.';
+
+  @override
+  String get sessionBackHome => 'Volver a mi inicio';
+
+  @override
+  String get sessionTimeUp =>
+      'Se acabó el tiempo de pantalla de hoy. Tu progreso está guardado: ¡hasta mañana!';
+
+  @override
+  String get sessionWarmUpExpired =>
+      'Se acabaron los 60 segundos de este repaso. Lo veremos pronto otra vez.';
+
+  @override
+  String get sessionLoadError => 'No se puede abrir esta actividad.';
+
+  @override
+  String get homeResume => 'Seguir donde lo dejé';
+
+  @override
+  String homeWarmUp(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Calentamiento: $count repasos rápidos',
+      one: 'Calentamiento: 1 repaso rápido',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String homeTimeLeft(int minutes) {
+    String _temp0 = intl.Intl.pluralLogic(
+      minutes,
+      locale: localeName,
+      other: 'Quedan $minutes minutos hoy',
+      one: 'Queda 1 minuto hoy',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get homeTimeUp =>
+      'El tiempo de pantalla terminó por hoy. ¡Hasta mañana!';
 }

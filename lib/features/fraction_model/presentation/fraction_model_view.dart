@@ -16,6 +16,8 @@ class FractionModelView extends StatefulWidget {
     super.key,
     required this.task,
     required this.onSubmitted,
+    this.initialState,
+    this.onStateChanged,
   });
 
   final FractionModelTask task;
@@ -23,12 +25,19 @@ class FractionModelView extends StatefulWidget {
   /// Appelé à chaque vérification (une ligne `attempt_events` par appel).
   final ValueChanged<FractionModelResult> onSubmitted;
 
+  /// État restauré depuis `active_session_snapshots`.
+  final FractionModelState? initialState;
+
+  /// Appelé à chaque modification du modèle, pour la sauvegarde automatique.
+  final ValueChanged<FractionModelState>? onStateChanged;
+
   @override
   State<FractionModelView> createState() => _FractionModelViewState();
 }
 
 class _FractionModelViewState extends State<FractionModelView> {
-  FractionModelState _model = const FractionModelState();
+  late FractionModelState _model =
+      widget.initialState ?? const FractionModelState();
   bool _overlay = false;
   FractionModelResult? _result;
 
@@ -36,7 +45,7 @@ class _FractionModelViewState extends State<FractionModelView> {
   void didUpdateWidget(FractionModelView old) {
     super.didUpdateWidget(old);
     if (old.task != widget.task) {
-      _model = const FractionModelState();
+      _model = widget.initialState ?? const FractionModelState();
       _overlay = false;
       _result = null;
     }
@@ -49,10 +58,13 @@ class _FractionModelViewState extends State<FractionModelView> {
         RepresentTask() => null,
       };
 
-  void _update(FractionModelState next) => setState(() {
-        _model = next;
-        _result = null;
-      });
+  void _update(FractionModelState next) {
+    setState(() {
+      _model = next;
+      _result = null;
+    });
+    widget.onStateChanged?.call(next);
+  }
 
   void _check() {
     final result =
