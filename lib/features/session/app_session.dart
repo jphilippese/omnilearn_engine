@@ -10,7 +10,7 @@ import '../profiles/data/profile_repository.dart';
 /// Profil apprenant actuellement ouvert (null = écran de sélection/parent).
 final activeProfileIdProvider = StateProvider<String?>((ref) => null);
 
-/// Langue de l'appareil, utilisée tant qu'aucun PIN parent n'est défini.
+/// Langue de l'appareil, utilisée tant qu'aucun PIN ni profil n'existe.
 final deviceLocaleProvider = Provider<AppLocale>((ref) {
   final code = PlatformDispatcher.instance.locale.languageCode;
   return code == 'fr' ? AppLocale.fr : AppLocale.en;
@@ -31,8 +31,14 @@ final appLocaleProvider = Provider<AppLocale>((ref) {
     }
   }
   final settings = ref.watch(parentSettingsProvider).valueOrNull;
+  if (settings != null) return effectiveLocale(settings.parentLocale);
+  // Sans PIN (modes Autonome et Classe, T6.1) : langue du premier profil
+  // créé (l'apprenant autonome ou le tuteur principal), sinon de l'appareil.
+  final profiles = ref.watch(profilesProvider).valueOrNull ?? const [];
   return effectiveLocale(
-    settings?.parentLocale ?? ref.watch(deviceLocaleProvider),
+    profiles.isEmpty
+        ? ref.watch(deviceLocaleProvider)
+        : profiles.first.learningLocale,
   );
 });
 

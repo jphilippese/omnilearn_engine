@@ -26,6 +26,8 @@ part 'app_database.g.dart';
     AttemptEvents,
     ActiveSessionSnapshots,
     Kudos,
+    AppSettings,
+    ClassProgressImports,
   ],
   daos: [ConceptGraphDao],
 )
@@ -33,7 +35,7 @@ class AppDatabase extends _$AppDatabase {
   AppDatabase(super.executor);
 
   @override
-  int get schemaVersion => 3;
+  int get schemaVersion => 4;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -71,9 +73,43 @@ class AppDatabase extends _$AppDatabase {
             await m.addColumn(concepts, concepts.commonPitfallI18nJson);
             await m.addColumn(concepts, concepts.lessonReviewStatus);
           }
+          // v4 (Sprint 6) : modes d'utilisation, tranche `ADULT`, devoirs et
+          // objectif de classe, résumés `.omniprogress` importés.
+          if (from < 4) await _migrateToV4(m);
         },
         beforeOpen: (details) async {
+          // Réactivées ici après une éventuelle reconstruction de table.
           await customStatement('PRAGMA foreign_keys = ON');
         },
       );
+
+  /// La contrainte `CHECK` de `age_band` change : `learner_profiles` est
+  /// reconstruite (copie intégrale). Les clés étrangères sont suspendues
+  /// le temps de la copie, sinon la suppression de l'ancienne table
+  /// effacerait en cascade tentatives, états FSRS, instantanés et kudos.
+  Future<void> _migrateToV4(Migrator m) async {
+    await customStatement('PRAGMA foreign_keys = OFF');
+    await m.alterTable(
+      TableMigration(
+        learnerProfiles,
+        newColumns: [
+          learnerProfiles.assignedConceptIdsJson,
+          learnerProfiles.weeklyClassGoal,
+        ],
+      ),
+    );
+    await m.createTable(appSettings);
+    await m.createTable(classProgressImports);
+    // Installation existante : elle reste en Mode Famille.
+    await customStatement(
+      'INSERT INTO app_settings (id, usage_mode, created_at) '
+      "SELECT 1, 'FAMILY', CAST(strftime('%s', 'now') AS INTEGER) * 1000 "
+      'WHERE EXISTS (SELECT 1 FROM parent_settings) '
+      'OR EXISTS (SELECT 1 FROM learner_profiles)',
+    );
+    final broken = await customSelect('PRAGMA foreign_key_check').get();
+    if (broken.isNotEmpty) {
+      throw StateError('Migration v4 : clés étrangères invalides ($broken)');
+    }
+  }
 }

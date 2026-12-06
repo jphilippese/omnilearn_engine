@@ -64,7 +64,11 @@ enum AgeBand implements CodedEnum {
   early3to5('EARLY_3_5'),
   primary6to10('PRIMARY_6_10'),
   middle11to14('MIDDLE_11_14'),
-  high15to18('HIGH_15_18');
+  high15to18('HIGH_15_18'),
+
+  /// Université / adulte (Apprenant autonome ou Tuteur de classe, schéma 4) :
+  /// voit tout le fil.
+  adult('ADULT');
 
   const AgeBand(this.code);
 
@@ -72,6 +76,25 @@ enum AgeBand implements CodedEnum {
   final String code;
 
   static const converter = CodedEnumConverter(AgeBand.values);
+}
+
+/// Mode d'utilisation choisi au premier lancement (T6.1, schéma 4).
+enum UsageMode implements CodedEnum {
+  /// Parent derrière un code PIN + profils enfants (comportement historique).
+  family('FAMILY'),
+
+  /// Apprenant autonome (13+ / université) : un profil, PIN facultatif.
+  solo('SOLO'),
+
+  /// Tuteur / salle de classe : un profil tuteur gère ses apprentis.
+  classroom('CLASSROOM');
+
+  const UsageMode(this.code);
+
+  @override
+  final String code;
+
+  static const converter = CodedEnumConverter(UsageMode.values);
 }
 
 enum LearnerRole implements CodedEnum {

@@ -73,7 +73,10 @@ class ProfileDraft {
 
   static List<LearnerRole> allowedRolesFor(AgeBand band) => switch (band) {
         AgeBand.early3to5 => const [LearnerRole.early],
-        AgeBand.high15to18 => const [LearnerRole.learner, LearnerRole.tutor],
+        AgeBand.high15to18 || AgeBand.adult => const [
+            LearnerRole.learner,
+            LearnerRole.tutor
+          ],
         _ => const [LearnerRole.learner],
       };
 

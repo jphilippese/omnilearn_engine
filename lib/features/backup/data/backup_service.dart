@@ -33,6 +33,7 @@ class BackupService {
   static const userTables = [
     'learner_profiles',
     'kudos',
+    'class_progress_imports',
     'review_states',
     'attempt_events',
     'active_session_snapshots',
@@ -45,6 +46,7 @@ class BackupService {
   /// Construit la sauvegarde chiffrée avec le [pin] parent.
   Future<Uint8List> exportBytes(String pin) async {
     final settings = await _db.select(_db.parentSettings).getSingleOrNull();
+    final app = await _db.select(_db.appSettings).getSingleOrNull();
     final tables = <String, Object?>{};
     for (final table in userTables) {
       final rows = await _db.customSelect('SELECT * FROM $table').get();
@@ -61,6 +63,8 @@ class BackupService {
               'parent_locale': settings.parentLocale.code,
               'weekly_family_goal': settings.weeklyFamilyGoal,
             },
+      // Schéma 4 : mode d'utilisation (absent des sauvegardes antérieures).
+      'appSettings': app == null ? null : {'usage_mode': app.usageMode.code},
       'tables': tables,
     }, pin);
   }
@@ -145,6 +149,17 @@ class BackupService {
                 ),
               );
         }
+      }
+      final app = payload['appSettings'];
+      final mode = app is Map<String, Object?> ? app['usage_mode'] : null;
+      if (mode is String && UsageMode.converter.codes.contains(mode)) {
+        await _db.into(_db.appSettings).insertOnConflictUpdate(
+              AppSettingsCompanion.insert(
+                id: const Value(1),
+                usageMode: UsageMode.converter.fromSql(mode),
+                createdAt: _now().millisecondsSinceEpoch,
+              ),
+            );
       }
     });
     return RestoreReport(restoredRows: restored, skippedRows: skipped);

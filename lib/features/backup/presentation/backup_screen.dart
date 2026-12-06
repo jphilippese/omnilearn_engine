@@ -122,6 +122,10 @@ class _BackupScreenState extends ConsumerState<BackupScreen> {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final dir = ref.watch(backupDirectoryProvider).valueOrNull;
+    // Le PIN chiffre la sauvegarde : facultatif hors Mode Famille (T6.1),
+    // il doit exister avant d'exporter. La restauration utilise le PIN de
+    // la sauvegarde.
+    final hasPin = ref.watch(parentSettingsProvider).valueOrNull != null;
     return Scaffold(
       appBar: AppBar(title: Text(l10n.backup)),
       body: ListView(
@@ -137,9 +141,14 @@ class _BackupScreenState extends ConsumerState<BackupScreen> {
               ),
             ),
           const SizedBox(height: 16),
+          if (!hasPin)
+            Padding(
+              padding: const EdgeInsets.only(bottom: 8),
+              child: Text(l10n.backupNeedsPin, key: const Key('backup_no_pin')),
+            ),
           FilledButton.icon(
             key: const Key('export_backup'),
-            onPressed: _busy ? null : _export,
+            onPressed: _busy || !hasPin ? null : _export,
             icon: const Icon(Icons.save_alt),
             label: Text(l10n.backupExport),
           ),

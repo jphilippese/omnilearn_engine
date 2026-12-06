@@ -5,7 +5,11 @@ import '../../../core/database/app_database.dart';
 import '../../../core/l10n/l10n.dart';
 import '../../family_club/data/family_club_repository.dart';
 import '../../family_club/presentation/family_club_section.dart';
+import '../../onboarding/data/app_settings_repository.dart';
 import '../../parent/data/parent_settings_repository.dart';
+import '../../parent/domain/parent_auth_controller.dart';
+import '../../parent/presentation/parent_dashboard_screen.dart';
+import '../../parent/presentation/pin_pad.dart';
 import '../../parent/presentation/pin_screen.dart';
 import '../../session/app_session.dart';
 import '../data/profile_repository.dart';
@@ -16,38 +20,67 @@ import 'learner_home_screen.dart';
 class ProfileSelectionScreen extends ConsumerWidget {
   const ProfileSelectionScreen({super.key});
 
+  static UsageMode _mode(WidgetRef ref) =>
+      ref.read(usageModeProvider).valueOrNull ?? UsageMode.family;
+
+  /// Mode Famille : toujours derrière le PIN (créé au besoin). Modes
+  /// Autonome et Classe : Réglages ouverts directement tant qu'aucun PIN
+  /// facultatif n'a été ajouté.
   void _openParentArea(BuildContext context, WidgetRef ref) {
     final hasPin = ref.read(parentSettingsProvider).valueOrNull != null;
+    final Widget page = hasPin
+        ? const PinScreen(mode: PinScreenMode.verify)
+        : _mode(ref) == UsageMode.family
+            ? const PinScreen(mode: PinScreenMode.setup)
+            : const ParentDashboardScreen();
     Navigator.of(context)
-        .push(
-          MaterialPageRoute<void>(
-            builder: (_) => PinScreen(
-              mode: hasPin ? PinScreenMode.verify : PinScreenMode.setup,
-            ),
-          ),
-        )
+        .push(MaterialPageRoute<void>(builder: (_) => page))
         .then((_) => ref.invalidate(familyClubBoardProvider));
   }
 
-  void _openProfile(
+  /// Mode Classe : le profil tuteur (qui gère la classe) demande le PIN
+  /// quand un PIN a été ajouté.
+  Future<bool> _unlockTutor(BuildContext context, WidgetRef ref) async {
+    final controller = ref.read(parentAuthProvider.notifier);
+    final ok = await showDialog<bool>(
+      context: context,
+      builder: (dialogContext) => _PinDialog(
+        title: context.l10n.classEnterPin,
+        submit: controller.submit,
+        lockoutSeconds: controller.remainingLockoutSeconds,
+      ),
+    );
+    controller.lock();
+    return ok ?? false;
+  }
+
+  Future<void> _openProfile(
     BuildContext context,
     WidgetRef ref,
     LearnerProfileRow profile,
-  ) {
+  ) async {
+    final hasPin = ref.read(parentSettingsProvider).valueOrNull != null;
+    if (hasPin &&
+        profile.role == LearnerRole.tutor &&
+        _mode(ref) == UsageMode.classroom &&
+        !await _unlockTutor(context, ref)) {
+      return;
+    }
+    if (!context.mounted) return;
     ref.read(activeProfileIdProvider.notifier).state = profile.profileId;
-    Navigator.of(context)
-        .push(
-          MaterialPageRoute<void>(
-            builder: (_) => LearnerHomeScreen(profileId: profile.profileId),
-          ),
-        )
-        .then((_) => ref.invalidate(familyClubBoardProvider));
+    await Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (_) => LearnerHomeScreen(profileId: profile.profileId),
+      ),
+    );
+    ref.invalidate(familyClubBoardProvider);
   }
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
     final profilesAsync = ref.watch(profilesProvider);
+    final mode = ref.watch(usageModeProvider).valueOrNull ?? UsageMode.family;
 
     return Scaffold(
       appBar: AppBar(
@@ -56,8 +89,14 @@ class ProfileSelectionScreen extends ConsumerWidget {
           TextButton.icon(
             key: const Key('open_parent_area'),
             onPressed: () => _openParentArea(context, ref),
-            icon: const Icon(Icons.lock_outline),
-            label: Text(l10n.parentArea),
+            icon: Icon(
+              mode == UsageMode.family
+                  ? Icons.lock_outline
+                  : Icons.settings_outlined,
+            ),
+            label: Text(
+              mode == UsageMode.family ? l10n.parentArea : l10n.settings,
+            ),
           ),
         ],
       ),
@@ -105,10 +144,12 @@ class ProfileSelectionScreen extends ConsumerWidget {
                   ),
                 ),
               // Club Famille (T4.7) : défi coopératif et mur des exploits.
-              const SliverPadding(
-                padding: EdgeInsets.fromLTRB(16, 0, 16, 16),
-                sliver: SliverToBoxAdapter(child: FamilyClubSection()),
-              ),
+              // En Mode Classe, l'objectif et les kudos sont dans « Ma Classe ».
+              if (mode == UsageMode.family)
+                const SliverPadding(
+                  padding: EdgeInsets.fromLTRB(16, 0, 16, 16),
+                  sliver: SliverToBoxAdapter(child: FamilyClubSection()),
+                ),
             ],
           ),
         ),
@@ -151,5 +192,68 @@ class _ProfileTile extends StatelessWidget {
             ),
           ),
         ),
+      );
+}
+
+/// Saisie du PIN dans une boîte de dialogue ; renvoie `true` si accepté.
+class _PinDialog extends StatefulWidget {
+  const _PinDialog({
+    required this.title,
+    required this.submit,
+    required this.lockoutSeconds,
+  });
+
+  final String title;
+  final Future<PinCheckResult> Function(String pin) submit;
+  final int Function() lockoutSeconds;
+
+  @override
+  State<_PinDialog> createState() => _PinDialogState();
+}
+
+class _PinDialogState extends State<_PinDialog> {
+  String? _error;
+  bool _busy = false;
+
+  Future<void> _onPin(String pin) async {
+    final l10n = context.l10n;
+    setState(() => _busy = true);
+    final result = await widget.submit(pin);
+    if (!mounted) return;
+    if (result == PinCheckResult.accepted) {
+      Navigator.pop(context, true);
+      return;
+    }
+    setState(() {
+      _busy = false;
+      _error = result == PinCheckResult.lockedOut
+          ? l10n.tooManyAttempts(widget.lockoutSeconds())
+          : l10n.wrongPin;
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) => AlertDialog(
+        title: Text(widget.title, textAlign: TextAlign.center),
+        content: SingleChildScrollView(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              if (_error != null)
+                Text(
+                  _error!,
+                  key: const Key('pin_dialog_error'),
+                  style: TextStyle(color: Theme.of(context).colorScheme.error),
+                ),
+              PinPad(onCompleted: _onPin, enabled: !_busy),
+            ],
+          ),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context, false),
+            child: Text(context.l10n.cancel),
+          ),
+        ],
       );
 }

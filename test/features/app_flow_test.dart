@@ -10,8 +10,9 @@ void main() {
 
   setUp(() => db = openTestDatabase());
 
+  /// Premier lancement : choix du Mode Famille, puis création du PIN.
   Future<void> createPinAndOpenDashboard(WidgetTester tester) async {
-    await tester.tap(find.byKey(const Key('open_parent_area')));
+    await tester.tap(find.byKey(const Key('mode_family')));
     await tester.pumpAndSettle();
     expect(find.text('Crée un code PIN parent à 4 chiffres'), findsOneWidget);
     await enterPin(tester, '1234');
@@ -41,11 +42,37 @@ void main() {
     await tester.pumpAndSettle();
   }
 
-  testWidgets('premier lancement : accueil sans profil, en langue appareil',
+  testWidgets('premier lancement : choix du mode, en langue appareil',
       (tester) async {
     await pumpOmniLearn(tester, db);
-    expect(find.text('Qui apprend aujourd\'hui ?'), findsOneWidget);
+    expect(find.text('Bienvenue dans OmniLearn'), findsOneWidget);
+    for (final key in ['mode_family', 'mode_solo', 'mode_classroom']) {
+      expect(find.byKey(Key(key)), findsOneWidget);
+    }
+    expect(find.byKey(const Key('open_parent_area')), findsNothing);
+    await disposeOmniLearn(tester, db);
+  });
+
+  testWidgets('Mode Famille : retour arrière depuis le PIN = choix du mode',
+      (tester) async {
+    await pumpOmniLearn(tester, db);
+    await tester.tap(find.byKey(const Key('mode_family')));
+    await tester.pumpAndSettle();
+    // `pageBack` cherche l'infobulle anglaise « Back » : interface en français.
+    await tester.tap(find.byType(BackButton));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const Key('mode_family')), findsOneWidget);
+    expect(await db.select(db.appSettings).get(), isEmpty);
+
+    await createPinAndOpenDashboard(tester);
+    expect(
+      (await db.select(db.appSettings).getSingle()).usageMode,
+      UsageMode.family,
+    );
+    await tester.tap(find.byKey(const Key('lock_parent')));
+    await tester.pumpAndSettle();
     expect(find.byKey(const Key('no_profiles')), findsOneWidget);
+    expect(find.text('Espace parent'), findsOneWidget);
     await disposeOmniLearn(tester, db);
   });
 

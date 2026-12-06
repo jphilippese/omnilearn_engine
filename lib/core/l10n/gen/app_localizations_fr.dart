@@ -1221,4 +1221,88 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get lessonReview => 'Revoir la leçon';
+
+  @override
+  String get ageAdult => 'Université / Adulte';
+
+  @override
+  String get onboardingTitle => 'Bienvenue dans OmniLearn';
+
+  @override
+  String get onboardingSubtitle => 'Comment cet appareil sera-t-il utilisé ?';
+
+  @override
+  String get modeFamilyTitle => 'Mode Famille';
+
+  @override
+  String get modeFamilyInfo =>
+      'Un parent crée un code PIN à 4 chiffres, puis les profils des enfants.';
+
+  @override
+  String get modeSoloTitle => 'Apprenant autonome (13+ / université)';
+
+  @override
+  String get modeSoloInfo =>
+      'Crée ton profil et commence tout de suite. Aucun PIN requis : tu pourras en ajouter un plus tard dans les Réglages.';
+
+  @override
+  String get modeClassTitle => 'Tuteur / Salle de classe';
+
+  @override
+  String get modeClassInfo =>
+      'Crée ton profil de tuteur, puis ajoute et suis tes apprentis. Code PIN facultatif.';
+
+  @override
+  String get modeFamilyShort => 'Famille';
+
+  @override
+  String get modeSoloShort => 'Autonome';
+
+  @override
+  String get modeClassShort => 'Classe';
+
+  @override
+  String get onboardingChangeLater =>
+      'Le mode pourra être changé plus tard dans les Réglages.';
+
+  @override
+  String get soloSetupTitle => 'Ton profil';
+
+  @override
+  String get tutorSetupTitle => 'Ton profil de tuteur';
+
+  @override
+  String get setupBand13to14 => '13–14 ans';
+
+  @override
+  String get setupBand15to18 => '15–18 ans';
+
+  @override
+  String get setupStart => 'C\'est parti';
+
+  @override
+  String get settings => 'Réglages';
+
+  @override
+  String get usageMode => 'Mode d\'utilisation';
+
+  @override
+  String get pinProtectTitle => 'Protéger par un code PIN';
+
+  @override
+  String get pinProtectInfo =>
+      'Sans code PIN, toute personne qui utilise l\'appareil peut ouvrir les Réglages. Le PIN sert aussi à chiffrer les sauvegardes.';
+
+  @override
+  String get pinProtectAction => 'Créer un code PIN';
+
+  @override
+  String get pinProtectDone => 'Les Réglages sont protégés par un code PIN.';
+
+  @override
+  String get backupNeedsPin =>
+      'Crée d\'abord un code PIN dans les Réglages : il chiffre la sauvegarde.';
+
+  @override
+  String get classEnterPin => 'Saisis le code PIN pour ouvrir la classe';
 }

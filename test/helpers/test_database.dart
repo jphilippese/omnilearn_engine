@@ -11,3 +11,41 @@ AppDatabase openTestDatabase() {
     ),
   );
 }
+
+/// Colonnes de `learner_profiles` au schéma 3.
+const _v3ProfileColumns = 'profile_id, display_name, avatar_id, age_band, '
+    'role, learning_locale, decimal_separator, interests_json, goals_text, '
+    'daily_limit_minutes, tts_enabled, tutored_profile_ids_json, created_at';
+
+/// Ramène une base créée au schéma courant à la forme exacte du schéma 3
+/// (sans `app_settings`, `class_progress_imports`, tranche `ADULT` ni
+/// colonnes de classe), pour tester les migrations (T6.1).
+Future<void> downgradeToV3(AppDatabase db) async {
+  for (final sql in [
+    'PRAGMA foreign_keys = OFF',
+    'DROP TABLE class_progress_imports',
+    'DROP TABLE app_settings',
+    'CREATE TABLE lp_v3 ("profile_id" TEXT NOT NULL, "display_name" TEXT NOT '
+        'NULL CHECK(LENGTH(TRIM("display_name")) > 0), "avatar_id" TEXT NOT '
+        'NULL, "age_band" TEXT NOT NULL CHECK("age_band" IN (\'EARLY_3_5\', '
+        '\'PRIMARY_6_10\', \'MIDDLE_11_14\', \'HIGH_15_18\')), "role" TEXT NOT '
+        'NULL CHECK("role" IN (\'LEARNER\', \'TUTOR\', \'EARLY\')), '
+        '"learning_locale" TEXT NOT NULL CHECK("learning_locale" IN (\'en\', '
+        '\'fr\', \'es\')), "decimal_separator" TEXT NOT NULL '
+        'CHECK("decimal_separator" IN (\'.\', \',\')), "interests_json" TEXT '
+        'NOT NULL DEFAULT \'[]\', "goals_text" TEXT NULL, '
+        '"daily_limit_minutes" INTEGER NOT NULL DEFAULT 15 '
+        'CHECK("daily_limit_minutes" BETWEEN 1 AND 120), "tts_enabled" '
+        'INTEGER NOT NULL DEFAULT 1 CHECK ("tts_enabled" IN (0, 1)), '
+        '"tutored_profile_ids_json" TEXT NOT NULL DEFAULT \'[]\', '
+        '"created_at" INTEGER NOT NULL, PRIMARY KEY ("profile_id"), '
+        'CHECK (role <> \'EARLY\' OR daily_limit_minutes <= 10))',
+    'INSERT INTO lp_v3 SELECT $_v3ProfileColumns FROM learner_profiles',
+    'DROP TABLE learner_profiles',
+    'ALTER TABLE lp_v3 RENAME TO learner_profiles',
+    'PRAGMA foreign_keys = ON',
+    'PRAGMA user_version = 3',
+  ]) {
+    await db.customStatement(sql);
+  }
+}

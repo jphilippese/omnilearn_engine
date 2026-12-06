@@ -433,6 +433,22 @@ class $LearnerProfilesTable extends LearnerProfiles
   late final GeneratedColumn<int> createdAt = GeneratedColumn<int>(
       'created_at', aliasedName, false,
       type: DriftSqlType.int, requiredDuringInsert: true);
+  static const VerificationMeta _assignedConceptIdsJsonMeta =
+      const VerificationMeta('assignedConceptIdsJson');
+  @override
+  late final GeneratedColumn<String> assignedConceptIdsJson =
+      GeneratedColumn<String>('assigned_concept_ids_json', aliasedName, false,
+          type: DriftSqlType.string,
+          requiredDuringInsert: false,
+          defaultValue: const Constant('[]'));
+  static const VerificationMeta _weeklyClassGoalMeta =
+      const VerificationMeta('weeklyClassGoal');
+  @override
+  late final GeneratedColumn<int> weeklyClassGoal = GeneratedColumn<int>(
+      'weekly_class_goal', aliasedName, true,
+      check: () => ComparableExpr(weeklyClassGoal).isBetweenValues(1, 500),
+      type: DriftSqlType.int,
+      requiredDuringInsert: false);
   @override
   List<GeneratedColumn> get $columns => [
         profileId,
@@ -447,7 +463,9 @@ class $LearnerProfilesTable extends LearnerProfiles
         dailyLimitMinutes,
         ttsEnabled,
         tutoredProfileIdsJson,
-        createdAt
+        createdAt,
+        assignedConceptIdsJson,
+        weeklyClassGoal
       ];
   @override
   String get aliasedName => _alias ?? actualTableName;
@@ -513,6 +531,18 @@ class $LearnerProfilesTable extends LearnerProfiles
     } else if (isInserting) {
       context.missing(_createdAtMeta);
     }
+    if (data.containsKey('assigned_concept_ids_json')) {
+      context.handle(
+          _assignedConceptIdsJsonMeta,
+          assignedConceptIdsJson.isAcceptableOrUnknown(
+              data['assigned_concept_ids_json']!, _assignedConceptIdsJsonMeta));
+    }
+    if (data.containsKey('weekly_class_goal')) {
+      context.handle(
+          _weeklyClassGoalMeta,
+          weeklyClassGoal.isAcceptableOrUnknown(
+              data['weekly_class_goal']!, _weeklyClassGoalMeta));
+    }
     return context;
   }
 
@@ -553,6 +583,11 @@ class $LearnerProfilesTable extends LearnerProfiles
           data['${effectivePrefix}tutored_profile_ids_json'])!,
       createdAt: attachedDatabase.typeMapping
           .read(DriftSqlType.int, data['${effectivePrefix}created_at'])!,
+      assignedConceptIdsJson: attachedDatabase.typeMapping.read(
+          DriftSqlType.string,
+          data['${effectivePrefix}assigned_concept_ids_json'])!,
+      weeklyClassGoal: attachedDatabase.typeMapping
+          .read(DriftSqlType.int, data['${effectivePrefix}weekly_class_goal']),
     );
   }
 
@@ -585,6 +620,14 @@ class LearnerProfileRow extends DataClass
   final bool ttsEnabled;
   final String tutoredProfileIdsJson;
   final int createdAt;
+
+  /// Concepts « À travailler » attribués par un tuteur (0 à 3, schéma 4),
+  /// épinglés en tête de « Mon parcours ».
+  final String assignedConceptIdsJson;
+
+  /// Objectif de classe hebdomadaire d'un profil tuteur (activités réussies
+  /// par ses apprentis) ; null = objectif par défaut (schéma 4).
+  final int? weeklyClassGoal;
   const LearnerProfileRow(
       {required this.profileId,
       required this.displayName,
@@ -598,7 +641,9 @@ class LearnerProfileRow extends DataClass
       required this.dailyLimitMinutes,
       required this.ttsEnabled,
       required this.tutoredProfileIdsJson,
-      required this.createdAt});
+      required this.createdAt,
+      required this.assignedConceptIdsJson,
+      this.weeklyClassGoal});
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
     final map = <String, Expression>{};
@@ -630,6 +675,10 @@ class LearnerProfileRow extends DataClass
     map['tts_enabled'] = Variable<bool>(ttsEnabled);
     map['tutored_profile_ids_json'] = Variable<String>(tutoredProfileIdsJson);
     map['created_at'] = Variable<int>(createdAt);
+    map['assigned_concept_ids_json'] = Variable<String>(assignedConceptIdsJson);
+    if (!nullToAbsent || weeklyClassGoal != null) {
+      map['weekly_class_goal'] = Variable<int>(weeklyClassGoal);
+    }
     return map;
   }
 
@@ -650,6 +699,10 @@ class LearnerProfileRow extends DataClass
       ttsEnabled: Value(ttsEnabled),
       tutoredProfileIdsJson: Value(tutoredProfileIdsJson),
       createdAt: Value(createdAt),
+      assignedConceptIdsJson: Value(assignedConceptIdsJson),
+      weeklyClassGoal: weeklyClassGoal == null && nullToAbsent
+          ? const Value.absent()
+          : Value(weeklyClassGoal),
     );
   }
 
@@ -672,6 +725,9 @@ class LearnerProfileRow extends DataClass
       tutoredProfileIdsJson:
           serializer.fromJson<String>(json['tutoredProfileIdsJson']),
       createdAt: serializer.fromJson<int>(json['createdAt']),
+      assignedConceptIdsJson:
+          serializer.fromJson<String>(json['assignedConceptIdsJson']),
+      weeklyClassGoal: serializer.fromJson<int?>(json['weeklyClassGoal']),
     );
   }
   @override
@@ -691,6 +747,9 @@ class LearnerProfileRow extends DataClass
       'ttsEnabled': serializer.toJson<bool>(ttsEnabled),
       'tutoredProfileIdsJson': serializer.toJson<String>(tutoredProfileIdsJson),
       'createdAt': serializer.toJson<int>(createdAt),
+      'assignedConceptIdsJson':
+          serializer.toJson<String>(assignedConceptIdsJson),
+      'weeklyClassGoal': serializer.toJson<int?>(weeklyClassGoal),
     };
   }
 
@@ -707,7 +766,9 @@ class LearnerProfileRow extends DataClass
           int? dailyLimitMinutes,
           bool? ttsEnabled,
           String? tutoredProfileIdsJson,
-          int? createdAt}) =>
+          int? createdAt,
+          String? assignedConceptIdsJson,
+          Value<int?> weeklyClassGoal = const Value.absent()}) =>
       LearnerProfileRow(
         profileId: profileId ?? this.profileId,
         displayName: displayName ?? this.displayName,
@@ -723,6 +784,11 @@ class LearnerProfileRow extends DataClass
         tutoredProfileIdsJson:
             tutoredProfileIdsJson ?? this.tutoredProfileIdsJson,
         createdAt: createdAt ?? this.createdAt,
+        assignedConceptIdsJson:
+            assignedConceptIdsJson ?? this.assignedConceptIdsJson,
+        weeklyClassGoal: weeklyClassGoal.present
+            ? weeklyClassGoal.value
+            : this.weeklyClassGoal,
       );
   LearnerProfileRow copyWithCompanion(LearnerProfilesCompanion data) {
     return LearnerProfileRow(
@@ -751,6 +817,12 @@ class LearnerProfileRow extends DataClass
           ? data.tutoredProfileIdsJson.value
           : this.tutoredProfileIdsJson,
       createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
+      assignedConceptIdsJson: data.assignedConceptIdsJson.present
+          ? data.assignedConceptIdsJson.value
+          : this.assignedConceptIdsJson,
+      weeklyClassGoal: data.weeklyClassGoal.present
+          ? data.weeklyClassGoal.value
+          : this.weeklyClassGoal,
     );
   }
 
@@ -769,7 +841,9 @@ class LearnerProfileRow extends DataClass
           ..write('dailyLimitMinutes: $dailyLimitMinutes, ')
           ..write('ttsEnabled: $ttsEnabled, ')
           ..write('tutoredProfileIdsJson: $tutoredProfileIdsJson, ')
-          ..write('createdAt: $createdAt')
+          ..write('createdAt: $createdAt, ')
+          ..write('assignedConceptIdsJson: $assignedConceptIdsJson, ')
+          ..write('weeklyClassGoal: $weeklyClassGoal')
           ..write(')'))
         .toString();
   }
@@ -788,7 +862,9 @@ class LearnerProfileRow extends DataClass
       dailyLimitMinutes,
       ttsEnabled,
       tutoredProfileIdsJson,
-      createdAt);
+      createdAt,
+      assignedConceptIdsJson,
+      weeklyClassGoal);
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
@@ -805,7 +881,9 @@ class LearnerProfileRow extends DataClass
           other.dailyLimitMinutes == this.dailyLimitMinutes &&
           other.ttsEnabled == this.ttsEnabled &&
           other.tutoredProfileIdsJson == this.tutoredProfileIdsJson &&
-          other.createdAt == this.createdAt);
+          other.createdAt == this.createdAt &&
+          other.assignedConceptIdsJson == this.assignedConceptIdsJson &&
+          other.weeklyClassGoal == this.weeklyClassGoal);
 }
 
 class LearnerProfilesCompanion extends UpdateCompanion<LearnerProfileRow> {
@@ -822,6 +900,8 @@ class LearnerProfilesCompanion extends UpdateCompanion<LearnerProfileRow> {
   final Value<bool> ttsEnabled;
   final Value<String> tutoredProfileIdsJson;
   final Value<int> createdAt;
+  final Value<String> assignedConceptIdsJson;
+  final Value<int?> weeklyClassGoal;
   final Value<int> rowid;
   const LearnerProfilesCompanion({
     this.profileId = const Value.absent(),
@@ -837,6 +917,8 @@ class LearnerProfilesCompanion extends UpdateCompanion<LearnerProfileRow> {
     this.ttsEnabled = const Value.absent(),
     this.tutoredProfileIdsJson = const Value.absent(),
     this.createdAt = const Value.absent(),
+    this.assignedConceptIdsJson = const Value.absent(),
+    this.weeklyClassGoal = const Value.absent(),
     this.rowid = const Value.absent(),
   });
   LearnerProfilesCompanion.insert({
@@ -853,6 +935,8 @@ class LearnerProfilesCompanion extends UpdateCompanion<LearnerProfileRow> {
     this.ttsEnabled = const Value.absent(),
     this.tutoredProfileIdsJson = const Value.absent(),
     required int createdAt,
+    this.assignedConceptIdsJson = const Value.absent(),
+    this.weeklyClassGoal = const Value.absent(),
     this.rowid = const Value.absent(),
   })  : profileId = Value(profileId),
         displayName = Value(displayName),
@@ -876,6 +960,8 @@ class LearnerProfilesCompanion extends UpdateCompanion<LearnerProfileRow> {
     Expression<bool>? ttsEnabled,
     Expression<String>? tutoredProfileIdsJson,
     Expression<int>? createdAt,
+    Expression<String>? assignedConceptIdsJson,
+    Expression<int>? weeklyClassGoal,
     Expression<int>? rowid,
   }) {
     return RawValuesInsertable({
@@ -893,6 +979,9 @@ class LearnerProfilesCompanion extends UpdateCompanion<LearnerProfileRow> {
       if (tutoredProfileIdsJson != null)
         'tutored_profile_ids_json': tutoredProfileIdsJson,
       if (createdAt != null) 'created_at': createdAt,
+      if (assignedConceptIdsJson != null)
+        'assigned_concept_ids_json': assignedConceptIdsJson,
+      if (weeklyClassGoal != null) 'weekly_class_goal': weeklyClassGoal,
       if (rowid != null) 'rowid': rowid,
     });
   }
@@ -911,6 +1000,8 @@ class LearnerProfilesCompanion extends UpdateCompanion<LearnerProfileRow> {
       Value<bool>? ttsEnabled,
       Value<String>? tutoredProfileIdsJson,
       Value<int>? createdAt,
+      Value<String>? assignedConceptIdsJson,
+      Value<int?>? weeklyClassGoal,
       Value<int>? rowid}) {
     return LearnerProfilesCompanion(
       profileId: profileId ?? this.profileId,
@@ -927,6 +1018,9 @@ class LearnerProfilesCompanion extends UpdateCompanion<LearnerProfileRow> {
       tutoredProfileIdsJson:
           tutoredProfileIdsJson ?? this.tutoredProfileIdsJson,
       createdAt: createdAt ?? this.createdAt,
+      assignedConceptIdsJson:
+          assignedConceptIdsJson ?? this.assignedConceptIdsJson,
+      weeklyClassGoal: weeklyClassGoal ?? this.weeklyClassGoal,
       rowid: rowid ?? this.rowid,
     );
   }
@@ -980,6 +1074,13 @@ class LearnerProfilesCompanion extends UpdateCompanion<LearnerProfileRow> {
     if (createdAt.present) {
       map['created_at'] = Variable<int>(createdAt.value);
     }
+    if (assignedConceptIdsJson.present) {
+      map['assigned_concept_ids_json'] =
+          Variable<String>(assignedConceptIdsJson.value);
+    }
+    if (weeklyClassGoal.present) {
+      map['weekly_class_goal'] = Variable<int>(weeklyClassGoal.value);
+    }
     if (rowid.present) {
       map['rowid'] = Variable<int>(rowid.value);
     }
@@ -1002,6 +1103,8 @@ class LearnerProfilesCompanion extends UpdateCompanion<LearnerProfileRow> {
           ..write('ttsEnabled: $ttsEnabled, ')
           ..write('tutoredProfileIdsJson: $tutoredProfileIdsJson, ')
           ..write('createdAt: $createdAt, ')
+          ..write('assignedConceptIdsJson: $assignedConceptIdsJson, ')
+          ..write('weeklyClassGoal: $weeklyClassGoal, ')
           ..write('rowid: $rowid')
           ..write(')'))
         .toString();
@@ -5110,6 +5213,735 @@ class KudosCompanion extends UpdateCompanion<KudosRow> {
   }
 }
 
+class $AppSettingsTable extends AppSettings
+    with TableInfo<$AppSettingsTable, AppSettingsRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $AppSettingsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<int> id = GeneratedColumn<int>(
+      'id', aliasedName, false,
+      check: () => id.equals(1),
+      type: DriftSqlType.int,
+      requiredDuringInsert: false);
+  @override
+  late final GeneratedColumnWithTypeConverter<UsageMode, String> usageMode =
+      GeneratedColumn<String>('usage_mode', aliasedName, false,
+              check: () => usageMode.isIn(UsageMode.converter.codes),
+              type: DriftSqlType.string,
+              requiredDuringInsert: true)
+          .withConverter<UsageMode>($AppSettingsTable.$converterusageMode);
+  static const VerificationMeta _createdAtMeta =
+      const VerificationMeta('createdAt');
+  @override
+  late final GeneratedColumn<int> createdAt = GeneratedColumn<int>(
+      'created_at', aliasedName, false,
+      type: DriftSqlType.int, requiredDuringInsert: true);
+  @override
+  List<GeneratedColumn> get $columns => [id, usageMode, createdAt];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'app_settings';
+  @override
+  VerificationContext validateIntegrity(Insertable<AppSettingsRow> instance,
+      {bool isInserting = false}) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    }
+    if (data.containsKey('created_at')) {
+      context.handle(_createdAtMeta,
+          createdAt.isAcceptableOrUnknown(data['created_at']!, _createdAtMeta));
+    } else if (isInserting) {
+      context.missing(_createdAtMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  AppSettingsRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return AppSettingsRow(
+      id: attachedDatabase.typeMapping
+          .read(DriftSqlType.int, data['${effectivePrefix}id'])!,
+      usageMode: $AppSettingsTable.$converterusageMode.fromSql(attachedDatabase
+          .typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}usage_mode'])!),
+      createdAt: attachedDatabase.typeMapping
+          .read(DriftSqlType.int, data['${effectivePrefix}created_at'])!,
+    );
+  }
+
+  @override
+  $AppSettingsTable createAlias(String alias) {
+    return $AppSettingsTable(attachedDatabase, alias);
+  }
+
+  static TypeConverter<UsageMode, String> $converterusageMode =
+      UsageMode.converter;
+}
+
+class AppSettingsRow extends DataClass implements Insertable<AppSettingsRow> {
+  final int id;
+  final UsageMode usageMode;
+  final int createdAt;
+  const AppSettingsRow(
+      {required this.id, required this.usageMode, required this.createdAt});
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<int>(id);
+    {
+      map['usage_mode'] = Variable<String>(
+          $AppSettingsTable.$converterusageMode.toSql(usageMode));
+    }
+    map['created_at'] = Variable<int>(createdAt);
+    return map;
+  }
+
+  AppSettingsCompanion toCompanion(bool nullToAbsent) {
+    return AppSettingsCompanion(
+      id: Value(id),
+      usageMode: Value(usageMode),
+      createdAt: Value(createdAt),
+    );
+  }
+
+  factory AppSettingsRow.fromJson(Map<String, dynamic> json,
+      {ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return AppSettingsRow(
+      id: serializer.fromJson<int>(json['id']),
+      usageMode: serializer.fromJson<UsageMode>(json['usageMode']),
+      createdAt: serializer.fromJson<int>(json['createdAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<int>(id),
+      'usageMode': serializer.toJson<UsageMode>(usageMode),
+      'createdAt': serializer.toJson<int>(createdAt),
+    };
+  }
+
+  AppSettingsRow copyWith({int? id, UsageMode? usageMode, int? createdAt}) =>
+      AppSettingsRow(
+        id: id ?? this.id,
+        usageMode: usageMode ?? this.usageMode,
+        createdAt: createdAt ?? this.createdAt,
+      );
+  AppSettingsRow copyWithCompanion(AppSettingsCompanion data) {
+    return AppSettingsRow(
+      id: data.id.present ? data.id.value : this.id,
+      usageMode: data.usageMode.present ? data.usageMode.value : this.usageMode,
+      createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('AppSettingsRow(')
+          ..write('id: $id, ')
+          ..write('usageMode: $usageMode, ')
+          ..write('createdAt: $createdAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(id, usageMode, createdAt);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is AppSettingsRow &&
+          other.id == this.id &&
+          other.usageMode == this.usageMode &&
+          other.createdAt == this.createdAt);
+}
+
+class AppSettingsCompanion extends UpdateCompanion<AppSettingsRow> {
+  final Value<int> id;
+  final Value<UsageMode> usageMode;
+  final Value<int> createdAt;
+  const AppSettingsCompanion({
+    this.id = const Value.absent(),
+    this.usageMode = const Value.absent(),
+    this.createdAt = const Value.absent(),
+  });
+  AppSettingsCompanion.insert({
+    this.id = const Value.absent(),
+    required UsageMode usageMode,
+    required int createdAt,
+  })  : usageMode = Value(usageMode),
+        createdAt = Value(createdAt);
+  static Insertable<AppSettingsRow> custom({
+    Expression<int>? id,
+    Expression<String>? usageMode,
+    Expression<int>? createdAt,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (usageMode != null) 'usage_mode': usageMode,
+      if (createdAt != null) 'created_at': createdAt,
+    });
+  }
+
+  AppSettingsCompanion copyWith(
+      {Value<int>? id, Value<UsageMode>? usageMode, Value<int>? createdAt}) {
+    return AppSettingsCompanion(
+      id: id ?? this.id,
+      usageMode: usageMode ?? this.usageMode,
+      createdAt: createdAt ?? this.createdAt,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<int>(id.value);
+    }
+    if (usageMode.present) {
+      map['usage_mode'] = Variable<String>(
+          $AppSettingsTable.$converterusageMode.toSql(usageMode.value));
+    }
+    if (createdAt.present) {
+      map['created_at'] = Variable<int>(createdAt.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('AppSettingsCompanion(')
+          ..write('id: $id, ')
+          ..write('usageMode: $usageMode, ')
+          ..write('createdAt: $createdAt')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $ClassProgressImportsTable extends ClassProgressImports
+    with TableInfo<$ClassProgressImportsTable, ClassProgressImportRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $ClassProgressImportsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _importIdMeta =
+      const VerificationMeta('importId');
+  @override
+  late final GeneratedColumn<String> importId = GeneratedColumn<String>(
+      'import_id', aliasedName, false,
+      type: DriftSqlType.string, requiredDuringInsert: true);
+  static const VerificationMeta _tutorProfileIdMeta =
+      const VerificationMeta('tutorProfileId');
+  @override
+  late final GeneratedColumn<String> tutorProfileId = GeneratedColumn<String>(
+      'tutor_profile_id', aliasedName, false,
+      type: DriftSqlType.string,
+      requiredDuringInsert: true,
+      defaultConstraints: GeneratedColumn.constraintIsAlways(
+          'REFERENCES learner_profiles (profile_id) ON DELETE CASCADE'));
+  static const VerificationMeta _learnerKeyMeta =
+      const VerificationMeta('learnerKey');
+  @override
+  late final GeneratedColumn<String> learnerKey = GeneratedColumn<String>(
+      'learner_key', aliasedName, false,
+      type: DriftSqlType.string, requiredDuringInsert: true);
+  static const VerificationMeta _displayNameMeta =
+      const VerificationMeta('displayName');
+  @override
+  late final GeneratedColumn<String> displayName = GeneratedColumn<String>(
+      'display_name', aliasedName, false,
+      check: () =>
+          ComparableExpr(StringExpressionOperators(displayName).trim().length)
+              .isBiggerThanValue(0),
+      additionalChecks:
+          GeneratedColumn.checkTextLength(minTextLength: 1, maxTextLength: 30),
+      type: DriftSqlType.string,
+      requiredDuringInsert: true);
+  static const VerificationMeta _avatarIdMeta =
+      const VerificationMeta('avatarId');
+  @override
+  late final GeneratedColumn<String> avatarId = GeneratedColumn<String>(
+      'avatar_id', aliasedName, false,
+      type: DriftSqlType.string, requiredDuringInsert: true);
+  @override
+  late final GeneratedColumnWithTypeConverter<AgeBand, String> ageBand =
+      GeneratedColumn<String>('age_band', aliasedName, false,
+              check: () => ageBand.isIn(AgeBand.converter.codes),
+              type: DriftSqlType.string,
+              requiredDuringInsert: true)
+          .withConverter<AgeBand>($ClassProgressImportsTable.$converterageBand);
+  static const VerificationMeta _summaryJsonMeta =
+      const VerificationMeta('summaryJson');
+  @override
+  late final GeneratedColumn<String> summaryJson = GeneratedColumn<String>(
+      'summary_json', aliasedName, false,
+      type: DriftSqlType.string, requiredDuringInsert: true);
+  static const VerificationMeta _exportedAtMeta =
+      const VerificationMeta('exportedAt');
+  @override
+  late final GeneratedColumn<int> exportedAt = GeneratedColumn<int>(
+      'exported_at', aliasedName, false,
+      type: DriftSqlType.int, requiredDuringInsert: true);
+  static const VerificationMeta _importedAtMeta =
+      const VerificationMeta('importedAt');
+  @override
+  late final GeneratedColumn<int> importedAt = GeneratedColumn<int>(
+      'imported_at', aliasedName, false,
+      type: DriftSqlType.int, requiredDuringInsert: true);
+  @override
+  List<GeneratedColumn> get $columns => [
+        importId,
+        tutorProfileId,
+        learnerKey,
+        displayName,
+        avatarId,
+        ageBand,
+        summaryJson,
+        exportedAt,
+        importedAt
+      ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'class_progress_imports';
+  @override
+  VerificationContext validateIntegrity(
+      Insertable<ClassProgressImportRow> instance,
+      {bool isInserting = false}) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('import_id')) {
+      context.handle(_importIdMeta,
+          importId.isAcceptableOrUnknown(data['import_id']!, _importIdMeta));
+    } else if (isInserting) {
+      context.missing(_importIdMeta);
+    }
+    if (data.containsKey('tutor_profile_id')) {
+      context.handle(
+          _tutorProfileIdMeta,
+          tutorProfileId.isAcceptableOrUnknown(
+              data['tutor_profile_id']!, _tutorProfileIdMeta));
+    } else if (isInserting) {
+      context.missing(_tutorProfileIdMeta);
+    }
+    if (data.containsKey('learner_key')) {
+      context.handle(
+          _learnerKeyMeta,
+          learnerKey.isAcceptableOrUnknown(
+              data['learner_key']!, _learnerKeyMeta));
+    } else if (isInserting) {
+      context.missing(_learnerKeyMeta);
+    }
+    if (data.containsKey('display_name')) {
+      context.handle(
+          _displayNameMeta,
+          displayName.isAcceptableOrUnknown(
+              data['display_name']!, _displayNameMeta));
+    } else if (isInserting) {
+      context.missing(_displayNameMeta);
+    }
+    if (data.containsKey('avatar_id')) {
+      context.handle(_avatarIdMeta,
+          avatarId.isAcceptableOrUnknown(data['avatar_id']!, _avatarIdMeta));
+    } else if (isInserting) {
+      context.missing(_avatarIdMeta);
+    }
+    if (data.containsKey('summary_json')) {
+      context.handle(
+          _summaryJsonMeta,
+          summaryJson.isAcceptableOrUnknown(
+              data['summary_json']!, _summaryJsonMeta));
+    } else if (isInserting) {
+      context.missing(_summaryJsonMeta);
+    }
+    if (data.containsKey('exported_at')) {
+      context.handle(
+          _exportedAtMeta,
+          exportedAt.isAcceptableOrUnknown(
+              data['exported_at']!, _exportedAtMeta));
+    } else if (isInserting) {
+      context.missing(_exportedAtMeta);
+    }
+    if (data.containsKey('imported_at')) {
+      context.handle(
+          _importedAtMeta,
+          importedAt.isAcceptableOrUnknown(
+              data['imported_at']!, _importedAtMeta));
+    } else if (isInserting) {
+      context.missing(_importedAtMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {importId};
+  @override
+  List<Set<GeneratedColumn>> get uniqueKeys => [
+        {tutorProfileId, learnerKey},
+      ];
+  @override
+  ClassProgressImportRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return ClassProgressImportRow(
+      importId: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}import_id'])!,
+      tutorProfileId: attachedDatabase.typeMapping.read(
+          DriftSqlType.string, data['${effectivePrefix}tutor_profile_id'])!,
+      learnerKey: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}learner_key'])!,
+      displayName: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}display_name'])!,
+      avatarId: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}avatar_id'])!,
+      ageBand: $ClassProgressImportsTable.$converterageBand.fromSql(
+          attachedDatabase.typeMapping
+              .read(DriftSqlType.string, data['${effectivePrefix}age_band'])!),
+      summaryJson: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}summary_json'])!,
+      exportedAt: attachedDatabase.typeMapping
+          .read(DriftSqlType.int, data['${effectivePrefix}exported_at'])!,
+      importedAt: attachedDatabase.typeMapping
+          .read(DriftSqlType.int, data['${effectivePrefix}imported_at'])!,
+    );
+  }
+
+  @override
+  $ClassProgressImportsTable createAlias(String alias) {
+    return $ClassProgressImportsTable(attachedDatabase, alias);
+  }
+
+  static TypeConverter<AgeBand, String> $converterageBand = AgeBand.converter;
+}
+
+class ClassProgressImportRow extends DataClass
+    implements Insertable<ClassProgressImportRow> {
+  final String importId;
+  final String tutorProfileId;
+
+  /// Identifiant du profil sur l'appareil de l'élève (aucune autre donnée
+  /// d'identification).
+  final String learnerKey;
+  final String displayName;
+  final String avatarId;
+  final AgeBand ageBand;
+
+  /// Résumé validé : maîtrises, devoirs, série, erreurs fréquentes.
+  final String summaryJson;
+  final int exportedAt;
+  final int importedAt;
+  const ClassProgressImportRow(
+      {required this.importId,
+      required this.tutorProfileId,
+      required this.learnerKey,
+      required this.displayName,
+      required this.avatarId,
+      required this.ageBand,
+      required this.summaryJson,
+      required this.exportedAt,
+      required this.importedAt});
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['import_id'] = Variable<String>(importId);
+    map['tutor_profile_id'] = Variable<String>(tutorProfileId);
+    map['learner_key'] = Variable<String>(learnerKey);
+    map['display_name'] = Variable<String>(displayName);
+    map['avatar_id'] = Variable<String>(avatarId);
+    {
+      map['age_band'] = Variable<String>(
+          $ClassProgressImportsTable.$converterageBand.toSql(ageBand));
+    }
+    map['summary_json'] = Variable<String>(summaryJson);
+    map['exported_at'] = Variable<int>(exportedAt);
+    map['imported_at'] = Variable<int>(importedAt);
+    return map;
+  }
+
+  ClassProgressImportsCompanion toCompanion(bool nullToAbsent) {
+    return ClassProgressImportsCompanion(
+      importId: Value(importId),
+      tutorProfileId: Value(tutorProfileId),
+      learnerKey: Value(learnerKey),
+      displayName: Value(displayName),
+      avatarId: Value(avatarId),
+      ageBand: Value(ageBand),
+      summaryJson: Value(summaryJson),
+      exportedAt: Value(exportedAt),
+      importedAt: Value(importedAt),
+    );
+  }
+
+  factory ClassProgressImportRow.fromJson(Map<String, dynamic> json,
+      {ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return ClassProgressImportRow(
+      importId: serializer.fromJson<String>(json['importId']),
+      tutorProfileId: serializer.fromJson<String>(json['tutorProfileId']),
+      learnerKey: serializer.fromJson<String>(json['learnerKey']),
+      displayName: serializer.fromJson<String>(json['displayName']),
+      avatarId: serializer.fromJson<String>(json['avatarId']),
+      ageBand: serializer.fromJson<AgeBand>(json['ageBand']),
+      summaryJson: serializer.fromJson<String>(json['summaryJson']),
+      exportedAt: serializer.fromJson<int>(json['exportedAt']),
+      importedAt: serializer.fromJson<int>(json['importedAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'importId': serializer.toJson<String>(importId),
+      'tutorProfileId': serializer.toJson<String>(tutorProfileId),
+      'learnerKey': serializer.toJson<String>(learnerKey),
+      'displayName': serializer.toJson<String>(displayName),
+      'avatarId': serializer.toJson<String>(avatarId),
+      'ageBand': serializer.toJson<AgeBand>(ageBand),
+      'summaryJson': serializer.toJson<String>(summaryJson),
+      'exportedAt': serializer.toJson<int>(exportedAt),
+      'importedAt': serializer.toJson<int>(importedAt),
+    };
+  }
+
+  ClassProgressImportRow copyWith(
+          {String? importId,
+          String? tutorProfileId,
+          String? learnerKey,
+          String? displayName,
+          String? avatarId,
+          AgeBand? ageBand,
+          String? summaryJson,
+          int? exportedAt,
+          int? importedAt}) =>
+      ClassProgressImportRow(
+        importId: importId ?? this.importId,
+        tutorProfileId: tutorProfileId ?? this.tutorProfileId,
+        learnerKey: learnerKey ?? this.learnerKey,
+        displayName: displayName ?? this.displayName,
+        avatarId: avatarId ?? this.avatarId,
+        ageBand: ageBand ?? this.ageBand,
+        summaryJson: summaryJson ?? this.summaryJson,
+        exportedAt: exportedAt ?? this.exportedAt,
+        importedAt: importedAt ?? this.importedAt,
+      );
+  ClassProgressImportRow copyWithCompanion(ClassProgressImportsCompanion data) {
+    return ClassProgressImportRow(
+      importId: data.importId.present ? data.importId.value : this.importId,
+      tutorProfileId: data.tutorProfileId.present
+          ? data.tutorProfileId.value
+          : this.tutorProfileId,
+      learnerKey:
+          data.learnerKey.present ? data.learnerKey.value : this.learnerKey,
+      displayName:
+          data.displayName.present ? data.displayName.value : this.displayName,
+      avatarId: data.avatarId.present ? data.avatarId.value : this.avatarId,
+      ageBand: data.ageBand.present ? data.ageBand.value : this.ageBand,
+      summaryJson:
+          data.summaryJson.present ? data.summaryJson.value : this.summaryJson,
+      exportedAt:
+          data.exportedAt.present ? data.exportedAt.value : this.exportedAt,
+      importedAt:
+          data.importedAt.present ? data.importedAt.value : this.importedAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('ClassProgressImportRow(')
+          ..write('importId: $importId, ')
+          ..write('tutorProfileId: $tutorProfileId, ')
+          ..write('learnerKey: $learnerKey, ')
+          ..write('displayName: $displayName, ')
+          ..write('avatarId: $avatarId, ')
+          ..write('ageBand: $ageBand, ')
+          ..write('summaryJson: $summaryJson, ')
+          ..write('exportedAt: $exportedAt, ')
+          ..write('importedAt: $importedAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(importId, tutorProfileId, learnerKey,
+      displayName, avatarId, ageBand, summaryJson, exportedAt, importedAt);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is ClassProgressImportRow &&
+          other.importId == this.importId &&
+          other.tutorProfileId == this.tutorProfileId &&
+          other.learnerKey == this.learnerKey &&
+          other.displayName == this.displayName &&
+          other.avatarId == this.avatarId &&
+          other.ageBand == this.ageBand &&
+          other.summaryJson == this.summaryJson &&
+          other.exportedAt == this.exportedAt &&
+          other.importedAt == this.importedAt);
+}
+
+class ClassProgressImportsCompanion
+    extends UpdateCompanion<ClassProgressImportRow> {
+  final Value<String> importId;
+  final Value<String> tutorProfileId;
+  final Value<String> learnerKey;
+  final Value<String> displayName;
+  final Value<String> avatarId;
+  final Value<AgeBand> ageBand;
+  final Value<String> summaryJson;
+  final Value<int> exportedAt;
+  final Value<int> importedAt;
+  final Value<int> rowid;
+  const ClassProgressImportsCompanion({
+    this.importId = const Value.absent(),
+    this.tutorProfileId = const Value.absent(),
+    this.learnerKey = const Value.absent(),
+    this.displayName = const Value.absent(),
+    this.avatarId = const Value.absent(),
+    this.ageBand = const Value.absent(),
+    this.summaryJson = const Value.absent(),
+    this.exportedAt = const Value.absent(),
+    this.importedAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  ClassProgressImportsCompanion.insert({
+    required String importId,
+    required String tutorProfileId,
+    required String learnerKey,
+    required String displayName,
+    required String avatarId,
+    required AgeBand ageBand,
+    required String summaryJson,
+    required int exportedAt,
+    required int importedAt,
+    this.rowid = const Value.absent(),
+  })  : importId = Value(importId),
+        tutorProfileId = Value(tutorProfileId),
+        learnerKey = Value(learnerKey),
+        displayName = Value(displayName),
+        avatarId = Value(avatarId),
+        ageBand = Value(ageBand),
+        summaryJson = Value(summaryJson),
+        exportedAt = Value(exportedAt),
+        importedAt = Value(importedAt);
+  static Insertable<ClassProgressImportRow> custom({
+    Expression<String>? importId,
+    Expression<String>? tutorProfileId,
+    Expression<String>? learnerKey,
+    Expression<String>? displayName,
+    Expression<String>? avatarId,
+    Expression<String>? ageBand,
+    Expression<String>? summaryJson,
+    Expression<int>? exportedAt,
+    Expression<int>? importedAt,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (importId != null) 'import_id': importId,
+      if (tutorProfileId != null) 'tutor_profile_id': tutorProfileId,
+      if (learnerKey != null) 'learner_key': learnerKey,
+      if (displayName != null) 'display_name': displayName,
+      if (avatarId != null) 'avatar_id': avatarId,
+      if (ageBand != null) 'age_band': ageBand,
+      if (summaryJson != null) 'summary_json': summaryJson,
+      if (exportedAt != null) 'exported_at': exportedAt,
+      if (importedAt != null) 'imported_at': importedAt,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  ClassProgressImportsCompanion copyWith(
+      {Value<String>? importId,
+      Value<String>? tutorProfileId,
+      Value<String>? learnerKey,
+      Value<String>? displayName,
+      Value<String>? avatarId,
+      Value<AgeBand>? ageBand,
+      Value<String>? summaryJson,
+      Value<int>? exportedAt,
+      Value<int>? importedAt,
+      Value<int>? rowid}) {
+    return ClassProgressImportsCompanion(
+      importId: importId ?? this.importId,
+      tutorProfileId: tutorProfileId ?? this.tutorProfileId,
+      learnerKey: learnerKey ?? this.learnerKey,
+      displayName: displayName ?? this.displayName,
+      avatarId: avatarId ?? this.avatarId,
+      ageBand: ageBand ?? this.ageBand,
+      summaryJson: summaryJson ?? this.summaryJson,
+      exportedAt: exportedAt ?? this.exportedAt,
+      importedAt: importedAt ?? this.importedAt,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (importId.present) {
+      map['import_id'] = Variable<String>(importId.value);
+    }
+    if (tutorProfileId.present) {
+      map['tutor_profile_id'] = Variable<String>(tutorProfileId.value);
+    }
+    if (learnerKey.present) {
+      map['learner_key'] = Variable<String>(learnerKey.value);
+    }
+    if (displayName.present) {
+      map['display_name'] = Variable<String>(displayName.value);
+    }
+    if (avatarId.present) {
+      map['avatar_id'] = Variable<String>(avatarId.value);
+    }
+    if (ageBand.present) {
+      map['age_band'] = Variable<String>(
+          $ClassProgressImportsTable.$converterageBand.toSql(ageBand.value));
+    }
+    if (summaryJson.present) {
+      map['summary_json'] = Variable<String>(summaryJson.value);
+    }
+    if (exportedAt.present) {
+      map['exported_at'] = Variable<int>(exportedAt.value);
+    }
+    if (importedAt.present) {
+      map['imported_at'] = Variable<int>(importedAt.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('ClassProgressImportsCompanion(')
+          ..write('importId: $importId, ')
+          ..write('tutorProfileId: $tutorProfileId, ')
+          ..write('learnerKey: $learnerKey, ')
+          ..write('displayName: $displayName, ')
+          ..write('avatarId: $avatarId, ')
+          ..write('ageBand: $ageBand, ')
+          ..write('summaryJson: $summaryJson, ')
+          ..write('exportedAt: $exportedAt, ')
+          ..write('importedAt: $importedAt, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
 abstract class _$AppDatabase extends GeneratedDatabase {
   _$AppDatabase(QueryExecutor e) : super(e);
   $AppDatabaseManager get managers => $AppDatabaseManager(this);
@@ -5128,6 +5960,9 @@ abstract class _$AppDatabase extends GeneratedDatabase {
   late final $ActiveSessionSnapshotsTable activeSessionSnapshots =
       $ActiveSessionSnapshotsTable(this);
   late final $KudosTable kudos = $KudosTable(this);
+  late final $AppSettingsTable appSettings = $AppSettingsTable(this);
+  late final $ClassProgressImportsTable classProgressImports =
+      $ClassProgressImportsTable(this);
   late final ConceptGraphDao conceptGraphDao =
       ConceptGraphDao(this as AppDatabase);
   @override
@@ -5146,7 +5981,9 @@ abstract class _$AppDatabase extends GeneratedDatabase {
         reviewStates,
         attemptEvents,
         activeSessionSnapshots,
-        kudos
+        kudos,
+        appSettings,
+        classProgressImports
       ];
   @override
   StreamQueryUpdateRules get streamUpdateRules => const StreamQueryUpdateRules(
@@ -5240,6 +6077,13 @@ abstract class _$AppDatabase extends GeneratedDatabase {
                 limitUpdateKind: UpdateKind.delete),
             result: [
               TableUpdate('kudos', kind: UpdateKind.delete),
+            ],
+          ),
+          WritePropagation(
+            on: TableUpdateQuery.onTableName('learner_profiles',
+                limitUpdateKind: UpdateKind.delete),
+            result: [
+              TableUpdate('class_progress_imports', kind: UpdateKind.delete),
             ],
           ),
         ],
@@ -5435,6 +6279,8 @@ typedef $$LearnerProfilesTableCreateCompanionBuilder = LearnerProfilesCompanion
   Value<bool> ttsEnabled,
   Value<String> tutoredProfileIdsJson,
   required int createdAt,
+  Value<String> assignedConceptIdsJson,
+  Value<int?> weeklyClassGoal,
   Value<int> rowid,
 });
 typedef $$LearnerProfilesTableUpdateCompanionBuilder = LearnerProfilesCompanion
@@ -5452,6 +6298,8 @@ typedef $$LearnerProfilesTableUpdateCompanionBuilder = LearnerProfilesCompanion
   Value<bool> ttsEnabled,
   Value<String> tutoredProfileIdsJson,
   Value<int> createdAt,
+  Value<String> assignedConceptIdsJson,
+  Value<int?> weeklyClassGoal,
   Value<int> rowid,
 });
 
@@ -5508,6 +6356,26 @@ final class $$LearnerProfilesTableReferences extends BaseReferences<
 
     final cache =
         $_typedResult.readTableOrNull(_activeSessionSnapshotsRefsTable($_db));
+    return ProcessedTableManager(
+        manager.$state.copyWith(prefetchedData: cache));
+  }
+
+  static MultiTypedResultKey<$ClassProgressImportsTable,
+      List<ClassProgressImportRow>> _classProgressImportsRefsTable(
+          _$AppDatabase db) =>
+      MultiTypedResultKey.fromTable(db.classProgressImports,
+          aliasName: $_aliasNameGenerator(db.learnerProfiles.profileId,
+              db.classProgressImports.tutorProfileId));
+
+  $$ClassProgressImportsTableProcessedTableManager
+      get classProgressImportsRefs {
+    final manager =
+        $$ClassProgressImportsTableTableManager($_db, $_db.classProgressImports)
+            .filter((f) => f.tutorProfileId.profileId
+                .sqlEquals($_itemColumn<String>('profile_id')!));
+
+    final cache =
+        $_typedResult.readTableOrNull(_classProgressImportsRefsTable($_db));
     return ProcessedTableManager(
         manager.$state.copyWith(prefetchedData: cache));
   }
@@ -5570,6 +6438,14 @@ class $$LearnerProfilesTableFilterComposer
 
   ColumnFilters<int> get createdAt => $composableBuilder(
       column: $table.createdAt, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get assignedConceptIdsJson => $composableBuilder(
+      column: $table.assignedConceptIdsJson,
+      builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<int> get weeklyClassGoal => $composableBuilder(
+      column: $table.weeklyClassGoal,
+      builder: (column) => ColumnFilters(column));
 
   Expression<bool> reviewStatesRefs(
       Expression<bool> Function($$ReviewStatesTableFilterComposer f) f) {
@@ -5635,6 +6511,28 @@ class $$LearnerProfilesTableFilterComposer
                 ));
     return f(composer);
   }
+
+  Expression<bool> classProgressImportsRefs(
+      Expression<bool> Function($$ClassProgressImportsTableFilterComposer f)
+          f) {
+    final $$ClassProgressImportsTableFilterComposer composer = $composerBuilder(
+        composer: this,
+        getCurrentColumn: (t) => t.profileId,
+        referencedTable: $db.classProgressImports,
+        getReferencedColumn: (t) => t.tutorProfileId,
+        builder: (joinBuilder,
+                {$addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer}) =>
+            $$ClassProgressImportsTableFilterComposer(
+              $db: $db,
+              $table: $db.classProgressImports,
+              $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+              joinBuilder: joinBuilder,
+              $removeJoinBuilderFromRootComposer:
+                  $removeJoinBuilderFromRootComposer,
+            ));
+    return f(composer);
+  }
 }
 
 class $$LearnerProfilesTableOrderingComposer
@@ -5689,6 +6587,14 @@ class $$LearnerProfilesTableOrderingComposer
 
   ColumnOrderings<int> get createdAt => $composableBuilder(
       column: $table.createdAt, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get assignedConceptIdsJson => $composableBuilder(
+      column: $table.assignedConceptIdsJson,
+      builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<int> get weeklyClassGoal => $composableBuilder(
+      column: $table.weeklyClassGoal,
+      builder: (column) => ColumnOrderings(column));
 }
 
 class $$LearnerProfilesTableAnnotationComposer
@@ -5740,6 +6646,12 @@ class $$LearnerProfilesTableAnnotationComposer
 
   GeneratedColumn<int> get createdAt =>
       $composableBuilder(column: $table.createdAt, builder: (column) => column);
+
+  GeneratedColumn<String> get assignedConceptIdsJson => $composableBuilder(
+      column: $table.assignedConceptIdsJson, builder: (column) => column);
+
+  GeneratedColumn<int> get weeklyClassGoal => $composableBuilder(
+      column: $table.weeklyClassGoal, builder: (column) => column);
 
   Expression<T> reviewStatesRefs<T extends Object>(
       Expression<T> Function($$ReviewStatesTableAnnotationComposer a) f) {
@@ -5805,6 +6717,29 @@ class $$LearnerProfilesTableAnnotationComposer
                 ));
     return f(composer);
   }
+
+  Expression<T> classProgressImportsRefs<T extends Object>(
+      Expression<T> Function($$ClassProgressImportsTableAnnotationComposer a)
+          f) {
+    final $$ClassProgressImportsTableAnnotationComposer composer =
+        $composerBuilder(
+            composer: this,
+            getCurrentColumn: (t) => t.profileId,
+            referencedTable: $db.classProgressImports,
+            getReferencedColumn: (t) => t.tutorProfileId,
+            builder: (joinBuilder,
+                    {$addJoinBuilderToRootComposer,
+                    $removeJoinBuilderFromRootComposer}) =>
+                $$ClassProgressImportsTableAnnotationComposer(
+                  $db: $db,
+                  $table: $db.classProgressImports,
+                  $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+                  joinBuilder: joinBuilder,
+                  $removeJoinBuilderFromRootComposer:
+                      $removeJoinBuilderFromRootComposer,
+                ));
+    return f(composer);
+  }
 }
 
 class $$LearnerProfilesTableTableManager extends RootTableManager<
@@ -5821,7 +6756,8 @@ class $$LearnerProfilesTableTableManager extends RootTableManager<
     PrefetchHooks Function(
         {bool reviewStatesRefs,
         bool attemptEventsRefs,
-        bool activeSessionSnapshotsRefs})> {
+        bool activeSessionSnapshotsRefs,
+        bool classProgressImportsRefs})> {
   $$LearnerProfilesTableTableManager(
       _$AppDatabase db, $LearnerProfilesTable table)
       : super(TableManagerState(
@@ -5847,6 +6783,8 @@ class $$LearnerProfilesTableTableManager extends RootTableManager<
             Value<bool> ttsEnabled = const Value.absent(),
             Value<String> tutoredProfileIdsJson = const Value.absent(),
             Value<int> createdAt = const Value.absent(),
+            Value<String> assignedConceptIdsJson = const Value.absent(),
+            Value<int?> weeklyClassGoal = const Value.absent(),
             Value<int> rowid = const Value.absent(),
           }) =>
               LearnerProfilesCompanion(
@@ -5863,6 +6801,8 @@ class $$LearnerProfilesTableTableManager extends RootTableManager<
             ttsEnabled: ttsEnabled,
             tutoredProfileIdsJson: tutoredProfileIdsJson,
             createdAt: createdAt,
+            assignedConceptIdsJson: assignedConceptIdsJson,
+            weeklyClassGoal: weeklyClassGoal,
             rowid: rowid,
           ),
           createCompanionCallback: ({
@@ -5879,6 +6819,8 @@ class $$LearnerProfilesTableTableManager extends RootTableManager<
             Value<bool> ttsEnabled = const Value.absent(),
             Value<String> tutoredProfileIdsJson = const Value.absent(),
             required int createdAt,
+            Value<String> assignedConceptIdsJson = const Value.absent(),
+            Value<int?> weeklyClassGoal = const Value.absent(),
             Value<int> rowid = const Value.absent(),
           }) =>
               LearnerProfilesCompanion.insert(
@@ -5895,6 +6837,8 @@ class $$LearnerProfilesTableTableManager extends RootTableManager<
             ttsEnabled: ttsEnabled,
             tutoredProfileIdsJson: tutoredProfileIdsJson,
             createdAt: createdAt,
+            assignedConceptIdsJson: assignedConceptIdsJson,
+            weeklyClassGoal: weeklyClassGoal,
             rowid: rowid,
           ),
           withReferenceMapper: (p0) => p0
@@ -5906,13 +6850,15 @@ class $$LearnerProfilesTableTableManager extends RootTableManager<
           prefetchHooksCallback: (
               {reviewStatesRefs = false,
               attemptEventsRefs = false,
-              activeSessionSnapshotsRefs = false}) {
+              activeSessionSnapshotsRefs = false,
+              classProgressImportsRefs = false}) {
             return PrefetchHooks(
               db: db,
               explicitlyWatchedTables: [
                 if (reviewStatesRefs) db.reviewStates,
                 if (attemptEventsRefs) db.attemptEvents,
-                if (activeSessionSnapshotsRefs) db.activeSessionSnapshots
+                if (activeSessionSnapshotsRefs) db.activeSessionSnapshots,
+                if (classProgressImportsRefs) db.classProgressImports
               ],
               addJoins: null,
               getPrefetchedDataCallback: (items) async {
@@ -5955,6 +6901,19 @@ class $$LearnerProfilesTableTableManager extends RootTableManager<
                         referencedItemsForCurrentItem:
                             (item, referencedItems) => referencedItems
                                 .where((e) => e.profileId == item.profileId),
+                        typedResults: items),
+                  if (classProgressImportsRefs)
+                    await $_getPrefetchedData<LearnerProfileRow,
+                            $LearnerProfilesTable, ClassProgressImportRow>(
+                        currentTable: table,
+                        referencedTable: $$LearnerProfilesTableReferences
+                            ._classProgressImportsRefsTable(db),
+                        managerFromTypedResult: (p0) =>
+                            $$LearnerProfilesTableReferences(db, table, p0)
+                                .classProgressImportsRefs,
+                        referencedItemsForCurrentItem:
+                            (item, referencedItems) => referencedItems.where(
+                                (e) => e.tutorProfileId == item.profileId),
                         typedResults: items)
                 ];
               },
@@ -5977,7 +6936,8 @@ typedef $$LearnerProfilesTableProcessedTableManager = ProcessedTableManager<
     PrefetchHooks Function(
         {bool reviewStatesRefs,
         bool attemptEventsRefs,
-        bool activeSessionSnapshotsRefs})>;
+        bool activeSessionSnapshotsRefs,
+        bool classProgressImportsRefs})>;
 typedef $$ConceptsTableCreateCompanionBuilder = ConceptsCompanion Function({
   required String conceptId,
   required int sequenceOrder,
@@ -9854,6 +10814,490 @@ typedef $$KudosTableProcessedTableManager = ProcessedTableManager<
     (KudosRow, $$KudosTableReferences),
     KudosRow,
     PrefetchHooks Function({bool fromProfileId, bool toProfileId})>;
+typedef $$AppSettingsTableCreateCompanionBuilder = AppSettingsCompanion
+    Function({
+  Value<int> id,
+  required UsageMode usageMode,
+  required int createdAt,
+});
+typedef $$AppSettingsTableUpdateCompanionBuilder = AppSettingsCompanion
+    Function({
+  Value<int> id,
+  Value<UsageMode> usageMode,
+  Value<int> createdAt,
+});
+
+class $$AppSettingsTableFilterComposer
+    extends Composer<_$AppDatabase, $AppSettingsTable> {
+  $$AppSettingsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<int> get id => $composableBuilder(
+      column: $table.id, builder: (column) => ColumnFilters(column));
+
+  ColumnWithTypeConverterFilters<UsageMode, UsageMode, String> get usageMode =>
+      $composableBuilder(
+          column: $table.usageMode,
+          builder: (column) => ColumnWithTypeConverterFilters(column));
+
+  ColumnFilters<int> get createdAt => $composableBuilder(
+      column: $table.createdAt, builder: (column) => ColumnFilters(column));
+}
+
+class $$AppSettingsTableOrderingComposer
+    extends Composer<_$AppDatabase, $AppSettingsTable> {
+  $$AppSettingsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<int> get id => $composableBuilder(
+      column: $table.id, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get usageMode => $composableBuilder(
+      column: $table.usageMode, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<int> get createdAt => $composableBuilder(
+      column: $table.createdAt, builder: (column) => ColumnOrderings(column));
+}
+
+class $$AppSettingsTableAnnotationComposer
+    extends Composer<_$AppDatabase, $AppSettingsTable> {
+  $$AppSettingsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<int> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumnWithTypeConverter<UsageMode, String> get usageMode =>
+      $composableBuilder(column: $table.usageMode, builder: (column) => column);
+
+  GeneratedColumn<int> get createdAt =>
+      $composableBuilder(column: $table.createdAt, builder: (column) => column);
+}
+
+class $$AppSettingsTableTableManager extends RootTableManager<
+    _$AppDatabase,
+    $AppSettingsTable,
+    AppSettingsRow,
+    $$AppSettingsTableFilterComposer,
+    $$AppSettingsTableOrderingComposer,
+    $$AppSettingsTableAnnotationComposer,
+    $$AppSettingsTableCreateCompanionBuilder,
+    $$AppSettingsTableUpdateCompanionBuilder,
+    (
+      AppSettingsRow,
+      BaseReferences<_$AppDatabase, $AppSettingsTable, AppSettingsRow>
+    ),
+    AppSettingsRow,
+    PrefetchHooks Function()> {
+  $$AppSettingsTableTableManager(_$AppDatabase db, $AppSettingsTable table)
+      : super(TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$AppSettingsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$AppSettingsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$AppSettingsTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback: ({
+            Value<int> id = const Value.absent(),
+            Value<UsageMode> usageMode = const Value.absent(),
+            Value<int> createdAt = const Value.absent(),
+          }) =>
+              AppSettingsCompanion(
+            id: id,
+            usageMode: usageMode,
+            createdAt: createdAt,
+          ),
+          createCompanionCallback: ({
+            Value<int> id = const Value.absent(),
+            required UsageMode usageMode,
+            required int createdAt,
+          }) =>
+              AppSettingsCompanion.insert(
+            id: id,
+            usageMode: usageMode,
+            createdAt: createdAt,
+          ),
+          withReferenceMapper: (p0) => p0
+              .map((e) => (e.readTable(table), BaseReferences(db, table, e)))
+              .toList(),
+          prefetchHooksCallback: null,
+        ));
+}
+
+typedef $$AppSettingsTableProcessedTableManager = ProcessedTableManager<
+    _$AppDatabase,
+    $AppSettingsTable,
+    AppSettingsRow,
+    $$AppSettingsTableFilterComposer,
+    $$AppSettingsTableOrderingComposer,
+    $$AppSettingsTableAnnotationComposer,
+    $$AppSettingsTableCreateCompanionBuilder,
+    $$AppSettingsTableUpdateCompanionBuilder,
+    (
+      AppSettingsRow,
+      BaseReferences<_$AppDatabase, $AppSettingsTable, AppSettingsRow>
+    ),
+    AppSettingsRow,
+    PrefetchHooks Function()>;
+typedef $$ClassProgressImportsTableCreateCompanionBuilder
+    = ClassProgressImportsCompanion Function({
+  required String importId,
+  required String tutorProfileId,
+  required String learnerKey,
+  required String displayName,
+  required String avatarId,
+  required AgeBand ageBand,
+  required String summaryJson,
+  required int exportedAt,
+  required int importedAt,
+  Value<int> rowid,
+});
+typedef $$ClassProgressImportsTableUpdateCompanionBuilder
+    = ClassProgressImportsCompanion Function({
+  Value<String> importId,
+  Value<String> tutorProfileId,
+  Value<String> learnerKey,
+  Value<String> displayName,
+  Value<String> avatarId,
+  Value<AgeBand> ageBand,
+  Value<String> summaryJson,
+  Value<int> exportedAt,
+  Value<int> importedAt,
+  Value<int> rowid,
+});
+
+final class $$ClassProgressImportsTableReferences extends BaseReferences<
+    _$AppDatabase, $ClassProgressImportsTable, ClassProgressImportRow> {
+  $$ClassProgressImportsTableReferences(
+      super.$_db, super.$_table, super.$_typedResult);
+
+  static $LearnerProfilesTable _tutorProfileIdTable(_$AppDatabase db) =>
+      db.learnerProfiles.createAlias($_aliasNameGenerator(
+          db.classProgressImports.tutorProfileId,
+          db.learnerProfiles.profileId));
+
+  $$LearnerProfilesTableProcessedTableManager get tutorProfileId {
+    final $_column = $_itemColumn<String>('tutor_profile_id')!;
+
+    final manager =
+        $$LearnerProfilesTableTableManager($_db, $_db.learnerProfiles)
+            .filter((f) => f.profileId.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_tutorProfileIdTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(
+        manager.$state.copyWith(prefetchedData: [item]));
+  }
+}
+
+class $$ClassProgressImportsTableFilterComposer
+    extends Composer<_$AppDatabase, $ClassProgressImportsTable> {
+  $$ClassProgressImportsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get importId => $composableBuilder(
+      column: $table.importId, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get learnerKey => $composableBuilder(
+      column: $table.learnerKey, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get displayName => $composableBuilder(
+      column: $table.displayName, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get avatarId => $composableBuilder(
+      column: $table.avatarId, builder: (column) => ColumnFilters(column));
+
+  ColumnWithTypeConverterFilters<AgeBand, AgeBand, String> get ageBand =>
+      $composableBuilder(
+          column: $table.ageBand,
+          builder: (column) => ColumnWithTypeConverterFilters(column));
+
+  ColumnFilters<String> get summaryJson => $composableBuilder(
+      column: $table.summaryJson, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<int> get exportedAt => $composableBuilder(
+      column: $table.exportedAt, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<int> get importedAt => $composableBuilder(
+      column: $table.importedAt, builder: (column) => ColumnFilters(column));
+
+  $$LearnerProfilesTableFilterComposer get tutorProfileId {
+    final $$LearnerProfilesTableFilterComposer composer = $composerBuilder(
+        composer: this,
+        getCurrentColumn: (t) => t.tutorProfileId,
+        referencedTable: $db.learnerProfiles,
+        getReferencedColumn: (t) => t.profileId,
+        builder: (joinBuilder,
+                {$addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer}) =>
+            $$LearnerProfilesTableFilterComposer(
+              $db: $db,
+              $table: $db.learnerProfiles,
+              $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+              joinBuilder: joinBuilder,
+              $removeJoinBuilderFromRootComposer:
+                  $removeJoinBuilderFromRootComposer,
+            ));
+    return composer;
+  }
+}
+
+class $$ClassProgressImportsTableOrderingComposer
+    extends Composer<_$AppDatabase, $ClassProgressImportsTable> {
+  $$ClassProgressImportsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get importId => $composableBuilder(
+      column: $table.importId, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get learnerKey => $composableBuilder(
+      column: $table.learnerKey, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get displayName => $composableBuilder(
+      column: $table.displayName, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get avatarId => $composableBuilder(
+      column: $table.avatarId, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get ageBand => $composableBuilder(
+      column: $table.ageBand, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get summaryJson => $composableBuilder(
+      column: $table.summaryJson, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<int> get exportedAt => $composableBuilder(
+      column: $table.exportedAt, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<int> get importedAt => $composableBuilder(
+      column: $table.importedAt, builder: (column) => ColumnOrderings(column));
+
+  $$LearnerProfilesTableOrderingComposer get tutorProfileId {
+    final $$LearnerProfilesTableOrderingComposer composer = $composerBuilder(
+        composer: this,
+        getCurrentColumn: (t) => t.tutorProfileId,
+        referencedTable: $db.learnerProfiles,
+        getReferencedColumn: (t) => t.profileId,
+        builder: (joinBuilder,
+                {$addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer}) =>
+            $$LearnerProfilesTableOrderingComposer(
+              $db: $db,
+              $table: $db.learnerProfiles,
+              $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+              joinBuilder: joinBuilder,
+              $removeJoinBuilderFromRootComposer:
+                  $removeJoinBuilderFromRootComposer,
+            ));
+    return composer;
+  }
+}
+
+class $$ClassProgressImportsTableAnnotationComposer
+    extends Composer<_$AppDatabase, $ClassProgressImportsTable> {
+  $$ClassProgressImportsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get importId =>
+      $composableBuilder(column: $table.importId, builder: (column) => column);
+
+  GeneratedColumn<String> get learnerKey => $composableBuilder(
+      column: $table.learnerKey, builder: (column) => column);
+
+  GeneratedColumn<String> get displayName => $composableBuilder(
+      column: $table.displayName, builder: (column) => column);
+
+  GeneratedColumn<String> get avatarId =>
+      $composableBuilder(column: $table.avatarId, builder: (column) => column);
+
+  GeneratedColumnWithTypeConverter<AgeBand, String> get ageBand =>
+      $composableBuilder(column: $table.ageBand, builder: (column) => column);
+
+  GeneratedColumn<String> get summaryJson => $composableBuilder(
+      column: $table.summaryJson, builder: (column) => column);
+
+  GeneratedColumn<int> get exportedAt => $composableBuilder(
+      column: $table.exportedAt, builder: (column) => column);
+
+  GeneratedColumn<int> get importedAt => $composableBuilder(
+      column: $table.importedAt, builder: (column) => column);
+
+  $$LearnerProfilesTableAnnotationComposer get tutorProfileId {
+    final $$LearnerProfilesTableAnnotationComposer composer = $composerBuilder(
+        composer: this,
+        getCurrentColumn: (t) => t.tutorProfileId,
+        referencedTable: $db.learnerProfiles,
+        getReferencedColumn: (t) => t.profileId,
+        builder: (joinBuilder,
+                {$addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer}) =>
+            $$LearnerProfilesTableAnnotationComposer(
+              $db: $db,
+              $table: $db.learnerProfiles,
+              $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+              joinBuilder: joinBuilder,
+              $removeJoinBuilderFromRootComposer:
+                  $removeJoinBuilderFromRootComposer,
+            ));
+    return composer;
+  }
+}
+
+class $$ClassProgressImportsTableTableManager extends RootTableManager<
+    _$AppDatabase,
+    $ClassProgressImportsTable,
+    ClassProgressImportRow,
+    $$ClassProgressImportsTableFilterComposer,
+    $$ClassProgressImportsTableOrderingComposer,
+    $$ClassProgressImportsTableAnnotationComposer,
+    $$ClassProgressImportsTableCreateCompanionBuilder,
+    $$ClassProgressImportsTableUpdateCompanionBuilder,
+    (ClassProgressImportRow, $$ClassProgressImportsTableReferences),
+    ClassProgressImportRow,
+    PrefetchHooks Function({bool tutorProfileId})> {
+  $$ClassProgressImportsTableTableManager(
+      _$AppDatabase db, $ClassProgressImportsTable table)
+      : super(TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$ClassProgressImportsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$ClassProgressImportsTableOrderingComposer(
+                  $db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$ClassProgressImportsTableAnnotationComposer(
+                  $db: db, $table: table),
+          updateCompanionCallback: ({
+            Value<String> importId = const Value.absent(),
+            Value<String> tutorProfileId = const Value.absent(),
+            Value<String> learnerKey = const Value.absent(),
+            Value<String> displayName = const Value.absent(),
+            Value<String> avatarId = const Value.absent(),
+            Value<AgeBand> ageBand = const Value.absent(),
+            Value<String> summaryJson = const Value.absent(),
+            Value<int> exportedAt = const Value.absent(),
+            Value<int> importedAt = const Value.absent(),
+            Value<int> rowid = const Value.absent(),
+          }) =>
+              ClassProgressImportsCompanion(
+            importId: importId,
+            tutorProfileId: tutorProfileId,
+            learnerKey: learnerKey,
+            displayName: displayName,
+            avatarId: avatarId,
+            ageBand: ageBand,
+            summaryJson: summaryJson,
+            exportedAt: exportedAt,
+            importedAt: importedAt,
+            rowid: rowid,
+          ),
+          createCompanionCallback: ({
+            required String importId,
+            required String tutorProfileId,
+            required String learnerKey,
+            required String displayName,
+            required String avatarId,
+            required AgeBand ageBand,
+            required String summaryJson,
+            required int exportedAt,
+            required int importedAt,
+            Value<int> rowid = const Value.absent(),
+          }) =>
+              ClassProgressImportsCompanion.insert(
+            importId: importId,
+            tutorProfileId: tutorProfileId,
+            learnerKey: learnerKey,
+            displayName: displayName,
+            avatarId: avatarId,
+            ageBand: ageBand,
+            summaryJson: summaryJson,
+            exportedAt: exportedAt,
+            importedAt: importedAt,
+            rowid: rowid,
+          ),
+          withReferenceMapper: (p0) => p0
+              .map((e) => (
+                    e.readTable(table),
+                    $$ClassProgressImportsTableReferences(db, table, e)
+                  ))
+              .toList(),
+          prefetchHooksCallback: ({tutorProfileId = false}) {
+            return PrefetchHooks(
+              db: db,
+              explicitlyWatchedTables: [],
+              addJoins: <
+                  T extends TableManagerState<
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic>>(state) {
+                if (tutorProfileId) {
+                  state = state.withJoin(
+                    currentTable: table,
+                    currentColumn: table.tutorProfileId,
+                    referencedTable: $$ClassProgressImportsTableReferences
+                        ._tutorProfileIdTable(db),
+                    referencedColumn: $$ClassProgressImportsTableReferences
+                        ._tutorProfileIdTable(db)
+                        .profileId,
+                  ) as T;
+                }
+
+                return state;
+              },
+              getPrefetchedDataCallback: (items) async {
+                return [];
+              },
+            );
+          },
+        ));
+}
+
+typedef $$ClassProgressImportsTableProcessedTableManager
+    = ProcessedTableManager<
+        _$AppDatabase,
+        $ClassProgressImportsTable,
+        ClassProgressImportRow,
+        $$ClassProgressImportsTableFilterComposer,
+        $$ClassProgressImportsTableOrderingComposer,
+        $$ClassProgressImportsTableAnnotationComposer,
+        $$ClassProgressImportsTableCreateCompanionBuilder,
+        $$ClassProgressImportsTableUpdateCompanionBuilder,
+        (ClassProgressImportRow, $$ClassProgressImportsTableReferences),
+        ClassProgressImportRow,
+        PrefetchHooks Function({bool tutorProfileId})>;
 
 class $AppDatabaseManager {
   final _$AppDatabase _db;
@@ -9883,4 +11327,8 @@ class $AppDatabaseManager {
           _db, _db.activeSessionSnapshots);
   $$KudosTableTableManager get kudos =>
       $$KudosTableTableManager(_db, _db.kudos);
+  $$AppSettingsTableTableManager get appSettings =>
+      $$AppSettingsTableTableManager(_db, _db.appSettings);
+  $$ClassProgressImportsTableTableManager get classProgressImports =>
+      $$ClassProgressImportsTableTableManager(_db, _db.classProgressImports);
 }

@@ -7,6 +7,7 @@ import '../../../core/config/feature_flags.dart';
 import '../../../core/database/app_database.dart';
 import '../../../core/l10n/l10n.dart';
 import '../../backup/presentation/backup_screen.dart';
+import '../../onboarding/data/app_settings_repository.dart';
 import '../../profiles/data/profile_repository.dart';
 import '../../profiles/domain/avatars.dart';
 import '../../profiles/presentation/profile_editor_screen.dart';
@@ -16,10 +17,43 @@ import '../../review/presentation/review_preview_screen.dart';
 import '../../session/app_session.dart';
 import '../data/parent_settings_repository.dart';
 import '../domain/parent_auth_controller.dart';
+import 'pin_screen.dart';
 
 /// Espace parent (protégé par PIN) : gestion des profils et de la langue.
+/// Hors Mode Famille, il s'appelle « Réglages » et le PIN est facultatif.
 class ParentDashboardScreen extends ConsumerWidget {
   const ParentDashboardScreen({super.key});
+
+  /// Ajoute le PIN facultatif ; renvoie `true` s'il a été créé.
+  static Future<bool> createPin(
+    BuildContext context, {
+    Future<void> Function()? onPinCreated,
+  }) async =>
+      await Navigator.of(context).push<bool>(
+        MaterialPageRoute<bool>(
+          builder: (_) => PinScreen(
+            mode: PinScreenMode.setup,
+            openDashboard: false,
+            onPinCreated: onPinCreated,
+          ),
+        ),
+      ) ??
+      false;
+
+  Future<void> _changeMode(
+    BuildContext context,
+    WidgetRef ref,
+    UsageMode mode,
+  ) async {
+    final settings = ref.read(appSettingsRepositoryProvider);
+    final hasPin = ref.read(parentSettingsProvider).valueOrNull != null;
+    // Le Mode Famille exige un PIN parent : il est créé d'abord.
+    if (mode == UsageMode.family && !hasPin) {
+      await createPin(context, onPinCreated: () => settings.setMode(mode));
+      return;
+    }
+    await settings.setMode(mode);
+  }
 
   void _lockAndLeave(BuildContext context, WidgetRef ref) {
     ref.read(parentAuthProvider.notifier).lock();
@@ -68,6 +102,9 @@ class ParentDashboardScreen extends ConsumerWidget {
     final l10n = context.l10n;
     final profiles = ref.watch(profilesProvider).valueOrNull ?? const [];
     final parentLocale = ref.watch(appLocaleProvider);
+    final mode = ref.watch(usageModeProvider).valueOrNull ?? UsageMode.family;
+    final hasPin = ref.watch(parentSettingsProvider).valueOrNull != null;
+    final title = mode == UsageMode.family ? l10n.parentArea : l10n.settings;
     final learners = profiles.where((p) => FamilyClub.takesPart(p.role)).length;
     final goal =
         ref.watch(parentSettingsProvider).valueOrNull?.weeklyFamilyGoal ??
@@ -83,7 +120,7 @@ class ParentDashboardScreen extends ConsumerWidget {
       },
       child: Scaffold(
         appBar: AppBar(
-          title: Text(l10n.parentArea),
+          title: Text(title),
           actions: [
             IconButton(
               key: const Key('open_backup'),
@@ -121,59 +158,108 @@ class ParentDashboardScreen extends ConsumerWidget {
         body: ListView(
           padding: const EdgeInsets.fromLTRB(16, 16, 16, 96),
           children: [
+            if (!hasPin)
+              Card(
+                key: const Key('pin_protect_card'),
+                child: Padding(
+                  padding: const EdgeInsets.all(16),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        l10n.pinProtectTitle,
+                        style: Theme.of(context).textTheme.titleMedium,
+                      ),
+                      const SizedBox(height: 4),
+                      Text(l10n.pinProtectInfo),
+                      const SizedBox(height: 8),
+                      FilledButton.tonalIcon(
+                        key: const Key('add_pin'),
+                        onPressed: () => createPin(context),
+                        icon: const Icon(Icons.lock_outline),
+                        label: Text(l10n.pinProtectAction),
+                      ),
+                    ],
+                  ),
+                ),
+              )
+            else if (mode != UsageMode.family)
+              Text(l10n.pinProtectDone, key: const Key('pin_protect_done')),
+            const SizedBox(height: 16),
             Text(
-              l10n.parentLanguage,
+              l10n.usageMode,
               style: Theme.of(context).textTheme.titleMedium,
             ),
             const SizedBox(height: 8),
-            SegmentedButton<AppLocale>(
-              key: const Key('parent_locale'),
+            SegmentedButton<UsageMode>(
+              key: const Key('usage_mode'),
               segments: [
-                for (final locale in FeatureFlags.selectableLocales)
-                  ButtonSegment(
-                    value: locale,
-                    label: Text(l10n.localeLabel(locale)),
-                  ),
+                for (final m in UsageMode.values)
+                  ButtonSegment(value: m, label: Text(l10n.usageModeLabel(m))),
               ],
-              selected: {parentLocale},
-              onSelectionChanged: (selection) => ref
-                  .read(parentSettingsRepositoryProvider)
-                  .setParentLocale(selection.single),
+              selected: {mode},
+              onSelectionChanged: (s) => _changeMode(context, ref, s.single),
             ),
             const SizedBox(height: 24),
+            // Sans PIN, aucune langue « parent » n'est enregistrée :
+            // l'interface suit le premier profil.
+            if (hasPin) ...[
+              Text(
+                l10n.parentLanguage,
+                style: Theme.of(context).textTheme.titleMedium,
+              ),
+              const SizedBox(height: 8),
+              SegmentedButton<AppLocale>(
+                key: const Key('parent_locale'),
+                segments: [
+                  for (final locale in FeatureFlags.selectableLocales)
+                    ButtonSegment(
+                      value: locale,
+                      label: Text(l10n.localeLabel(locale)),
+                    ),
+                ],
+                selected: {parentLocale},
+                onSelectionChanged: (selection) => ref
+                    .read(parentSettingsRepositoryProvider)
+                    .setParentLocale(selection.single),
+              ),
+              const SizedBox(height: 24),
+            ],
             // Objectif du défi familial : réglé par pas, sans saisie libre.
-            Text(
-              l10n.parentWeeklyGoal,
-              style: Theme.of(context).textTheme.titleMedium,
-            ),
-            Row(
-              children: [
-                IconButton.outlined(
-                  key: const Key('family_goal_less'),
-                  tooltip: l10n.parentGoalLess,
-                  onPressed: goal > FamilyClub.minGoal
-                      ? () => setGoal(goal - FamilyClub.goalStep)
-                      : null,
-                  icon: const Icon(Icons.remove),
-                ),
-                Expanded(
-                  child: Text(
-                    l10n.parentWeeklyGoalValue(goal),
-                    key: const Key('family_goal_value'),
-                    textAlign: TextAlign.center,
+            if (mode == UsageMode.family) ...[
+              Text(
+                l10n.parentWeeklyGoal,
+                style: Theme.of(context).textTheme.titleMedium,
+              ),
+              Row(
+                children: [
+                  IconButton.outlined(
+                    key: const Key('family_goal_less'),
+                    tooltip: l10n.parentGoalLess,
+                    onPressed: goal > FamilyClub.minGoal
+                        ? () => setGoal(goal - FamilyClub.goalStep)
+                        : null,
+                    icon: const Icon(Icons.remove),
                   ),
-                ),
-                IconButton.outlined(
-                  key: const Key('family_goal_more'),
-                  tooltip: l10n.parentGoalMore,
-                  onPressed: goal < FamilyClub.maxGoal
-                      ? () => setGoal(goal + FamilyClub.goalStep)
-                      : null,
-                  icon: const Icon(Icons.add),
-                ),
-              ],
-            ),
-            const SizedBox(height: 24),
+                  Expanded(
+                    child: Text(
+                      l10n.parentWeeklyGoalValue(goal),
+                      key: const Key('family_goal_value'),
+                      textAlign: TextAlign.center,
+                    ),
+                  ),
+                  IconButton.outlined(
+                    key: const Key('family_goal_more'),
+                    tooltip: l10n.parentGoalMore,
+                    onPressed: goal < FamilyClub.maxGoal
+                        ? () => setGoal(goal + FamilyClub.goalStep)
+                        : null,
+                    icon: const Icon(Icons.add),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 24),
+            ],
             Text(l10n.profiles, style: Theme.of(context).textTheme.titleMedium),
             for (final profile in profiles)
               Card(

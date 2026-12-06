@@ -312,6 +312,7 @@ void main() {
     await insertProfile(db, id: 'tom', name: 'Tom');
     await ParentSettingsRepository(db, testPinHasher, DateTime.now)
         .setPin('2468', parentLocale: AppLocale.fr);
+    await downgradeToV3(db);
     for (final sql in [
       'DROP TABLE kudos',
       'CREATE TABLE ps_v1 (id INTEGER NOT NULL PRIMARY KEY CHECK (id = 1), '

@@ -3,8 +3,8 @@ import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../core/l10n/l10n.dart';
-import '../features/profiles/presentation/profile_selection_screen.dart';
 import '../features/session/app_session.dart';
+import 'app_entry.dart';
 
 class OmniLearnApp extends ConsumerWidget {
   const OmniLearnApp({super.key});
@@ -27,7 +27,7 @@ class OmniLearnApp extends ConsumerWidget {
         colorScheme: ColorScheme.fromSeed(seedColor: const Color(0xFF3B6FD8)),
         useMaterial3: true,
       ),
-      home: const ProfileSelectionScreen(),
+      home: const AppEntry(),
     );
   }
 }

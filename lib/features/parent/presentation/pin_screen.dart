@@ -12,9 +12,22 @@ enum PinScreenMode { setup, verify }
 
 /// Création (avec confirmation) ou saisie du code PIN parent.
 class PinScreen extends ConsumerStatefulWidget {
-  const PinScreen({super.key, required this.mode});
+  const PinScreen({
+    super.key,
+    required this.mode,
+    this.onPinCreated,
+    this.openDashboard = true,
+  });
 
   final PinScreenMode mode;
+
+  /// Appelé une fois le PIN créé et confirmé (ex. enregistrer le Mode
+  /// Famille choisi au premier lancement).
+  final Future<void> Function()? onPinCreated;
+
+  /// `false` : l'écran se ferme (résultat `true`) au lieu d'ouvrir l'espace
+  /// parent, par exemple quand le PIN est ajouté depuis les Réglages.
+  final bool openDashboard;
 
   @override
   ConsumerState<PinScreen> createState() => _PinScreenState();
@@ -57,7 +70,12 @@ class _PinScreenState extends ConsumerState<PinScreen> {
     await ref
         .read(parentSettingsRepositoryProvider)
         .setPin(pin, parentLocale: ref.read(appLocaleProvider));
+    await widget.onPinCreated?.call();
     ref.read(parentAuthProvider.notifier).unlockAfterSetup();
+    if (!widget.openDashboard) {
+      if (mounted) Navigator.of(context).pop(true);
+      return;
+    }
     _openDashboard();
   }
 

@@ -207,6 +207,7 @@ void main() {
       await insertConcept(db, 'c_eq', 1);
       await insertStepSolverItem(db, 'eq_1', 'c_eq');
       final profile = await insertProfile(db);
+      await downgradeToV3(db);
       for (final sql in [
         'ALTER TABLE concepts DROP COLUMN key_idea_i18n_json',
         'ALTER TABLE concepts DROP COLUMN worked_example_i18n_json',
@@ -229,7 +230,7 @@ void main() {
         profile,
       );
       final version = await db.customSelect('PRAGMA user_version').getSingle();
-      expect(version.data.values.single, 3);
+      expect(version.data.values.single, db.schemaVersion);
       // Le contenu se réimporte ensuite avec ses leçons.
       await SeedImporter(db).import(parse(withLesson(sampleLessonJson())));
       expect(
@@ -253,7 +254,7 @@ void main() {
       await insertProfile(source, id: 'lea', name: 'Léa');
       final bytes = await BackupService(source, codec, now).exportBytes('2468');
       final payload = await codec.decrypt(bytes, '2468');
-      expect(payload['schemaVersion'], 3);
+      expect(payload['schemaVersion'], source.schemaVersion);
       final v2 = await codec.encrypt({...payload, 'schemaVersion': 2}, '2468');
       final report =
           await BackupService(target, codec, now).importBytes(v2, '2468');

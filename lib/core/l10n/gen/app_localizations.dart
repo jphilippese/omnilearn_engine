@@ -2037,6 +2037,162 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Review the lesson'**
   String get lessonReview;
+
+  /// No description provided for @ageAdult.
+  ///
+  /// In en, this message translates to:
+  /// **'University / Adult'**
+  String get ageAdult;
+
+  /// No description provided for @onboardingTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Welcome to OmniLearn'**
+  String get onboardingTitle;
+
+  /// No description provided for @onboardingSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'How will this device be used?'**
+  String get onboardingSubtitle;
+
+  /// No description provided for @modeFamilyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Family'**
+  String get modeFamilyTitle;
+
+  /// No description provided for @modeFamilyInfo.
+  ///
+  /// In en, this message translates to:
+  /// **'A parent creates a 4-digit PIN, then the children\'s profiles.'**
+  String get modeFamilyInfo;
+
+  /// No description provided for @modeSoloTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Independent learner (13+ / university)'**
+  String get modeSoloTitle;
+
+  /// No description provided for @modeSoloInfo.
+  ///
+  /// In en, this message translates to:
+  /// **'Create your own profile and start right away. No PIN needed: you can add one later in Settings.'**
+  String get modeSoloInfo;
+
+  /// No description provided for @modeClassTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Tutor / Classroom'**
+  String get modeClassTitle;
+
+  /// No description provided for @modeClassInfo.
+  ///
+  /// In en, this message translates to:
+  /// **'Create your tutor profile, then add and follow your apprentices. PIN optional.'**
+  String get modeClassInfo;
+
+  /// No description provided for @modeFamilyShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Family'**
+  String get modeFamilyShort;
+
+  /// No description provided for @modeSoloShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Independent'**
+  String get modeSoloShort;
+
+  /// No description provided for @modeClassShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Classroom'**
+  String get modeClassShort;
+
+  /// No description provided for @onboardingChangeLater.
+  ///
+  /// In en, this message translates to:
+  /// **'You can change the mode later in Settings.'**
+  String get onboardingChangeLater;
+
+  /// No description provided for @soloSetupTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your profile'**
+  String get soloSetupTitle;
+
+  /// No description provided for @tutorSetupTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your tutor profile'**
+  String get tutorSetupTitle;
+
+  /// No description provided for @setupBand13to14.
+  ///
+  /// In en, this message translates to:
+  /// **'13–14 years'**
+  String get setupBand13to14;
+
+  /// No description provided for @setupBand15to18.
+  ///
+  /// In en, this message translates to:
+  /// **'15–18 years'**
+  String get setupBand15to18;
+
+  /// No description provided for @setupStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Let\'s go'**
+  String get setupStart;
+
+  /// No description provided for @settings.
+  ///
+  /// In en, this message translates to:
+  /// **'Settings'**
+  String get settings;
+
+  /// No description provided for @usageMode.
+  ///
+  /// In en, this message translates to:
+  /// **'Usage mode'**
+  String get usageMode;
+
+  /// No description provided for @pinProtectTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Protect with a PIN'**
+  String get pinProtectTitle;
+
+  /// No description provided for @pinProtectInfo.
+  ///
+  /// In en, this message translates to:
+  /// **'Without a PIN, anyone using this device can open Settings. A PIN is also needed for encrypted backups.'**
+  String get pinProtectInfo;
+
+  /// No description provided for @pinProtectAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Create a PIN'**
+  String get pinProtectAction;
+
+  /// No description provided for @pinProtectDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Settings are protected by a PIN.'**
+  String get pinProtectDone;
+
+  /// No description provided for @backupNeedsPin.
+  ///
+  /// In en, this message translates to:
+  /// **'Create a PIN first in Settings: it encrypts the backup.'**
+  String get backupNeedsPin;
+
+  /// No description provided for @classEnterPin.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the PIN to open the class'**
+  String get classEnterPin;
 }
 
 class _AppLocalizationsDelegate

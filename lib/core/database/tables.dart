@@ -67,6 +67,16 @@ class LearnerProfiles extends Table {
       text().withDefault(const Constant('[]'))();
   IntColumn get createdAt => integer()();
 
+  /// Concepts « À travailler » attribués par un tuteur (0 à 3, schéma 4),
+  /// épinglés en tête de « Mon parcours ».
+  TextColumn get assignedConceptIdsJson =>
+      text().withDefault(const Constant('[]'))();
+
+  /// Objectif de classe hebdomadaire d'un profil tuteur (activités réussies
+  /// par ses apprentis) ; null = objectif par défaut (schéma 4).
+  IntColumn get weeklyClassGoal =>
+      integer().nullable().check(weeklyClassGoal.isBetweenValues(1, 500))();
+
   @override
   Set<Column<Object>> get primaryKey => {profileId};
 
@@ -323,5 +333,60 @@ class Kudos extends Table {
   @override
   List<String> get customConstraints => [
         'CHECK (from_profile_id <> to_profile_id)',
+      ];
+}
+
+/// 13. Réglages de l'application (ligne unique, id = 1 ; schéma 4) : mode
+/// d'utilisation choisi au premier lancement. Indépendants du PIN parent,
+/// qui reste facultatif hors Mode Famille.
+@DataClassName('AppSettingsRow')
+class AppSettings extends Table {
+  @override
+  String get tableName => 'app_settings';
+
+  IntColumn get id => integer().check(id.equals(1))();
+  TextColumn get usageMode => text()
+      .map(UsageMode.converter)
+      .check(usageMode.isIn(UsageMode.converter.codes))();
+  IntColumn get createdAt => integer()();
+
+  @override
+  Set<Column<Object>> get primaryKey => {id};
+}
+
+/// 14. Résumés de progression `.omniprogress` importés par un tuteur pour
+/// suivre un élève à distance (schéma 4). Un seul résumé, le plus récent,
+/// par élève et par tuteur.
+@DataClassName('ClassProgressImportRow')
+class ClassProgressImports extends Table {
+  @override
+  String get tableName => 'class_progress_imports';
+
+  TextColumn get importId => text()();
+  TextColumn get tutorProfileId => text()
+      .references(LearnerProfiles, #profileId, onDelete: KeyAction.cascade)();
+
+  /// Identifiant du profil sur l'appareil de l'élève (aucune autre donnée
+  /// d'identification).
+  TextColumn get learnerKey => text()();
+  TextColumn get displayName => text()
+      .withLength(min: 1, max: 30)
+      .check(displayName.trim().length.isBiggerThanValue(0))();
+  TextColumn get avatarId => text()();
+  TextColumn get ageBand => text()
+      .map(AgeBand.converter)
+      .check(ageBand.isIn(AgeBand.converter.codes))();
+
+  /// Résumé validé : maîtrises, devoirs, série, erreurs fréquentes.
+  TextColumn get summaryJson => text()();
+  IntColumn get exportedAt => integer()();
+  IntColumn get importedAt => integer()();
+
+  @override
+  Set<Column<Object>> get primaryKey => {importId};
+
+  @override
+  List<Set<Column<Object>>> get uniqueKeys => [
+        {tutorProfileId, learnerKey},
       ];
 }

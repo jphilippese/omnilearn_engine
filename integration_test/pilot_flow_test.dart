@@ -90,12 +90,12 @@ void main() {
     final dir = await Directory.systemTemp.createTemp('omni_it_');
     var db = await open(dir);
 
-    // 1. Premier lancement : aucun profil.
+    // 1. Premier lancement : choix du mode d'utilisation (T6.1).
     await launch(tester, db);
-    expect(find.byKey(const Key('no_profiles')), findsOneWidget);
+    expect(find.byKey(const Key('mode_solo')), findsOneWidget);
 
-    // 2. Création du PIN parent (saisie + confirmation).
-    await tapKey(tester, 'open_parent_area');
+    // 2. Mode Famille : création du PIN parent (saisie + confirmation).
+    await tapKey(tester, 'mode_family');
     await enterPin(tester);
     await enterPin(tester);
     expect(find.byKey(const Key('add_profile')), findsOneWidget);

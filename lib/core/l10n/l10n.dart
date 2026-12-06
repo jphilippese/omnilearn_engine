@@ -16,6 +16,13 @@ extension DomainLabels on AppLocalizations {
         AgeBand.primary6to10 => agePrimary,
         AgeBand.middle11to14 => ageMiddle,
         AgeBand.high15to18 => ageHigh,
+        AgeBand.adult => ageAdult,
+      };
+
+  String usageModeLabel(UsageMode mode) => switch (mode) {
+        UsageMode.family => modeFamilyShort,
+        UsageMode.solo => modeSoloShort,
+        UsageMode.classroom => modeClassShort,
       };
 
   String roleLabel(LearnerRole role) => switch (role) {

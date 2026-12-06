@@ -1215,4 +1215,88 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get lessonReview => 'Review the lesson';
+
+  @override
+  String get ageAdult => 'University / Adult';
+
+  @override
+  String get onboardingTitle => 'Welcome to OmniLearn';
+
+  @override
+  String get onboardingSubtitle => 'How will this device be used?';
+
+  @override
+  String get modeFamilyTitle => 'Family';
+
+  @override
+  String get modeFamilyInfo =>
+      'A parent creates a 4-digit PIN, then the children\'s profiles.';
+
+  @override
+  String get modeSoloTitle => 'Independent learner (13+ / university)';
+
+  @override
+  String get modeSoloInfo =>
+      'Create your own profile and start right away. No PIN needed: you can add one later in Settings.';
+
+  @override
+  String get modeClassTitle => 'Tutor / Classroom';
+
+  @override
+  String get modeClassInfo =>
+      'Create your tutor profile, then add and follow your apprentices. PIN optional.';
+
+  @override
+  String get modeFamilyShort => 'Family';
+
+  @override
+  String get modeSoloShort => 'Independent';
+
+  @override
+  String get modeClassShort => 'Classroom';
+
+  @override
+  String get onboardingChangeLater =>
+      'You can change the mode later in Settings.';
+
+  @override
+  String get soloSetupTitle => 'Your profile';
+
+  @override
+  String get tutorSetupTitle => 'Your tutor profile';
+
+  @override
+  String get setupBand13to14 => '13–14 years';
+
+  @override
+  String get setupBand15to18 => '15–18 years';
+
+  @override
+  String get setupStart => 'Let\'s go';
+
+  @override
+  String get settings => 'Settings';
+
+  @override
+  String get usageMode => 'Usage mode';
+
+  @override
+  String get pinProtectTitle => 'Protect with a PIN';
+
+  @override
+  String get pinProtectInfo =>
+      'Without a PIN, anyone using this device can open Settings. A PIN is also needed for encrypted backups.';
+
+  @override
+  String get pinProtectAction => 'Create a PIN';
+
+  @override
+  String get pinProtectDone => 'Settings are protected by a PIN.';
+
+  @override
+  String get backupNeedsPin =>
+      'Create a PIN first in Settings: it encrypts the backup.';
+
+  @override
+  String get classEnterPin => 'Enter the PIN to open the class';
 }
