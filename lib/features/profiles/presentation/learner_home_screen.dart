@@ -8,6 +8,8 @@ import '../../../core/l10n/l10n.dart';
 import '../../assessment/data/assessment_repository.dart';
 import '../../early/domain/early_activity.dart';
 import '../../early/presentation/early_activity_screen.dart';
+import '../../lesson/data/lesson_repository.dart';
+import '../../lesson/presentation/concept_lesson_screen.dart';
 import '../../session/app_session.dart';
 import '../../session/data/learning_repository.dart';
 import '../../session/domain/learning_item.dart';
@@ -26,6 +28,7 @@ class LearnerDashboard {
     required this.budget,
     this.path = const [],
     this.placementItemIds = const [],
+    this.lessonConceptIds = const {},
   });
 
   /// Séance interrompue à reprendre (null = aucune).
@@ -40,6 +43,9 @@ class LearnerDashboard {
 
   /// Test de positionnement proposé à la première séance (vide = non).
   final List<String> placementItemIds;
+
+  /// Concepts dont la micro-leçon est affichable (T5.3).
+  final Set<String> lessonConceptIds;
 }
 
 final learnerDashboardProvider =
@@ -58,18 +64,20 @@ final learnerDashboardProvider =
         budget: ScreenTimeBudget(limit: limit, used: Duration.zero),
       );
     }
-    final (snapshot, warmUp, used, path, needsPlacement) = await (
+    final (snapshot, warmUp, used, path, needsPlacement, lessons) = await (
       repo.loadSnapshot(profileId),
       assessments.warmUpItemIds(profileId),
       repo.screenTimeToday(profileId),
       repo.conceptPath(profileId, profile.ageBand),
       assessments.needsPlacement(profileId, profile.ageBand),
+      ref.watch(lessonRepositoryProvider).conceptsWithLesson(),
     ).wait;
     return LearnerDashboard(
       snapshot: snapshot,
       warmUpItemIds: warmUp,
       budget: ScreenTimeBudget(limit: limit, used: used),
       path: path,
+      lessonConceptIds: lessons,
       placementItemIds: needsPlacement
           ? await assessments.placementItemIds(profile.ageBand)
           : const [],
@@ -99,6 +107,22 @@ class LearnerHomeScreen extends ConsumerWidget {
       ),
     );
     ref.invalidate(learnerDashboardProvider(profileId));
+  }
+
+  /// Pré-test → pratique (la micro-leçon d'un nouveau concept s'ouvre
+  /// avant la première pratique, T5.3), puis post-test une fois maîtrisé.
+  Future<void> _startConcept(
+    BuildContext context,
+    WidgetRef ref,
+    ConceptProgress concept,
+  ) async {
+    final plan = await ref.read(assessmentRepositoryProvider).conceptPlan(
+          profileId,
+          concept.conceptId,
+          masteryPct: concept.masteryPct,
+        );
+    if (plan == null || !context.mounted) return;
+    await _open(context, ref, plan);
   }
 
   @override
@@ -301,17 +325,24 @@ class LearnerHomeScreen extends ConsumerWidget {
         for (final concept in data.path)
           _ConceptTile(
             concept: concept,
-            onTap: () async {
-              // Pré-test → pratique, puis post-test une fois maîtrisé.
-              final plan =
-                  await ref.read(assessmentRepositoryProvider).conceptPlan(
-                        profileId,
-                        concept.conceptId,
-                        masteryPct: concept.masteryPct,
-                      );
-              if (plan == null || !context.mounted) return;
-              await _open(context, ref, plan);
-            },
+            onTap: () => _startConcept(context, ref, concept),
+            // Leçon consultable à tout moment ; « Passer à la pratique »
+            // lance ensuite la séance du concept.
+            onLesson: data.lessonConceptIds.contains(concept.conceptId)
+                ? () async {
+                    final practise = await Navigator.of(context).push(
+                      MaterialPageRoute<bool>(
+                        builder: (_) => ConceptLessonScreen(
+                          profileId: profileId,
+                          conceptId: concept.conceptId,
+                        ),
+                      ),
+                    );
+                    if (practise == true && context.mounted) {
+                      await _startConcept(context, ref, concept);
+                    }
+                  }
+                : null,
           ),
       ],
     ];
@@ -320,10 +351,17 @@ class LearnerHomeScreen extends ConsumerWidget {
 
 /// Étape du fil : nom localisé, maîtrise, prérequis conseillés.
 class _ConceptTile extends ConsumerWidget {
-  const _ConceptTile({required this.concept, required this.onTap});
+  const _ConceptTile({
+    required this.concept,
+    required this.onTap,
+    this.onLesson,
+  });
 
   final ConceptProgress concept;
   final VoidCallback onTap;
+
+  /// Ouvre la micro-leçon (null : pas de leçon affichable).
+  final VoidCallback? onLesson;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -360,7 +398,15 @@ class _ConceptTile extends ConsumerWidget {
               ),
           ],
         ),
-        trailing: const Icon(Icons.chevron_right),
+        trailing: onLesson == null
+            ? const Icon(Icons.chevron_right)
+            : IconButton(
+                key: Key('concept_lesson_${concept.conceptId}'),
+                tooltip: l10n.lessonOpen,
+                constraints: const BoxConstraints(minWidth: 48, minHeight: 48),
+                icon: const Icon(Icons.menu_book_outlined),
+                onPressed: onLesson,
+              ),
       ),
     );
   }

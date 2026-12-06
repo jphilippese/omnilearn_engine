@@ -1,3 +1,4 @@
+import 'package:drift/drift.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/database/app_database.dart';
@@ -40,6 +41,35 @@ class LessonRepository {
       lesson: lesson,
       conceptName: LearningItem.decodeI18n(row.nameI18nJson),
     );
+  }
+
+  /// Seuil de maîtrise sous lequel un concept est « nouveau » (T5.3).
+  static const newConceptMasteryPct = 20.0;
+
+  /// Ouverture automatique de la leçon (T5.3) : le concept a une leçon
+  /// affichable, sa maîtrise est < 20 % et le profil n'a encore aucune
+  /// tentative sur un item de pratique de ce concept. Le pré-test ne compte
+  /// pas : la leçon s'ouvre après lui, pour ne pas fausser le gain mesuré.
+  Future<bool> shouldAutoOpen(String profileId, String conceptId) async {
+    if (!(await conceptsWithLesson()).contains(conceptId)) return false;
+    final row = await _db.customSelect(
+      'SELECT '
+      '(SELECT MIN(procedural_mastery_pct, conceptual_mastery_pct) '
+      ' FROM review_states WHERE profile_id = ?1 AND concept_id = ?2) '
+      ' AS mastery, '
+      '(SELECT COUNT(*) FROM attempt_events a '
+      ' JOIN items i ON i.item_id = a.item_id '
+      ' WHERE a.profile_id = ?1 AND i.concept_id = ?2 '
+      ' AND i.item_purpose = ?3) AS practice',
+      variables: [
+        Variable.withString(profileId),
+        Variable.withString(conceptId),
+        Variable.withString(ItemPurpose.practice.code),
+      ],
+      readsFrom: {_db.reviewStates, _db.attemptEvents, _db.items},
+    ).getSingle();
+    final mastery = row.read<double?>('mastery') ?? 0;
+    return mastery < newConceptMasteryPct && row.read<int>('practice') == 0;
   }
 
   /// Concepts dont la leçon est affichable (icône « Leçon » du parcours).

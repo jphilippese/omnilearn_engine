@@ -17,6 +17,8 @@ import '../../formula_rebuilder/domain/formula_engine.dart';
 import '../../formula_rebuilder/presentation/formula_rebuilder_view.dart';
 import '../../fraction_model/domain/fraction_model_state.dart';
 import '../../fraction_model/presentation/fraction_model_view.dart';
+import '../../lesson/data/lesson_repository.dart';
+import '../../lesson/presentation/concept_lesson_screen.dart';
 import '../../profiles/data/profile_repository.dart';
 import '../../step_solver/domain/step_solver_engine.dart';
 import '../../step_solver/presentation/step_solver_view.dart';
@@ -94,6 +96,12 @@ class _LearningSessionScreenState extends ConsumerState<LearningSessionScreen> {
 
   bool get _tutored => widget.tutorProfileId != null;
 
+  /// Concepts dont la micro-leçon est affichable (T5.3).
+  Set<String> _lessonConcepts = const {};
+
+  /// Concepts dont la leçon s'est déjà ouverte seule pendant cette séance.
+  final _lessonAutoOpened = <String>{};
+
   /// Positionnement : échecs consécutifs (arrêt adaptatif).
   int _placementFailures = 0;
 
@@ -137,6 +145,10 @@ class _LearningSessionScreenState extends ConsumerState<LearningSessionScreen> {
         );
       }
     });
+    final lessons =
+        await ref.read(lessonRepositoryProvider).conceptsWithLesson();
+    if (!mounted) return;
+    _lessonConcepts = lessons;
     await _startScreenTimeGuard();
     if (!mounted || _timeUp) return;
     await _loadCurrentItem();
@@ -206,6 +218,13 @@ class _LearningSessionScreenState extends ConsumerState<LearningSessionScreen> {
       _itemDone = item != null && _isDoneState(item, _initialTemplateState);
     });
     if (item == null) return;
+    if (await _shouldAutoOpenLesson(item)) {
+      // Nouveau concept : la leçon s'ouvre avant la première pratique
+      // (après le pré-test), le chronomètre de l'item n'a pas démarré.
+      _lessonAutoOpened.add(item.conceptId);
+      await _openLesson(item, LessonExit.practice);
+      if (!mounted || _timeUp) return;
+    }
     _itemClock
       ..reset()
       ..start();
@@ -219,6 +238,60 @@ class _LearningSessionScreenState extends ConsumerState<LearningSessionScreen> {
       unawaited(reader.read(item.promptFor(reader.locale)));
     }
     if (_initialTemplateState == null) _saveSnapshot();
+  }
+
+  // --- Micro-leçon (T5.3) ---------------------------------------------------
+
+  /// Pratique d'un concept, hors tests et révisions chronométrées.
+  bool _lessonAllowedFor(LearningItem item) =>
+      _plan.mode == SessionMode.practice &&
+      item.purpose == ItemPurpose.practice &&
+      _lessonConcepts.contains(item.conceptId);
+
+  bool get _canReviewLesson {
+    final item = _item;
+    return item != null &&
+        !_timeUp &&
+        !_sessionDone &&
+        _loadError == null &&
+        _lessonAllowedFor(item);
+  }
+
+  Future<bool> _shouldAutoOpenLesson(LearningItem item) async {
+    if (!_recordsData ||
+        _itemDone ||
+        _initialTemplateState != null ||
+        _lessonAutoOpened.contains(item.conceptId) ||
+        !_lessonAllowedFor(item)) {
+      return false;
+    }
+    final open = await ref
+        .read(lessonRepositoryProvider)
+        .shouldAutoOpen(widget.profileId, item.conceptId);
+    return open && mounted;
+  }
+
+  /// Ouvre la leçon par-dessus la séance : le gabarit garde son état et le
+  /// chronomètre de l'item est suspendu pendant la lecture (la durée de la
+  /// prochaine tentative ne compte pas le temps passé dans la leçon).
+  Future<void> _openLesson(LearningItem item, LessonExit exit) async {
+    final itemRunning = _itemClock.isRunning;
+    final attemptRunning = _sinceLastAttempt.isRunning;
+    _itemClock.stop();
+    _sinceLastAttempt.stop();
+    unawaited(_readAloud?.stop());
+    await Navigator.of(context).push(
+      MaterialPageRoute<bool>(
+        builder: (_) => ConceptLessonScreen(
+          profileId: widget.profileId,
+          conceptId: item.conceptId,
+          exit: exit,
+        ),
+      ),
+    );
+    if (!mounted) return;
+    if (itemRunning && !_itemDone && !_timeUp) _itemClock.start();
+    if (attemptRunning && !_timeUp) _sinceLastAttempt.start();
   }
 
   static bool _isDoneState(LearningItem item, Map<String, Object?>? state) {
@@ -450,6 +523,16 @@ class _LearningSessionScreenState extends ConsumerState<LearningSessionScreen> {
           },
           key: const Key('session_title'),
         ),
+        actions: [
+          if (_canReviewLesson)
+            IconButton(
+              key: const Key('session_review_lesson'),
+              tooltip: l10n.lessonReview,
+              constraints: const BoxConstraints(minWidth: 48, minHeight: 48),
+              icon: const Icon(Icons.menu_book_outlined),
+              onPressed: () => _openLesson(_item!, LessonExit.backToExercise),
+            ),
+        ],
       ),
       body: SafeArea(
         child: _readAloud == null
