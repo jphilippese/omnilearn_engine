@@ -130,6 +130,8 @@ class LearningRepository {
     ItemTemplate.fractionModel,
     ItemTemplate.stepSolver,
     ItemTemplate.dimensionalAnalysisBuilder,
+    ItemTemplate.formulaRebuilder,
+    ItemTemplate.dynamicBalancer,
   ];
 
   List<ReviewStatus> get _playableStatuses => allowDraftContent

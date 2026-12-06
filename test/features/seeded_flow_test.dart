@@ -164,4 +164,55 @@ void main() {
     expect(review.proceduralMasteryPct, 40);
     await dispose(tester);
   });
+
+  /// Fait défiler la tuile jusqu'au milieu de l'écran, puis l'ouvre.
+  Future<void> openConcept(WidgetTester tester, String id) async {
+    final tile = find.byKey(Key('concept_$id'));
+    await tester.scrollUntilVisible(tile, 300);
+    await tester.drag(find.byType(Scrollable).first, const Offset(0, -400));
+    await tester.pumpAndSettle();
+    await tester.tap(tile);
+    await tester.pumpAndSettle();
+  }
+
+  testWidgets('lycée (FR) : formule puis équation chimique, jouées en séance',
+      (tester) async {
+    await pumpHome(tester, ageBand: AgeBand.high15to18);
+
+    await openConcept(tester, 'formula_rearrange');
+    await tester.pumpAndSettle();
+    expect(
+      find.text("Moles à partir d'une masse : construis la formule de n."),
+      findsOneWidget,
+    );
+    await tapKey(tester, 'fx_top_m');
+    await tapKey(tester, 'fx_bottom_M');
+    await tapKey(tester, 'fx_check');
+    await tester.pumpAndSettle();
+    expect(find.text('Bravo ! n = m / M'), findsOneWidget);
+    await tapKey(tester, 'session_next');
+    await tester.pumpAndSettle();
+    expect(
+        find.text('Concentration d\'une solution : construis la formule '
+            'de C.'),
+        findsOneWidget);
+    tester.state<NavigatorState>(find.byType(Navigator).first).pop();
+    await tester.pumpAndSettle();
+
+    await openConcept(tester, 'equation_balancing');
+    await tester.pumpAndSettle();
+    expect(find.text('Équilibre : H2 + O2 → H2O'), findsOneWidget);
+    await tapKey(tester, 'db_plus_0');
+    await tapKey(tester, 'db_plus_2');
+    await tapKey(tester, 'db_check');
+    await tester.pumpAndSettle();
+    expect(find.text('Équilibrée ! 2 H2 + O2 → 2 H2O'), findsOneWidget);
+
+    final steps = {
+      for (final a in await db.select(db.attemptEvents).get())
+        a.itemId: a.stepId,
+    };
+    expect(steps, {'formula_pre': 'formula', 'balance_pre': 'balance'});
+    await dispose(tester);
+  });
 }
