@@ -12,7 +12,7 @@
    },
    "prerequisites": [],
    "lesson": {
-    "reviewStatus": "draft",
+    "reviewStatus": "signed",
     "keyIdea": {
      "text": {
       "en": "A fraction names equal parts of one whole: the bottom number says how many equal parts, the top number says how many we take.",
@@ -67,7 +67,8 @@
       "fr": "Toutes les parts doivent avoir la même taille, sinon ce n'est pas une fraction de la tablette.",
       "es": "Todas las partes deben tener el mismo tamaño; si no, no es una fracción de la tableta."
      }
-    }
+    },
+    "reviewer": "Philippe Segoulin (2026-12-06)"
    }
   },
   {
@@ -83,7 +84,7 @@
     "frac_represent"
    ],
    "lesson": {
-    "reviewStatus": "draft",
+    "reviewStatus": "signed",
     "keyIdea": {
      "text": {
       "en": "Equivalent fractions show the same amount with a different number of parts: multiply (or divide) the top and the bottom by the same number.",
@@ -142,7 +143,8 @@
      },
      "wrongTex": "\\frac{2+1}{3+1} = \\frac{3}{4}",
      "rightTex": "\\frac{2 \\times 3}{3 \\times 3} = \\frac{6}{9}"
-    }
+    },
+    "reviewer": "Philippe Segoulin (2026-12-06)"
    }
   },
   {
@@ -158,7 +160,7 @@
     "frac_equivalent"
    ],
    "lesson": {
-    "reviewStatus": "draft",
+    "reviewStatus": "signed",
     "keyIdea": {
      "text": {
       "en": "To compare two fractions, write them with the same number of parts (the same denominator), then compare the tops.",
@@ -225,7 +227,8 @@
      },
      "wrongTex": "\\frac{1}{8} > \\frac{1}{4}",
      "rightTex": "\\frac{1}{8} < \\frac{1}{4}"
-    }
+    },
+    "reviewer": "Philippe Segoulin (2026-12-06)"
    }
   },
   {
@@ -241,7 +244,7 @@
     "frac_equivalent"
    ],
    "lesson": {
-    "reviewStatus": "draft",
+    "reviewStatus": "signed",
     "keyIdea": {
      "text": {
       "en": "Simplifying a fraction means writing the same amount with fewer, bigger parts: divide the top and the bottom by the same number.",
@@ -300,7 +303,8 @@
      },
      "wrongTex": "\\frac{9}{12} = \\frac{3}{12}",
      "rightTex": "\\frac{9 \\div 3}{12 \\div 3} = \\frac{3}{4}"
-    }
+    },
+    "reviewer": "Philippe Segoulin (2026-12-06)"
    }
   },
   {
@@ -316,7 +320,7 @@
     "frac_represent"
    ],
    "lesson": {
-    "reviewStatus": "draft",
+    "reviewStatus": "signed",
     "keyIdea": {
      "text": {
       "en": "When the parts are the same size (same denominator), add the tops and keep the bottom.",
@@ -374,7 +378,8 @@
      },
      "wrongTex": "\\frac{2}{7} + \\frac{3}{7} = \\frac{5}{14}",
      "rightTex": "\\frac{2}{7} + \\frac{3}{7} = \\frac{5}{7}"
-    }
+    },
+    "reviewer": "Philippe Segoulin (2026-12-06)"
    }
   },
   {
@@ -390,7 +395,7 @@
     "frac_equivalent"
    ],
    "lesson": {
-    "reviewStatus": "draft",
+    "reviewStatus": "signed",
     "keyIdea": {
      "text": {
       "en": "To add fractions with different denominators, first cut them into parts of the same size, then add the tops.",
@@ -449,7 +454,8 @@
      },
      "wrongTex": "\\frac{1}{2} + \\frac{1}{8} = \\frac{2}{10}",
      "rightTex": "\\frac{4}{8} + \\frac{1}{8} = \\frac{5}{8}"
-    }
+    },
+    "reviewer": "Philippe Segoulin (2026-12-06)"
    }
   },
   {
@@ -465,7 +471,7 @@
     "frac_add_like"
    ],
    "lesson": {
-    "reviewStatus": "draft",
+    "reviewStatus": "signed",
     "keyIdea": {
      "text": {
       "en": "Multiplying a fraction by a whole number means adding it several times: multiply the top, keep the bottom.",
@@ -524,7 +530,8 @@
      },
      "wrongTex": "4 \\times \\frac{2}{9} = \\frac{8}{36}",
      "rightTex": "4 \\times \\frac{2}{9} = \\frac{8}{9}"
-    }
+    },
+    "reviewer": "Philippe Segoulin (2026-12-06)"
    }
   },
   {
@@ -540,7 +547,7 @@
     "frac_equivalent"
    ],
    "lesson": {
-    "reviewStatus": "draft",
+    "reviewStatus": "signed",
     "keyIdea": {
      "text": {
       "en": "Tenths link fractions and decimals: 1/10 = 0.1. Write the fraction with 10 parts, then read it as a decimal.",
@@ -599,7 +606,8 @@
      },
      "wrongTex": "\\frac{1}{2} = 1.2",
      "rightTex": "\\frac{1}{2} = \\frac{5}{10} = 0.5"
-    }
+    },
+    "reviewer": "Philippe Segoulin (2026-12-06)"
    }
   },
   {
@@ -615,7 +623,7 @@
     "frac_add_like"
    ],
    "lesson": {
-    "reviewStatus": "draft",
+    "reviewStatus": "signed",
     "keyIdea": {
      "text": {
       "en": "A whole is all the parts together: 7/7 = 1. To complete the whole, count the missing parts.",
@@ -674,7 +682,8 @@
      },
      "wrongTex": "1 - \\frac{3}{7} = 4",
      "rightTex": "1 - \\frac{3}{7} = \\frac{4}{7}"
-    }
+    },
+    "reviewer": "Philippe Segoulin (2026-12-06)"
    }
   },
   {
@@ -690,7 +699,7 @@
     "frac_add"
    ],
    "lesson": {
-    "reviewStatus": "draft",
+    "reviewStatus": "signed",
     "keyIdea": {
      "text": {
       "en": "Read the story, find the whole and the parts, then choose the operation: putting together means adding, taking away means subtracting.",
@@ -756,7 +765,8 @@
      },
      "wrongTex": "\\frac{1}{4} + \\frac{3}{8} = \\frac{4}{12}",
      "rightTex": "\\frac{2}{8} + \\frac{3}{8} = \\frac{5}{8}"
-    }
+    },
+    "reviewer": "Philippe Segoulin (2026-12-06)"
    }
   },
   {
@@ -772,7 +782,7 @@
     "frac_equivalent"
    ],
    "lesson": {
-    "reviewStatus": "draft",
+    "reviewStatus": "signed",
     "keyIdea": {
      "text": {
       "en": "A proportion says that two ratios are equal: a/b = c/d. To find a missing value, multiply both sides to get it alone.",
@@ -839,7 +849,8 @@
      },
      "wrongTex": "s = 2 + 10 = 12",
      "rightTex": "s = 2 \\times 3 = 6"
-    }
+    },
+    "reviewer": "Philippe Segoulin (2026-12-06)"
    }
   },
   {
@@ -855,7 +866,7 @@
     "ratio_proportion"
    ],
    "lesson": {
-    "reviewStatus": "draft",
+    "reviewStatus": "signed",
     "keyIdea": {
      "text": {
       "en": "A unit rate is the amount for ONE unit: the price of 1 item, the distance in 1 hour. Divide the total by the number of units.",
@@ -914,7 +925,8 @@
      },
      "wrongTex": "p = \\frac{6}{9}",
      "rightTex": "p = \\frac{9}{6} = 1.5"
-    }
+    },
+    "reviewer": "Philippe Segoulin (2026-12-06)"
    }
   },
   {
@@ -930,7 +942,7 @@
     "ratio_proportion"
    ],
    "lesson": {
-    "reviewStatus": "draft",
+    "reviewStatus": "signed",
     "keyIdea": {
      "text": {
       "en": "A percentage is a fraction out of 100: 30 % = 30/100 = 0.3. Taking 30 % of a number means multiplying it by 0.3.",
@@ -997,7 +1009,8 @@
      },
      "wrongTex": "30n = 12",
      "rightTex": "0.3n = 12"
-    }
+    },
+    "reviewer": "Philippe Segoulin (2026-12-06)"
    }
   },
   {
@@ -1013,7 +1026,7 @@
     "ratio_proportion"
    ],
    "lesson": {
-    "reviewStatus": "draft",
+    "reviewStatus": "signed",
     "keyIdea": {
      "text": {
       "en": "A scale links a length on the map to the real length: multiply the map length by the scale ratio, and keep track of the units.",
@@ -1072,7 +1085,8 @@
      },
      "wrongTex": "3.2 \\div 5 = 0.64\\text{ km}",
      "rightTex": "3.2 \\times 5 = 16\\text{ km}"
-    }
+    },
+    "reviewer": "Philippe Segoulin (2026-12-06)"
    }
   },
   {
@@ -1088,7 +1102,7 @@
     "percent"
    ],
    "lesson": {
-    "reviewStatus": "draft",
+    "reviewStatus": "signed",
     "keyIdea": {
      "text": {
       "en": "An increase of x % multiplies by (1 + x/100); a decrease of x % multiplies by (1 − x/100). To go back to the starting value, divide.",
@@ -1155,7 +1169,8 @@
      },
      "wrongTex": "30 \\times 0.8 = 24",
      "rightTex": "30 \\div 1.2 = 25"
-    }
+    },
+    "reviewer": "Philippe Segoulin (2026-12-06)"
    }
   },
   {
@@ -1171,7 +1186,7 @@
     "ratio_proportion"
    ],
    "lesson": {
-    "reviewStatus": "draft",
+    "reviewStatus": "signed",
     "keyIdea": {
      "text": {
       "en": "An equation is a balance: do the same operation on both sides to get x alone. Undo + with −, and × with ÷.",
@@ -1230,7 +1245,8 @@
      },
      "wrongTex": "x + 9 - 9 = 15",
      "rightTex": "x + 9 - 9 = 15 - 9"
-    }
+    },
+    "reviewer": "Philippe Segoulin (2026-12-06)"
    }
   },
   {
@@ -1246,7 +1262,7 @@
     "eq_one_step"
    ],
    "lesson": {
-    "reviewStatus": "draft",
+    "reviewStatus": "signed",
     "keyIdea": {
      "text": {
       "en": "With two operations, undo them in reverse order: first the + or −, then the × or ÷.",
@@ -1313,7 +1329,8 @@
      },
      "wrongTex": "x - 7 = \\frac{13}{4}",
      "rightTex": "4x = 20 \\;\\Rightarrow\\; x = 5"
-    }
+    },
+    "reviewer": "Philippe Segoulin (2026-12-06)"
    }
   },
   {
@@ -1329,7 +1346,7 @@
     "eq_two_step"
    ],
    "lesson": {
-    "reviewStatus": "draft",
+    "reviewStatus": "signed",
     "keyIdea": {
      "text": {
       "en": "Negative numbers follow the same balance rules, but watch the signs: dividing by a negative number changes the sign.",
@@ -1396,7 +1413,8 @@
      },
      "wrongTex": "x = \\frac{15}{3} = 5",
      "rightTex": "x = \\frac{15}{-3} = -5"
-    }
+    },
+    "reviewer": "Philippe Segoulin (2026-12-06)"
    }
   },
   {
@@ -1412,7 +1430,7 @@
     "eq_two_step"
    ],
    "lesson": {
-    "reviewStatus": "draft",
+    "reviewStatus": "signed",
     "keyIdea": {
      "text": {
       "en": "If x is multiplied by a fraction a/b, multiply both sides by the inverse fraction b/a.",
@@ -1479,7 +1497,8 @@
      },
      "wrongTex": "x = 9 \\times \\frac{3}{5}",
      "rightTex": "x = 9 \\times \\frac{5}{3} = 15"
-    }
+    },
+    "reviewer": "Philippe Segoulin (2026-12-06)"
    }
   },
   {
@@ -1495,7 +1514,7 @@
     "eq_two_step"
    ],
    "lesson": {
-    "reviewStatus": "draft",
+    "reviewStatus": "signed",
     "keyIdea": {
      "text": {
       "en": "To turn a problem into an equation: name the unknown with a letter, translate each sentence, then solve.",
@@ -1560,7 +1579,8 @@
      },
      "wrongTex": "13n = 61",
      "rightTex": "8n + 5 = 61"
-    }
+    },
+    "reviewer": "Philippe Segoulin (2026-12-06)"
    }
   },
   {
@@ -1577,7 +1597,7 @@
     "eq_one_step"
    ],
    "lesson": {
-    "reviewStatus": "draft",
+    "reviewStatus": "signed",
     "keyIdea": {
      "text": {
       "en": "In a proportional situation, y = kx: the slope k is the amount of y for 1 unit of x, so k = y ÷ x.",
@@ -1636,7 +1656,8 @@
      },
      "wrongTex": "k = \\frac{5}{15}",
      "rightTex": "k = \\frac{15}{5} = 3"
-    }
+    },
+    "reviewer": "Philippe Segoulin (2026-12-06)"
    }
   },
   {
@@ -1653,7 +1674,7 @@
     "eq_two_step"
    ],
    "lesson": {
-    "reviewStatus": "draft",
+    "reviewStatus": "signed",
     "keyIdea": {
      "text": {
       "en": "In f(x) = mx + b, b is the starting value and m is how much f changes when x grows by 1. To find x for a given output, solve mx + b = that output.",
@@ -1720,7 +1741,8 @@
      },
      "wrongTex": "f(20) = 62",
      "rightTex": "3x + 2 = 20 \\;\\Rightarrow\\; x = 6"
-    }
+    },
+    "reviewer": "Philippe Segoulin (2026-12-06)"
    }
   },
   {
@@ -1736,7 +1758,7 @@
     "linear_function"
    ],
    "lesson": {
-    "reviewStatus": "draft",
+    "reviewStatus": "signed",
     "keyIdea": {
      "text": {
       "en": "If one equation gives y in terms of x, replace y in the other equation: you get an equation with x only.",
@@ -1800,7 +1822,8 @@
       "fr": "Une fois x trouvé, remets-le dans une équation pour obtenir y.",
       "es": "Cuando tengas x, sustitúyela en una ecuación para obtener y."
      }
-    }
+    },
+    "reviewer": "Philippe Segoulin (2026-12-06)"
    }
   },
   {
@@ -1816,7 +1839,7 @@
     "ratio_proportion"
    ],
    "lesson": {
-    "reviewStatus": "draft",
+    "reviewStatus": "signed",
     "keyIdea": {
      "text": {
       "en": "To convert, multiply by a conversion factor equal to 1, such as 1000 m / 1 km: the old unit cancels, the new one remains.",
@@ -1875,7 +1898,8 @@
      },
      "wrongTex": "72\\text{ km} \\times \\frac{1\\text{ km}}{1000\\text{ m}}",
      "rightTex": "72\\text{ km} \\times \\frac{1000\\text{ m}}{1\\text{ km}}"
-    }
+    },
+    "reviewer": "Philippe Segoulin (2026-12-06)"
    }
   },
   {
@@ -1891,7 +1915,7 @@
     "unit_conversion"
    ],
    "lesson": {
-    "reviewStatus": "draft",
+    "reviewStatus": "signed",
     "keyIdea": {
      "text": {
       "en": "A rate has two units, like m/s or L/min. Convert the unit on top and the unit underneath, one at a time.",
@@ -1950,7 +1974,8 @@
      },
      "wrongTex": "3000 \\times 60 = 180\\,000",
      "rightTex": "3000 \\div 60 = 50"
-    }
+    },
+    "reviewer": "Philippe Segoulin (2026-12-06)"
    }
   },
   {
@@ -1966,7 +1991,7 @@
     "unit_conversion"
    ],
    "lesson": {
-    "reviewStatus": "draft",
+    "reviewStatus": "signed",
     "keyIdea": {
      "text": {
       "en": "Density ρ = m / V is the mass of one unit of volume. So m = ρ × V and V = m / ρ.",
@@ -2025,7 +2050,8 @@
      },
      "wrongTex": "500 \\div 0.92 \\approx 543\\text{ g}",
      "rightTex": "0.92 \\times 500 = 460\\text{ g}"
-    }
+    },
+    "reviewer": "Philippe Segoulin (2026-12-06)"
    }
   },
   {
@@ -2041,7 +2067,7 @@
     "unit_conversion"
    ],
    "lesson": {
-    "reviewStatus": "draft",
+    "reviewStatus": "signed",
     "keyIdea": {
      "text": {
       "en": "An area has squared units: 1 m = 100 cm, so 1 m² = 100 × 100 = 10 000 cm².",
@@ -2100,7 +2126,8 @@
      },
      "wrongTex": "1.5\\text{ m}^2 = 150\\text{ cm}^2",
      "rightTex": "1.5\\text{ m}^2 = 15\\,000\\text{ cm}^2"
-    }
+    },
+    "reviewer": "Philippe Segoulin (2026-12-06)"
    }
   },
   {
@@ -2116,7 +2143,7 @@
     "area_conversion"
    ],
    "lesson": {
-    "reviewStatus": "draft",
+    "reviewStatus": "signed",
     "keyIdea": {
      "text": {
       "en": "Volumes have cubed units: 1 dm = 10 cm, so 1 dm³ = 1000 cm³. And 1 L = 1 dm³ = 1000 cm³, so 1 mL = 1 cm³.",
@@ -2175,7 +2202,8 @@
      },
      "wrongTex": "45\\,000\\text{ cm}^3 = 450\\text{ L}",
      "rightTex": "45\\,000\\text{ cm}^3 = 45\\text{ L}"
-    }
+    },
+    "reviewer": "Philippe Segoulin (2026-12-06)"
    }
   },
   {
@@ -2191,7 +2219,7 @@
     "unit_conversion"
    ],
    "lesson": {
-    "reviewStatus": "draft",
+    "reviewStatus": "signed",
     "keyIdea": {
      "text": {
       "en": "Very big or very small numbers use powers of 10: 3 600 000 = 3.6 × 10⁶. Converting often means multiplying or dividing by a power of 10.",
@@ -2250,7 +2278,8 @@
      },
      "wrongTex": "7\\,200\\,000 \\div 10^3 = 72\\,000",
      "rightTex": "7\\,200\\,000 \\div 10^3 = 7200"
-    }
+    },
+    "reviewer": "Philippe Segoulin (2026-12-06)"
    }
   },
   {
@@ -2267,7 +2296,7 @@
     "eq_two_step"
    ],
    "lesson": {
-    "reviewStatus": "draft",
+    "reviewStatus": "signed",
     "keyIdea": {
      "text": {
       "en": "The mole counts particles in packs. The molar mass M (in g/mol) converts between moles and grams: m = n × M and n = m / M.",
@@ -2326,7 +2355,8 @@
      },
      "wrongTex": "0.250 \\div 58.44 \\approx 0.00428",
      "rightTex": "0.250 \\times 58.44 \\approx 14.6\\text{ g}"
-    }
+    },
+    "reviewer": "Philippe Segoulin (2026-12-06)"
    }
   },
   {
@@ -2342,7 +2372,7 @@
     "mole_mass"
    ],
    "lesson": {
-    "reviewStatus": "draft",
+    "reviewStatus": "signed",
     "keyIdea": {
      "text": {
       "en": "The molar mass of a compound is the sum of the molar masses of all its atoms: for H₂O, 2 × 1.008 + 16.00 = 18.02 g/mol.",
@@ -2401,7 +2431,8 @@
      },
      "wrongTex": "M = 12.01 + 16.00 = 28.01",
      "rightTex": "M = 12.01 + 2 \\times 16.00 = 44.01"
-    }
+    },
+    "reviewer": "Philippe Segoulin (2026-12-06)"
    }
   },
   {
@@ -2417,7 +2448,7 @@
     "mole_mass"
    ],
    "lesson": {
-    "reviewStatus": "draft",
+    "reviewStatus": "signed",
     "keyIdea": {
      "text": {
       "en": "To isolate a variable in a formula, use the same balance moves as in an equation: multiply or divide both sides by the same quantity.",
@@ -2476,7 +2507,8 @@
      },
      "wrongTex": "V = \\frac{\\rho}{m}",
      "rightTex": "V = \\frac{m}{\\rho}"
-    }
+    },
+    "reviewer": "Philippe Segoulin (2026-12-06)"
    }
   },
   {
@@ -2492,7 +2524,7 @@
     "mole_mass"
    ],
    "lesson": {
-    "reviewStatus": "draft",
+    "reviewStatus": "signed",
     "keyIdea": {
      "text": {
       "en": "Molar concentration C = n / V, in mol/L: the moles of solute per litre of solution. So n = C × V.",
@@ -2551,7 +2583,8 @@
      },
      "wrongTex": "0.250 \\times 400 = 100\\text{ mol}",
      "rightTex": "0.250 \\times 0.400 = 0.100\\text{ mol}"
-    }
+    },
+    "reviewer": "Philippe Segoulin (2026-12-06)"
    }
   },
   {
@@ -2567,7 +2600,7 @@
     "mole_mass"
    ],
    "lesson": {
-    "reviewStatus": "draft",
+    "reviewStatus": "signed",
     "keyIdea": {
      "text": {
       "en": "Atoms are neither created nor destroyed: each kind of atom must appear the same number of times on both sides. Change only the coefficients, the big numbers in front.",
@@ -2633,7 +2666,8 @@
      },
      "wrongTex": "\\text{Mg} + \\text{O}_2 \\rightarrow \\text{MgO}_2",
      "rightTex": "2\\,\\text{Mg} + \\text{O}_2 \\rightarrow 2\\,\\text{MgO}"
-    }
+    },
+    "reviewer": "Philippe Segoulin (2026-12-06)"
    }
   },
   {
@@ -2650,7 +2684,7 @@
     "equation_balancing"
    ],
    "lesson": {
-    "reviewStatus": "draft",
+    "reviewStatus": "signed",
     "keyIdea": {
      "text": {
       "en": "The coefficients of a balanced equation give the mole ratio: 2 H₂ + O₂ → 2 H₂O means 2 mol of H₂ react with 1 mol of O₂ to give 2 mol of H₂O.",
@@ -2709,7 +2743,8 @@
      },
      "wrongTex": "6.00\\text{ mol H}_2 \\rightarrow 6.00\\text{ mol NH}_3",
      "rightTex": "6.00 \\times \\frac{2}{3} = 4.00\\text{ mol NH}_3"
-    }
+    },
+    "reviewer": "Philippe Segoulin (2026-12-06)"
    }
   },
   {
@@ -2725,7 +2760,7 @@
     "stoichiometry"
    ],
    "lesson": {
-    "reviewStatus": "draft",
+    "reviewStatus": "signed",
     "keyIdea": {
      "text": {
       "en": "The limiting reagent runs out first and decides how much product forms. Compare what each reactant needs with what is available.",
@@ -2784,7 +2819,8 @@
      },
      "wrongTex": "3.00 < 4.00 \\;\\Rightarrow\\; \\text{O}_2",
      "rightTex": "2.00 < 3.00 \\;\\Rightarrow\\; \\text{H}_2"
-    }
+    },
+    "reviewer": "Philippe Segoulin (2026-12-06)"
    }
   },
   {
@@ -2800,7 +2836,7 @@
     "stoichiometry"
    ],
    "lesson": {
-    "reviewStatus": "draft",
+    "reviewStatus": "signed",
     "keyIdea": {
      "text": {
       "en": "Percent yield = actual mass ÷ theoretical mass × 100 %. The actual mass is never larger than the theoretical mass.",
@@ -2859,7 +2895,8 @@
      },
      "wrongTex": "m = 42 \\times 0.84 \\approx 35.3\\text{ g}",
      "rightTex": "m = 42 \\div 0.84 = 50\\text{ g}"
-    }
+    },
+    "reviewer": "Philippe Segoulin (2026-12-06)"
    }
   },
   {
@@ -2876,7 +2913,7 @@
     "formula_rearrange"
    ],
    "lesson": {
-    "reviewStatus": "draft",
+    "reviewStatus": "signed",
     "keyIdea": {
      "text": {
       "en": "When you dilute, the amount of solute does not change: C₁V₁ = C₂V₂. Isolate the unknown.",
@@ -2935,7 +2972,8 @@
      },
      "wrongTex": "C_2 = \\frac{2.0 \\times 250}{50} = 10",
      "rightTex": "C_2 = \\frac{2.0 \\times 50}{250} = 0.40"
-    }
+    },
+    "reviewer": "Philippe Segoulin (2026-12-06)"
    }
   },
   {
@@ -2951,7 +2989,7 @@
     "unit_rate"
    ],
    "lesson": {
-    "reviewStatus": "draft",
+    "reviewStatus": "signed",
     "keyIdea": {
      "text": {
       "en": "Rate problems are proportions: write two equal ratios, with the same units in the same positions.",
@@ -3010,7 +3048,8 @@
      },
      "wrongTex": "\\frac{p}{8} = \\frac{3}{45}",
      "rightTex": "\\frac{p}{8} = \\frac{45}{3}"
-    }
+    },
+    "reviewer": "Philippe Segoulin (2026-12-06)"
    }
   },
   {
@@ -3026,7 +3065,7 @@
     "formula_rearrange"
    ],
    "lesson": {
-    "reviewStatus": "draft",
+    "reviewStatus": "signed",
     "keyIdea": {
      "text": {
       "en": "PV = nRT links pressure, volume, amount of gas and temperature in kelvin. Isolate the unknown as in any equation.",
@@ -3085,7 +3124,8 @@
      },
      "wrongTex": "T = 27",
      "rightTex": "T = 27 + 273 = 300\\text{ K}"
-    }
+    },
+    "reviewer": "Philippe Segoulin (2026-12-06)"
    }
   },
   {
@@ -3101,7 +3141,7 @@
     "eq_two_step"
    ],
    "lesson": {
-    "reviewStatus": "draft",
+    "reviewStatus": "signed",
     "keyIdea": {
      "text": {
       "en": "In context, a linear equation often reads 'starting amount + rate × quantity = total'. Find each part in the text.",
@@ -3160,7 +3200,8 @@
      },
      "wrongTex": "h = 180 \\div 35 \\approx 5.1",
      "rightTex": "h = (180 - 40) \\div 35 = 4"
-    }
+    },
+    "reviewer": "Philippe Segoulin (2026-12-06)"
    }
   },
   {
@@ -3176,7 +3217,7 @@
     "equation_balancing"
    ],
    "lesson": {
-    "reviewStatus": "draft",
+    "reviewStatus": "signed",
     "keyIdea": {
      "text": {
       "en": "For a combustion, balance carbon first, then hydrogen, and oxygen last because O₂ stands alone. If you get a half, multiply everything by 2.",
@@ -3243,7 +3284,8 @@
      },
      "wrongTex": "\\text{C}_2\\text{H}_6 + \\frac{7}{2}\\,\\text{O}_2 \\rightarrow 2\\,\\text{CO}_2 + 3\\,\\text{H}_2\\text{O}",
      "rightTex": "2\\,\\text{C}_2\\text{H}_6 + 7\\,\\text{O}_2 \\rightarrow 4\\,\\text{CO}_2 + 6\\,\\text{H}_2\\text{O}"
-    }
+    },
+    "reviewer": "Philippe Segoulin (2026-12-06)"
    }
   },
   {
@@ -3259,7 +3301,7 @@
     "percent_change"
    ],
    "lesson": {
-    "reviewStatus": "draft",
+    "reviewStatus": "signed",
     "keyIdea": {
      "text": {
       "en": "Percent change: new value = original × (1 ± rate). To find the original value, divide the new value by that multiplier.",
@@ -3318,7 +3360,8 @@
      },
      "wrongTex": "318 \\times 0.94 \\approx 298.92",
      "rightTex": "318 \\div 1.06 = 300"
-    }
+    },
+    "reviewer": "Philippe Segoulin (2026-12-06)"
    }
   },
   {
@@ -3334,7 +3377,7 @@
     "system_substitution"
    ],
    "lesson": {
-    "reviewStatus": "draft",
+    "reviewStatus": "signed",
     "keyIdea": {
      "text": {
       "en": "In a system, use one equation to express one variable, then substitute it into the other equation.",
@@ -3398,7 +3441,8 @@
       "fr": "Relis la question avant de donner la réponse.",
       "es": "Vuelve a leer la pregunta antes de responder."
      }
-    }
+    },
+    "reviewer": "Philippe Segoulin (2026-12-06)"
    }
   },
   {
@@ -3414,7 +3458,7 @@
     "unit_speed"
    ],
    "lesson": {
-    "reviewStatus": "draft",
+    "reviewStatus": "signed",
     "keyIdea": {
      "text": {
       "en": "Chain the rates so that the units cancel: (words per minute) × minutes = words.",
@@ -3473,7 +3517,8 @@
      },
      "wrongTex": "4 \\times 24 = 96\\text{ mL}",
      "rightTex": "4 \\times 1440 = 5760\\text{ mL}"
-    }
+    },
+    "reviewer": "Philippe Segoulin (2026-12-06)"
    }
   }
  ],

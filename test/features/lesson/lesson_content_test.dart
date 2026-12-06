@@ -21,7 +21,7 @@ void main() {
     glossaryJson: File(SeedAssets.glossary).readAsStringSync(),
   );
 
-  test('une leçon complète par concept, EN/FR/ES, en brouillon à signer', () {
+  test('une leçon complète par concept, EN/FR/ES, relue et signée', () {
     expect(seed.lessons, hasLength(seed.concepts.length));
     expect(
       seed.lessons.map((l) => l.conceptId).toSet(),
@@ -29,7 +29,9 @@ void main() {
     );
     for (final lesson in seed.lessons) {
       final id = lesson.conceptId;
-      expect(lesson.reviewStatus, ReviewStatus.draft, reason: id);
+      // Signées le 6 déc. 2026 ; le décodage refuse une leçon signée sans
+      // relecteur.
+      expect(lesson.reviewStatus, ReviewStatus.signed, reason: id);
       expect(lesson.workedExample.steps.length, inInclusiveRange(3, 4),
           reason: id);
       expect(lesson.formulas, isNotEmpty, reason: '$id : formules rendues');
