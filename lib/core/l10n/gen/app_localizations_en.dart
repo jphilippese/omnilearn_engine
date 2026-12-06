@@ -1160,4 +1160,59 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get parentGoalMore => 'Raise the goal';
+
+  @override
+  String get lessonTitle => 'Understand the concept';
+
+  @override
+  String get lessonKeyIdea => 'The key idea';
+
+  @override
+  String get lessonAnalogy => 'Picture it';
+
+  @override
+  String get lessonWorkedExample => 'Worked example';
+
+  @override
+  String get lessonPitfall => 'Trap to avoid';
+
+  @override
+  String lessonStepLabel(int number) {
+    return 'Step $number';
+  }
+
+  @override
+  String get lessonRevealStep => 'Show the next step';
+
+  @override
+  String get lessonNextCard => 'Next';
+
+  @override
+  String get lessonPreviousCard => 'Back';
+
+  @override
+  String lessonCardProgress(int current, int total) {
+    return 'Card $current of $total';
+  }
+
+  @override
+  String get lessonStartPractice => 'Start practising';
+
+  @override
+  String get lessonBackToExercise => 'Back to the exercise';
+
+  @override
+  String get lessonWrongWay => 'Don\'t do this';
+
+  @override
+  String get lessonRightWay => 'Do this instead';
+
+  @override
+  String get lessonUnavailable => 'No lesson for this concept yet.';
+
+  @override
+  String get lessonOpen => 'Lesson';
+
+  @override
+  String get lessonReview => 'Review the lesson';
 }

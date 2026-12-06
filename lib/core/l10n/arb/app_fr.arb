@@ -305,5 +305,22 @@
   "parentWeeklyGoal": "Défi familial hebdomadaire",
   "parentWeeklyGoalValue": "{goal} activités",
   "parentGoalLess": "Baisser l'objectif",
-  "parentGoalMore": "Augmenter l'objectif"
+  "parentGoalMore": "Augmenter l'objectif",
+  "lessonTitle": "Comprendre le concept",
+  "lessonKeyIdea": "L'idée clé",
+  "lessonAnalogy": "Pour imaginer",
+  "lessonWorkedExample": "Exemple résolu",
+  "lessonPitfall": "Piège à éviter",
+  "lessonStepLabel": "Étape {number}",
+  "lessonRevealStep": "Voir l'étape suivante",
+  "lessonNextCard": "Suivant",
+  "lessonPreviousCard": "Retour",
+  "lessonCardProgress": "Carte {current} sur {total}",
+  "lessonStartPractice": "Passer à la pratique",
+  "lessonBackToExercise": "Reprendre l'exercice",
+  "lessonWrongWay": "À ne pas faire",
+  "lessonRightWay": "À faire plutôt",
+  "lessonUnavailable": "Pas encore de leçon pour ce concept.",
+  "lessonOpen": "Leçon",
+  "lessonReview": "Revoir la leçon"
 }

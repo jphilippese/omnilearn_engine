@@ -1170,4 +1170,59 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get parentGoalMore => 'Subir el objetivo';
+
+  @override
+  String get lessonTitle => 'Comprender el concepto';
+
+  @override
+  String get lessonKeyIdea => 'La idea clave';
+
+  @override
+  String get lessonAnalogy => 'Imagínalo';
+
+  @override
+  String get lessonWorkedExample => 'Ejemplo resuelto';
+
+  @override
+  String get lessonPitfall => 'Trampa que evitar';
+
+  @override
+  String lessonStepLabel(int number) {
+    return 'Paso $number';
+  }
+
+  @override
+  String get lessonRevealStep => 'Ver el paso siguiente';
+
+  @override
+  String get lessonNextCard => 'Siguiente';
+
+  @override
+  String get lessonPreviousCard => 'Atrás';
+
+  @override
+  String lessonCardProgress(int current, int total) {
+    return 'Tarjeta $current de $total';
+  }
+
+  @override
+  String get lessonStartPractice => 'Pasar a la práctica';
+
+  @override
+  String get lessonBackToExercise => 'Volver al ejercicio';
+
+  @override
+  String get lessonWrongWay => 'No hagas esto';
+
+  @override
+  String get lessonRightWay => 'Haz esto en su lugar';
+
+  @override
+  String get lessonUnavailable => 'Todavía no hay lección para este concepto.';
+
+  @override
+  String get lessonOpen => 'Lección';
+
+  @override
+  String get lessonReview => 'Repasar la lección';
 }

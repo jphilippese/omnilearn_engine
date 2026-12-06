@@ -936,5 +936,39 @@
     }
   },
   "parentGoalLess": "Lower the goal",
-  "parentGoalMore": "Raise the goal"
+  "parentGoalMore": "Raise the goal",
+  "lessonTitle": "Understand the concept",
+  "lessonKeyIdea": "The key idea",
+  "lessonAnalogy": "Picture it",
+  "lessonWorkedExample": "Worked example",
+  "lessonPitfall": "Trap to avoid",
+  "lessonStepLabel": "Step {number}",
+  "@lessonStepLabel": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "lessonRevealStep": "Show the next step",
+  "lessonNextCard": "Next",
+  "lessonPreviousCard": "Back",
+  "lessonCardProgress": "Card {current} of {total}",
+  "@lessonCardProgress": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "lessonStartPractice": "Start practising",
+  "lessonBackToExercise": "Back to the exercise",
+  "lessonWrongWay": "Don't do this",
+  "lessonRightWay": "Do this instead",
+  "lessonUnavailable": "No lesson for this concept yet.",
+  "lessonOpen": "Lesson",
+  "lessonReview": "Review the lesson"
 }

@@ -1935,6 +1935,108 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Raise the goal'**
   String get parentGoalMore;
+
+  /// No description provided for @lessonTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Understand the concept'**
+  String get lessonTitle;
+
+  /// No description provided for @lessonKeyIdea.
+  ///
+  /// In en, this message translates to:
+  /// **'The key idea'**
+  String get lessonKeyIdea;
+
+  /// No description provided for @lessonAnalogy.
+  ///
+  /// In en, this message translates to:
+  /// **'Picture it'**
+  String get lessonAnalogy;
+
+  /// No description provided for @lessonWorkedExample.
+  ///
+  /// In en, this message translates to:
+  /// **'Worked example'**
+  String get lessonWorkedExample;
+
+  /// No description provided for @lessonPitfall.
+  ///
+  /// In en, this message translates to:
+  /// **'Trap to avoid'**
+  String get lessonPitfall;
+
+  /// No description provided for @lessonStepLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Step {number}'**
+  String lessonStepLabel(int number);
+
+  /// No description provided for @lessonRevealStep.
+  ///
+  /// In en, this message translates to:
+  /// **'Show the next step'**
+  String get lessonRevealStep;
+
+  /// No description provided for @lessonNextCard.
+  ///
+  /// In en, this message translates to:
+  /// **'Next'**
+  String get lessonNextCard;
+
+  /// No description provided for @lessonPreviousCard.
+  ///
+  /// In en, this message translates to:
+  /// **'Back'**
+  String get lessonPreviousCard;
+
+  /// No description provided for @lessonCardProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'Card {current} of {total}'**
+  String lessonCardProgress(int current, int total);
+
+  /// No description provided for @lessonStartPractice.
+  ///
+  /// In en, this message translates to:
+  /// **'Start practising'**
+  String get lessonStartPractice;
+
+  /// No description provided for @lessonBackToExercise.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to the exercise'**
+  String get lessonBackToExercise;
+
+  /// No description provided for @lessonWrongWay.
+  ///
+  /// In en, this message translates to:
+  /// **'Don\'t do this'**
+  String get lessonWrongWay;
+
+  /// No description provided for @lessonRightWay.
+  ///
+  /// In en, this message translates to:
+  /// **'Do this instead'**
+  String get lessonRightWay;
+
+  /// No description provided for @lessonUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'No lesson for this concept yet.'**
+  String get lessonUnavailable;
+
+  /// No description provided for @lessonOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Lesson'**
+  String get lessonOpen;
+
+  /// No description provided for @lessonReview.
+  ///
+  /// In en, this message translates to:
+  /// **'Review the lesson'**
+  String get lessonReview;
 }
 
 class _AppLocalizationsDelegate
