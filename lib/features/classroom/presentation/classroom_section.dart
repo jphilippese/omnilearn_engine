@@ -9,11 +9,27 @@ import '../../family_club/presentation/family_club_section.dart';
 import '../../onboarding/data/app_settings_repository.dart';
 import '../../profiles/domain/avatars.dart';
 import '../../profiles/presentation/profile_editor_screen.dart';
+import '../../progress_share/data/progress_share_service.dart';
+import '../../progress_share/presentation/import_progress_screen.dart';
 import '../../session/app_session.dart';
 import '../../tutor/presentation/tutor_path_screen.dart';
 import '../data/classroom_repository.dart';
 import '../domain/classroom.dart';
 import 'assign_concepts_screen.dart';
+
+/// « Dernière séance : … » en jours civils.
+String lastSessionLabel(AppLocalizations l10n, DateTime? last, DateTime now) {
+  if (last == null) return l10n.classLastNever;
+  // Jours civils comparés en UTC : insensible aux changements d'heure.
+  final days = DateTime.utc(now.year, now.month, now.day)
+      .difference(DateTime.utc(last.year, last.month, last.day))
+      .inDays;
+  return switch (days) {
+    <= 0 => l10n.classLastToday,
+    1 => l10n.classLastYesterday,
+    final n => l10n.classLastDaysAgo(n),
+  };
+}
 
 /// « Ma Classe » (T6.2) : en tête de l'accueil d'un profil tuteur.
 class ClassroomSection extends ConsumerWidget {
@@ -154,6 +170,133 @@ class ClassroomSection extends ConsumerWidget {
               onAssign: () => assign(a.profile),
               onChanged: refresh,
             ),
+        const SizedBox(height: 16),
+        _RemoteSection(tutorId: tutorId),
+      ],
+    );
+  }
+}
+
+/// Élèves suivis à distance par fichiers `.omniprogress` (T6.3).
+class _RemoteSection extends ConsumerWidget {
+  const _RemoteSection({required this.tutorId});
+
+  final String tutorId;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = context.l10n;
+    final theme = Theme.of(context);
+    final locale = ref.watch(appLocaleProvider);
+    final now = ref.watch(clockProvider)();
+    final remote =
+        ref.watch(remoteLearnersProvider((tutorId, locale))).valueOrNull ??
+            const <RemoteLearner>[];
+    return Column(
+      key: const Key('remote_section'),
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Text(l10n.classRemoteTitle, style: theme.textTheme.titleMedium),
+        const SizedBox(height: 8),
+        Align(
+          alignment: AlignmentDirectional.centerStart,
+          child: OutlinedButton.icon(
+            key: const Key('import_progress'),
+            onPressed: () async {
+              await Navigator.of(context).push(
+                MaterialPageRoute<void>(
+                  builder: (_) => ImportProgressScreen(tutorId: tutorId),
+                ),
+              );
+              ref.invalidate(remoteLearnersProvider);
+            },
+            icon: const Icon(Icons.file_open_outlined),
+            label: Text(l10n.classRemoteImport),
+          ),
+        ),
+        if (remote.isEmpty)
+          Padding(
+            padding: const EdgeInsets.only(top: 8),
+            child: Text(l10n.classRemoteEmpty, key: const Key('remote_empty')),
+          ),
+        for (final r in remote)
+          Builder(
+            builder: (context) {
+              final s = r.summary;
+              final key = s.learnerKey;
+              final band = l10n.ageBandLabel(s.ageBand);
+              return Card(
+                key: Key('remote_$key'),
+                child: Padding(
+                  padding: const EdgeInsets.all(12),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Row(
+                        children: [
+                          Text(
+                            Avatars.glyph(s.avatarId),
+                            style: const TextStyle(fontSize: 28),
+                          ),
+                          const SizedBox(width: 8),
+                          Expanded(
+                            child: Text(
+                              s.displayName,
+                              style: theme.textTheme.titleMedium,
+                            ),
+                          ),
+                          IconButton(
+                            key: Key('remote_remove_$key'),
+                            tooltip: l10n.classRemoteRemove,
+                            icon: const Icon(Icons.delete_outline),
+                            onPressed: () async {
+                              await ref
+                                  .read(progressShareServiceProvider)
+                                  .removeRemote(tutorId, key);
+                              ref.invalidate(remoteLearnersProvider);
+                            },
+                          ),
+                        ],
+                      ),
+                      Text(
+                        l10n.classRemoteExported(s.exportedAt),
+                        style: theme.textTheme.bodySmall,
+                      ),
+                      Text(
+                        r.currentConceptName == null
+                            ? l10n.classLevelDone(band)
+                            : l10n.classLevel(band, r.currentConceptName!),
+                      ),
+                      Text(
+                        l10n.classMastery(s.globalMasteryPct.round()),
+                        key: Key('remote_mastery_$key'),
+                      ),
+                      Text(l10n.classStreak(s.streakDays)),
+                      Text(lastSessionLabel(l10n, s.lastSessionAt, now)),
+                      if (s.assignments.isNotEmpty)
+                        Text(
+                          l10n.classRemoteHomework(
+                            s.assignmentsDone,
+                            s.assignments.length,
+                          ),
+                          key: Key('remote_homework_$key'),
+                        ),
+                      Text(
+                        r.misconceptions.isEmpty
+                            ? l10n.classNoErrors
+                            : l10n.classErrors(
+                                r.misconceptions
+                                    .take(Classroom.topMisconceptions)
+                                    .map((m) => '${m.$1} (×${m.$2})')
+                                    .join(' · '),
+                              ),
+                      ),
+                    ],
+                  ),
+                ),
+              );
+            },
+          ),
       ],
     );
   }
@@ -173,20 +316,6 @@ class _ApprenticeCard extends ConsumerWidget {
   final String tutorId;
   final VoidCallback onAssign;
   final VoidCallback onChanged;
-
-  String _lastSession(AppLocalizations l10n, DateTime now) {
-    final last = summary.lastSessionAt;
-    if (last == null) return l10n.classLastNever;
-    // Jours civils comparés en UTC : insensible aux changements d'heure.
-    final days = DateTime.utc(now.year, now.month, now.day)
-        .difference(DateTime.utc(last.year, last.month, last.day))
-        .inDays;
-    return switch (days) {
-      <= 0 => l10n.classLastToday,
-      1 => l10n.classLastYesterday,
-      final n => l10n.classLastDaysAgo(n),
-    };
-  }
 
   Future<void> _kudos(BuildContext context, WidgetRef ref) async {
     final l10n = context.l10n;
@@ -268,7 +397,10 @@ class _ApprenticeCard extends ConsumerWidget {
               l10n.classStreak(summary.streakDays),
               key: Key('apprentice_streak_$id'),
             ),
-            Text(_lastSession(l10n, now), key: Key('apprentice_last_$id')),
+            Text(
+              lastSessionLabel(l10n, summary.lastSessionAt, now),
+              key: Key('apprentice_last_$id'),
+            ),
             Text(
               summary.misconceptions.isEmpty
                   ? l10n.classNoErrors

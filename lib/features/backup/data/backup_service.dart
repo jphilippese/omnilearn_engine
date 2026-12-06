@@ -195,12 +195,15 @@ class BackupService {
   /// Dossier de sauvegarde : sur Android, le dossier externe propre à l'app
   /// (accessible par câble USB / gestionnaire de fichiers, sans permission) ;
   /// ailleurs, le dossier Documents de l'application.
-  static Future<Directory> backupDirectory() async {
+  static Future<Directory> backupDirectory() => exchangeDirectory('backups');
+
+  /// Dossier d'échange [name] (sauvegardes, résumés `.omniprogress`).
+  static Future<Directory> exchangeDirectory(String name) async {
     final base = Platform.isAndroid
         ? (await getExternalStorageDirectory() ??
             await getApplicationDocumentsDirectory())
         : await getApplicationDocumentsDirectory();
-    final dir = Directory(p.join(base.path, 'backups'));
+    final dir = Directory(p.join(base.path, name));
     await dir.create(recursive: true);
     return dir;
   }

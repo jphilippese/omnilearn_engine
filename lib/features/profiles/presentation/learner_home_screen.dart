@@ -13,6 +13,7 @@ import '../../early/domain/early_activity.dart';
 import '../../early/presentation/early_activity_screen.dart';
 import '../../lesson/data/lesson_repository.dart';
 import '../../lesson/presentation/concept_lesson_screen.dart';
+import '../../progress_share/presentation/share_progress_screen.dart';
 import '../../session/app_session.dart';
 import '../../session/data/learning_repository.dart';
 import '../../session/domain/learning_item.dart';
@@ -191,6 +192,23 @@ class LearnerHomeScreen extends ConsumerWidget {
                         ? _earlyActions(context)
                         : _actions(context, ref, data),
                   ),
+                  // Suivi à distance par un tuteur (T6.3), même quand le
+                  // temps du jour est épuisé.
+                  if (profile.role == LearnerRole.learner)
+                    Padding(
+                      padding: const EdgeInsets.only(top: 16),
+                      child: OutlinedButton.icon(
+                        key: const Key('share_progress'),
+                        onPressed: () => Navigator.of(context).push(
+                          MaterialPageRoute<void>(
+                            builder: (_) =>
+                                ShareProgressScreen(profileId: profileId),
+                          ),
+                        ),
+                        icon: const Icon(Icons.ios_share),
+                        label: Text(l10n.shareProgress),
+                      ),
+                    ),
                 ],
               ),
       ),

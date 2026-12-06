@@ -1107,5 +1107,74 @@
     }
   },
   "homeAssigned": "To work on (from your tutor)",
-  "homeAssignedDone": "Done"
+  "homeAssignedDone": "Done",
+  "shareProgress": "Share my progress",
+  "shareInfo": "Creates a small encrypted file for your tutor: mastery per concept, homework, streak and frequent errors. No answers, no personal details.",
+  "shareChooseCode": "Choose a 4-digit sharing code",
+  "shareConfirmCode": "Confirm the sharing code",
+  "shareCodeMismatch": "The codes do not match. Try again.",
+  "shareCodeHint": "Give this code to your tutor out loud, never inside the file.",
+  "shareDone": "Summary created: {file}. Send this file to your tutor and tell them the code.",
+  "@shareDone": {
+    "placeholders": {
+      "file": {
+        "type": "String"
+      }
+    }
+  },
+  "classRemoteTitle": "Followed remotely",
+  "classRemoteImport": "Import a .omniprogress file",
+  "classRemoteEmpty": "No summary imported yet.",
+  "classRemoteExported": "Summary of {date}",
+  "@classRemoteExported": {
+    "placeholders": {
+      "date": {
+        "type": "DateTime",
+        "format": "yMd"
+      }
+    }
+  },
+  "classRemoteHomework": "Homework done: {done} / {total}",
+  "@classRemoteHomework": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "classRemoteRemove": "Remove",
+  "importTitle": "Import a progress summary",
+  "importInfo": "Copy the .omniprogress file received from the student into this folder, tap it, then enter the code they told you.",
+  "importNoFiles": "No .omniprogress file in the folder.",
+  "importEnterCode": "Enter the student's sharing code",
+  "importAdded": "{name}'s progress added to your class",
+  "@importAdded": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "importUpdated": "{name}'s progress updated",
+  "@importUpdated": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "importOutdated": "This summary of {name} is older than the one already imported: ignored.",
+  "@importOutdated": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "importWrongCode": "Wrong code or damaged file.",
+  "importInvalid": "This file is not a readable progress summary.",
+  "importOpen": "Import"
 }

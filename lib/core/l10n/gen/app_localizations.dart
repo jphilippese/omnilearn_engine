@@ -63,8 +63,7 @@ import 'app_localizations_fr.dart';
 /// be consistent with the languages listed in the AppLocalizations.supportedLocales
 /// property.
 abstract class AppLocalizations {
-  AppLocalizations(String locale)
-      : localeName = intl.Intl.canonicalizedLocale(locale.toString());
+  AppLocalizations(String locale) : localeName = intl.Intl.canonicalizedLocale(locale.toString());
 
   final String localeName;
 
@@ -72,8 +71,7 @@ abstract class AppLocalizations {
     return Localizations.of<AppLocalizations>(context, AppLocalizations)!;
   }
 
-  static const LocalizationsDelegate<AppLocalizations> delegate =
-      _AppLocalizationsDelegate();
+  static const LocalizationsDelegate<AppLocalizations> delegate = _AppLocalizationsDelegate();
 
   /// A list of this localizations delegate along with the default localizations
   /// delegates.
@@ -85,8 +83,7 @@ abstract class AppLocalizations {
   /// Additional delegates can be added by appending to this list in
   /// MaterialApp. This list does not have to be used at all if a custom list
   /// of delegates is preferred or required.
-  static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
-      <LocalizationsDelegate<dynamic>>[
+  static const List<LocalizationsDelegate<dynamic>> localizationsDelegates = <LocalizationsDelegate<dynamic>>[
     delegate,
     GlobalMaterialLocalizations.delegate,
     GlobalCupertinoLocalizations.delegate,
@@ -2361,10 +2358,147 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Done'**
   String get homeAssignedDone;
+
+  /// No description provided for @shareProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'Share my progress'**
+  String get shareProgress;
+
+  /// No description provided for @shareInfo.
+  ///
+  /// In en, this message translates to:
+  /// **'Creates a small encrypted file for your tutor: mastery per concept, homework, streak and frequent errors. No answers, no personal details.'**
+  String get shareInfo;
+
+  /// No description provided for @shareChooseCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a 4-digit sharing code'**
+  String get shareChooseCode;
+
+  /// No description provided for @shareConfirmCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm the sharing code'**
+  String get shareConfirmCode;
+
+  /// No description provided for @shareCodeMismatch.
+  ///
+  /// In en, this message translates to:
+  /// **'The codes do not match. Try again.'**
+  String get shareCodeMismatch;
+
+  /// No description provided for @shareCodeHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Give this code to your tutor out loud, never inside the file.'**
+  String get shareCodeHint;
+
+  /// No description provided for @shareDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Summary created: {file}. Send this file to your tutor and tell them the code.'**
+  String shareDone(String file);
+
+  /// No description provided for @classRemoteTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Followed remotely'**
+  String get classRemoteTitle;
+
+  /// No description provided for @classRemoteImport.
+  ///
+  /// In en, this message translates to:
+  /// **'Import a .omniprogress file'**
+  String get classRemoteImport;
+
+  /// No description provided for @classRemoteEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No summary imported yet.'**
+  String get classRemoteEmpty;
+
+  /// No description provided for @classRemoteExported.
+  ///
+  /// In en, this message translates to:
+  /// **'Summary of {date}'**
+  String classRemoteExported(DateTime date);
+
+  /// No description provided for @classRemoteHomework.
+  ///
+  /// In en, this message translates to:
+  /// **'Homework done: {done} / {total}'**
+  String classRemoteHomework(int done, int total);
+
+  /// No description provided for @classRemoteRemove.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove'**
+  String get classRemoteRemove;
+
+  /// No description provided for @importTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Import a progress summary'**
+  String get importTitle;
+
+  /// No description provided for @importInfo.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy the .omniprogress file received from the student into this folder, tap it, then enter the code they told you.'**
+  String get importInfo;
+
+  /// No description provided for @importNoFiles.
+  ///
+  /// In en, this message translates to:
+  /// **'No .omniprogress file in the folder.'**
+  String get importNoFiles;
+
+  /// No description provided for @importEnterCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the student\'s sharing code'**
+  String get importEnterCode;
+
+  /// No description provided for @importAdded.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}\'s progress added to your class'**
+  String importAdded(String name);
+
+  /// No description provided for @importUpdated.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}\'s progress updated'**
+  String importUpdated(String name);
+
+  /// No description provided for @importOutdated.
+  ///
+  /// In en, this message translates to:
+  /// **'This summary of {name} is older than the one already imported: ignored.'**
+  String importOutdated(String name);
+
+  /// No description provided for @importWrongCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Wrong code or damaged file.'**
+  String get importWrongCode;
+
+  /// No description provided for @importInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'This file is not a readable progress summary.'**
+  String get importInvalid;
+
+  /// No description provided for @importOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Import'**
+  String get importOpen;
 }
 
-class _AppLocalizationsDelegate
-    extends LocalizationsDelegate<AppLocalizations> {
+class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {
   const _AppLocalizationsDelegate();
 
   @override
@@ -2373,27 +2507,26 @@ class _AppLocalizationsDelegate
   }
 
   @override
-  bool isSupported(Locale locale) =>
-      <String>['en', 'es', 'fr'].contains(locale.languageCode);
+  bool isSupported(Locale locale) => <String>['en', 'es', 'fr'].contains(locale.languageCode);
 
   @override
   bool shouldReload(_AppLocalizationsDelegate old) => false;
 }
 
 AppLocalizations lookupAppLocalizations(Locale locale) {
+
+
   // Lookup logic when only language code is specified.
   switch (locale.languageCode) {
-    case 'en':
-      return AppLocalizationsEn();
-    case 'es':
-      return AppLocalizationsEs();
-    case 'fr':
-      return AppLocalizationsFr();
+    case 'en': return AppLocalizationsEn();
+    case 'es': return AppLocalizationsEs();
+    case 'fr': return AppLocalizationsFr();
   }
 
   throw FlutterError(
-      'AppLocalizations.delegate failed to load unsupported locale "$locale". This is likely '
-      'an issue with the localizations generation tool. Please file an issue '
-      'on GitHub with a reproducible sample app and the gen-l10n configuration '
-      'that was used.');
+    'AppLocalizations.delegate failed to load unsupported locale "$locale". This is likely '
+    'an issue with the localizations generation tool. Please file an issue '
+    'on GitHub with a reproducible sample app and the gen-l10n configuration '
+    'that was used.'
+  );
 }

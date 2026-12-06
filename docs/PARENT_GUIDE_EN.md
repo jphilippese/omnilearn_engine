@@ -10,8 +10,19 @@ OmniLearn runs **entirely on the device**: no account, no Internet, no data sent
 
 Requires Android 7.0 or later and about 25 MB of space.
 
+## 1b. First launch: choosing how the device is used
+The very first time, the app asks how the device will be used:
+
+| Mode | For whom | PIN |
+|---|---|---|
+| **Family** | A parent and their children's profiles. | Required, created straight away. |
+| **Independent learner (13+ / university)** | A teenager or adult learning alone on their own device: first name, avatar, age band (13–14, 15–18 or University/Adult) and language, then straight to the path and the micro-lessons. | Optional, can be added later. |
+| **Tutor / Classroom** | A tutor or mentor (15–18 or adult) following several apprentices. | Optional, can be added later. |
+
+Outside Family mode, the "Parent area" is called **Settings**: until a PIN is created it opens without one (card *Protect with a PIN*). The mode can be changed in Settings; switching to Family mode requires creating a PIN. An existing installation stays in Family mode after the update.
+
 ## 2. Parent PIN
-- On first launch, tap **Parent area** and choose a 4-digit PIN (entered twice).
+- In Family mode, the 4-digit PIN is created on first launch (entered twice). In the other modes, add it from Settings.
 - The PIN protects the parent area: creating and deleting profiles, language, time limits, progress reports and backups.
 - The PIN is never stored in plain text. **It cannot be recovered**: write it down somewhere safe. You also need it to restore a backup.
 
@@ -24,6 +35,7 @@ In the parent area, **Add a profile**: first name, avatar, age band, learning la
 | Primary (6–10) | Fractions, equivalent fractions, simple ratios. |
 | Middle school (11–14) | Proportions, equations, slope, units. |
 | High school (15–18) | Algebra, dimensional analysis, moles, stoichiometry, SAT. The **Tutor** role lets them guide a younger child. |
+| University / Adult | The whole path, from primary to high school (Independent learner or Tutor). |
 
 The first time, a short optional **placement test** suggests a starting point. The child then picks a concept in "My path". If the app is closed, they **resume exactly where they left off**.
 
@@ -34,6 +46,7 @@ The first time, a short optional **placement test** suggests a starting point. T
 - The file is saved in the folder shown on screen (`Android/data/com.omnilearn.omnilearn_engine/files/backups`). Copy it to a computer by USB cable.
 - To restore (new device, reinstall): copy the file into that same folder, tap *Restore* and enter the PIN **used for the backup**. Restoring replaces every profile on the device.
 - Uninstalling the app erases its data: export a backup first.
+- Exporting needs a PIN: outside Family mode, create one in Settings first.
 
 ## 4b. Family Club
 On the shared home screen:
@@ -44,6 +57,23 @@ On the shared home screen:
 
 This information stays on the device, in the encrypted database, and is included in backups. Early profiles do not take part.
 
+## 4c. "My class" (Tutor profiles)
+A **Tutor** profile's home screen starts with **My class**:
+- one card per linked apprentice (never Early profiles): age band and current concept, overall mastery, streak, last session and the 2 most frequent mistakes;
+- **Assign**: 1 to 3 concepts "To work on", pinned at the top of the apprentice's "My path" and ticked at 80 % mastery; **To work on: whole class** gives them to everyone (each apprentice only receives the concepts of their own path);
+- **Class goal**: activities completed together during the week, set in steps of 5, no ranking;
+- **Kudos**: encouragements picked from the list, never free text;
+- **Guide**: tutored session, as before.
+
+In Family mode, the parent links apprentices to the tutor (in the tutor's profile). In Classroom mode, the tutor adds apprentices directly (**Add an apprentice**); if a PIN exists, it is asked before opening the tutor's profile.
+
+### Following a student remotely (`.omniprogress`)
+1. On the student's device: **Share my progress** (home screen), then choose a **4-digit sharing code** (entered twice). A `progres-<name>-<date>.omniprogress` file is created in the folder shown (`…/files/progress`).
+2. The student sends the file (USB cable, memory card…) and **tells the code out loud**, never together with the file.
+3. On the tutor's device: *My class › Import a .omniprogress file*, copy the file into the folder shown, tap it and enter the code. The student appears under **Followed remotely**; a newer summary replaces the previous one, an older one is ignored.
+
+The summary only contains the first name, avatar, age band, mastery per concept, homework done, streak, date of the last session and frequent mistakes. It contains no answers, no detailed history, no interests and no PIN. It is encrypted (AES-256) with the sharing code; a 4-digit code slows down someone who has the file without stopping them, so keep the file between the student and their tutor.
+
 ## 5. Privacy
 - No Internet connection, no account, no ads, no analytics.
 - The database is encrypted (AES-256) with a key kept in the phone's secure keystore.
@@ -52,5 +82,6 @@ This information stays on the device, in the encrypted database, and is included
 
 ## 6. Troubleshooting
 - "Wrong PIN or damaged file": check the PIN that was set **when the backup was made**.
+- "Wrong code or damaged file" when importing a `.omniprogress`: ask the student for the sharing code again, or for a new file.
 - No more activities today: the daily limit has been reached; change it in the profile.
 - Report any wrong content to the pilot organizer with the concept name shown.
