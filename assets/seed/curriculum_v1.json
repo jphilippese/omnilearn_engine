@@ -1,5 +1,5 @@
 {
- "version": 3,
+ "version": 4,
  "concepts": [
   {
    "id": "frac_represent",
@@ -23,6 +23,19 @@
    },
    "prerequisites": [
     "frac_represent"
+   ]
+  },
+  {
+   "id": "frac_compare",
+   "order": 22,
+   "gradeBand": "PRIMARY_6_10",
+   "name": {
+    "en": "Comparing fractions",
+    "fr": "Comparer des fractions",
+    "es": "Comparar fracciones"
+   },
+   "prerequisites": [
+    "frac_equivalent"
    ]
   },
   {
@@ -65,6 +78,58 @@
    ]
   },
   {
+   "id": "frac_multiply_whole",
+   "order": 32,
+   "gradeBand": "PRIMARY_6_10",
+   "name": {
+    "en": "Multiplying a fraction by a whole number",
+    "fr": "Multiplier une fraction par un entier",
+    "es": "Multiplicar una fracción por un número entero"
+   },
+   "prerequisites": [
+    "frac_add_like"
+   ]
+  },
+  {
+   "id": "frac_decimal",
+   "order": 34,
+   "gradeBand": "PRIMARY_6_10",
+   "name": {
+    "en": "Fractions and decimals (tenths)",
+    "fr": "Fractions et nombres décimaux (dixièmes)",
+    "es": "Fracciones y decimales (décimas)"
+   },
+   "prerequisites": [
+    "frac_equivalent"
+   ]
+  },
+  {
+   "id": "frac_add_to_one",
+   "order": 36,
+   "gradeBand": "PRIMARY_6_10",
+   "name": {
+    "en": "Making a whole",
+    "fr": "Compléter jusqu'à l'unité",
+    "es": "Completar la unidad"
+   },
+   "prerequisites": [
+    "frac_add_like"
+   ]
+  },
+  {
+   "id": "frac_word_problems",
+   "order": 38,
+   "gradeBand": "PRIMARY_6_10",
+   "name": {
+    "en": "Fraction word problems",
+    "fr": "Problèmes avec des fractions",
+    "es": "Problemas con fracciones"
+   },
+   "prerequisites": [
+    "frac_add"
+   ]
+  },
+  {
    "id": "ratio_proportion",
    "order": 40,
    "gradeBand": "MIDDLE_11_14",
@@ -101,6 +166,32 @@
    },
    "prerequisites": [
     "ratio_proportion"
+   ]
+  },
+  {
+   "id": "ratio_scale",
+   "order": 46,
+   "gradeBand": "MIDDLE_11_14",
+   "name": {
+    "en": "Scales on maps and plans",
+    "fr": "Échelles de cartes et de plans",
+    "es": "Escalas de mapas y planos"
+   },
+   "prerequisites": [
+    "ratio_proportion"
+   ]
+  },
+  {
+   "id": "percent_change",
+   "order": 48,
+   "gradeBand": "MIDDLE_11_14",
+   "name": {
+    "en": "Percent increase and decrease",
+    "fr": "Pourcentages d'évolution",
+    "es": "Aumentos y descuentos porcentuales"
+   },
+   "prerequisites": [
+    "percent"
    ]
   },
   {
@@ -156,6 +247,19 @@
    ]
   },
   {
+   "id": "eq_word_problems",
+   "order": 65,
+   "gradeBand": "MIDDLE_11_14",
+   "name": {
+    "en": "Writing and solving equations from a story",
+    "fr": "Mettre un problème en équation",
+    "es": "Plantear y resolver ecuaciones a partir de un problema"
+   },
+   "prerequisites": [
+    "eq_two_step"
+   ]
+  },
+  {
    "id": "slope_proportional",
    "order": 66,
    "gradeBand": "MIDDLE_11_14",
@@ -167,6 +271,33 @@
    "prerequisites": [
     "ratio_proportion",
     "eq_one_step"
+   ]
+  },
+  {
+   "id": "linear_function",
+   "order": 67,
+   "gradeBand": "MIDDLE_11_14",
+   "name": {
+    "en": "Linear functions f(x) = mx + b",
+    "fr": "Fonctions affines f(x) = mx + b",
+    "es": "Funciones lineales f(x) = mx + b"
+   },
+   "prerequisites": [
+    "slope_proportional",
+    "eq_two_step"
+   ]
+  },
+  {
+   "id": "system_substitution",
+   "order": 68,
+   "gradeBand": "MIDDLE_11_14",
+   "name": {
+    "en": "Simple systems by substitution",
+    "fr": "Systèmes simples par substitution",
+    "es": "Sistemas sencillos por sustitución"
+   },
+   "prerequisites": [
+    "linear_function"
    ]
   },
   {
@@ -203,6 +334,45 @@
     "en": "Density",
     "fr": "Masse volumique",
     "es": "Densidad"
+   },
+   "prerequisites": [
+    "unit_conversion"
+   ]
+  },
+  {
+   "id": "area_conversion",
+   "order": 76,
+   "gradeBand": "MIDDLE_11_14",
+   "name": {
+    "en": "Converting areas",
+    "fr": "Conversions d'aires",
+    "es": "Conversión de áreas"
+   },
+   "prerequisites": [
+    "unit_conversion"
+   ]
+  },
+  {
+   "id": "volume_conversion",
+   "order": 77,
+   "gradeBand": "MIDDLE_11_14",
+   "name": {
+    "en": "Converting volumes and capacities",
+    "fr": "Conversions de volumes et de contenances",
+    "es": "Conversión de volúmenes y capacidades"
+   },
+   "prerequisites": [
+    "area_conversion"
+   ]
+  },
+  {
+   "id": "powers_of_ten",
+   "order": 78,
+   "gradeBand": "MIDDLE_11_14",
+   "name": {
+    "en": "Very large and very small numbers (powers of 10)",
+    "fr": "Très grands et très petits nombres (puissances de 10)",
+    "es": "Números muy grandes y muy pequeños (potencias de 10)"
    },
    "prerequisites": [
     "unit_conversion"
@@ -289,6 +459,46 @@
    ]
   },
   {
+   "id": "limiting_reagent",
+   "order": 87,
+   "gradeBand": "HIGH_15_18",
+   "name": {
+    "en": "Limiting reagent",
+    "fr": "Réactif limitant",
+    "es": "Reactivo limitante"
+   },
+   "prerequisites": [
+    "stoichiometry"
+   ]
+  },
+  {
+   "id": "percent_yield",
+   "order": 88,
+   "gradeBand": "HIGH_15_18",
+   "name": {
+    "en": "Percent yield",
+    "fr": "Rendement d'une réaction",
+    "es": "Rendimiento de una reacción"
+   },
+   "prerequisites": [
+    "stoichiometry"
+   ]
+  },
+  {
+   "id": "dilution",
+   "order": 89,
+   "gradeBand": "HIGH_15_18",
+   "name": {
+    "en": "Dilution (C₁V₁ = C₂V₂)",
+    "fr": "Dilution (C₁V₁ = C₂V₂)",
+    "es": "Dilución (C₁V₁ = C₂V₂)"
+   },
+   "prerequisites": [
+    "molarity",
+    "formula_rearrange"
+   ]
+  },
+  {
    "id": "sat_rates",
    "order": 90,
    "gradeBand": "HIGH_15_18",
@@ -302,6 +512,19 @@
    ]
   },
   {
+   "id": "ideal_gas",
+   "order": 91,
+   "gradeBand": "HIGH_15_18",
+   "name": {
+    "en": "Ideal gas law (PV = nRT)",
+    "fr": "Loi des gaz parfaits (PV = nRT)",
+    "es": "Ley de los gases ideales (PV = nRT)"
+   },
+   "prerequisites": [
+    "formula_rearrange"
+   ]
+  },
+  {
    "id": "sat_linear",
    "order": 92,
    "gradeBand": "HIGH_15_18",
@@ -312,6 +535,58 @@
    },
    "prerequisites": [
     "eq_two_step"
+   ]
+  },
+  {
+   "id": "balancing_more",
+   "order": 93,
+   "gradeBand": "HIGH_15_18",
+   "name": {
+    "en": "Balancing combustions and decompositions",
+    "fr": "Équilibrer combustions et décompositions",
+    "es": "Ajustar combustiones y descomposiciones"
+   },
+   "prerequisites": [
+    "equation_balancing"
+   ]
+  },
+  {
+   "id": "sat_percent",
+   "order": 94,
+   "gradeBand": "HIGH_15_18",
+   "name": {
+    "en": "SAT: percentages",
+    "fr": "SAT : pourcentages",
+    "es": "SAT: porcentajes"
+   },
+   "prerequisites": [
+    "percent_change"
+   ]
+  },
+  {
+   "id": "sat_systems",
+   "order": 95,
+   "gradeBand": "HIGH_15_18",
+   "name": {
+    "en": "SAT: systems of equations",
+    "fr": "SAT : systèmes d'équations",
+    "es": "SAT: sistemas de ecuaciones"
+   },
+   "prerequisites": [
+    "system_substitution"
+   ]
+  },
+  {
+   "id": "sat_units",
+   "order": 96,
+   "gradeBand": "HIGH_15_18",
+   "name": {
+    "en": "SAT: units and rates",
+    "fr": "SAT : unités et taux",
+    "es": "SAT: unidades y tasas"
+   },
+   "prerequisites": [
+    "unit_speed"
    ]
   }
  ],
@@ -988,6 +1263,161 @@
    "steps": []
   },
   {
+   "id": "frac_compare_pre",
+   "concept": "frac_compare",
+   "template": "FRACTION_MODEL",
+   "purpose": "PRE_TEST",
+   "prompt": {
+    "en": "To compare 1/2 and 3/8, first write 1/2 with 8 equal parts.",
+    "fr": "Pour comparer 1/2 et 3/8, écris d'abord 1/2 avec 8 parts égales.",
+    "es": "Para comparar 1/2 y 3/8, escribe primero 1/2 con 8 partes iguales."
+   },
+   "glossary": [
+    "equivalent_fractions",
+    "denominator"
+   ],
+   "params": {
+    "task": "equivalent",
+    "shape": "bar",
+    "given": {
+     "num": 1,
+     "den": 2
+    },
+    "targetDen": 8
+   },
+   "answer": {
+    "fraction": "4/8"
+   },
+   "license": "INTERNAL_ORIGINAL",
+   "source": "OmniLearn V0 — contenu original",
+   "reviewStatus": "draft",
+   "steps": []
+  },
+  {
+   "id": "frac_compare_001",
+   "concept": "frac_compare",
+   "template": "FRACTION_MODEL",
+   "purpose": "PRACTICE",
+   "prompt": {
+    "en": "To compare 2/3 and 3/4, first write 2/3 with 12 equal parts.",
+    "fr": "Pour comparer 2/3 et 3/4, écris d'abord 2/3 avec 12 parts égales.",
+    "es": "Para comparar 2/3 y 3/4, escribe primero 2/3 con 12 partes iguales."
+   },
+   "glossary": [
+    "equivalent_fractions",
+    "denominator"
+   ],
+   "params": {
+    "task": "equivalent",
+    "shape": "bar",
+    "given": {
+     "num": 2,
+     "den": 3
+    },
+    "targetDen": 12
+   },
+   "answer": {
+    "fraction": "8/12"
+   },
+   "license": "INTERNAL_ORIGINAL",
+   "source": "OmniLearn V0 — contenu original",
+   "reviewStatus": "draft",
+   "steps": []
+  },
+  {
+   "id": "frac_compare_002",
+   "concept": "frac_compare",
+   "template": "FRACTION_MODEL",
+   "purpose": "PRACTICE",
+   "prompt": {
+    "en": "To compare 3/4 and 5/8, first write 3/4 with 8 equal parts.",
+    "fr": "Pour comparer 3/4 et 5/8, écris d'abord 3/4 avec 8 parts égales.",
+    "es": "Para comparar 3/4 y 5/8, escribe primero 3/4 con 8 partes iguales."
+   },
+   "glossary": [
+    "equivalent_fractions",
+    "denominator"
+   ],
+   "params": {
+    "task": "equivalent",
+    "shape": "circle",
+    "given": {
+     "num": 3,
+     "den": 4
+    },
+    "targetDen": 8
+   },
+   "answer": {
+    "fraction": "6/8"
+   },
+   "license": "INTERNAL_ORIGINAL",
+   "source": "OmniLearn V0 — contenu original",
+   "reviewStatus": "draft",
+   "steps": []
+  },
+  {
+   "id": "frac_compare_post",
+   "concept": "frac_compare",
+   "template": "FRACTION_MODEL",
+   "purpose": "POST_TEST",
+   "prompt": {
+    "en": "To compare 2/5 and 3/10, first write 2/5 with 10 equal parts.",
+    "fr": "Pour comparer 2/5 et 3/10, écris d'abord 2/5 avec 10 parts égales.",
+    "es": "Para comparar 2/5 y 3/10, escribe primero 2/5 con 10 partes iguales."
+   },
+   "glossary": [
+    "equivalent_fractions",
+    "denominator"
+   ],
+   "params": {
+    "task": "equivalent",
+    "shape": "bar",
+    "given": {
+     "num": 2,
+     "den": 5
+    },
+    "targetDen": 10
+   },
+   "answer": {
+    "fraction": "4/10"
+   },
+   "license": "INTERNAL_ORIGINAL",
+   "source": "OmniLearn V0 — contenu original",
+   "reviewStatus": "draft",
+   "steps": []
+  },
+  {
+   "id": "frac_compare_j7",
+   "concept": "frac_compare",
+   "template": "FRACTION_MODEL",
+   "purpose": "J_PLUS_7",
+   "prompt": {
+    "en": "To compare 1/3 and 5/12, first write 1/3 with 12 equal parts.",
+    "fr": "Pour comparer 1/3 et 5/12, écris d'abord 1/3 avec 12 parts égales.",
+    "es": "Para comparar 1/3 y 5/12, escribe primero 1/3 con 12 partes iguales."
+   },
+   "glossary": [
+    "equivalent_fractions",
+    "denominator"
+   ],
+   "params": {
+    "task": "equivalent",
+    "shape": "circle",
+    "given": {
+     "num": 1,
+     "den": 3
+    },
+    "targetDen": 12
+   },
+   "answer": {
+    "fraction": "4/12"
+   },
+   "license": "INTERNAL_ORIGINAL",
+   "source": "OmniLearn V0 — contenu original",
+   "reviewStatus": "draft",
+   "steps": []
+  },
+  {
    "id": "frac_simplify_pre",
    "concept": "frac_simplify",
    "template": "FRACTION_MODEL",
@@ -1599,6 +2029,701 @@
    },
    "answer": {
     "fraction": "2/3"
+   },
+   "license": "INTERNAL_ORIGINAL",
+   "source": "OmniLearn V0 — contenu original",
+   "reviewStatus": "draft",
+   "steps": []
+  },
+  {
+   "id": "frac_multiply_whole_pre",
+   "concept": "frac_multiply_whole",
+   "template": "FRACTION_MODEL",
+   "purpose": "PRE_TEST",
+   "prompt": {
+    "en": "2 × 1/4 means 1/4 + 1/4. Build it on the model.",
+    "fr": "2 × 1/4, c'est 1/4 + 1/4. Construis-le sur le modèle.",
+    "es": "2 × 1/4 es 1/4 + 1/4. Constrúyelo en el modelo."
+   },
+   "glossary": [
+    "fraction",
+    "like_denominators"
+   ],
+   "params": {
+    "task": "add",
+    "shape": "bar",
+    "operands": [
+     {
+      "num": 1,
+      "den": 4
+     },
+     {
+      "num": 1,
+      "den": 4
+     }
+    ]
+   },
+   "answer": {
+    "fraction": "1/2"
+   },
+   "license": "INTERNAL_ORIGINAL",
+   "source": "OmniLearn V0 — contenu original",
+   "reviewStatus": "draft",
+   "steps": []
+  },
+  {
+   "id": "frac_multiply_whole_001",
+   "concept": "frac_multiply_whole",
+   "template": "FRACTION_MODEL",
+   "purpose": "PRACTICE",
+   "prompt": {
+    "en": "2 × 3/8 means 3/8 + 3/8. Build it on the model.",
+    "fr": "2 × 3/8, c'est 3/8 + 3/8. Construis-le sur le modèle.",
+    "es": "2 × 3/8 es 3/8 + 3/8. Constrúyelo en el modelo."
+   },
+   "glossary": [
+    "fraction",
+    "like_denominators"
+   ],
+   "params": {
+    "task": "add",
+    "shape": "bar",
+    "operands": [
+     {
+      "num": 3,
+      "den": 8
+     },
+     {
+      "num": 3,
+      "den": 8
+     }
+    ]
+   },
+   "answer": {
+    "fraction": "3/4"
+   },
+   "license": "INTERNAL_ORIGINAL",
+   "source": "OmniLearn V0 — contenu original",
+   "reviewStatus": "draft",
+   "steps": []
+  },
+  {
+   "id": "frac_multiply_whole_002",
+   "concept": "frac_multiply_whole",
+   "template": "FRACTION_MODEL",
+   "purpose": "PRACTICE",
+   "prompt": {
+    "en": "2 × 2/6 means 2/6 + 2/6. Build it on the model.",
+    "fr": "2 × 2/6, c'est 2/6 + 2/6. Construis-le sur le modèle.",
+    "es": "2 × 2/6 es 2/6 + 2/6. Constrúyelo en el modelo."
+   },
+   "glossary": [
+    "fraction",
+    "like_denominators"
+   ],
+   "params": {
+    "task": "add",
+    "shape": "circle",
+    "operands": [
+     {
+      "num": 2,
+      "den": 6
+     },
+     {
+      "num": 2,
+      "den": 6
+     }
+    ]
+   },
+   "answer": {
+    "fraction": "2/3"
+   },
+   "license": "INTERNAL_ORIGINAL",
+   "source": "OmniLearn V0 — contenu original",
+   "reviewStatus": "draft",
+   "steps": []
+  },
+  {
+   "id": "frac_multiply_whole_post",
+   "concept": "frac_multiply_whole",
+   "template": "FRACTION_MODEL",
+   "purpose": "POST_TEST",
+   "prompt": {
+    "en": "2 × 2/5 means 2/5 + 2/5. Build it on the model.",
+    "fr": "2 × 2/5, c'est 2/5 + 2/5. Construis-le sur le modèle.",
+    "es": "2 × 2/5 es 2/5 + 2/5. Constrúyelo en el modelo."
+   },
+   "glossary": [
+    "fraction",
+    "like_denominators"
+   ],
+   "params": {
+    "task": "add",
+    "shape": "bar",
+    "operands": [
+     {
+      "num": 2,
+      "den": 5
+     },
+     {
+      "num": 2,
+      "den": 5
+     }
+    ]
+   },
+   "answer": {
+    "fraction": "4/5"
+   },
+   "license": "INTERNAL_ORIGINAL",
+   "source": "OmniLearn V0 — contenu original",
+   "reviewStatus": "draft",
+   "steps": []
+  },
+  {
+   "id": "frac_multiply_whole_j7",
+   "concept": "frac_multiply_whole",
+   "template": "FRACTION_MODEL",
+   "purpose": "J_PLUS_7",
+   "prompt": {
+    "en": "2 × 1/6 means 1/6 + 1/6. Build it on the model.",
+    "fr": "2 × 1/6, c'est 1/6 + 1/6. Construis-le sur le modèle.",
+    "es": "2 × 1/6 es 1/6 + 1/6. Constrúyelo en el modelo."
+   },
+   "glossary": [
+    "fraction",
+    "like_denominators"
+   ],
+   "params": {
+    "task": "add",
+    "shape": "circle",
+    "operands": [
+     {
+      "num": 1,
+      "den": 6
+     },
+     {
+      "num": 1,
+      "den": 6
+     }
+    ]
+   },
+   "answer": {
+    "fraction": "1/3"
+   },
+   "license": "INTERNAL_ORIGINAL",
+   "source": "OmniLearn V0 — contenu original",
+   "reviewStatus": "draft",
+   "steps": []
+  },
+  {
+   "id": "frac_decimal_pre",
+   "concept": "frac_decimal",
+   "template": "FRACTION_MODEL",
+   "purpose": "PRE_TEST",
+   "prompt": {
+    "en": "Write 1/2 in tenths (with 10 equal parts). Which decimal is it?",
+    "fr": "Écris 1/2 en dixièmes (avec 10 parts égales). Quel nombre décimal est-ce ?",
+    "es": "Escribe 1/2 en décimas (con 10 partes iguales). ¿Qué número decimal es?"
+   },
+   "glossary": [
+    "decimal",
+    "equivalent_fractions"
+   ],
+   "params": {
+    "task": "equivalent",
+    "shape": "bar",
+    "given": {
+     "num": 1,
+     "den": 2
+    },
+    "targetDen": 10
+   },
+   "answer": {
+    "fraction": "5/10"
+   },
+   "license": "INTERNAL_ORIGINAL",
+   "source": "OmniLearn V0 — contenu original",
+   "reviewStatus": "draft",
+   "steps": []
+  },
+  {
+   "id": "frac_decimal_001",
+   "concept": "frac_decimal",
+   "template": "FRACTION_MODEL",
+   "purpose": "PRACTICE",
+   "prompt": {
+    "en": "Write 1/5 in tenths (with 10 equal parts). Which decimal is it?",
+    "fr": "Écris 1/5 en dixièmes (avec 10 parts égales). Quel nombre décimal est-ce ?",
+    "es": "Escribe 1/5 en décimas (con 10 partes iguales). ¿Qué número decimal es?"
+   },
+   "glossary": [
+    "decimal",
+    "equivalent_fractions"
+   ],
+   "params": {
+    "task": "equivalent",
+    "shape": "bar",
+    "given": {
+     "num": 1,
+     "den": 5
+    },
+    "targetDen": 10
+   },
+   "answer": {
+    "fraction": "2/10"
+   },
+   "license": "INTERNAL_ORIGINAL",
+   "source": "OmniLearn V0 — contenu original",
+   "reviewStatus": "draft",
+   "steps": []
+  },
+  {
+   "id": "frac_decimal_002",
+   "concept": "frac_decimal",
+   "template": "FRACTION_MODEL",
+   "purpose": "PRACTICE",
+   "prompt": {
+    "en": "Write 3/5 in tenths (with 10 equal parts). Which decimal is it?",
+    "fr": "Écris 3/5 en dixièmes (avec 10 parts égales). Quel nombre décimal est-ce ?",
+    "es": "Escribe 3/5 en décimas (con 10 partes iguales). ¿Qué número decimal es?"
+   },
+   "glossary": [
+    "decimal",
+    "equivalent_fractions"
+   ],
+   "params": {
+    "task": "equivalent",
+    "shape": "bar",
+    "given": {
+     "num": 3,
+     "den": 5
+    },
+    "targetDen": 10
+   },
+   "answer": {
+    "fraction": "6/10"
+   },
+   "license": "INTERNAL_ORIGINAL",
+   "source": "OmniLearn V0 — contenu original",
+   "reviewStatus": "draft",
+   "steps": []
+  },
+  {
+   "id": "frac_decimal_post",
+   "concept": "frac_decimal",
+   "template": "FRACTION_MODEL",
+   "purpose": "POST_TEST",
+   "prompt": {
+    "en": "Write 4/5 in tenths (with 10 equal parts). Which decimal is it?",
+    "fr": "Écris 4/5 en dixièmes (avec 10 parts égales). Quel nombre décimal est-ce ?",
+    "es": "Escribe 4/5 en décimas (con 10 partes iguales). ¿Qué número decimal es?"
+   },
+   "glossary": [
+    "decimal",
+    "equivalent_fractions"
+   ],
+   "params": {
+    "task": "equivalent",
+    "shape": "bar",
+    "given": {
+     "num": 4,
+     "den": 5
+    },
+    "targetDen": 10
+   },
+   "answer": {
+    "fraction": "8/10"
+   },
+   "license": "INTERNAL_ORIGINAL",
+   "source": "OmniLearn V0 — contenu original",
+   "reviewStatus": "draft",
+   "steps": []
+  },
+  {
+   "id": "frac_decimal_j7",
+   "concept": "frac_decimal",
+   "template": "FRACTION_MODEL",
+   "purpose": "J_PLUS_7",
+   "prompt": {
+    "en": "Write 2/5 in tenths (with 10 equal parts). Which decimal is it?",
+    "fr": "Écris 2/5 en dixièmes (avec 10 parts égales). Quel nombre décimal est-ce ?",
+    "es": "Escribe 2/5 en décimas (con 10 partes iguales). ¿Qué número decimal es?"
+   },
+   "glossary": [
+    "decimal",
+    "equivalent_fractions"
+   ],
+   "params": {
+    "task": "equivalent",
+    "shape": "bar",
+    "given": {
+     "num": 2,
+     "den": 5
+    },
+    "targetDen": 10
+   },
+   "answer": {
+    "fraction": "4/10"
+   },
+   "license": "INTERNAL_ORIGINAL",
+   "source": "OmniLearn V0 — contenu original",
+   "reviewStatus": "draft",
+   "steps": []
+  },
+  {
+   "id": "frac_add_to_one_pre",
+   "concept": "frac_add_to_one",
+   "template": "FRACTION_MODEL",
+   "purpose": "PRE_TEST",
+   "prompt": {
+    "en": "1/4 of the cake is eaten and 3/4 is left. Add them: how much cake was there?",
+    "fr": "1/4 du gâteau est mangé et il en reste 3/4. Additionne : combien de gâteau y avait-il ?",
+    "es": "Se comió 1/4 del pastel y quedan 3/4. Súmalos: ¿cuánto pastel había?"
+   },
+   "glossary": [
+    "fraction",
+    "like_denominators"
+   ],
+   "params": {
+    "task": "add",
+    "shape": "circle",
+    "operands": [
+     {
+      "num": 1,
+      "den": 4
+     },
+     {
+      "num": 3,
+      "den": 4
+     }
+    ]
+   },
+   "answer": {
+    "fraction": "1/1"
+   },
+   "license": "INTERNAL_ORIGINAL",
+   "source": "OmniLearn V0 — contenu original",
+   "reviewStatus": "draft",
+   "steps": []
+  },
+  {
+   "id": "frac_add_to_one_001",
+   "concept": "frac_add_to_one",
+   "template": "FRACTION_MODEL",
+   "purpose": "PRACTICE",
+   "prompt": {
+    "en": "2/5 of the cake is eaten and 3/5 is left. Add them: how much cake was there?",
+    "fr": "2/5 du gâteau est mangé et il en reste 3/5. Additionne : combien de gâteau y avait-il ?",
+    "es": "Se comió 2/5 del pastel y quedan 3/5. Súmalos: ¿cuánto pastel había?"
+   },
+   "glossary": [
+    "fraction",
+    "like_denominators"
+   ],
+   "params": {
+    "task": "add",
+    "shape": "bar",
+    "operands": [
+     {
+      "num": 2,
+      "den": 5
+     },
+     {
+      "num": 3,
+      "den": 5
+     }
+    ]
+   },
+   "answer": {
+    "fraction": "1/1"
+   },
+   "license": "INTERNAL_ORIGINAL",
+   "source": "OmniLearn V0 — contenu original",
+   "reviewStatus": "draft",
+   "steps": []
+  },
+  {
+   "id": "frac_add_to_one_002",
+   "concept": "frac_add_to_one",
+   "template": "FRACTION_MODEL",
+   "purpose": "PRACTICE",
+   "prompt": {
+    "en": "3/8 of the cake is eaten and 5/8 is left. Add them: how much cake was there?",
+    "fr": "3/8 du gâteau est mangé et il en reste 5/8. Additionne : combien de gâteau y avait-il ?",
+    "es": "Se comió 3/8 del pastel y quedan 5/8. Súmalos: ¿cuánto pastel había?"
+   },
+   "glossary": [
+    "fraction",
+    "like_denominators"
+   ],
+   "params": {
+    "task": "add",
+    "shape": "circle",
+    "operands": [
+     {
+      "num": 3,
+      "den": 8
+     },
+     {
+      "num": 5,
+      "den": 8
+     }
+    ]
+   },
+   "answer": {
+    "fraction": "1/1"
+   },
+   "license": "INTERNAL_ORIGINAL",
+   "source": "OmniLearn V0 — contenu original",
+   "reviewStatus": "draft",
+   "steps": []
+  },
+  {
+   "id": "frac_add_to_one_post",
+   "concept": "frac_add_to_one",
+   "template": "FRACTION_MODEL",
+   "purpose": "POST_TEST",
+   "prompt": {
+    "en": "5/6 of the cake is eaten and 1/6 is left. Add them: how much cake was there?",
+    "fr": "5/6 du gâteau est mangé et il en reste 1/6. Additionne : combien de gâteau y avait-il ?",
+    "es": "Se comió 5/6 del pastel y quedan 1/6. Súmalos: ¿cuánto pastel había?"
+   },
+   "glossary": [
+    "fraction",
+    "like_denominators"
+   ],
+   "params": {
+    "task": "add",
+    "shape": "bar",
+    "operands": [
+     {
+      "num": 5,
+      "den": 6
+     },
+     {
+      "num": 1,
+      "den": 6
+     }
+    ]
+   },
+   "answer": {
+    "fraction": "1/1"
+   },
+   "license": "INTERNAL_ORIGINAL",
+   "source": "OmniLearn V0 — contenu original",
+   "reviewStatus": "draft",
+   "steps": []
+  },
+  {
+   "id": "frac_add_to_one_j7",
+   "concept": "frac_add_to_one",
+   "template": "FRACTION_MODEL",
+   "purpose": "J_PLUS_7",
+   "prompt": {
+    "en": "1/3 of the cake is eaten and 2/3 is left. Add them: how much cake was there?",
+    "fr": "1/3 du gâteau est mangé et il en reste 2/3. Additionne : combien de gâteau y avait-il ?",
+    "es": "Se comió 1/3 del pastel y quedan 2/3. Súmalos: ¿cuánto pastel había?"
+   },
+   "glossary": [
+    "fraction",
+    "like_denominators"
+   ],
+   "params": {
+    "task": "add",
+    "shape": "circle",
+    "operands": [
+     {
+      "num": 1,
+      "den": 3
+     },
+     {
+      "num": 2,
+      "den": 3
+     }
+    ]
+   },
+   "answer": {
+    "fraction": "1/1"
+   },
+   "license": "INTERNAL_ORIGINAL",
+   "source": "OmniLearn V0 — contenu original",
+   "reviewStatus": "draft",
+   "steps": []
+  },
+  {
+   "id": "frac_word_problems_pre",
+   "concept": "frac_word_problems",
+   "template": "FRACTION_MODEL",
+   "purpose": "PRE_TEST",
+   "prompt": {
+    "en": "Ana eats 1/4 of a pizza and Ben eats 1/3. What fraction of the pizza did they eat?",
+    "fr": "Ana mange 1/4 d'une pizza et Ben 1/3. Quelle fraction de la pizza ont-ils mangée ?",
+    "es": "Ana come 1/4 de una pizza y Ben 1/3. ¿Qué fracción de la pizza comieron?"
+   },
+   "glossary": [
+    "fraction",
+    "equivalent_fractions"
+   ],
+   "params": {
+    "task": "add",
+    "shape": "circle",
+    "operands": [
+     {
+      "num": 1,
+      "den": 4
+     },
+     {
+      "num": 1,
+      "den": 3
+     }
+    ]
+   },
+   "answer": {
+    "fraction": "7/12"
+   },
+   "license": "INTERNAL_ORIGINAL",
+   "source": "OmniLearn V0 — contenu original",
+   "reviewStatus": "draft",
+   "steps": []
+  },
+  {
+   "id": "frac_word_problems_001",
+   "concept": "frac_word_problems",
+   "template": "FRACTION_MODEL",
+   "purpose": "PRACTICE",
+   "prompt": {
+    "en": "Léa paints 1/2 of a fence in the morning and 1/6 in the afternoon. How much is painted?",
+    "fr": "Léa peint 1/2 d'une clôture le matin et 1/6 l'après-midi. Quelle part est peinte ?",
+    "es": "Lea pinta 1/2 de una valla por la mañana y 1/6 por la tarde. ¿Qué parte está pintada?"
+   },
+   "glossary": [
+    "fraction",
+    "equivalent_fractions"
+   ],
+   "params": {
+    "task": "add",
+    "shape": "bar",
+    "operands": [
+     {
+      "num": 1,
+      "den": 2
+     },
+     {
+      "num": 1,
+      "den": 6
+     }
+    ]
+   },
+   "answer": {
+    "fraction": "2/3"
+   },
+   "license": "INTERNAL_ORIGINAL",
+   "source": "OmniLearn V0 — contenu original",
+   "reviewStatus": "draft",
+   "steps": []
+  },
+  {
+   "id": "frac_word_problems_002",
+   "concept": "frac_word_problems",
+   "template": "FRACTION_MODEL",
+   "purpose": "PRACTICE",
+   "prompt": {
+    "en": "A tank is 1/3 full. We add 1/6 of a tank. How full is it now?",
+    "fr": "Une cuve est remplie au 1/3. On ajoute 1/6 de cuve. Quelle part est remplie maintenant ?",
+    "es": "Un depósito está lleno en 1/3. Añadimos 1/6 de depósito. ¿Qué parte está llena ahora?"
+   },
+   "glossary": [
+    "fraction",
+    "equivalent_fractions"
+   ],
+   "params": {
+    "task": "add",
+    "shape": "circle",
+    "operands": [
+     {
+      "num": 1,
+      "den": 3
+     },
+     {
+      "num": 1,
+      "den": 6
+     }
+    ]
+   },
+   "answer": {
+    "fraction": "1/2"
+   },
+   "license": "INTERNAL_ORIGINAL",
+   "source": "OmniLearn V0 — contenu original",
+   "reviewStatus": "draft",
+   "steps": []
+  },
+  {
+   "id": "frac_word_problems_post",
+   "concept": "frac_word_problems",
+   "template": "FRACTION_MODEL",
+   "purpose": "POST_TEST",
+   "prompt": {
+    "en": "Tom walks 1/2 km, then 1/4 km. How many kilometres did he walk?",
+    "fr": "Tom marche 1/2 km, puis 1/4 km. Combien de kilomètres a-t-il parcourus ?",
+    "es": "Tom camina 1/2 km y luego 1/4 km. ¿Cuántos kilómetros caminó?"
+   },
+   "glossary": [
+    "fraction",
+    "equivalent_fractions"
+   ],
+   "params": {
+    "task": "add",
+    "shape": "bar",
+    "operands": [
+     {
+      "num": 1,
+      "den": 2
+     },
+     {
+      "num": 1,
+      "den": 4
+     }
+    ]
+   },
+   "answer": {
+    "fraction": "3/4"
+   },
+   "license": "INTERNAL_ORIGINAL",
+   "source": "OmniLearn V0 — contenu original",
+   "reviewStatus": "draft",
+   "steps": []
+  },
+  {
+   "id": "frac_word_problems_j7",
+   "concept": "frac_word_problems",
+   "template": "FRACTION_MODEL",
+   "purpose": "J_PLUS_7",
+   "prompt": {
+    "en": "A recipe uses 2/3 of a cup of flour and 1/4 of a cup of sugar. How many cups in all?",
+    "fr": "Une recette utilise 2/3 de tasse de farine et 1/4 de tasse de sucre. Combien de tasses en tout ?",
+    "es": "Una receta usa 2/3 de taza de harina y 1/4 de taza de azúcar. ¿Cuántas tazas en total?"
+   },
+   "glossary": [
+    "fraction",
+    "equivalent_fractions"
+   ],
+   "params": {
+    "task": "add",
+    "shape": "bar",
+    "operands": [
+     {
+      "num": 2,
+      "den": 3
+     },
+     {
+      "num": 1,
+      "den": 4
+     }
+    ]
+   },
+   "answer": {
+    "fraction": "11/12"
    },
    "license": "INTERNAL_ORIGINAL",
    "source": "OmniLearn V0 — contenu original",
@@ -2260,6 +3385,666 @@
       "op": "div",
       "operand": "0.4",
       "result": "45"
+     },
+     "misconceptions": [
+      "MC_DIVIDE_AS_SUBTRACT"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ratio_scale_pre",
+   "concept": "ratio_scale",
+   "template": "DIMENSIONAL_ANALYSIS_BUILDER",
+   "purpose": "PRE_TEST",
+   "prompt": {
+    "en": "On a map, 1 cm stands for 5 km. Two towns are 7 cm apart on the map. What is the real distance in km?",
+    "fr": "Sur une carte, 1 cm représente 5 km. Deux villes sont à 7 cm sur la carte. Quelle est la distance réelle en km ?",
+    "es": "En un mapa, 1 cm representa 5 km. Dos pueblos están a 7 cm en el mapa. ¿Cuál es la distancia real en km?"
+   },
+   "glossary": [
+    "scale",
+    "ratio",
+    "conversion_factor"
+   ],
+   "params": {
+    "start": {
+     "value": "7",
+     "units": [
+      "cm"
+     ]
+    },
+    "target": {
+     "units": [
+      "km"
+     ]
+    },
+    "factors": [
+     {
+      "id": "scale_5_km",
+      "top": {
+       "value": "5",
+       "units": [
+        "km"
+       ]
+      },
+      "bottom": {
+       "value": "1",
+       "units": [
+        "cm"
+       ]
+      }
+     },
+     {
+      "id": "km_m",
+      "top": {
+       "value": "1000",
+       "units": [
+        "m"
+       ]
+      },
+      "bottom": {
+       "value": "1",
+       "units": [
+        "km"
+       ]
+      }
+     },
+     {
+      "id": "m_cm",
+      "top": {
+       "value": "100",
+       "units": [
+        "cm"
+       ]
+      },
+      "bottom": {
+       "value": "1",
+       "units": [
+        "m"
+       ]
+      }
+     }
+    ],
+    "solution": [
+     "scale_5_km"
+    ],
+    "tolerancePct": 0.5
+   },
+   "answer": {
+    "value": "35",
+    "units": [
+     "km"
+    ]
+   },
+   "license": "INTERNAL_ORIGINAL",
+   "source": "OmniLearn V0 — contenu original",
+   "reviewStatus": "draft",
+   "steps": []
+  },
+  {
+   "id": "ratio_scale_001",
+   "concept": "ratio_scale",
+   "template": "DIMENSIONAL_ANALYSIS_BUILDER",
+   "purpose": "PRACTICE",
+   "prompt": {
+    "en": "On a hiking map, 1 cm stands for 2 km. The trail measures 4.5 cm. How long is it in km?",
+    "fr": "Sur une carte de randonnée, 1 cm représente 2 km. Le sentier mesure 4,5 cm. Quelle est sa longueur en km ?",
+    "es": "En un mapa de senderismo, 1 cm representa 2 km. El sendero mide 4,5 cm. ¿Cuánto mide en km?"
+   },
+   "glossary": [
+    "scale",
+    "ratio",
+    "conversion_factor"
+   ],
+   "params": {
+    "start": {
+     "value": "4.5",
+     "units": [
+      "cm"
+     ]
+    },
+    "target": {
+     "units": [
+      "km"
+     ]
+    },
+    "factors": [
+     {
+      "id": "scale_2_km",
+      "top": {
+       "value": "2",
+       "units": [
+        "km"
+       ]
+      },
+      "bottom": {
+       "value": "1",
+       "units": [
+        "cm"
+       ]
+      }
+     },
+     {
+      "id": "km_m",
+      "top": {
+       "value": "1000",
+       "units": [
+        "m"
+       ]
+      },
+      "bottom": {
+       "value": "1",
+       "units": [
+        "km"
+       ]
+      }
+     },
+     {
+      "id": "m_cm",
+      "top": {
+       "value": "100",
+       "units": [
+        "cm"
+       ]
+      },
+      "bottom": {
+       "value": "1",
+       "units": [
+        "m"
+       ]
+      }
+     }
+    ],
+    "solution": [
+     "scale_2_km"
+    ],
+    "tolerancePct": 0.5
+   },
+   "answer": {
+    "value": "9",
+    "units": [
+     "km"
+    ]
+   },
+   "license": "INTERNAL_ORIGINAL",
+   "source": "OmniLearn V0 — contenu original",
+   "reviewStatus": "draft",
+   "steps": []
+  },
+  {
+   "id": "ratio_scale_002",
+   "concept": "ratio_scale",
+   "template": "DIMENSIONAL_ANALYSIS_BUILDER",
+   "purpose": "PRACTICE",
+   "prompt": {
+    "en": "On a house plan, 1 cm stands for 0.5 m. A wall measures 12 cm on the plan. How long is it in metres?",
+    "fr": "Sur un plan de maison, 1 cm représente 0,5 m. Un mur mesure 12 cm sur le plan. Quelle est sa longueur en mètres ?",
+    "es": "En un plano de casa, 1 cm representa 0,5 m. Una pared mide 12 cm en el plano. ¿Cuánto mide en metros?"
+   },
+   "glossary": [
+    "scale",
+    "ratio",
+    "conversion_factor"
+   ],
+   "params": {
+    "start": {
+     "value": "12",
+     "units": [
+      "cm"
+     ]
+    },
+    "target": {
+     "units": [
+      "m"
+     ]
+    },
+    "factors": [
+     {
+      "id": "scale_0_5_m",
+      "top": {
+       "value": "0.5",
+       "units": [
+        "m"
+       ]
+      },
+      "bottom": {
+       "value": "1",
+       "units": [
+        "cm"
+       ]
+      }
+     },
+     {
+      "id": "km_m",
+      "top": {
+       "value": "1000",
+       "units": [
+        "m"
+       ]
+      },
+      "bottom": {
+       "value": "1",
+       "units": [
+        "km"
+       ]
+      }
+     },
+     {
+      "id": "m_cm",
+      "top": {
+       "value": "100",
+       "units": [
+        "cm"
+       ]
+      },
+      "bottom": {
+       "value": "1",
+       "units": [
+        "m"
+       ]
+      }
+     }
+    ],
+    "solution": [
+     "scale_0_5_m"
+    ],
+    "tolerancePct": 0.5
+   },
+   "answer": {
+    "value": "6",
+    "units": [
+     "m"
+    ]
+   },
+   "license": "INTERNAL_ORIGINAL",
+   "source": "OmniLearn V0 — contenu original",
+   "reviewStatus": "draft",
+   "steps": []
+  },
+  {
+   "id": "ratio_scale_post",
+   "concept": "ratio_scale",
+   "template": "DIMENSIONAL_ANALYSIS_BUILDER",
+   "purpose": "POST_TEST",
+   "prompt": {
+    "en": "On a road map, 1 cm stands for 25 km. A road measures 6 cm. What is the real length in km?",
+    "fr": "Sur une carte routière, 1 cm représente 25 km. Une route mesure 6 cm. Quelle est sa longueur réelle en km ?",
+    "es": "En un mapa de carreteras, 1 cm representa 25 km. Una carretera mide 6 cm. ¿Cuál es su longitud real en km?"
+   },
+   "glossary": [
+    "scale",
+    "ratio",
+    "conversion_factor"
+   ],
+   "params": {
+    "start": {
+     "value": "6",
+     "units": [
+      "cm"
+     ]
+    },
+    "target": {
+     "units": [
+      "km"
+     ]
+    },
+    "factors": [
+     {
+      "id": "scale_25_km",
+      "top": {
+       "value": "25",
+       "units": [
+        "km"
+       ]
+      },
+      "bottom": {
+       "value": "1",
+       "units": [
+        "cm"
+       ]
+      }
+     },
+     {
+      "id": "km_m",
+      "top": {
+       "value": "1000",
+       "units": [
+        "m"
+       ]
+      },
+      "bottom": {
+       "value": "1",
+       "units": [
+        "km"
+       ]
+      }
+     },
+     {
+      "id": "m_cm",
+      "top": {
+       "value": "100",
+       "units": [
+        "cm"
+       ]
+      },
+      "bottom": {
+       "value": "1",
+       "units": [
+        "m"
+       ]
+      }
+     }
+    ],
+    "solution": [
+     "scale_25_km"
+    ],
+    "tolerancePct": 0.5
+   },
+   "answer": {
+    "value": "150",
+    "units": [
+     "km"
+    ]
+   },
+   "license": "INTERNAL_ORIGINAL",
+   "source": "OmniLearn V0 — contenu original",
+   "reviewStatus": "draft",
+   "steps": []
+  },
+  {
+   "id": "ratio_scale_j7",
+   "concept": "ratio_scale",
+   "template": "DIMENSIONAL_ANALYSIS_BUILDER",
+   "purpose": "J_PLUS_7",
+   "prompt": {
+    "en": "On a map, 1 cm stands for 4 km. A lake is 3.5 cm long on the map. How long is it in km?",
+    "fr": "Sur une carte, 1 cm représente 4 km. Un lac mesure 3,5 cm sur la carte. Quelle est sa longueur en km ?",
+    "es": "En un mapa, 1 cm representa 4 km. Un lago mide 3,5 cm en el mapa. ¿Cuánto mide en km?"
+   },
+   "glossary": [
+    "scale",
+    "ratio",
+    "conversion_factor"
+   ],
+   "params": {
+    "start": {
+     "value": "3.5",
+     "units": [
+      "cm"
+     ]
+    },
+    "target": {
+     "units": [
+      "km"
+     ]
+    },
+    "factors": [
+     {
+      "id": "scale_4_km",
+      "top": {
+       "value": "4",
+       "units": [
+        "km"
+       ]
+      },
+      "bottom": {
+       "value": "1",
+       "units": [
+        "cm"
+       ]
+      }
+     },
+     {
+      "id": "km_m",
+      "top": {
+       "value": "1000",
+       "units": [
+        "m"
+       ]
+      },
+      "bottom": {
+       "value": "1",
+       "units": [
+        "km"
+       ]
+      }
+     },
+     {
+      "id": "m_cm",
+      "top": {
+       "value": "100",
+       "units": [
+        "cm"
+       ]
+      },
+      "bottom": {
+       "value": "1",
+       "units": [
+        "m"
+       ]
+      }
+     }
+    ],
+    "solution": [
+     "scale_4_km"
+    ],
+    "tolerancePct": 0.5
+   },
+   "answer": {
+    "value": "14",
+    "units": [
+     "km"
+    ]
+   },
+   "license": "INTERNAL_ORIGINAL",
+   "source": "OmniLearn V0 — contenu original",
+   "reviewStatus": "draft",
+   "steps": []
+  },
+  {
+   "id": "percent_change_pre",
+   "concept": "percent_change",
+   "template": "STEP_SOLVER",
+   "purpose": "PRE_TEST",
+   "prompt": {
+    "en": "A price goes up by 20 % to 60 €. With p the old price: Solve 1.2p = 60.",
+    "fr": "Un prix augmente de 20 % et passe à 60 €. Avec p l'ancien prix : Résous 1,2p = 60.",
+    "es": "Un precio sube un 20 % y pasa a 60 €. Con p el precio anterior: Resuelve 1,2p = 60."
+   },
+   "glossary": [
+    "percent_change",
+    "percent",
+    "equation"
+   ],
+   "params": {
+    "variable": "p",
+    "a": "1.2",
+    "b": "0",
+    "c": "60",
+    "display": "decimal"
+   },
+   "answer": {
+    "value": "50"
+   },
+   "license": "INTERNAL_ORIGINAL",
+   "source": "OmniLearn V0 — contenu original",
+   "reviewStatus": "draft",
+   "steps": [
+    {
+     "id": "s1",
+     "blocks": {
+      "op": "div",
+      "operand": "1.2",
+      "result": "50"
+     },
+     "misconceptions": [
+      "MC_DIVIDE_AS_SUBTRACT"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "percent_change_001",
+   "concept": "percent_change",
+   "template": "STEP_SOLVER",
+   "purpose": "PRACTICE",
+   "prompt": {
+    "en": "After a 25 % discount, a jacket costs 45 €. With p the original price: Solve 0.75p = 45.",
+    "fr": "Après une remise de 25 %, une veste coûte 45 €. Avec p le prix de départ : Résous 0,75p = 45.",
+    "es": "Tras un descuento del 25 %, una chaqueta cuesta 45 €. Con p el precio inicial: Resuelve 0,75p = 45."
+   },
+   "glossary": [
+    "percent_change",
+    "percent",
+    "equation"
+   ],
+   "params": {
+    "variable": "p",
+    "a": "0.75",
+    "b": "0",
+    "c": "45",
+    "display": "decimal"
+   },
+   "answer": {
+    "value": "60"
+   },
+   "license": "INTERNAL_ORIGINAL",
+   "source": "OmniLearn V0 — contenu original",
+   "reviewStatus": "draft",
+   "steps": [
+    {
+     "id": "s1",
+     "blocks": {
+      "op": "div",
+      "operand": "0.75",
+      "result": "60"
+     },
+     "misconceptions": [
+      "MC_DIVIDE_AS_SUBTRACT"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "percent_change_002",
+   "concept": "percent_change",
+   "template": "STEP_SOLVER",
+   "purpose": "PRACTICE",
+   "prompt": {
+    "en": "A village grows by 10 % to 5500 people. With n the population before: Solve 1.1n = 5500.",
+    "fr": "Un village augmente de 10 % et compte 5500 habitants. Avec n la population d'avant : Résous 1,1n = 5500.",
+    "es": "Un pueblo crece un 10 % hasta 5500 habitantes. Con n la población anterior: Resuelve 1,1n = 5500."
+   },
+   "glossary": [
+    "percent_change",
+    "percent",
+    "equation"
+   ],
+   "params": {
+    "variable": "n",
+    "a": "1.1",
+    "b": "0",
+    "c": "5500",
+    "display": "decimal"
+   },
+   "answer": {
+    "value": "5000"
+   },
+   "license": "INTERNAL_ORIGINAL",
+   "source": "OmniLearn V0 — contenu original",
+   "reviewStatus": "draft",
+   "steps": [
+    {
+     "id": "s1",
+     "blocks": {
+      "op": "div",
+      "operand": "1.1",
+      "result": "5000"
+     },
+     "misconceptions": [
+      "MC_DIVIDE_AS_SUBTRACT"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "percent_change_post",
+   "concept": "percent_change",
+   "template": "STEP_SOLVER",
+   "purpose": "POST_TEST",
+   "prompt": {
+    "en": "A price drops by 30 % to 42 €. With p the old price: Solve 0.7p = 42.",
+    "fr": "Un prix baisse de 30 % et passe à 42 €. Avec p l'ancien prix : Résous 0,7p = 42.",
+    "es": "Un precio baja un 30 % hasta 42 €. Con p el precio anterior: Resuelve 0,7p = 42."
+   },
+   "glossary": [
+    "percent_change",
+    "percent",
+    "equation"
+   ],
+   "params": {
+    "variable": "p",
+    "a": "0.7",
+    "b": "0",
+    "c": "42",
+    "display": "decimal"
+   },
+   "answer": {
+    "value": "60"
+   },
+   "license": "INTERNAL_ORIGINAL",
+   "source": "OmniLearn V0 — contenu original",
+   "reviewStatus": "draft",
+   "steps": [
+    {
+     "id": "s1",
+     "blocks": {
+      "op": "div",
+      "operand": "0.7",
+      "result": "60"
+     },
+     "misconceptions": [
+      "MC_DIVIDE_AS_SUBTRACT"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "percent_change_j7",
+   "concept": "percent_change",
+   "template": "STEP_SOLVER",
+   "purpose": "J_PLUS_7",
+   "prompt": {
+    "en": "A salary rises by 5 % to 2100 €. With s the old salary: Solve 1.05s = 2100.",
+    "fr": "Un salaire augmente de 5 % et passe à 2100 €. Avec s l'ancien salaire : Résous 1,05s = 2100.",
+    "es": "Un sueldo sube un 5 % hasta 2100 €. Con s el sueldo anterior: Resuelve 1,05s = 2100."
+   },
+   "glossary": [
+    "percent_change",
+    "percent",
+    "equation"
+   ],
+   "params": {
+    "variable": "s",
+    "a": "1.05",
+    "b": "0",
+    "c": "2100",
+    "display": "decimal"
+   },
+   "answer": {
+    "value": "2000"
+   },
+   "license": "INTERNAL_ORIGINAL",
+   "source": "OmniLearn V0 — contenu original",
+   "reviewStatus": "draft",
+   "steps": [
+    {
+     "id": "s1",
+     "blocks": {
+      "op": "div",
+      "operand": "1.05",
+      "result": "2000"
      },
      "misconceptions": [
       "MC_DIVIDE_AS_SUBTRACT"
@@ -3370,6 +5155,271 @@
    ]
   },
   {
+   "id": "eq_word_problems_pre",
+   "concept": "eq_word_problems",
+   "template": "STEP_SOLVER",
+   "purpose": "PRE_TEST",
+   "prompt": {
+    "en": "Concert tickets cost 7 € each plus a 5 € booking fee. The total is 47 €. With t the number of tickets: Solve 7t + 5 = 47.",
+    "fr": "Des places de concert coûtent 7 € chacune, plus 5 € de frais. Le total est de 47 €. Avec t le nombre de places : Résous 7t + 5 = 47.",
+    "es": "Las entradas cuestan 7 € cada una más 5 € de gastos. El total es 47 €. Con t el número de entradas: Resuelve 7t + 5 = 47."
+   },
+   "glossary": [
+    "equation",
+    "unknown",
+    "inverse_operation"
+   ],
+   "params": {
+    "variable": "t",
+    "a": "7",
+    "b": "5",
+    "c": "47"
+   },
+   "answer": {
+    "value": "6"
+   },
+   "license": "INTERNAL_ORIGINAL",
+   "source": "OmniLearn V0 — contenu original",
+   "reviewStatus": "draft",
+   "steps": [
+    {
+     "id": "s1",
+     "blocks": {
+      "op": "sub",
+      "operand": "5",
+      "result": "42"
+     },
+     "misconceptions": [
+      "MC_INVERSE_OPERATION",
+      "MC_ONE_SIDE_ONLY"
+     ]
+    },
+    {
+     "id": "s2",
+     "blocks": {
+      "op": "div",
+      "operand": "7",
+      "result": "6"
+     },
+     "misconceptions": [
+      "MC_DIVIDE_AS_SUBTRACT"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "eq_word_problems_001",
+   "concept": "eq_word_problems",
+   "template": "STEP_SOLVER",
+   "purpose": "PRACTICE",
+   "prompt": {
+    "en": "A phone plan costs 15 € per month plus 30 € to start. We paid 120 €. With m the number of months: Solve 15m + 30 = 120.",
+    "fr": "Un forfait coûte 15 € par mois plus 30 € à l'ouverture. On a payé 120 €. Avec m le nombre de mois : Résous 15m + 30 = 120.",
+    "es": "Una tarifa cuesta 15 € al mes más 30 € de alta. Pagamos 120 €. Con m el número de meses: Resuelve 15m + 30 = 120."
+   },
+   "glossary": [
+    "equation",
+    "unknown",
+    "inverse_operation"
+   ],
+   "params": {
+    "variable": "m",
+    "a": "15",
+    "b": "30",
+    "c": "120"
+   },
+   "answer": {
+    "value": "6"
+   },
+   "license": "INTERNAL_ORIGINAL",
+   "source": "OmniLearn V0 — contenu original",
+   "reviewStatus": "draft",
+   "steps": [
+    {
+     "id": "s1",
+     "blocks": {
+      "op": "sub",
+      "operand": "30",
+      "result": "90"
+     },
+     "misconceptions": [
+      "MC_INVERSE_OPERATION",
+      "MC_ONE_SIDE_ONLY"
+     ]
+    },
+    {
+     "id": "s2",
+     "blocks": {
+      "op": "div",
+      "operand": "15",
+      "result": "6"
+     },
+     "misconceptions": [
+      "MC_DIVIDE_AS_SUBTRACT"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "eq_word_problems_002",
+   "concept": "eq_word_problems",
+   "template": "STEP_SOLVER",
+   "purpose": "PRACTICE",
+   "prompt": {
+    "en": "A taxi charges 4 € plus 2 € per km. The ride costs 22 €. With k the distance in km: Solve 2k + 4 = 22.",
+    "fr": "Un taxi facture 4 € plus 2 € par km. La course coûte 22 €. Avec k la distance en km : Résous 2k + 4 = 22.",
+    "es": "Un taxi cobra 4 € más 2 € por km. El viaje cuesta 22 €. Con k la distancia en km: Resuelve 2k + 4 = 22."
+   },
+   "glossary": [
+    "equation",
+    "unknown",
+    "inverse_operation"
+   ],
+   "params": {
+    "variable": "k",
+    "a": "2",
+    "b": "4",
+    "c": "22"
+   },
+   "answer": {
+    "value": "9"
+   },
+   "license": "INTERNAL_ORIGINAL",
+   "source": "OmniLearn V0 — contenu original",
+   "reviewStatus": "draft",
+   "steps": [
+    {
+     "id": "s1",
+     "blocks": {
+      "op": "sub",
+      "operand": "4",
+      "result": "18"
+     },
+     "misconceptions": [
+      "MC_INVERSE_OPERATION",
+      "MC_ONE_SIDE_ONLY"
+     ]
+    },
+    {
+     "id": "s2",
+     "blocks": {
+      "op": "div",
+      "operand": "2",
+      "result": "9"
+     },
+     "misconceptions": [
+      "MC_DIVIDE_AS_SUBTRACT"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "eq_word_problems_post",
+   "concept": "eq_word_problems",
+   "template": "STEP_SOLVER",
+   "purpose": "POST_TEST",
+   "prompt": {
+    "en": "A pool charges 20 € a year plus 12 € per visit. Mia paid 92 €. With v the number of visits: Solve 12v + 20 = 92.",
+    "fr": "Une piscine coûte 20 € par an plus 12 € par entrée. Mia a payé 92 €. Avec v le nombre d'entrées : Résous 12v + 20 = 92.",
+    "es": "Una piscina cuesta 20 € al año más 12 € por entrada. Mía pagó 92 €. Con v el número de entradas: Resuelve 12v + 20 = 92."
+   },
+   "glossary": [
+    "equation",
+    "unknown",
+    "inverse_operation"
+   ],
+   "params": {
+    "variable": "v",
+    "a": "12",
+    "b": "20",
+    "c": "92"
+   },
+   "answer": {
+    "value": "6"
+   },
+   "license": "INTERNAL_ORIGINAL",
+   "source": "OmniLearn V0 — contenu original",
+   "reviewStatus": "draft",
+   "steps": [
+    {
+     "id": "s1",
+     "blocks": {
+      "op": "sub",
+      "operand": "20",
+      "result": "72"
+     },
+     "misconceptions": [
+      "MC_INVERSE_OPERATION",
+      "MC_ONE_SIDE_ONLY"
+     ]
+    },
+    {
+     "id": "s2",
+     "blocks": {
+      "op": "div",
+      "operand": "12",
+      "result": "6"
+     },
+     "misconceptions": [
+      "MC_DIVIDE_AS_SUBTRACT"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "eq_word_problems_j7",
+   "concept": "eq_word_problems",
+   "template": "STEP_SOLVER",
+   "purpose": "J_PLUS_7",
+   "prompt": {
+    "en": "Notebooks cost 3 € each and a bag costs 6 €. Sam spends 27 €. With c the number of notebooks: Solve 3c + 6 = 27.",
+    "fr": "Des cahiers coûtent 3 € chacun et un sac 6 €. Sam dépense 27 €. Avec c le nombre de cahiers : Résous 3c + 6 = 27.",
+    "es": "Los cuadernos cuestan 3 € cada uno y una bolsa 6 €. Sam gasta 27 €. Con c el número de cuadernos: Resuelve 3c + 6 = 27."
+   },
+   "glossary": [
+    "equation",
+    "unknown",
+    "inverse_operation"
+   ],
+   "params": {
+    "variable": "c",
+    "a": "3",
+    "b": "6",
+    "c": "27"
+   },
+   "answer": {
+    "value": "7"
+   },
+   "license": "INTERNAL_ORIGINAL",
+   "source": "OmniLearn V0 — contenu original",
+   "reviewStatus": "draft",
+   "steps": [
+    {
+     "id": "s1",
+     "blocks": {
+      "op": "sub",
+      "operand": "6",
+      "result": "21"
+     },
+     "misconceptions": [
+      "MC_INVERSE_OPERATION",
+      "MC_ONE_SIDE_ONLY"
+     ]
+    },
+    {
+     "id": "s2",
+     "blocks": {
+      "op": "div",
+      "operand": "3",
+      "result": "7"
+     },
+     "misconceptions": [
+      "MC_DIVIDE_AS_SUBTRACT"
+     ]
+    }
+   ]
+  },
+  {
    "id": "slope_proportional_pre",
    "concept": "slope_proportional",
    "template": "STEP_SOLVER",
@@ -3564,6 +5614,512 @@
       "op": "div",
       "operand": "8",
       "result": "3/4"
+     },
+     "misconceptions": [
+      "MC_DIVIDE_AS_SUBTRACT"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "linear_function_pre",
+   "concept": "linear_function",
+   "template": "STEP_SOLVER",
+   "purpose": "PRE_TEST",
+   "prompt": {
+    "en": "f(x) = 2x + 1. For which x is f(x) = 11? Solve 2x + 1 = 11.",
+    "fr": "f(x) = 2x + 1. Pour quel x a-t-on f(x) = 11 ? Résous 2x + 1 = 11.",
+    "es": "f(x) = 2x + 1. ¿Para qué x se cumple f(x) = 11? Resuelve 2x + 1 = 11."
+   },
+   "glossary": [
+    "linear_function",
+    "equation",
+    "slope"
+   ],
+   "params": {
+    "variable": "x",
+    "a": "2",
+    "b": "1",
+    "c": "11"
+   },
+   "answer": {
+    "value": "5"
+   },
+   "license": "INTERNAL_ORIGINAL",
+   "source": "OmniLearn V0 — contenu original",
+   "reviewStatus": "draft",
+   "steps": [
+    {
+     "id": "s1",
+     "blocks": {
+      "op": "sub",
+      "operand": "1",
+      "result": "10"
+     },
+     "misconceptions": [
+      "MC_INVERSE_OPERATION",
+      "MC_ONE_SIDE_ONLY"
+     ]
+    },
+    {
+     "id": "s2",
+     "blocks": {
+      "op": "div",
+      "operand": "2",
+      "result": "5"
+     },
+     "misconceptions": [
+      "MC_DIVIDE_AS_SUBTRACT"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "linear_function_001",
+   "concept": "linear_function",
+   "template": "STEP_SOLVER",
+   "purpose": "PRACTICE",
+   "prompt": {
+    "en": "f(x) = 4x − 3. For which x is f(x) = 25? Solve 4x − 3 = 25.",
+    "fr": "f(x) = 4x − 3. Pour quel x a-t-on f(x) = 25 ? Résous 4x − 3 = 25.",
+    "es": "f(x) = 4x − 3. ¿Para qué x se cumple f(x) = 25? Resuelve 4x − 3 = 25."
+   },
+   "glossary": [
+    "linear_function",
+    "equation",
+    "slope"
+   ],
+   "params": {
+    "variable": "x",
+    "a": "4",
+    "b": "-3",
+    "c": "25"
+   },
+   "answer": {
+    "value": "7"
+   },
+   "license": "INTERNAL_ORIGINAL",
+   "source": "OmniLearn V0 — contenu original",
+   "reviewStatus": "draft",
+   "steps": [
+    {
+     "id": "s1",
+     "blocks": {
+      "op": "add",
+      "operand": "3",
+      "result": "28"
+     },
+     "misconceptions": [
+      "MC_INVERSE_OPERATION",
+      "MC_ONE_SIDE_ONLY"
+     ]
+    },
+    {
+     "id": "s2",
+     "blocks": {
+      "op": "div",
+      "operand": "4",
+      "result": "7"
+     },
+     "misconceptions": [
+      "MC_DIVIDE_AS_SUBTRACT"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "linear_function_002",
+   "concept": "linear_function",
+   "template": "STEP_SOLVER",
+   "purpose": "PRACTICE",
+   "prompt": {
+    "en": "f(x) = −2x + 9. For which x is f(x) = 1? Solve −2x + 9 = 1.",
+    "fr": "f(x) = −2x + 9. Pour quel x a-t-on f(x) = 1 ? Résous −2x + 9 = 1.",
+    "es": "f(x) = −2x + 9. ¿Para qué x se cumple f(x) = 1? Resuelve −2x + 9 = 1."
+   },
+   "glossary": [
+    "linear_function",
+    "equation",
+    "slope"
+   ],
+   "params": {
+    "variable": "x",
+    "a": "-2",
+    "b": "9",
+    "c": "1"
+   },
+   "answer": {
+    "value": "4"
+   },
+   "license": "INTERNAL_ORIGINAL",
+   "source": "OmniLearn V0 — contenu original",
+   "reviewStatus": "draft",
+   "steps": [
+    {
+     "id": "s1",
+     "blocks": {
+      "op": "sub",
+      "operand": "9",
+      "result": "-8"
+     },
+     "misconceptions": [
+      "MC_INVERSE_OPERATION",
+      "MC_ONE_SIDE_ONLY"
+     ]
+    },
+    {
+     "id": "s2",
+     "blocks": {
+      "op": "div",
+      "operand": "-2",
+      "result": "4"
+     },
+     "misconceptions": [
+      "MC_INVERSE_OPERATION"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "linear_function_post",
+   "concept": "linear_function",
+   "template": "STEP_SOLVER",
+   "purpose": "POST_TEST",
+   "prompt": {
+    "en": "f(x) = 6x + 4. For which x is f(x) = 40? Solve 6x + 4 = 40.",
+    "fr": "f(x) = 6x + 4. Pour quel x a-t-on f(x) = 40 ? Résous 6x + 4 = 40.",
+    "es": "f(x) = 6x + 4. ¿Para qué x se cumple f(x) = 40? Resuelve 6x + 4 = 40."
+   },
+   "glossary": [
+    "linear_function",
+    "equation",
+    "slope"
+   ],
+   "params": {
+    "variable": "x",
+    "a": "6",
+    "b": "4",
+    "c": "40"
+   },
+   "answer": {
+    "value": "6"
+   },
+   "license": "INTERNAL_ORIGINAL",
+   "source": "OmniLearn V0 — contenu original",
+   "reviewStatus": "draft",
+   "steps": [
+    {
+     "id": "s1",
+     "blocks": {
+      "op": "sub",
+      "operand": "4",
+      "result": "36"
+     },
+     "misconceptions": [
+      "MC_INVERSE_OPERATION",
+      "MC_ONE_SIDE_ONLY"
+     ]
+    },
+    {
+     "id": "s2",
+     "blocks": {
+      "op": "div",
+      "operand": "6",
+      "result": "6"
+     },
+     "misconceptions": [
+      "MC_DIVIDE_AS_SUBTRACT"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "linear_function_j7",
+   "concept": "linear_function",
+   "template": "STEP_SOLVER",
+   "purpose": "J_PLUS_7",
+   "prompt": {
+    "en": "f(x) = 3x − 7. For which x is f(x) = 14? Solve 3x − 7 = 14.",
+    "fr": "f(x) = 3x − 7. Pour quel x a-t-on f(x) = 14 ? Résous 3x − 7 = 14.",
+    "es": "f(x) = 3x − 7. ¿Para qué x se cumple f(x) = 14? Resuelve 3x − 7 = 14."
+   },
+   "glossary": [
+    "linear_function",
+    "equation",
+    "slope"
+   ],
+   "params": {
+    "variable": "x",
+    "a": "3",
+    "b": "-7",
+    "c": "14"
+   },
+   "answer": {
+    "value": "7"
+   },
+   "license": "INTERNAL_ORIGINAL",
+   "source": "OmniLearn V0 — contenu original",
+   "reviewStatus": "draft",
+   "steps": [
+    {
+     "id": "s1",
+     "blocks": {
+      "op": "add",
+      "operand": "7",
+      "result": "21"
+     },
+     "misconceptions": [
+      "MC_INVERSE_OPERATION",
+      "MC_ONE_SIDE_ONLY"
+     ]
+    },
+    {
+     "id": "s2",
+     "blocks": {
+      "op": "div",
+      "operand": "3",
+      "result": "7"
+     },
+     "misconceptions": [
+      "MC_DIVIDE_AS_SUBTRACT"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "system_substitution_pre",
+   "concept": "system_substitution",
+   "template": "STEP_SOLVER",
+   "purpose": "PRE_TEST",
+   "prompt": {
+    "en": "y = 3x and x + y = 24. Replace y in the second equation. Solve 4x = 24.",
+    "fr": "y = 3x et x + y = 24. Remplace y dans la deuxième équation. Résous 4x = 24.",
+    "es": "y = 3x y x + y = 24. Sustituye y en la segunda ecuación. Resuelve 4x = 24."
+   },
+   "glossary": [
+    "system_of_equations",
+    "equation",
+    "unknown"
+   ],
+   "params": {
+    "variable": "x",
+    "a": "4",
+    "b": "0",
+    "c": "24"
+   },
+   "answer": {
+    "value": "6"
+   },
+   "license": "INTERNAL_ORIGINAL",
+   "source": "OmniLearn V0 — contenu original",
+   "reviewStatus": "draft",
+   "steps": [
+    {
+     "id": "s1",
+     "blocks": {
+      "op": "div",
+      "operand": "4",
+      "result": "6"
+     },
+     "misconceptions": [
+      "MC_DIVIDE_AS_SUBTRACT"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "system_substitution_001",
+   "concept": "system_substitution",
+   "template": "STEP_SOLVER",
+   "purpose": "PRACTICE",
+   "prompt": {
+    "en": "y = x + 4 and x + y = 20. Replace y in the second equation. Solve 2x + 4 = 20.",
+    "fr": "y = x + 4 et x + y = 20. Remplace y dans la deuxième équation. Résous 2x + 4 = 20.",
+    "es": "y = x + 4 y x + y = 20. Sustituye y en la segunda ecuación. Resuelve 2x + 4 = 20."
+   },
+   "glossary": [
+    "system_of_equations",
+    "equation",
+    "unknown"
+   ],
+   "params": {
+    "variable": "x",
+    "a": "2",
+    "b": "4",
+    "c": "20"
+   },
+   "answer": {
+    "value": "8"
+   },
+   "license": "INTERNAL_ORIGINAL",
+   "source": "OmniLearn V0 — contenu original",
+   "reviewStatus": "draft",
+   "steps": [
+    {
+     "id": "s1",
+     "blocks": {
+      "op": "sub",
+      "operand": "4",
+      "result": "16"
+     },
+     "misconceptions": [
+      "MC_INVERSE_OPERATION",
+      "MC_ONE_SIDE_ONLY"
+     ]
+    },
+    {
+     "id": "s2",
+     "blocks": {
+      "op": "div",
+      "operand": "2",
+      "result": "8"
+     },
+     "misconceptions": [
+      "MC_DIVIDE_AS_SUBTRACT"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "system_substitution_002",
+   "concept": "system_substitution",
+   "template": "STEP_SOLVER",
+   "purpose": "PRACTICE",
+   "prompt": {
+    "en": "y = 2x − 1 and x + y = 14. Replace y in the second equation. Solve 3x − 1 = 14.",
+    "fr": "y = 2x − 1 et x + y = 14. Remplace y dans la deuxième équation. Résous 3x − 1 = 14.",
+    "es": "y = 2x − 1 y x + y = 14. Sustituye y en la segunda ecuación. Resuelve 3x − 1 = 14."
+   },
+   "glossary": [
+    "system_of_equations",
+    "equation",
+    "unknown"
+   ],
+   "params": {
+    "variable": "x",
+    "a": "3",
+    "b": "-1",
+    "c": "14"
+   },
+   "answer": {
+    "value": "5"
+   },
+   "license": "INTERNAL_ORIGINAL",
+   "source": "OmniLearn V0 — contenu original",
+   "reviewStatus": "draft",
+   "steps": [
+    {
+     "id": "s1",
+     "blocks": {
+      "op": "add",
+      "operand": "1",
+      "result": "15"
+     },
+     "misconceptions": [
+      "MC_INVERSE_OPERATION",
+      "MC_ONE_SIDE_ONLY"
+     ]
+    },
+    {
+     "id": "s2",
+     "blocks": {
+      "op": "div",
+      "operand": "3",
+      "result": "5"
+     },
+     "misconceptions": [
+      "MC_DIVIDE_AS_SUBTRACT"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "system_substitution_post",
+   "concept": "system_substitution",
+   "template": "STEP_SOLVER",
+   "purpose": "POST_TEST",
+   "prompt": {
+    "en": "y = 4x and x + y = 35. Replace y in the second equation. Solve 5x = 35.",
+    "fr": "y = 4x et x + y = 35. Remplace y dans la deuxième équation. Résous 5x = 35.",
+    "es": "y = 4x y x + y = 35. Sustituye y en la segunda ecuación. Resuelve 5x = 35."
+   },
+   "glossary": [
+    "system_of_equations",
+    "equation",
+    "unknown"
+   ],
+   "params": {
+    "variable": "x",
+    "a": "5",
+    "b": "0",
+    "c": "35"
+   },
+   "answer": {
+    "value": "7"
+   },
+   "license": "INTERNAL_ORIGINAL",
+   "source": "OmniLearn V0 — contenu original",
+   "reviewStatus": "draft",
+   "steps": [
+    {
+     "id": "s1",
+     "blocks": {
+      "op": "div",
+      "operand": "5",
+      "result": "7"
+     },
+     "misconceptions": [
+      "MC_DIVIDE_AS_SUBTRACT"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "system_substitution_j7",
+   "concept": "system_substitution",
+   "template": "STEP_SOLVER",
+   "purpose": "J_PLUS_7",
+   "prompt": {
+    "en": "y = x + 6 and x + y = 30. Replace y in the second equation. Solve 2x + 6 = 30.",
+    "fr": "y = x + 6 et x + y = 30. Remplace y dans la deuxième équation. Résous 2x + 6 = 30.",
+    "es": "y = x + 6 y x + y = 30. Sustituye y en la segunda ecuación. Resuelve 2x + 6 = 30."
+   },
+   "glossary": [
+    "system_of_equations",
+    "equation",
+    "unknown"
+   ],
+   "params": {
+    "variable": "x",
+    "a": "2",
+    "b": "6",
+    "c": "30"
+   },
+   "answer": {
+    "value": "12"
+   },
+   "license": "INTERNAL_ORIGINAL",
+   "source": "OmniLearn V0 — contenu original",
+   "reviewStatus": "draft",
+   "steps": [
+    {
+     "id": "s1",
+     "blocks": {
+      "op": "sub",
+      "operand": "6",
+      "result": "24"
+     },
+     "misconceptions": [
+      "MC_INVERSE_OPERATION",
+      "MC_ONE_SIDE_ONLY"
+     ]
+    },
+    {
+     "id": "s2",
+     "blocks": {
+      "op": "div",
+      "operand": "2",
+      "result": "12"
      },
      "misconceptions": [
       "MC_DIVIDE_AS_SUBTRACT"
@@ -5118,6 +7674,1814 @@
    "steps": []
   },
   {
+   "id": "area_conversion_pre",
+   "concept": "area_conversion",
+   "template": "DIMENSIONAL_ANALYSIS_BUILDER",
+   "purpose": "PRE_TEST",
+   "prompt": {
+    "en": "A rug covers 3 m². What is its area in cm²?",
+    "fr": "Un tapis couvre 3 m². Quelle est son aire en cm² ?",
+    "es": "Una alfombra cubre 3 m². ¿Cuál es su área en cm²?"
+   },
+   "glossary": [
+    "area",
+    "conversion_factor",
+    "unit"
+   ],
+   "params": {
+    "start": {
+     "value": "3",
+     "units": [
+      "m²"
+     ]
+    },
+    "target": {
+     "units": [
+      "cm²"
+     ]
+    },
+    "factors": [
+     {
+      "id": "m2_cm2",
+      "top": {
+       "value": "10000",
+       "units": [
+        "cm²"
+       ]
+      },
+      "bottom": {
+       "value": "1",
+       "units": [
+        "m²"
+       ]
+      }
+     },
+     {
+      "id": "ha_m2",
+      "top": {
+       "value": "10000",
+       "units": [
+        "m²"
+       ]
+      },
+      "bottom": {
+       "value": "1",
+       "units": [
+        "ha"
+       ]
+      }
+     },
+     {
+      "id": "km2_m2",
+      "top": {
+       "value": "1000000",
+       "units": [
+        "m²"
+       ]
+      },
+      "bottom": {
+       "value": "1",
+       "units": [
+        "km²"
+       ]
+      }
+     },
+     {
+      "id": "m_cm",
+      "top": {
+       "value": "100",
+       "units": [
+        "cm"
+       ]
+      },
+      "bottom": {
+       "value": "1",
+       "units": [
+        "m"
+       ]
+      }
+     }
+    ],
+    "solution": [
+     "m2_cm2"
+    ],
+    "tolerancePct": 0.5
+   },
+   "answer": {
+    "value": "30000",
+    "units": [
+     "cm²"
+    ]
+   },
+   "license": "INTERNAL_ORIGINAL",
+   "source": "OmniLearn V0 — contenu original",
+   "reviewStatus": "draft",
+   "steps": []
+  },
+  {
+   "id": "area_conversion_001",
+   "concept": "area_conversion",
+   "template": "DIMENSIONAL_ANALYSIS_BUILDER",
+   "purpose": "PRACTICE",
+   "prompt": {
+    "en": "A poster has an area of 25000 cm². What is it in m²?",
+    "fr": "Une affiche a une aire de 25000 cm². Combien cela fait-il en m² ?",
+    "es": "Un póster tiene un área de 25000 cm². ¿Cuánto es en m²?"
+   },
+   "glossary": [
+    "area",
+    "conversion_factor",
+    "unit"
+   ],
+   "params": {
+    "start": {
+     "value": "25000",
+     "units": [
+      "cm²"
+     ]
+    },
+    "target": {
+     "units": [
+      "m²"
+     ]
+    },
+    "factors": [
+     {
+      "id": "m2_cm2",
+      "top": {
+       "value": "10000",
+       "units": [
+        "cm²"
+       ]
+      },
+      "bottom": {
+       "value": "1",
+       "units": [
+        "m²"
+       ]
+      }
+     },
+     {
+      "id": "ha_m2",
+      "top": {
+       "value": "10000",
+       "units": [
+        "m²"
+       ]
+      },
+      "bottom": {
+       "value": "1",
+       "units": [
+        "ha"
+       ]
+      }
+     },
+     {
+      "id": "km2_m2",
+      "top": {
+       "value": "1000000",
+       "units": [
+        "m²"
+       ]
+      },
+      "bottom": {
+       "value": "1",
+       "units": [
+        "km²"
+       ]
+      }
+     },
+     {
+      "id": "m_cm",
+      "top": {
+       "value": "100",
+       "units": [
+        "cm"
+       ]
+      },
+      "bottom": {
+       "value": "1",
+       "units": [
+        "m"
+       ]
+      }
+     }
+    ],
+    "solution": [
+     "m2_cm2:flipped"
+    ],
+    "tolerancePct": 0.5
+   },
+   "answer": {
+    "value": "2.5",
+    "units": [
+     "m²"
+    ]
+   },
+   "license": "INTERNAL_ORIGINAL",
+   "source": "OmniLearn V0 — contenu original",
+   "reviewStatus": "draft",
+   "steps": []
+  },
+  {
+   "id": "area_conversion_002",
+   "concept": "area_conversion",
+   "template": "DIMENSIONAL_ANALYSIS_BUILDER",
+   "purpose": "PRACTICE",
+   "prompt": {
+    "en": "A field covers 2.5 ha. What is its area in m²?",
+    "fr": "Un champ couvre 2,5 ha. Quelle est son aire en m² ?",
+    "es": "Un campo cubre 2,5 ha. ¿Cuál es su área en m²?"
+   },
+   "glossary": [
+    "area",
+    "conversion_factor",
+    "unit"
+   ],
+   "params": {
+    "start": {
+     "value": "2.5",
+     "units": [
+      "ha"
+     ]
+    },
+    "target": {
+     "units": [
+      "m²"
+     ]
+    },
+    "factors": [
+     {
+      "id": "m2_cm2",
+      "top": {
+       "value": "10000",
+       "units": [
+        "cm²"
+       ]
+      },
+      "bottom": {
+       "value": "1",
+       "units": [
+        "m²"
+       ]
+      }
+     },
+     {
+      "id": "ha_m2",
+      "top": {
+       "value": "10000",
+       "units": [
+        "m²"
+       ]
+      },
+      "bottom": {
+       "value": "1",
+       "units": [
+        "ha"
+       ]
+      }
+     },
+     {
+      "id": "km2_m2",
+      "top": {
+       "value": "1000000",
+       "units": [
+        "m²"
+       ]
+      },
+      "bottom": {
+       "value": "1",
+       "units": [
+        "km²"
+       ]
+      }
+     },
+     {
+      "id": "m_cm",
+      "top": {
+       "value": "100",
+       "units": [
+        "cm"
+       ]
+      },
+      "bottom": {
+       "value": "1",
+       "units": [
+        "m"
+       ]
+      }
+     }
+    ],
+    "solution": [
+     "ha_m2"
+    ],
+    "tolerancePct": 0.5
+   },
+   "answer": {
+    "value": "25000",
+    "units": [
+     "m²"
+    ]
+   },
+   "license": "INTERNAL_ORIGINAL",
+   "source": "OmniLearn V0 — contenu original",
+   "reviewStatus": "draft",
+   "steps": []
+  },
+  {
+   "id": "area_conversion_post",
+   "concept": "area_conversion",
+   "template": "DIMENSIONAL_ANALYSIS_BUILDER",
+   "purpose": "POST_TEST",
+   "prompt": {
+    "en": "A table top measures 4.2 m². What is its area in cm²?",
+    "fr": "Un plateau de table mesure 4,2 m². Quelle est son aire en cm² ?",
+    "es": "Un tablero de mesa mide 4,2 m². ¿Cuál es su área en cm²?"
+   },
+   "glossary": [
+    "area",
+    "conversion_factor",
+    "unit"
+   ],
+   "params": {
+    "start": {
+     "value": "4.2",
+     "units": [
+      "m²"
+     ]
+    },
+    "target": {
+     "units": [
+      "cm²"
+     ]
+    },
+    "factors": [
+     {
+      "id": "m2_cm2",
+      "top": {
+       "value": "10000",
+       "units": [
+        "cm²"
+       ]
+      },
+      "bottom": {
+       "value": "1",
+       "units": [
+        "m²"
+       ]
+      }
+     },
+     {
+      "id": "ha_m2",
+      "top": {
+       "value": "10000",
+       "units": [
+        "m²"
+       ]
+      },
+      "bottom": {
+       "value": "1",
+       "units": [
+        "ha"
+       ]
+      }
+     },
+     {
+      "id": "km2_m2",
+      "top": {
+       "value": "1000000",
+       "units": [
+        "m²"
+       ]
+      },
+      "bottom": {
+       "value": "1",
+       "units": [
+        "km²"
+       ]
+      }
+     },
+     {
+      "id": "m_cm",
+      "top": {
+       "value": "100",
+       "units": [
+        "cm"
+       ]
+      },
+      "bottom": {
+       "value": "1",
+       "units": [
+        "m"
+       ]
+      }
+     }
+    ],
+    "solution": [
+     "m2_cm2"
+    ],
+    "tolerancePct": 0.5
+   },
+   "answer": {
+    "value": "42000",
+    "units": [
+     "cm²"
+    ]
+   },
+   "license": "INTERNAL_ORIGINAL",
+   "source": "OmniLearn V0 — contenu original",
+   "reviewStatus": "draft",
+   "steps": []
+  },
+  {
+   "id": "area_conversion_j7",
+   "concept": "area_conversion",
+   "template": "DIMENSIONAL_ANALYSIS_BUILDER",
+   "purpose": "J_PLUS_7",
+   "prompt": {
+    "en": "A park covers 0.8 km². What is its area in m²?",
+    "fr": "Un parc couvre 0,8 km². Quelle est son aire en m² ?",
+    "es": "Un parque cubre 0,8 km². ¿Cuál es su área en m²?"
+   },
+   "glossary": [
+    "area",
+    "conversion_factor",
+    "unit"
+   ],
+   "params": {
+    "start": {
+     "value": "0.8",
+     "units": [
+      "km²"
+     ]
+    },
+    "target": {
+     "units": [
+      "m²"
+     ]
+    },
+    "factors": [
+     {
+      "id": "m2_cm2",
+      "top": {
+       "value": "10000",
+       "units": [
+        "cm²"
+       ]
+      },
+      "bottom": {
+       "value": "1",
+       "units": [
+        "m²"
+       ]
+      }
+     },
+     {
+      "id": "ha_m2",
+      "top": {
+       "value": "10000",
+       "units": [
+        "m²"
+       ]
+      },
+      "bottom": {
+       "value": "1",
+       "units": [
+        "ha"
+       ]
+      }
+     },
+     {
+      "id": "km2_m2",
+      "top": {
+       "value": "1000000",
+       "units": [
+        "m²"
+       ]
+      },
+      "bottom": {
+       "value": "1",
+       "units": [
+        "km²"
+       ]
+      }
+     },
+     {
+      "id": "m_cm",
+      "top": {
+       "value": "100",
+       "units": [
+        "cm"
+       ]
+      },
+      "bottom": {
+       "value": "1",
+       "units": [
+        "m"
+       ]
+      }
+     }
+    ],
+    "solution": [
+     "km2_m2"
+    ],
+    "tolerancePct": 0.5
+   },
+   "answer": {
+    "value": "800000",
+    "units": [
+     "m²"
+    ]
+   },
+   "license": "INTERNAL_ORIGINAL",
+   "source": "OmniLearn V0 — contenu original",
+   "reviewStatus": "draft",
+   "steps": []
+  },
+  {
+   "id": "volume_conversion_pre",
+   "concept": "volume_conversion",
+   "template": "DIMENSIONAL_ANALYSIS_BUILDER",
+   "purpose": "PRE_TEST",
+   "prompt": {
+    "en": "A water tank holds 2.5 m³. How many litres is that?",
+    "fr": "Une cuve contient 2,5 m³. Combien de litres cela fait-il ?",
+    "es": "Un depósito contiene 2,5 m³. ¿Cuántos litros son?"
+   },
+   "glossary": [
+    "volume",
+    "conversion_factor",
+    "unit"
+   ],
+   "params": {
+    "start": {
+     "value": "2.5",
+     "units": [
+      "m³"
+     ]
+    },
+    "target": {
+     "units": [
+      "L"
+     ]
+    },
+    "factors": [
+     {
+      "id": "m3_l",
+      "top": {
+       "value": "1000",
+       "units": [
+        "L"
+       ]
+      },
+      "bottom": {
+       "value": "1",
+       "units": [
+        "m³"
+       ]
+      }
+     },
+     {
+      "id": "cm3_ml",
+      "top": {
+       "value": "1",
+       "units": [
+        "mL"
+       ]
+      },
+      "bottom": {
+       "value": "1",
+       "units": [
+        "cm³"
+       ]
+      }
+     },
+     {
+      "id": "dm3_l",
+      "top": {
+       "value": "1",
+       "units": [
+        "L"
+       ]
+      },
+      "bottom": {
+       "value": "1",
+       "units": [
+        "dm³"
+       ]
+      }
+     },
+     {
+      "id": "l_ml",
+      "top": {
+       "value": "1000",
+       "units": [
+        "mL"
+       ]
+      },
+      "bottom": {
+       "value": "1",
+       "units": [
+        "L"
+       ]
+      }
+     }
+    ],
+    "solution": [
+     "m3_l"
+    ],
+    "tolerancePct": 0.5
+   },
+   "answer": {
+    "value": "2500",
+    "units": [
+     "L"
+    ]
+   },
+   "license": "INTERNAL_ORIGINAL",
+   "source": "OmniLearn V0 — contenu original",
+   "reviewStatus": "draft",
+   "steps": []
+  },
+  {
+   "id": "volume_conversion_001",
+   "concept": "volume_conversion",
+   "template": "DIMENSIONAL_ANALYSIS_BUILDER",
+   "purpose": "PRACTICE",
+   "prompt": {
+    "en": "A bottle has a volume of 750 cm³. How many litres is that?",
+    "fr": "Une bouteille a un volume de 750 cm³. Combien de litres cela fait-il ?",
+    "es": "Una botella tiene un volumen de 750 cm³. ¿Cuántos litros son?"
+   },
+   "glossary": [
+    "volume",
+    "conversion_factor",
+    "unit"
+   ],
+   "params": {
+    "start": {
+     "value": "750",
+     "units": [
+      "cm³"
+     ]
+    },
+    "target": {
+     "units": [
+      "L"
+     ]
+    },
+    "factors": [
+     {
+      "id": "m3_l",
+      "top": {
+       "value": "1000",
+       "units": [
+        "L"
+       ]
+      },
+      "bottom": {
+       "value": "1",
+       "units": [
+        "m³"
+       ]
+      }
+     },
+     {
+      "id": "cm3_ml",
+      "top": {
+       "value": "1",
+       "units": [
+        "mL"
+       ]
+      },
+      "bottom": {
+       "value": "1",
+       "units": [
+        "cm³"
+       ]
+      }
+     },
+     {
+      "id": "dm3_l",
+      "top": {
+       "value": "1",
+       "units": [
+        "L"
+       ]
+      },
+      "bottom": {
+       "value": "1",
+       "units": [
+        "dm³"
+       ]
+      }
+     },
+     {
+      "id": "l_ml",
+      "top": {
+       "value": "1000",
+       "units": [
+        "mL"
+       ]
+      },
+      "bottom": {
+       "value": "1",
+       "units": [
+        "L"
+       ]
+      }
+     }
+    ],
+    "solution": [
+     "cm3_ml",
+     "l_ml:flipped"
+    ],
+    "tolerancePct": 0.5
+   },
+   "answer": {
+    "value": "0.75",
+    "units": [
+     "L"
+    ]
+   },
+   "license": "INTERNAL_ORIGINAL",
+   "source": "OmniLearn V0 — contenu original",
+   "reviewStatus": "draft",
+   "steps": []
+  },
+  {
+   "id": "volume_conversion_002",
+   "concept": "volume_conversion",
+   "template": "DIMENSIONAL_ANALYSIS_BUILDER",
+   "purpose": "PRACTICE",
+   "prompt": {
+    "en": "A jug holds 3 L. What is that in cm³?",
+    "fr": "Une carafe contient 3 L. Combien cela fait-il en cm³ ?",
+    "es": "Una jarra contiene 3 L. ¿Cuánto es en cm³?"
+   },
+   "glossary": [
+    "volume",
+    "conversion_factor",
+    "unit"
+   ],
+   "params": {
+    "start": {
+     "value": "3",
+     "units": [
+      "L"
+     ]
+    },
+    "target": {
+     "units": [
+      "cm³"
+     ]
+    },
+    "factors": [
+     {
+      "id": "m3_l",
+      "top": {
+       "value": "1000",
+       "units": [
+        "L"
+       ]
+      },
+      "bottom": {
+       "value": "1",
+       "units": [
+        "m³"
+       ]
+      }
+     },
+     {
+      "id": "cm3_ml",
+      "top": {
+       "value": "1",
+       "units": [
+        "mL"
+       ]
+      },
+      "bottom": {
+       "value": "1",
+       "units": [
+        "cm³"
+       ]
+      }
+     },
+     {
+      "id": "dm3_l",
+      "top": {
+       "value": "1",
+       "units": [
+        "L"
+       ]
+      },
+      "bottom": {
+       "value": "1",
+       "units": [
+        "dm³"
+       ]
+      }
+     },
+     {
+      "id": "l_ml",
+      "top": {
+       "value": "1000",
+       "units": [
+        "mL"
+       ]
+      },
+      "bottom": {
+       "value": "1",
+       "units": [
+        "L"
+       ]
+      }
+     }
+    ],
+    "solution": [
+     "l_ml",
+     "cm3_ml:flipped"
+    ],
+    "tolerancePct": 0.5
+   },
+   "answer": {
+    "value": "3000",
+    "units": [
+     "cm³"
+    ]
+   },
+   "license": "INTERNAL_ORIGINAL",
+   "source": "OmniLearn V0 — contenu original",
+   "reviewStatus": "draft",
+   "steps": []
+  },
+  {
+   "id": "volume_conversion_post",
+   "concept": "volume_conversion",
+   "template": "DIMENSIONAL_ANALYSIS_BUILDER",
+   "purpose": "POST_TEST",
+   "prompt": {
+    "en": "An aquarium holds 0.4 m³. How many litres is that?",
+    "fr": "Un aquarium contient 0,4 m³. Combien de litres cela fait-il ?",
+    "es": "Un acuario contiene 0,4 m³. ¿Cuántos litros son?"
+   },
+   "glossary": [
+    "volume",
+    "conversion_factor",
+    "unit"
+   ],
+   "params": {
+    "start": {
+     "value": "0.4",
+     "units": [
+      "m³"
+     ]
+    },
+    "target": {
+     "units": [
+      "L"
+     ]
+    },
+    "factors": [
+     {
+      "id": "m3_l",
+      "top": {
+       "value": "1000",
+       "units": [
+        "L"
+       ]
+      },
+      "bottom": {
+       "value": "1",
+       "units": [
+        "m³"
+       ]
+      }
+     },
+     {
+      "id": "cm3_ml",
+      "top": {
+       "value": "1",
+       "units": [
+        "mL"
+       ]
+      },
+      "bottom": {
+       "value": "1",
+       "units": [
+        "cm³"
+       ]
+      }
+     },
+     {
+      "id": "dm3_l",
+      "top": {
+       "value": "1",
+       "units": [
+        "L"
+       ]
+      },
+      "bottom": {
+       "value": "1",
+       "units": [
+        "dm³"
+       ]
+      }
+     },
+     {
+      "id": "l_ml",
+      "top": {
+       "value": "1000",
+       "units": [
+        "mL"
+       ]
+      },
+      "bottom": {
+       "value": "1",
+       "units": [
+        "L"
+       ]
+      }
+     }
+    ],
+    "solution": [
+     "m3_l"
+    ],
+    "tolerancePct": 0.5
+   },
+   "answer": {
+    "value": "400",
+    "units": [
+     "L"
+    ]
+   },
+   "license": "INTERNAL_ORIGINAL",
+   "source": "OmniLearn V0 — contenu original",
+   "reviewStatus": "draft",
+   "steps": []
+  },
+  {
+   "id": "volume_conversion_j7",
+   "concept": "volume_conversion",
+   "template": "DIMENSIONAL_ANALYSIS_BUILDER",
+   "purpose": "J_PLUS_7",
+   "prompt": {
+    "en": "A box has a volume of 4 dm³. How many mL is that?",
+    "fr": "Une boîte a un volume de 4 dm³. Combien de mL cela fait-il ?",
+    "es": "Una caja tiene un volumen de 4 dm³. ¿Cuántos mL son?"
+   },
+   "glossary": [
+    "volume",
+    "conversion_factor",
+    "unit"
+   ],
+   "params": {
+    "start": {
+     "value": "4",
+     "units": [
+      "dm³"
+     ]
+    },
+    "target": {
+     "units": [
+      "mL"
+     ]
+    },
+    "factors": [
+     {
+      "id": "m3_l",
+      "top": {
+       "value": "1000",
+       "units": [
+        "L"
+       ]
+      },
+      "bottom": {
+       "value": "1",
+       "units": [
+        "m³"
+       ]
+      }
+     },
+     {
+      "id": "cm3_ml",
+      "top": {
+       "value": "1",
+       "units": [
+        "mL"
+       ]
+      },
+      "bottom": {
+       "value": "1",
+       "units": [
+        "cm³"
+       ]
+      }
+     },
+     {
+      "id": "dm3_l",
+      "top": {
+       "value": "1",
+       "units": [
+        "L"
+       ]
+      },
+      "bottom": {
+       "value": "1",
+       "units": [
+        "dm³"
+       ]
+      }
+     },
+     {
+      "id": "l_ml",
+      "top": {
+       "value": "1000",
+       "units": [
+        "mL"
+       ]
+      },
+      "bottom": {
+       "value": "1",
+       "units": [
+        "L"
+       ]
+      }
+     }
+    ],
+    "solution": [
+     "dm3_l",
+     "l_ml"
+    ],
+    "tolerancePct": 0.5
+   },
+   "answer": {
+    "value": "4000",
+    "units": [
+     "mL"
+    ]
+   },
+   "license": "INTERNAL_ORIGINAL",
+   "source": "OmniLearn V0 — contenu original",
+   "reviewStatus": "draft",
+   "steps": []
+  },
+  {
+   "id": "powers_of_ten_pre",
+   "concept": "powers_of_ten",
+   "template": "DIMENSIONAL_ANALYSIS_BUILDER",
+   "purpose": "PRE_TEST",
+   "prompt": {
+    "en": "Write 0.0045 km in millimetres (×10³, then ×10³ again).",
+    "fr": "Écris 0,0045 km en millimètres (×10³, puis encore ×10³).",
+    "es": "Escribe 0,0045 km en milímetros (×10³ y otra vez ×10³)."
+   },
+   "glossary": [
+    "power_of_ten",
+    "conversion_factor",
+    "unit"
+   ],
+   "params": {
+    "start": {
+     "value": "0.0045",
+     "units": [
+      "km"
+     ]
+    },
+    "target": {
+     "units": [
+      "mm"
+     ]
+    },
+    "factors": [
+     {
+      "id": "km_m",
+      "top": {
+       "value": "1000",
+       "units": [
+        "m"
+       ]
+      },
+      "bottom": {
+       "value": "1",
+       "units": [
+        "km"
+       ]
+      }
+     },
+     {
+      "id": "m_cm",
+      "top": {
+       "value": "100",
+       "units": [
+        "cm"
+       ]
+      },
+      "bottom": {
+       "value": "1",
+       "units": [
+        "m"
+       ]
+      }
+     },
+     {
+      "id": "m_mm",
+      "top": {
+       "value": "1000",
+       "units": [
+        "mm"
+       ]
+      },
+      "bottom": {
+       "value": "1",
+       "units": [
+        "m"
+       ]
+      }
+     },
+     {
+      "id": "kg_g",
+      "top": {
+       "value": "1000",
+       "units": [
+        "g"
+       ]
+      },
+      "bottom": {
+       "value": "1",
+       "units": [
+        "kg"
+       ]
+      }
+     },
+     {
+      "id": "g_mg",
+      "top": {
+       "value": "1000",
+       "units": [
+        "mg"
+       ]
+      },
+      "bottom": {
+       "value": "1",
+       "units": [
+        "g"
+       ]
+      }
+     },
+     {
+      "id": "h_min",
+      "top": {
+       "value": "60",
+       "units": [
+        "min"
+       ]
+      },
+      "bottom": {
+       "value": "1",
+       "units": [
+        "h"
+       ]
+      }
+     },
+     {
+      "id": "min_s",
+      "top": {
+       "value": "60",
+       "units": [
+        "s"
+       ]
+      },
+      "bottom": {
+       "value": "1",
+       "units": [
+        "min"
+       ]
+      }
+     }
+    ],
+    "solution": [
+     "km_m",
+     "m_mm"
+    ],
+    "tolerancePct": 0.5
+   },
+   "answer": {
+    "value": "4500",
+    "units": [
+     "mm"
+    ]
+   },
+   "license": "INTERNAL_ORIGINAL",
+   "source": "OmniLearn V0 — contenu original",
+   "reviewStatus": "draft",
+   "steps": []
+  },
+  {
+   "id": "powers_of_ten_001",
+   "concept": "powers_of_ten",
+   "template": "DIMENSIONAL_ANALYSIS_BUILDER",
+   "purpose": "PRACTICE",
+   "prompt": {
+    "en": "A machine has run for 3600000 s. How many hours is that?",
+    "fr": "Une machine a fonctionné 3600000 s. Combien d'heures cela fait-il ?",
+    "es": "Una máquina ha funcionado 3600000 s. ¿Cuántas horas son?"
+   },
+   "glossary": [
+    "power_of_ten",
+    "conversion_factor",
+    "unit"
+   ],
+   "params": {
+    "start": {
+     "value": "3600000",
+     "units": [
+      "s"
+     ]
+    },
+    "target": {
+     "units": [
+      "h"
+     ]
+    },
+    "factors": [
+     {
+      "id": "km_m",
+      "top": {
+       "value": "1000",
+       "units": [
+        "m"
+       ]
+      },
+      "bottom": {
+       "value": "1",
+       "units": [
+        "km"
+       ]
+      }
+     },
+     {
+      "id": "m_cm",
+      "top": {
+       "value": "100",
+       "units": [
+        "cm"
+       ]
+      },
+      "bottom": {
+       "value": "1",
+       "units": [
+        "m"
+       ]
+      }
+     },
+     {
+      "id": "m_mm",
+      "top": {
+       "value": "1000",
+       "units": [
+        "mm"
+       ]
+      },
+      "bottom": {
+       "value": "1",
+       "units": [
+        "m"
+       ]
+      }
+     },
+     {
+      "id": "kg_g",
+      "top": {
+       "value": "1000",
+       "units": [
+        "g"
+       ]
+      },
+      "bottom": {
+       "value": "1",
+       "units": [
+        "kg"
+       ]
+      }
+     },
+     {
+      "id": "g_mg",
+      "top": {
+       "value": "1000",
+       "units": [
+        "mg"
+       ]
+      },
+      "bottom": {
+       "value": "1",
+       "units": [
+        "g"
+       ]
+      }
+     },
+     {
+      "id": "h_min",
+      "top": {
+       "value": "60",
+       "units": [
+        "min"
+       ]
+      },
+      "bottom": {
+       "value": "1",
+       "units": [
+        "h"
+       ]
+      }
+     },
+     {
+      "id": "min_s",
+      "top": {
+       "value": "60",
+       "units": [
+        "s"
+       ]
+      },
+      "bottom": {
+       "value": "1",
+       "units": [
+        "min"
+       ]
+      }
+     }
+    ],
+    "solution": [
+     "min_s:flipped",
+     "h_min:flipped"
+    ],
+    "tolerancePct": 0.5
+   },
+   "answer": {
+    "value": "1000",
+    "units": [
+     "h"
+    ]
+   },
+   "license": "INTERNAL_ORIGINAL",
+   "source": "OmniLearn V0 — contenu original",
+   "reviewStatus": "draft",
+   "steps": []
+  },
+  {
+   "id": "powers_of_ten_002",
+   "concept": "powers_of_ten",
+   "template": "DIMENSIONAL_ANALYSIS_BUILDER",
+   "purpose": "PRACTICE",
+   "prompt": {
+    "en": "A sack contains 2500000 mg of rice. How many kilograms is that?",
+    "fr": "Un sac contient 2500000 mg de riz. Combien de kilogrammes cela fait-il ?",
+    "es": "Un saco contiene 2500000 mg de arroz. ¿Cuántos kilogramos son?"
+   },
+   "glossary": [
+    "power_of_ten",
+    "conversion_factor",
+    "unit"
+   ],
+   "params": {
+    "start": {
+     "value": "2500000",
+     "units": [
+      "mg"
+     ]
+    },
+    "target": {
+     "units": [
+      "kg"
+     ]
+    },
+    "factors": [
+     {
+      "id": "km_m",
+      "top": {
+       "value": "1000",
+       "units": [
+        "m"
+       ]
+      },
+      "bottom": {
+       "value": "1",
+       "units": [
+        "km"
+       ]
+      }
+     },
+     {
+      "id": "m_cm",
+      "top": {
+       "value": "100",
+       "units": [
+        "cm"
+       ]
+      },
+      "bottom": {
+       "value": "1",
+       "units": [
+        "m"
+       ]
+      }
+     },
+     {
+      "id": "m_mm",
+      "top": {
+       "value": "1000",
+       "units": [
+        "mm"
+       ]
+      },
+      "bottom": {
+       "value": "1",
+       "units": [
+        "m"
+       ]
+      }
+     },
+     {
+      "id": "kg_g",
+      "top": {
+       "value": "1000",
+       "units": [
+        "g"
+       ]
+      },
+      "bottom": {
+       "value": "1",
+       "units": [
+        "kg"
+       ]
+      }
+     },
+     {
+      "id": "g_mg",
+      "top": {
+       "value": "1000",
+       "units": [
+        "mg"
+       ]
+      },
+      "bottom": {
+       "value": "1",
+       "units": [
+        "g"
+       ]
+      }
+     },
+     {
+      "id": "h_min",
+      "top": {
+       "value": "60",
+       "units": [
+        "min"
+       ]
+      },
+      "bottom": {
+       "value": "1",
+       "units": [
+        "h"
+       ]
+      }
+     },
+     {
+      "id": "min_s",
+      "top": {
+       "value": "60",
+       "units": [
+        "s"
+       ]
+      },
+      "bottom": {
+       "value": "1",
+       "units": [
+        "min"
+       ]
+      }
+     }
+    ],
+    "solution": [
+     "g_mg:flipped",
+     "kg_g:flipped"
+    ],
+    "tolerancePct": 0.5
+   },
+   "answer": {
+    "value": "2.5",
+    "units": [
+     "kg"
+    ]
+   },
+   "license": "INTERNAL_ORIGINAL",
+   "source": "OmniLearn V0 — contenu original",
+   "reviewStatus": "draft",
+   "steps": []
+  },
+  {
+   "id": "powers_of_ten_post",
+   "concept": "powers_of_ten",
+   "template": "DIMENSIONAL_ANALYSIS_BUILDER",
+   "purpose": "POST_TEST",
+   "prompt": {
+    "en": "Write 0.00072 km in centimetres.",
+    "fr": "Écris 0,00072 km en centimètres.",
+    "es": "Escribe 0,00072 km en centímetros."
+   },
+   "glossary": [
+    "power_of_ten",
+    "conversion_factor",
+    "unit"
+   ],
+   "params": {
+    "start": {
+     "value": "0.00072",
+     "units": [
+      "km"
+     ]
+    },
+    "target": {
+     "units": [
+      "cm"
+     ]
+    },
+    "factors": [
+     {
+      "id": "km_m",
+      "top": {
+       "value": "1000",
+       "units": [
+        "m"
+       ]
+      },
+      "bottom": {
+       "value": "1",
+       "units": [
+        "km"
+       ]
+      }
+     },
+     {
+      "id": "m_cm",
+      "top": {
+       "value": "100",
+       "units": [
+        "cm"
+       ]
+      },
+      "bottom": {
+       "value": "1",
+       "units": [
+        "m"
+       ]
+      }
+     },
+     {
+      "id": "m_mm",
+      "top": {
+       "value": "1000",
+       "units": [
+        "mm"
+       ]
+      },
+      "bottom": {
+       "value": "1",
+       "units": [
+        "m"
+       ]
+      }
+     },
+     {
+      "id": "kg_g",
+      "top": {
+       "value": "1000",
+       "units": [
+        "g"
+       ]
+      },
+      "bottom": {
+       "value": "1",
+       "units": [
+        "kg"
+       ]
+      }
+     },
+     {
+      "id": "g_mg",
+      "top": {
+       "value": "1000",
+       "units": [
+        "mg"
+       ]
+      },
+      "bottom": {
+       "value": "1",
+       "units": [
+        "g"
+       ]
+      }
+     },
+     {
+      "id": "h_min",
+      "top": {
+       "value": "60",
+       "units": [
+        "min"
+       ]
+      },
+      "bottom": {
+       "value": "1",
+       "units": [
+        "h"
+       ]
+      }
+     },
+     {
+      "id": "min_s",
+      "top": {
+       "value": "60",
+       "units": [
+        "s"
+       ]
+      },
+      "bottom": {
+       "value": "1",
+       "units": [
+        "min"
+       ]
+      }
+     }
+    ],
+    "solution": [
+     "km_m",
+     "m_cm"
+    ],
+    "tolerancePct": 0.5
+   },
+   "answer": {
+    "value": "72",
+    "units": [
+     "cm"
+    ]
+   },
+   "license": "INTERNAL_ORIGINAL",
+   "source": "OmniLearn V0 — contenu original",
+   "reviewStatus": "draft",
+   "steps": []
+  },
+  {
+   "id": "powers_of_ten_j7",
+   "concept": "powers_of_ten",
+   "template": "DIMENSIONAL_ANALYSIS_BUILDER",
+   "purpose": "J_PLUS_7",
+   "prompt": {
+    "en": "Write 0.035 kg in milligrams.",
+    "fr": "Écris 0,035 kg en milligrammes.",
+    "es": "Escribe 0,035 kg en miligramos."
+   },
+   "glossary": [
+    "power_of_ten",
+    "conversion_factor",
+    "unit"
+   ],
+   "params": {
+    "start": {
+     "value": "0.035",
+     "units": [
+      "kg"
+     ]
+    },
+    "target": {
+     "units": [
+      "mg"
+     ]
+    },
+    "factors": [
+     {
+      "id": "km_m",
+      "top": {
+       "value": "1000",
+       "units": [
+        "m"
+       ]
+      },
+      "bottom": {
+       "value": "1",
+       "units": [
+        "km"
+       ]
+      }
+     },
+     {
+      "id": "m_cm",
+      "top": {
+       "value": "100",
+       "units": [
+        "cm"
+       ]
+      },
+      "bottom": {
+       "value": "1",
+       "units": [
+        "m"
+       ]
+      }
+     },
+     {
+      "id": "m_mm",
+      "top": {
+       "value": "1000",
+       "units": [
+        "mm"
+       ]
+      },
+      "bottom": {
+       "value": "1",
+       "units": [
+        "m"
+       ]
+      }
+     },
+     {
+      "id": "kg_g",
+      "top": {
+       "value": "1000",
+       "units": [
+        "g"
+       ]
+      },
+      "bottom": {
+       "value": "1",
+       "units": [
+        "kg"
+       ]
+      }
+     },
+     {
+      "id": "g_mg",
+      "top": {
+       "value": "1000",
+       "units": [
+        "mg"
+       ]
+      },
+      "bottom": {
+       "value": "1",
+       "units": [
+        "g"
+       ]
+      }
+     },
+     {
+      "id": "h_min",
+      "top": {
+       "value": "60",
+       "units": [
+        "min"
+       ]
+      },
+      "bottom": {
+       "value": "1",
+       "units": [
+        "h"
+       ]
+      }
+     },
+     {
+      "id": "min_s",
+      "top": {
+       "value": "60",
+       "units": [
+        "s"
+       ]
+      },
+      "bottom": {
+       "value": "1",
+       "units": [
+        "min"
+       ]
+      }
+     }
+    ],
+    "solution": [
+     "kg_g",
+     "g_mg"
+    ],
+    "tolerancePct": 0.5
+   },
+   "answer": {
+    "value": "35000",
+    "units": [
+     "mg"
+    ]
+   },
+   "license": "INTERNAL_ORIGINAL",
+   "source": "OmniLearn V0 — contenu original",
+   "reviewStatus": "draft",
+   "steps": []
+  },
+  {
    "id": "mole_mass_place",
    "concept": "mole_mass",
    "template": "DIMENSIONAL_ANALYSIS_BUILDER",
@@ -6193,6 +10557,545 @@
    "steps": []
   },
   {
+   "id": "formula_pre",
+   "concept": "formula_rearrange",
+   "template": "FORMULA_REBUILDER",
+   "purpose": "PRE_TEST",
+   "prompt": {
+    "en": "Moles from a mass: build the formula for n.",
+    "fr": "Moles à partir d'une masse : construis la formule de n.",
+    "es": "Moles a partir de una masa: construye la fórmula de n."
+   },
+   "glossary": [
+    "molar_mass",
+    "mole"
+   ],
+   "params": {
+    "task": "rebuild",
+    "target": "n",
+    "variables": [
+     {
+      "symbol": "n",
+      "name": {
+       "en": "amount of substance",
+       "fr": "quantité de matière",
+       "es": "cantidad de sustancia"
+      },
+      "unit": "mol"
+     },
+     {
+      "symbol": "m",
+      "name": {
+       "en": "mass",
+       "fr": "masse",
+       "es": "masa"
+      },
+      "unit": "g"
+     },
+     {
+      "symbol": "M",
+      "name": {
+       "en": "molar mass",
+       "fr": "masse molaire",
+       "es": "masa molar"
+      },
+      "unit": "g/mol"
+     }
+    ],
+    "expected": {
+     "num": [
+      "m"
+     ],
+     "den": [
+      "M"
+     ]
+    }
+   },
+   "answer": {
+    "target": "n",
+    "num": [
+     "m"
+    ],
+    "den": [
+     "M"
+    ]
+   },
+   "license": "INTERNAL_ORIGINAL",
+   "source": "OmniLearn V0 — contenu original",
+   "reviewStatus": "draft",
+   "steps": [
+    {
+     "id": "formula",
+     "blocks": {
+      "target": "n",
+      "num": [
+       "m"
+      ],
+      "den": [
+       "M"
+      ]
+     },
+     "misconceptions": [
+      "MC_INVERTED_FORMULA"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "formula_001",
+   "concept": "formula_rearrange",
+   "template": "FORMULA_REBUILDER",
+   "purpose": "PRACTICE",
+   "prompt": {
+    "en": "A solution's concentration: build the formula for C.",
+    "fr": "Concentration d'une solution : construis la formule de C.",
+    "es": "Concentración de una disolución: construye la fórmula de C."
+   },
+   "glossary": [
+    "molarity",
+    "mole"
+   ],
+   "params": {
+    "task": "rebuild",
+    "target": "C",
+    "variables": [
+     {
+      "symbol": "C",
+      "name": {
+       "en": "concentration",
+       "fr": "concentration",
+       "es": "concentración"
+      },
+      "unit": "mol/L"
+     },
+     {
+      "symbol": "n",
+      "name": {
+       "en": "amount of substance",
+       "fr": "quantité de matière",
+       "es": "cantidad de sustancia"
+      },
+      "unit": "mol"
+     },
+     {
+      "symbol": "V",
+      "name": {
+       "en": "volume",
+       "fr": "volume",
+       "es": "volumen"
+      },
+      "unit": "L"
+     }
+    ],
+    "expected": {
+     "num": [
+      "n"
+     ],
+     "den": [
+      "V"
+     ]
+    }
+   },
+   "answer": {
+    "target": "C",
+    "num": [
+     "n"
+    ],
+    "den": [
+     "V"
+    ]
+   },
+   "license": "INTERNAL_ORIGINAL",
+   "source": "OmniLearn V0 — contenu original",
+   "reviewStatus": "draft",
+   "steps": [
+    {
+     "id": "formula",
+     "blocks": {
+      "target": "C",
+      "num": [
+       "n"
+      ],
+      "den": [
+       "V"
+      ]
+     },
+     "misconceptions": [
+      "MC_INVERTED_FORMULA"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "formula_002",
+   "concept": "formula_rearrange",
+   "template": "FORMULA_REBUILDER",
+   "purpose": "PRACTICE",
+   "prompt": {
+    "en": "You know n and M. Isolate m in n = m / M.",
+    "fr": "Tu connais n et M. Isole m dans n = m / M.",
+    "es": "Conoces n y M. Despeja m en n = m / M."
+   },
+   "glossary": [
+    "molar_mass",
+    "mole"
+   ],
+   "params": {
+    "task": "isolate",
+    "target": "m",
+    "variables": [
+     {
+      "symbol": "n",
+      "name": {
+       "en": "amount of substance",
+       "fr": "quantité de matière",
+       "es": "cantidad de sustancia"
+      },
+      "unit": "mol"
+     },
+     {
+      "symbol": "m",
+      "name": {
+       "en": "mass",
+       "fr": "masse",
+       "es": "masa"
+      },
+      "unit": "g"
+     },
+     {
+      "symbol": "M",
+      "name": {
+       "en": "molar mass",
+       "fr": "masse molaire",
+       "es": "masa molar"
+      },
+      "unit": "g/mol"
+     }
+    ],
+    "expected": {
+     "num": [
+      "n",
+      "M"
+     ],
+     "den": []
+    },
+    "given": {
+     "target": "n",
+     "num": [
+      "m"
+     ],
+     "den": [
+      "M"
+     ]
+    }
+   },
+   "answer": {
+    "target": "m",
+    "num": [
+     "n",
+     "M"
+    ],
+    "den": []
+   },
+   "license": "INTERNAL_ORIGINAL",
+   "source": "OmniLearn V0 — contenu original",
+   "reviewStatus": "draft",
+   "steps": [
+    {
+     "id": "formula",
+     "blocks": {
+      "target": "m",
+      "num": [
+       "n",
+       "M"
+      ],
+      "den": []
+     },
+     "misconceptions": [
+      "MC_INVERTED_FORMULA"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "formula_003",
+   "concept": "formula_rearrange",
+   "template": "FORMULA_REBUILDER",
+   "purpose": "PRACTICE",
+   "prompt": {
+    "en": "You know the mass and the density. Isolate V in ρ = m / V.",
+    "fr": "Tu connais la masse et la masse volumique. Isole V dans ρ = m / V.",
+    "es": "Conoces la masa y la densidad. Despeja V en ρ = m / V."
+   },
+   "glossary": [
+    "density"
+   ],
+   "params": {
+    "task": "isolate",
+    "target": "V",
+    "variables": [
+     {
+      "symbol": "ρ",
+      "tex": "\\rho",
+      "name": {
+       "en": "density",
+       "fr": "masse volumique",
+       "es": "densidad"
+      },
+      "unit": "g/mL"
+     },
+     {
+      "symbol": "m",
+      "name": {
+       "en": "mass",
+       "fr": "masse",
+       "es": "masa"
+      },
+      "unit": "g"
+     },
+     {
+      "symbol": "V",
+      "name": {
+       "en": "volume",
+       "fr": "volume",
+       "es": "volumen"
+      },
+      "unit": "mL"
+     }
+    ],
+    "expected": {
+     "num": [
+      "m"
+     ],
+     "den": [
+      "ρ"
+     ]
+    },
+    "given": {
+     "target": "ρ",
+     "num": [
+      "m"
+     ],
+     "den": [
+      "V"
+     ]
+    }
+   },
+   "answer": {
+    "target": "V",
+    "num": [
+     "m"
+    ],
+    "den": [
+     "ρ"
+    ]
+   },
+   "license": "INTERNAL_ORIGINAL",
+   "source": "OmniLearn V0 — contenu original",
+   "reviewStatus": "draft",
+   "steps": [
+    {
+     "id": "formula",
+     "blocks": {
+      "target": "V",
+      "num": [
+       "m"
+      ],
+      "den": [
+       "ρ"
+      ]
+     },
+     "misconceptions": [
+      "MC_INVERTED_FORMULA"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "formula_post",
+   "concept": "formula_rearrange",
+   "template": "FORMULA_REBUILDER",
+   "purpose": "POST_TEST",
+   "prompt": {
+    "en": "Isolate n in C = n / V.",
+    "fr": "Isole n dans C = n / V.",
+    "es": "Despeja n en C = n / V."
+   },
+   "glossary": [
+    "molarity",
+    "mole"
+   ],
+   "params": {
+    "task": "isolate",
+    "target": "n",
+    "variables": [
+     {
+      "symbol": "C",
+      "name": {
+       "en": "concentration",
+       "fr": "concentration",
+       "es": "concentración"
+      },
+      "unit": "mol/L"
+     },
+     {
+      "symbol": "n",
+      "name": {
+       "en": "amount of substance",
+       "fr": "quantité de matière",
+       "es": "cantidad de sustancia"
+      },
+      "unit": "mol"
+     },
+     {
+      "symbol": "V",
+      "name": {
+       "en": "volume",
+       "fr": "volume",
+       "es": "volumen"
+      },
+      "unit": "L"
+     }
+    ],
+    "expected": {
+     "num": [
+      "C",
+      "V"
+     ],
+     "den": []
+    },
+    "given": {
+     "target": "C",
+     "num": [
+      "n"
+     ],
+     "den": [
+      "V"
+     ]
+    }
+   },
+   "answer": {
+    "target": "n",
+    "num": [
+     "C",
+     "V"
+    ],
+    "den": []
+   },
+   "license": "INTERNAL_ORIGINAL",
+   "source": "OmniLearn V0 — contenu original",
+   "reviewStatus": "draft",
+   "steps": [
+    {
+     "id": "formula",
+     "blocks": {
+      "target": "n",
+      "num": [
+       "C",
+       "V"
+      ],
+      "den": []
+     },
+     "misconceptions": [
+      "MC_INVERTED_FORMULA"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "formula_j7",
+   "concept": "formula_rearrange",
+   "template": "FORMULA_REBUILDER",
+   "purpose": "J_PLUS_7",
+   "prompt": {
+    "en": "Isolate t in v = d / t.",
+    "fr": "Isole t dans v = d / t.",
+    "es": "Despeja t en v = d / t."
+   },
+   "glossary": [
+    "unit_rate"
+   ],
+   "params": {
+    "task": "isolate",
+    "target": "t",
+    "variables": [
+     {
+      "symbol": "v",
+      "name": {
+       "en": "speed",
+       "fr": "vitesse",
+       "es": "rapidez"
+      },
+      "unit": "m/s"
+     },
+     {
+      "symbol": "d",
+      "name": {
+       "en": "distance",
+       "fr": "distance",
+       "es": "distancia"
+      },
+      "unit": "m"
+     },
+     {
+      "symbol": "t",
+      "name": {
+       "en": "time",
+       "fr": "durée",
+       "es": "tiempo"
+      },
+      "unit": "s"
+     }
+    ],
+    "expected": {
+     "num": [
+      "d"
+     ],
+     "den": [
+      "v"
+     ]
+    },
+    "given": {
+     "target": "v",
+     "num": [
+      "d"
+     ],
+     "den": [
+      "t"
+     ]
+    }
+   },
+   "answer": {
+    "target": "t",
+    "num": [
+     "d"
+    ],
+    "den": [
+     "v"
+    ]
+   },
+   "license": "INTERNAL_ORIGINAL",
+   "source": "OmniLearn V0 — contenu original",
+   "reviewStatus": "draft",
+   "steps": [
+    {
+     "id": "formula",
+     "blocks": {
+      "target": "t",
+      "num": [
+       "d"
+      ],
+      "den": [
+       "v"
+      ]
+     },
+     "misconceptions": [
+      "MC_INVERTED_FORMULA"
+     ]
+    }
+   ]
+  },
+  {
    "id": "molarity_pre",
    "concept": "molarity",
    "template": "DIMENSIONAL_ANALYSIS_BUILDER",
@@ -6623,6 +11526,321 @@
    "source": "OmniLearn V0 — contenu original",
    "reviewStatus": "draft",
    "steps": []
+  },
+  {
+   "id": "balance_pre",
+   "concept": "equation_balancing",
+   "template": "DYNAMIC_BALANCER",
+   "purpose": "PRE_TEST",
+   "prompt": {
+    "en": "Balance: H2 + O2 → H2O",
+    "fr": "Équilibre : H2 + O2 → H2O",
+    "es": "Ajusta: H2 + O2 → H2O"
+   },
+   "glossary": [
+    "stoichiometry",
+    "mole_ratio"
+   ],
+   "params": {
+    "reactants": [
+     "H2",
+     "O2"
+    ],
+    "products": [
+     "H2O"
+    ],
+    "maxCoefficient": 10
+   },
+   "answer": {
+    "coefficients": [
+     2,
+     1,
+     2
+    ]
+   },
+   "license": "INTERNAL_ORIGINAL",
+   "source": "OmniLearn V0 — contenu original",
+   "reviewStatus": "draft",
+   "steps": [
+    {
+     "id": "balance",
+     "blocks": {
+      "coefficients": [
+       2,
+       1,
+       2
+      ]
+     },
+     "misconceptions": [
+      "MC_CHANGE_SUBSCRIPT",
+      "MC_NOT_LOWEST_TERMS"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "balance_001",
+   "concept": "equation_balancing",
+   "template": "DYNAMIC_BALANCER",
+   "purpose": "PRACTICE",
+   "prompt": {
+    "en": "Balance: N2 + H2 → NH3",
+    "fr": "Équilibre : N2 + H2 → NH3",
+    "es": "Ajusta: N2 + H2 → NH3"
+   },
+   "glossary": [
+    "stoichiometry",
+    "mole_ratio"
+   ],
+   "params": {
+    "reactants": [
+     "N2",
+     "H2"
+    ],
+    "products": [
+     "NH3"
+    ],
+    "maxCoefficient": 10
+   },
+   "answer": {
+    "coefficients": [
+     1,
+     3,
+     2
+    ]
+   },
+   "license": "INTERNAL_ORIGINAL",
+   "source": "OmniLearn V0 — contenu original",
+   "reviewStatus": "draft",
+   "steps": [
+    {
+     "id": "balance",
+     "blocks": {
+      "coefficients": [
+       1,
+       3,
+       2
+      ]
+     },
+     "misconceptions": [
+      "MC_CHANGE_SUBSCRIPT",
+      "MC_NOT_LOWEST_TERMS"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "balance_002",
+   "concept": "equation_balancing",
+   "template": "DYNAMIC_BALANCER",
+   "purpose": "PRACTICE",
+   "prompt": {
+    "en": "Balance: CH4 + O2 → CO2 + H2O",
+    "fr": "Équilibre : CH4 + O2 → CO2 + H2O",
+    "es": "Ajusta: CH4 + O2 → CO2 + H2O"
+   },
+   "glossary": [
+    "stoichiometry",
+    "mole_ratio"
+   ],
+   "params": {
+    "reactants": [
+     "CH4",
+     "O2"
+    ],
+    "products": [
+     "CO2",
+     "H2O"
+    ],
+    "maxCoefficient": 10
+   },
+   "answer": {
+    "coefficients": [
+     1,
+     2,
+     1,
+     2
+    ]
+   },
+   "license": "INTERNAL_ORIGINAL",
+   "source": "OmniLearn V0 — contenu original",
+   "reviewStatus": "draft",
+   "steps": [
+    {
+     "id": "balance",
+     "blocks": {
+      "coefficients": [
+       1,
+       2,
+       1,
+       2
+      ]
+     },
+     "misconceptions": [
+      "MC_CHANGE_SUBSCRIPT",
+      "MC_NOT_LOWEST_TERMS"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "balance_003",
+   "concept": "equation_balancing",
+   "template": "DYNAMIC_BALANCER",
+   "purpose": "PRACTICE",
+   "prompt": {
+    "en": "Balance: Ca(OH)2 + HCl → CaCl2 + H2O",
+    "fr": "Équilibre : Ca(OH)2 + HCl → CaCl2 + H2O",
+    "es": "Ajusta: Ca(OH)2 + HCl → CaCl2 + H2O"
+   },
+   "glossary": [
+    "stoichiometry",
+    "mole_ratio"
+   ],
+   "params": {
+    "reactants": [
+     "Ca(OH)2",
+     "HCl"
+    ],
+    "products": [
+     "CaCl2",
+     "H2O"
+    ],
+    "maxCoefficient": 10
+   },
+   "answer": {
+    "coefficients": [
+     1,
+     2,
+     1,
+     2
+    ]
+   },
+   "license": "INTERNAL_ORIGINAL",
+   "source": "OmniLearn V0 — contenu original",
+   "reviewStatus": "draft",
+   "steps": [
+    {
+     "id": "balance",
+     "blocks": {
+      "coefficients": [
+       1,
+       2,
+       1,
+       2
+      ]
+     },
+     "misconceptions": [
+      "MC_CHANGE_SUBSCRIPT",
+      "MC_NOT_LOWEST_TERMS"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "balance_post",
+   "concept": "equation_balancing",
+   "template": "DYNAMIC_BALANCER",
+   "purpose": "POST_TEST",
+   "prompt": {
+    "en": "Balance: Fe + O2 → Fe2O3",
+    "fr": "Équilibre : Fe + O2 → Fe2O3",
+    "es": "Ajusta: Fe + O2 → Fe2O3"
+   },
+   "glossary": [
+    "stoichiometry",
+    "mole_ratio"
+   ],
+   "params": {
+    "reactants": [
+     "Fe",
+     "O2"
+    ],
+    "products": [
+     "Fe2O3"
+    ],
+    "maxCoefficient": 10
+   },
+   "answer": {
+    "coefficients": [
+     4,
+     3,
+     2
+    ]
+   },
+   "license": "INTERNAL_ORIGINAL",
+   "source": "OmniLearn V0 — contenu original",
+   "reviewStatus": "draft",
+   "steps": [
+    {
+     "id": "balance",
+     "blocks": {
+      "coefficients": [
+       4,
+       3,
+       2
+      ]
+     },
+     "misconceptions": [
+      "MC_CHANGE_SUBSCRIPT",
+      "MC_NOT_LOWEST_TERMS"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "balance_j7",
+   "concept": "equation_balancing",
+   "template": "DYNAMIC_BALANCER",
+   "purpose": "J_PLUS_7",
+   "prompt": {
+    "en": "Balance: C3H8 + O2 → CO2 + H2O",
+    "fr": "Équilibre : C3H8 + O2 → CO2 + H2O",
+    "es": "Ajusta: C3H8 + O2 → CO2 + H2O"
+   },
+   "glossary": [
+    "stoichiometry",
+    "mole_ratio"
+   ],
+   "params": {
+    "reactants": [
+     "C3H8",
+     "O2"
+    ],
+    "products": [
+     "CO2",
+     "H2O"
+    ],
+    "maxCoefficient": 10
+   },
+   "answer": {
+    "coefficients": [
+     1,
+     5,
+     3,
+     4
+    ]
+   },
+   "license": "INTERNAL_ORIGINAL",
+   "source": "OmniLearn V0 — contenu original",
+   "reviewStatus": "draft",
+   "steps": [
+    {
+     "id": "balance",
+     "blocks": {
+      "coefficients": [
+       1,
+       5,
+       3,
+       4
+      ]
+     },
+     "misconceptions": [
+      "MC_CHANGE_SUBSCRIPT",
+      "MC_NOT_LOWEST_TERMS"
+     ]
+    }
+   ]
   },
   {
    "id": "stoichiometry_place",
@@ -7360,6 +12578,1382 @@
    "steps": []
   },
   {
+   "id": "limiting_reagent_pre",
+   "concept": "limiting_reagent",
+   "template": "DIMENSIONAL_ANALYSIS_BUILDER",
+   "purpose": "PRE_TEST",
+   "prompt": {
+    "en": "Reaction: 2 H₂ + O₂ → 2 H₂O. 4.00 mol H₂ and 3.00 mol O₂ react. 4.00 mol H₂ only needs 2.00 mol O₂, so H₂ is limiting. Starting from H₂, how many mol of H₂O form?",
+    "fr": "Réaction : 2 H₂ + O₂ → 2 H₂O. 4,00 mol de H₂ et 3,00 mol de O₂ réagissent. 4,00 mol de H₂ n'ont besoin que de 2,00 mol de O₂ : H₂ est limitant. En partant de H₂, combien de mol de H₂O se forment ?",
+    "es": "Reacción: 2 H₂ + O₂ → 2 H₂O. Reaccionan 4,00 mol de H₂ y 3,00 mol de O₂. 4,00 mol de H₂ solo necesitan 2,00 mol de O₂: H₂ es limitante. Partiendo de H₂, ¿cuántos mol de H₂O se forman?"
+   },
+   "glossary": [
+    "limiting_reagent",
+    "stoichiometry",
+    "mole_ratio"
+   ],
+   "params": {
+    "start": {
+     "value": "4.00",
+     "units": [
+      "mol H₂"
+     ]
+    },
+    "target": {
+     "units": [
+      "mol H₂O"
+     ]
+    },
+    "factors": [
+     {
+      "id": "o2_to_h2o",
+      "top": {
+       "value": "2",
+       "units": [
+        "mol H₂O"
+       ]
+      },
+      "bottom": {
+       "value": "1",
+       "units": [
+        "mol O₂"
+       ]
+      }
+     },
+     {
+      "id": "h2_to_h2o",
+      "top": {
+       "value": "2",
+       "units": [
+        "mol H₂O"
+       ]
+      },
+      "bottom": {
+       "value": "2",
+       "units": [
+        "mol H₂"
+       ]
+      }
+     },
+     {
+      "id": "h2_to_o2",
+      "top": {
+       "value": "1",
+       "units": [
+        "mol O₂"
+       ]
+      },
+      "bottom": {
+       "value": "2",
+       "units": [
+        "mol H₂"
+       ]
+      }
+     },
+     {
+      "id": "h2_molar_mass",
+      "top": {
+       "value": "2.016",
+       "units": [
+        "g H₂"
+       ]
+      },
+      "bottom": {
+       "value": "1",
+       "units": [
+        "mol H₂"
+       ]
+      }
+     },
+     {
+      "id": "h2o_molar_mass",
+      "top": {
+       "value": "18.02",
+       "units": [
+        "g H₂O"
+       ]
+      },
+      "bottom": {
+       "value": "1",
+       "units": [
+        "mol H₂O"
+       ]
+      }
+     }
+    ],
+    "solution": [
+     "h2_to_h2o"
+    ],
+    "tolerancePct": 0.5,
+    "sigFigs": 3
+   },
+   "answer": {
+    "value": "4.00",
+    "units": [
+     "mol H₂O"
+    ],
+    "sigFigs": 3
+   },
+   "license": "INTERNAL_ORIGINAL",
+   "source": "OmniLearn V0 — contenu original",
+   "reviewStatus": "draft",
+   "steps": []
+  },
+  {
+   "id": "limiting_reagent_001",
+   "concept": "limiting_reagent",
+   "template": "DIMENSIONAL_ANALYSIS_BUILDER",
+   "purpose": "PRACTICE",
+   "prompt": {
+    "en": "Reaction: 2 H₂ + O₂ → 2 H₂O. 5.00 mol H₂ and 1.50 mol O₂ react. 1.50 mol O₂ needs 3.00 mol H₂: O₂ runs out first. Starting from O₂, how many mol of H₂O form?",
+    "fr": "Réaction : 2 H₂ + O₂ → 2 H₂O. 5,00 mol de H₂ et 1,50 mol de O₂ réagissent. 1,50 mol de O₂ demande 3,00 mol de H₂ : O₂ s'épuise d'abord. En partant de O₂, combien de mol de H₂O se forment ?",
+    "es": "Reacción: 2 H₂ + O₂ → 2 H₂O. Reaccionan 5,00 mol de H₂ y 1,50 mol de O₂. 1,50 mol de O₂ necesita 3,00 mol de H₂: el O₂ se agota primero. Partiendo de O₂, ¿cuántos mol de H₂O se forman?"
+   },
+   "glossary": [
+    "limiting_reagent",
+    "stoichiometry",
+    "mole_ratio"
+   ],
+   "params": {
+    "start": {
+     "value": "1.50",
+     "units": [
+      "mol O₂"
+     ]
+    },
+    "target": {
+     "units": [
+      "mol H₂O"
+     ]
+    },
+    "factors": [
+     {
+      "id": "o2_to_h2o",
+      "top": {
+       "value": "2",
+       "units": [
+        "mol H₂O"
+       ]
+      },
+      "bottom": {
+       "value": "1",
+       "units": [
+        "mol O₂"
+       ]
+      }
+     },
+     {
+      "id": "h2_to_h2o",
+      "top": {
+       "value": "2",
+       "units": [
+        "mol H₂O"
+       ]
+      },
+      "bottom": {
+       "value": "2",
+       "units": [
+        "mol H₂"
+       ]
+      }
+     },
+     {
+      "id": "h2_to_o2",
+      "top": {
+       "value": "1",
+       "units": [
+        "mol O₂"
+       ]
+      },
+      "bottom": {
+       "value": "2",
+       "units": [
+        "mol H₂"
+       ]
+      }
+     },
+     {
+      "id": "h2_molar_mass",
+      "top": {
+       "value": "2.016",
+       "units": [
+        "g H₂"
+       ]
+      },
+      "bottom": {
+       "value": "1",
+       "units": [
+        "mol H₂"
+       ]
+      }
+     },
+     {
+      "id": "h2o_molar_mass",
+      "top": {
+       "value": "18.02",
+       "units": [
+        "g H₂O"
+       ]
+      },
+      "bottom": {
+       "value": "1",
+       "units": [
+        "mol H₂O"
+       ]
+      }
+     }
+    ],
+    "solution": [
+     "o2_to_h2o"
+    ],
+    "tolerancePct": 0.5,
+    "sigFigs": 3
+   },
+   "answer": {
+    "value": "3.00",
+    "units": [
+     "mol H₂O"
+    ],
+    "sigFigs": 3
+   },
+   "license": "INTERNAL_ORIGINAL",
+   "source": "OmniLearn V0 — contenu original",
+   "reviewStatus": "draft",
+   "steps": []
+  },
+  {
+   "id": "limiting_reagent_002",
+   "concept": "limiting_reagent",
+   "template": "DIMENSIONAL_ANALYSIS_BUILDER",
+   "purpose": "PRACTICE",
+   "prompt": {
+    "en": "Reaction: 2 H₂ + O₂ → 2 H₂O. 1.00 mol H₂ reacts with 1.00 mol O₂; H₂ is limiting. What mass of water forms (3 significant figures)?",
+    "fr": "Réaction : 2 H₂ + O₂ → 2 H₂O. 1,00 mol de H₂ réagit avec 1,00 mol de O₂ ; H₂ est limitant. Quelle masse d'eau se forme (3 chiffres significatifs) ?",
+    "es": "Reacción: 2 H₂ + O₂ → 2 H₂O. 1,00 mol de H₂ reacciona con 1,00 mol de O₂; el H₂ es limitante. ¿Qué masa de agua se forma (3 cifras significativas)?"
+   },
+   "glossary": [
+    "limiting_reagent",
+    "stoichiometry",
+    "mole_ratio"
+   ],
+   "params": {
+    "start": {
+     "value": "1.00",
+     "units": [
+      "mol H₂"
+     ]
+    },
+    "target": {
+     "units": [
+      "g H₂O"
+     ]
+    },
+    "factors": [
+     {
+      "id": "o2_to_h2o",
+      "top": {
+       "value": "2",
+       "units": [
+        "mol H₂O"
+       ]
+      },
+      "bottom": {
+       "value": "1",
+       "units": [
+        "mol O₂"
+       ]
+      }
+     },
+     {
+      "id": "h2_to_h2o",
+      "top": {
+       "value": "2",
+       "units": [
+        "mol H₂O"
+       ]
+      },
+      "bottom": {
+       "value": "2",
+       "units": [
+        "mol H₂"
+       ]
+      }
+     },
+     {
+      "id": "h2_to_o2",
+      "top": {
+       "value": "1",
+       "units": [
+        "mol O₂"
+       ]
+      },
+      "bottom": {
+       "value": "2",
+       "units": [
+        "mol H₂"
+       ]
+      }
+     },
+     {
+      "id": "h2_molar_mass",
+      "top": {
+       "value": "2.016",
+       "units": [
+        "g H₂"
+       ]
+      },
+      "bottom": {
+       "value": "1",
+       "units": [
+        "mol H₂"
+       ]
+      }
+     },
+     {
+      "id": "h2o_molar_mass",
+      "top": {
+       "value": "18.02",
+       "units": [
+        "g H₂O"
+       ]
+      },
+      "bottom": {
+       "value": "1",
+       "units": [
+        "mol H₂O"
+       ]
+      }
+     }
+    ],
+    "solution": [
+     "h2_to_h2o",
+     "h2o_molar_mass"
+    ],
+    "tolerancePct": 0.5,
+    "sigFigs": 3
+   },
+   "answer": {
+    "value": "18.0",
+    "units": [
+     "g H₂O"
+    ],
+    "sigFigs": 3
+   },
+   "license": "INTERNAL_ORIGINAL",
+   "source": "OmniLearn V0 — contenu original",
+   "reviewStatus": "draft",
+   "steps": []
+  },
+  {
+   "id": "limiting_reagent_post",
+   "concept": "limiting_reagent",
+   "template": "DIMENSIONAL_ANALYSIS_BUILDER",
+   "purpose": "POST_TEST",
+   "prompt": {
+    "en": "Reaction: 2 H₂ + O₂ → 2 H₂O. 6.00 mol H₂ and 2.50 mol O₂ react; O₂ is limiting. Starting from O₂, how many mol of H₂O form?",
+    "fr": "Réaction : 2 H₂ + O₂ → 2 H₂O. 6,00 mol de H₂ et 2,50 mol de O₂ réagissent ; O₂ est limitant. En partant de O₂, combien de mol de H₂O se forment ?",
+    "es": "Reacción: 2 H₂ + O₂ → 2 H₂O. Reaccionan 6,00 mol de H₂ y 2,50 mol de O₂; el O₂ es limitante. Partiendo de O₂, ¿cuántos mol de H₂O se forman?"
+   },
+   "glossary": [
+    "limiting_reagent",
+    "stoichiometry",
+    "mole_ratio"
+   ],
+   "params": {
+    "start": {
+     "value": "2.50",
+     "units": [
+      "mol O₂"
+     ]
+    },
+    "target": {
+     "units": [
+      "mol H₂O"
+     ]
+    },
+    "factors": [
+     {
+      "id": "o2_to_h2o",
+      "top": {
+       "value": "2",
+       "units": [
+        "mol H₂O"
+       ]
+      },
+      "bottom": {
+       "value": "1",
+       "units": [
+        "mol O₂"
+       ]
+      }
+     },
+     {
+      "id": "h2_to_h2o",
+      "top": {
+       "value": "2",
+       "units": [
+        "mol H₂O"
+       ]
+      },
+      "bottom": {
+       "value": "2",
+       "units": [
+        "mol H₂"
+       ]
+      }
+     },
+     {
+      "id": "h2_to_o2",
+      "top": {
+       "value": "1",
+       "units": [
+        "mol O₂"
+       ]
+      },
+      "bottom": {
+       "value": "2",
+       "units": [
+        "mol H₂"
+       ]
+      }
+     },
+     {
+      "id": "h2_molar_mass",
+      "top": {
+       "value": "2.016",
+       "units": [
+        "g H₂"
+       ]
+      },
+      "bottom": {
+       "value": "1",
+       "units": [
+        "mol H₂"
+       ]
+      }
+     },
+     {
+      "id": "h2o_molar_mass",
+      "top": {
+       "value": "18.02",
+       "units": [
+        "g H₂O"
+       ]
+      },
+      "bottom": {
+       "value": "1",
+       "units": [
+        "mol H₂O"
+       ]
+      }
+     }
+    ],
+    "solution": [
+     "o2_to_h2o"
+    ],
+    "tolerancePct": 0.5,
+    "sigFigs": 3
+   },
+   "answer": {
+    "value": "5.00",
+    "units": [
+     "mol H₂O"
+    ],
+    "sigFigs": 3
+   },
+   "license": "INTERNAL_ORIGINAL",
+   "source": "OmniLearn V0 — contenu original",
+   "reviewStatus": "draft",
+   "steps": []
+  },
+  {
+   "id": "limiting_reagent_j7",
+   "concept": "limiting_reagent",
+   "template": "DIMENSIONAL_ANALYSIS_BUILDER",
+   "purpose": "J_PLUS_7",
+   "prompt": {
+    "en": "Reaction: 2 H₂ + O₂ → 2 H₂O. 3.00 mol H₂ and 2.00 mol O₂ react; H₂ is limiting. Starting from H₂, how many mol of H₂O form?",
+    "fr": "Réaction : 2 H₂ + O₂ → 2 H₂O. 3,00 mol de H₂ et 2,00 mol de O₂ réagissent ; H₂ est limitant. En partant de H₂, combien de mol de H₂O se forment ?",
+    "es": "Reacción: 2 H₂ + O₂ → 2 H₂O. Reaccionan 3,00 mol de H₂ y 2,00 mol de O₂; el H₂ es limitante. Partiendo de H₂, ¿cuántos mol de H₂O se forman?"
+   },
+   "glossary": [
+    "limiting_reagent",
+    "stoichiometry",
+    "mole_ratio"
+   ],
+   "params": {
+    "start": {
+     "value": "3.00",
+     "units": [
+      "mol H₂"
+     ]
+    },
+    "target": {
+     "units": [
+      "mol H₂O"
+     ]
+    },
+    "factors": [
+     {
+      "id": "o2_to_h2o",
+      "top": {
+       "value": "2",
+       "units": [
+        "mol H₂O"
+       ]
+      },
+      "bottom": {
+       "value": "1",
+       "units": [
+        "mol O₂"
+       ]
+      }
+     },
+     {
+      "id": "h2_to_h2o",
+      "top": {
+       "value": "2",
+       "units": [
+        "mol H₂O"
+       ]
+      },
+      "bottom": {
+       "value": "2",
+       "units": [
+        "mol H₂"
+       ]
+      }
+     },
+     {
+      "id": "h2_to_o2",
+      "top": {
+       "value": "1",
+       "units": [
+        "mol O₂"
+       ]
+      },
+      "bottom": {
+       "value": "2",
+       "units": [
+        "mol H₂"
+       ]
+      }
+     },
+     {
+      "id": "h2_molar_mass",
+      "top": {
+       "value": "2.016",
+       "units": [
+        "g H₂"
+       ]
+      },
+      "bottom": {
+       "value": "1",
+       "units": [
+        "mol H₂"
+       ]
+      }
+     },
+     {
+      "id": "h2o_molar_mass",
+      "top": {
+       "value": "18.02",
+       "units": [
+        "g H₂O"
+       ]
+      },
+      "bottom": {
+       "value": "1",
+       "units": [
+        "mol H₂O"
+       ]
+      }
+     }
+    ],
+    "solution": [
+     "h2_to_h2o"
+    ],
+    "tolerancePct": 0.5,
+    "sigFigs": 3
+   },
+   "answer": {
+    "value": "3.00",
+    "units": [
+     "mol H₂O"
+    ],
+    "sigFigs": 3
+   },
+   "license": "INTERNAL_ORIGINAL",
+   "source": "OmniLearn V0 — contenu original",
+   "reviewStatus": "draft",
+   "steps": []
+  },
+  {
+   "id": "percent_yield_pre",
+   "concept": "percent_yield",
+   "template": "STEP_SOLVER",
+   "purpose": "PRE_TEST",
+   "prompt": {
+    "en": "A reaction gives 36 g of product with a 80 % yield. With m the theoretical mass in grams: Solve 0.8m = 36.",
+    "fr": "Une réaction donne 36 g de produit avec un rendement de 80 %. Avec m la masse théorique en grammes : Résous 0,8m = 36.",
+    "es": "Una reacción da 36 g de producto con un rendimiento del 80 %. Con m la masa teórica en gramos: Resuelve 0,8m = 36."
+   },
+   "glossary": [
+    "percent_yield",
+    "equation",
+    "percent"
+   ],
+   "params": {
+    "variable": "m",
+    "a": "0.8",
+    "b": "0",
+    "c": "36",
+    "display": "decimal"
+   },
+   "answer": {
+    "value": "45"
+   },
+   "license": "INTERNAL_ORIGINAL",
+   "source": "OmniLearn V0 — contenu original",
+   "reviewStatus": "draft",
+   "steps": [
+    {
+     "id": "s1",
+     "blocks": {
+      "op": "div",
+      "operand": "0.8",
+      "result": "45"
+     },
+     "misconceptions": [
+      "MC_DIVIDE_AS_SUBTRACT"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "percent_yield_001",
+   "concept": "percent_yield",
+   "template": "STEP_SOLVER",
+   "purpose": "PRACTICE",
+   "prompt": {
+    "en": "A reaction gives 30 g of product with a 75 % yield. With m the theoretical mass in grams: Solve 0.75m = 30.",
+    "fr": "Une réaction donne 30 g de produit avec un rendement de 75 %. Avec m la masse théorique en grammes : Résous 0,75m = 30.",
+    "es": "Una reacción da 30 g de producto con un rendimiento del 75 %. Con m la masa teórica en gramos: Resuelve 0,75m = 30."
+   },
+   "glossary": [
+    "percent_yield",
+    "equation",
+    "percent"
+   ],
+   "params": {
+    "variable": "m",
+    "a": "0.75",
+    "b": "0",
+    "c": "30",
+    "display": "decimal"
+   },
+   "answer": {
+    "value": "40"
+   },
+   "license": "INTERNAL_ORIGINAL",
+   "source": "OmniLearn V0 — contenu original",
+   "reviewStatus": "draft",
+   "steps": [
+    {
+     "id": "s1",
+     "blocks": {
+      "op": "div",
+      "operand": "0.75",
+      "result": "40"
+     },
+     "misconceptions": [
+      "MC_DIVIDE_AS_SUBTRACT"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "percent_yield_002",
+   "concept": "percent_yield",
+   "template": "STEP_SOLVER",
+   "purpose": "PRACTICE",
+   "prompt": {
+    "en": "A reaction gives 27 g of product with a 90 % yield. With m the theoretical mass in grams: Solve 0.9m = 27.",
+    "fr": "Une réaction donne 27 g de produit avec un rendement de 90 %. Avec m la masse théorique en grammes : Résous 0,9m = 27.",
+    "es": "Una reacción da 27 g de producto con un rendimiento del 90 %. Con m la masa teórica en gramos: Resuelve 0,9m = 27."
+   },
+   "glossary": [
+    "percent_yield",
+    "equation",
+    "percent"
+   ],
+   "params": {
+    "variable": "m",
+    "a": "0.9",
+    "b": "0",
+    "c": "27",
+    "display": "decimal"
+   },
+   "answer": {
+    "value": "30"
+   },
+   "license": "INTERNAL_ORIGINAL",
+   "source": "OmniLearn V0 — contenu original",
+   "reviewStatus": "draft",
+   "steps": [
+    {
+     "id": "s1",
+     "blocks": {
+      "op": "div",
+      "operand": "0.9",
+      "result": "30"
+     },
+     "misconceptions": [
+      "MC_DIVIDE_AS_SUBTRACT"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "percent_yield_post",
+   "concept": "percent_yield",
+   "template": "STEP_SOLVER",
+   "purpose": "POST_TEST",
+   "prompt": {
+    "en": "A reaction gives 24 g of product with a 60 % yield. With m the theoretical mass in grams: Solve 0.6m = 24.",
+    "fr": "Une réaction donne 24 g de produit avec un rendement de 60 %. Avec m la masse théorique en grammes : Résous 0,6m = 24.",
+    "es": "Una reacción da 24 g de producto con un rendimiento del 60 %. Con m la masa teórica en gramos: Resuelve 0,6m = 24."
+   },
+   "glossary": [
+    "percent_yield",
+    "equation",
+    "percent"
+   ],
+   "params": {
+    "variable": "m",
+    "a": "0.6",
+    "b": "0",
+    "c": "24",
+    "display": "decimal"
+   },
+   "answer": {
+    "value": "40"
+   },
+   "license": "INTERNAL_ORIGINAL",
+   "source": "OmniLearn V0 — contenu original",
+   "reviewStatus": "draft",
+   "steps": [
+    {
+     "id": "s1",
+     "blocks": {
+      "op": "div",
+      "operand": "0.6",
+      "result": "40"
+     },
+     "misconceptions": [
+      "MC_DIVIDE_AS_SUBTRACT"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "percent_yield_j7",
+   "concept": "percent_yield",
+   "template": "STEP_SOLVER",
+   "purpose": "J_PLUS_7",
+   "prompt": {
+    "en": "A reaction gives 17 g of product with a 85 % yield. With m the theoretical mass in grams: Solve 0.85m = 17.",
+    "fr": "Une réaction donne 17 g de produit avec un rendement de 85 %. Avec m la masse théorique en grammes : Résous 0,85m = 17.",
+    "es": "Una reacción da 17 g de producto con un rendimiento del 85 %. Con m la masa teórica en gramos: Resuelve 0,85m = 17."
+   },
+   "glossary": [
+    "percent_yield",
+    "equation",
+    "percent"
+   ],
+   "params": {
+    "variable": "m",
+    "a": "0.85",
+    "b": "0",
+    "c": "17",
+    "display": "decimal"
+   },
+   "answer": {
+    "value": "20"
+   },
+   "license": "INTERNAL_ORIGINAL",
+   "source": "OmniLearn V0 — contenu original",
+   "reviewStatus": "draft",
+   "steps": [
+    {
+     "id": "s1",
+     "blocks": {
+      "op": "div",
+      "operand": "0.85",
+      "result": "20"
+     },
+     "misconceptions": [
+      "MC_DIVIDE_AS_SUBTRACT"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "dilution_pre",
+   "concept": "dilution",
+   "template": "FORMULA_REBUILDER",
+   "purpose": "PRE_TEST",
+   "prompt": {
+    "en": "Isolate V₁ in C₁ = (C₂ × V₂) / V₁.",
+    "fr": "Isole V₁ dans C₁ = (C₂ × V₂) / V₁.",
+    "es": "Despeja V₁ en C₁ = (C₂ × V₂) / V₁."
+   },
+   "glossary": [
+    "dilution",
+    "molarity"
+   ],
+   "params": {
+    "task": "isolate",
+    "target": "V₁",
+    "variables": [
+     {
+      "symbol": "C₁",
+      "name": {
+       "en": "initial concentration",
+       "fr": "concentration initiale",
+       "es": "concentración inicial"
+      },
+      "unit": "mol/L",
+      "tex": "C_1"
+     },
+     {
+      "symbol": "V₁",
+      "name": {
+       "en": "initial volume",
+       "fr": "volume initial",
+       "es": "volumen inicial"
+      },
+      "unit": "L",
+      "tex": "V_1"
+     },
+     {
+      "symbol": "C₂",
+      "name": {
+       "en": "final concentration",
+       "fr": "concentration finale",
+       "es": "concentración final"
+      },
+      "unit": "mol/L",
+      "tex": "C_2"
+     },
+     {
+      "symbol": "V₂",
+      "name": {
+       "en": "final volume",
+       "fr": "volume final",
+       "es": "volumen final"
+      },
+      "unit": "L",
+      "tex": "V_2"
+     }
+    ],
+    "expected": {
+     "num": [
+      "C₂",
+      "V₂"
+     ],
+     "den": [
+      "C₁"
+     ]
+    },
+    "given": {
+     "target": "C₁",
+     "num": [
+      "C₂",
+      "V₂"
+     ],
+     "den": [
+      "V₁"
+     ]
+    }
+   },
+   "answer": {
+    "target": "V₁",
+    "num": [
+     "C₂",
+     "V₂"
+    ],
+    "den": [
+     "C₁"
+    ]
+   },
+   "license": "INTERNAL_ORIGINAL",
+   "source": "OmniLearn V0 — contenu original",
+   "reviewStatus": "draft",
+   "steps": [
+    {
+     "id": "formula",
+     "blocks": {
+      "target": "V₁",
+      "num": [
+       "C₂",
+       "V₂"
+      ],
+      "den": [
+       "C₁"
+      ]
+     },
+     "misconceptions": [
+      "MC_INVERTED_FORMULA"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "dilution_001",
+   "concept": "dilution",
+   "template": "FORMULA_REBUILDER",
+   "purpose": "PRACTICE",
+   "prompt": {
+    "en": "Isolate C₂ in C₁ = (C₂ × V₂) / V₁.",
+    "fr": "Isole C₂ dans C₁ = (C₂ × V₂) / V₁.",
+    "es": "Despeja C₂ en C₁ = (C₂ × V₂) / V₁."
+   },
+   "glossary": [
+    "dilution",
+    "molarity"
+   ],
+   "params": {
+    "task": "isolate",
+    "target": "C₂",
+    "variables": [
+     {
+      "symbol": "C₁",
+      "name": {
+       "en": "initial concentration",
+       "fr": "concentration initiale",
+       "es": "concentración inicial"
+      },
+      "unit": "mol/L",
+      "tex": "C_1"
+     },
+     {
+      "symbol": "V₁",
+      "name": {
+       "en": "initial volume",
+       "fr": "volume initial",
+       "es": "volumen inicial"
+      },
+      "unit": "L",
+      "tex": "V_1"
+     },
+     {
+      "symbol": "C₂",
+      "name": {
+       "en": "final concentration",
+       "fr": "concentration finale",
+       "es": "concentración final"
+      },
+      "unit": "mol/L",
+      "tex": "C_2"
+     },
+     {
+      "symbol": "V₂",
+      "name": {
+       "en": "final volume",
+       "fr": "volume final",
+       "es": "volumen final"
+      },
+      "unit": "L",
+      "tex": "V_2"
+     }
+    ],
+    "expected": {
+     "num": [
+      "C₁",
+      "V₁"
+     ],
+     "den": [
+      "V₂"
+     ]
+    },
+    "given": {
+     "target": "C₁",
+     "num": [
+      "C₂",
+      "V₂"
+     ],
+     "den": [
+      "V₁"
+     ]
+    }
+   },
+   "answer": {
+    "target": "C₂",
+    "num": [
+     "C₁",
+     "V₁"
+    ],
+    "den": [
+     "V₂"
+    ]
+   },
+   "license": "INTERNAL_ORIGINAL",
+   "source": "OmniLearn V0 — contenu original",
+   "reviewStatus": "draft",
+   "steps": [
+    {
+     "id": "formula",
+     "blocks": {
+      "target": "C₂",
+      "num": [
+       "C₁",
+       "V₁"
+      ],
+      "den": [
+       "V₂"
+      ]
+     },
+     "misconceptions": [
+      "MC_INVERTED_FORMULA"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "dilution_002",
+   "concept": "dilution",
+   "template": "FORMULA_REBUILDER",
+   "purpose": "PRACTICE",
+   "prompt": {
+    "en": "Isolate V₂ in C₁ = (C₂ × V₂) / V₁.",
+    "fr": "Isole V₂ dans C₁ = (C₂ × V₂) / V₁.",
+    "es": "Despeja V₂ en C₁ = (C₂ × V₂) / V₁."
+   },
+   "glossary": [
+    "dilution",
+    "molarity"
+   ],
+   "params": {
+    "task": "isolate",
+    "target": "V₂",
+    "variables": [
+     {
+      "symbol": "C₁",
+      "name": {
+       "en": "initial concentration",
+       "fr": "concentration initiale",
+       "es": "concentración inicial"
+      },
+      "unit": "mol/L",
+      "tex": "C_1"
+     },
+     {
+      "symbol": "V₁",
+      "name": {
+       "en": "initial volume",
+       "fr": "volume initial",
+       "es": "volumen inicial"
+      },
+      "unit": "L",
+      "tex": "V_1"
+     },
+     {
+      "symbol": "C₂",
+      "name": {
+       "en": "final concentration",
+       "fr": "concentration finale",
+       "es": "concentración final"
+      },
+      "unit": "mol/L",
+      "tex": "C_2"
+     },
+     {
+      "symbol": "V₂",
+      "name": {
+       "en": "final volume",
+       "fr": "volume final",
+       "es": "volumen final"
+      },
+      "unit": "L",
+      "tex": "V_2"
+     }
+    ],
+    "expected": {
+     "num": [
+      "C₁",
+      "V₁"
+     ],
+     "den": [
+      "C₂"
+     ]
+    },
+    "given": {
+     "target": "C₁",
+     "num": [
+      "C₂",
+      "V₂"
+     ],
+     "den": [
+      "V₁"
+     ]
+    }
+   },
+   "answer": {
+    "target": "V₂",
+    "num": [
+     "C₁",
+     "V₁"
+    ],
+    "den": [
+     "C₂"
+    ]
+   },
+   "license": "INTERNAL_ORIGINAL",
+   "source": "OmniLearn V0 — contenu original",
+   "reviewStatus": "draft",
+   "steps": [
+    {
+     "id": "formula",
+     "blocks": {
+      "target": "V₂",
+      "num": [
+       "C₁",
+       "V₁"
+      ],
+      "den": [
+       "C₂"
+      ]
+     },
+     "misconceptions": [
+      "MC_INVERTED_FORMULA"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "dilution_post",
+   "concept": "dilution",
+   "template": "FORMULA_REBUILDER",
+   "purpose": "POST_TEST",
+   "prompt": {
+    "en": "Isolate C₂ in V₁ = (C₂ × V₂) / C₁.",
+    "fr": "Isole C₂ dans V₁ = (C₂ × V₂) / C₁.",
+    "es": "Despeja C₂ en V₁ = (C₂ × V₂) / C₁."
+   },
+   "glossary": [
+    "dilution",
+    "molarity"
+   ],
+   "params": {
+    "task": "isolate",
+    "target": "C₂",
+    "variables": [
+     {
+      "symbol": "C₁",
+      "name": {
+       "en": "initial concentration",
+       "fr": "concentration initiale",
+       "es": "concentración inicial"
+      },
+      "unit": "mol/L",
+      "tex": "C_1"
+     },
+     {
+      "symbol": "V₁",
+      "name": {
+       "en": "initial volume",
+       "fr": "volume initial",
+       "es": "volumen inicial"
+      },
+      "unit": "L",
+      "tex": "V_1"
+     },
+     {
+      "symbol": "C₂",
+      "name": {
+       "en": "final concentration",
+       "fr": "concentration finale",
+       "es": "concentración final"
+      },
+      "unit": "mol/L",
+      "tex": "C_2"
+     },
+     {
+      "symbol": "V₂",
+      "name": {
+       "en": "final volume",
+       "fr": "volume final",
+       "es": "volumen final"
+      },
+      "unit": "L",
+      "tex": "V_2"
+     }
+    ],
+    "expected": {
+     "num": [
+      "C₁",
+      "V₁"
+     ],
+     "den": [
+      "V₂"
+     ]
+    },
+    "given": {
+     "target": "V₁",
+     "num": [
+      "C₂",
+      "V₂"
+     ],
+     "den": [
+      "C₁"
+     ]
+    }
+   },
+   "answer": {
+    "target": "C₂",
+    "num": [
+     "C₁",
+     "V₁"
+    ],
+    "den": [
+     "V₂"
+    ]
+   },
+   "license": "INTERNAL_ORIGINAL",
+   "source": "OmniLearn V0 — contenu original",
+   "reviewStatus": "draft",
+   "steps": [
+    {
+     "id": "formula",
+     "blocks": {
+      "target": "C₂",
+      "num": [
+       "C₁",
+       "V₁"
+      ],
+      "den": [
+       "V₂"
+      ]
+     },
+     "misconceptions": [
+      "MC_INVERTED_FORMULA"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "dilution_j7",
+   "concept": "dilution",
+   "template": "FORMULA_REBUILDER",
+   "purpose": "J_PLUS_7",
+   "prompt": {
+    "en": "Isolate V₂ in C₂ = (C₁ × V₁) / V₂.",
+    "fr": "Isole V₂ dans C₂ = (C₁ × V₁) / V₂.",
+    "es": "Despeja V₂ en C₂ = (C₁ × V₁) / V₂."
+   },
+   "glossary": [
+    "dilution",
+    "molarity"
+   ],
+   "params": {
+    "task": "isolate",
+    "target": "V₂",
+    "variables": [
+     {
+      "symbol": "C₁",
+      "name": {
+       "en": "initial concentration",
+       "fr": "concentration initiale",
+       "es": "concentración inicial"
+      },
+      "unit": "mol/L",
+      "tex": "C_1"
+     },
+     {
+      "symbol": "V₁",
+      "name": {
+       "en": "initial volume",
+       "fr": "volume initial",
+       "es": "volumen inicial"
+      },
+      "unit": "L",
+      "tex": "V_1"
+     },
+     {
+      "symbol": "C₂",
+      "name": {
+       "en": "final concentration",
+       "fr": "concentration finale",
+       "es": "concentración final"
+      },
+      "unit": "mol/L",
+      "tex": "C_2"
+     },
+     {
+      "symbol": "V₂",
+      "name": {
+       "en": "final volume",
+       "fr": "volume final",
+       "es": "volumen final"
+      },
+      "unit": "L",
+      "tex": "V_2"
+     }
+    ],
+    "expected": {
+     "num": [
+      "C₁",
+      "V₁"
+     ],
+     "den": [
+      "C₂"
+     ]
+    },
+    "given": {
+     "target": "C₂",
+     "num": [
+      "C₁",
+      "V₁"
+     ],
+     "den": [
+      "V₂"
+     ]
+    }
+   },
+   "answer": {
+    "target": "V₂",
+    "num": [
+     "C₁",
+     "V₁"
+    ],
+    "den": [
+     "C₂"
+    ]
+   },
+   "license": "INTERNAL_ORIGINAL",
+   "source": "OmniLearn V0 — contenu original",
+   "reviewStatus": "draft",
+   "steps": [
+    {
+     "id": "formula",
+     "blocks": {
+      "target": "V₂",
+      "num": [
+       "C₁",
+       "V₁"
+      ],
+      "den": [
+       "C₂"
+      ]
+     },
+     "misconceptions": [
+      "MC_INVERTED_FORMULA"
+     ]
+    }
+   ]
+  },
+  {
    "id": "sat_rates_pre",
    "concept": "sat_rates",
    "template": "STEP_SOLVER",
@@ -7555,6 +14149,595 @@
      },
      "misconceptions": [
       "MC_INVERSE_OPERATION"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ideal_gas_pre",
+   "concept": "ideal_gas",
+   "template": "FORMULA_REBUILDER",
+   "purpose": "PRE_TEST",
+   "prompt": {
+    "en": "Isolate n in P = (n × R × T) / V.",
+    "fr": "Isole n dans P = (n × R × T) / V.",
+    "es": "Despeja n en P = (n × R × T) / V."
+   },
+   "glossary": [
+    "ideal_gas_law",
+    "mole"
+   ],
+   "params": {
+    "task": "isolate",
+    "target": "n",
+    "variables": [
+     {
+      "symbol": "P",
+      "name": {
+       "en": "pressure",
+       "fr": "pression",
+       "es": "presión"
+      },
+      "unit": "kPa"
+     },
+     {
+      "symbol": "V",
+      "name": {
+       "en": "volume",
+       "fr": "volume",
+       "es": "volumen"
+      },
+      "unit": "L"
+     },
+     {
+      "symbol": "n",
+      "name": {
+       "en": "amount of gas",
+       "fr": "quantité de gaz",
+       "es": "cantidad de gas"
+      },
+      "unit": "mol"
+     },
+     {
+      "symbol": "R",
+      "name": {
+       "en": "gas constant",
+       "fr": "constante des gaz",
+       "es": "constante de los gases"
+      },
+      "unit": "L·kPa/(mol·K)"
+     },
+     {
+      "symbol": "T",
+      "name": {
+       "en": "temperature",
+       "fr": "température",
+       "es": "temperatura"
+      },
+      "unit": "K"
+     }
+    ],
+    "expected": {
+     "num": [
+      "P",
+      "V"
+     ],
+     "den": [
+      "R",
+      "T"
+     ]
+    },
+    "given": {
+     "target": "P",
+     "num": [
+      "n",
+      "R",
+      "T"
+     ],
+     "den": [
+      "V"
+     ]
+    }
+   },
+   "answer": {
+    "target": "n",
+    "num": [
+     "P",
+     "V"
+    ],
+    "den": [
+     "R",
+     "T"
+    ]
+   },
+   "license": "INTERNAL_ORIGINAL",
+   "source": "OmniLearn V0 — contenu original",
+   "reviewStatus": "draft",
+   "steps": [
+    {
+     "id": "formula",
+     "blocks": {
+      "target": "n",
+      "num": [
+       "P",
+       "V"
+      ],
+      "den": [
+       "R",
+       "T"
+      ]
+     },
+     "misconceptions": [
+      "MC_INVERTED_FORMULA"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ideal_gas_001",
+   "concept": "ideal_gas",
+   "template": "FORMULA_REBUILDER",
+   "purpose": "PRACTICE",
+   "prompt": {
+    "en": "Isolate T in P = (n × R × T) / V.",
+    "fr": "Isole T dans P = (n × R × T) / V.",
+    "es": "Despeja T en P = (n × R × T) / V."
+   },
+   "glossary": [
+    "ideal_gas_law",
+    "mole"
+   ],
+   "params": {
+    "task": "isolate",
+    "target": "T",
+    "variables": [
+     {
+      "symbol": "P",
+      "name": {
+       "en": "pressure",
+       "fr": "pression",
+       "es": "presión"
+      },
+      "unit": "kPa"
+     },
+     {
+      "symbol": "V",
+      "name": {
+       "en": "volume",
+       "fr": "volume",
+       "es": "volumen"
+      },
+      "unit": "L"
+     },
+     {
+      "symbol": "n",
+      "name": {
+       "en": "amount of gas",
+       "fr": "quantité de gaz",
+       "es": "cantidad de gas"
+      },
+      "unit": "mol"
+     },
+     {
+      "symbol": "R",
+      "name": {
+       "en": "gas constant",
+       "fr": "constante des gaz",
+       "es": "constante de los gases"
+      },
+      "unit": "L·kPa/(mol·K)"
+     },
+     {
+      "symbol": "T",
+      "name": {
+       "en": "temperature",
+       "fr": "température",
+       "es": "temperatura"
+      },
+      "unit": "K"
+     }
+    ],
+    "expected": {
+     "num": [
+      "P",
+      "V"
+     ],
+     "den": [
+      "n",
+      "R"
+     ]
+    },
+    "given": {
+     "target": "P",
+     "num": [
+      "n",
+      "R",
+      "T"
+     ],
+     "den": [
+      "V"
+     ]
+    }
+   },
+   "answer": {
+    "target": "T",
+    "num": [
+     "P",
+     "V"
+    ],
+    "den": [
+     "n",
+     "R"
+    ]
+   },
+   "license": "INTERNAL_ORIGINAL",
+   "source": "OmniLearn V0 — contenu original",
+   "reviewStatus": "draft",
+   "steps": [
+    {
+     "id": "formula",
+     "blocks": {
+      "target": "T",
+      "num": [
+       "P",
+       "V"
+      ],
+      "den": [
+       "n",
+       "R"
+      ]
+     },
+     "misconceptions": [
+      "MC_INVERTED_FORMULA"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ideal_gas_002",
+   "concept": "ideal_gas",
+   "template": "FORMULA_REBUILDER",
+   "purpose": "PRACTICE",
+   "prompt": {
+    "en": "Isolate V in P = (n × R × T) / V.",
+    "fr": "Isole V dans P = (n × R × T) / V.",
+    "es": "Despeja V en P = (n × R × T) / V."
+   },
+   "glossary": [
+    "ideal_gas_law",
+    "mole"
+   ],
+   "params": {
+    "task": "isolate",
+    "target": "V",
+    "variables": [
+     {
+      "symbol": "P",
+      "name": {
+       "en": "pressure",
+       "fr": "pression",
+       "es": "presión"
+      },
+      "unit": "kPa"
+     },
+     {
+      "symbol": "V",
+      "name": {
+       "en": "volume",
+       "fr": "volume",
+       "es": "volumen"
+      },
+      "unit": "L"
+     },
+     {
+      "symbol": "n",
+      "name": {
+       "en": "amount of gas",
+       "fr": "quantité de gaz",
+       "es": "cantidad de gas"
+      },
+      "unit": "mol"
+     },
+     {
+      "symbol": "R",
+      "name": {
+       "en": "gas constant",
+       "fr": "constante des gaz",
+       "es": "constante de los gases"
+      },
+      "unit": "L·kPa/(mol·K)"
+     },
+     {
+      "symbol": "T",
+      "name": {
+       "en": "temperature",
+       "fr": "température",
+       "es": "temperatura"
+      },
+      "unit": "K"
+     }
+    ],
+    "expected": {
+     "num": [
+      "n",
+      "R",
+      "T"
+     ],
+     "den": [
+      "P"
+     ]
+    },
+    "given": {
+     "target": "P",
+     "num": [
+      "n",
+      "R",
+      "T"
+     ],
+     "den": [
+      "V"
+     ]
+    }
+   },
+   "answer": {
+    "target": "V",
+    "num": [
+     "n",
+     "R",
+     "T"
+    ],
+    "den": [
+     "P"
+    ]
+   },
+   "license": "INTERNAL_ORIGINAL",
+   "source": "OmniLearn V0 — contenu original",
+   "reviewStatus": "draft",
+   "steps": [
+    {
+     "id": "formula",
+     "blocks": {
+      "target": "V",
+      "num": [
+       "n",
+       "R",
+       "T"
+      ],
+      "den": [
+       "P"
+      ]
+     },
+     "misconceptions": [
+      "MC_INVERTED_FORMULA"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ideal_gas_post",
+   "concept": "ideal_gas",
+   "template": "FORMULA_REBUILDER",
+   "purpose": "POST_TEST",
+   "prompt": {
+    "en": "Isolate n in V = (n × R × T) / P.",
+    "fr": "Isole n dans V = (n × R × T) / P.",
+    "es": "Despeja n en V = (n × R × T) / P."
+   },
+   "glossary": [
+    "ideal_gas_law",
+    "mole"
+   ],
+   "params": {
+    "task": "isolate",
+    "target": "n",
+    "variables": [
+     {
+      "symbol": "P",
+      "name": {
+       "en": "pressure",
+       "fr": "pression",
+       "es": "presión"
+      },
+      "unit": "kPa"
+     },
+     {
+      "symbol": "V",
+      "name": {
+       "en": "volume",
+       "fr": "volume",
+       "es": "volumen"
+      },
+      "unit": "L"
+     },
+     {
+      "symbol": "n",
+      "name": {
+       "en": "amount of gas",
+       "fr": "quantité de gaz",
+       "es": "cantidad de gas"
+      },
+      "unit": "mol"
+     },
+     {
+      "symbol": "R",
+      "name": {
+       "en": "gas constant",
+       "fr": "constante des gaz",
+       "es": "constante de los gases"
+      },
+      "unit": "L·kPa/(mol·K)"
+     },
+     {
+      "symbol": "T",
+      "name": {
+       "en": "temperature",
+       "fr": "température",
+       "es": "temperatura"
+      },
+      "unit": "K"
+     }
+    ],
+    "expected": {
+     "num": [
+      "P",
+      "V"
+     ],
+     "den": [
+      "R",
+      "T"
+     ]
+    },
+    "given": {
+     "target": "V",
+     "num": [
+      "n",
+      "R",
+      "T"
+     ],
+     "den": [
+      "P"
+     ]
+    }
+   },
+   "answer": {
+    "target": "n",
+    "num": [
+     "P",
+     "V"
+    ],
+    "den": [
+     "R",
+     "T"
+    ]
+   },
+   "license": "INTERNAL_ORIGINAL",
+   "source": "OmniLearn V0 — contenu original",
+   "reviewStatus": "draft",
+   "steps": [
+    {
+     "id": "formula",
+     "blocks": {
+      "target": "n",
+      "num": [
+       "P",
+       "V"
+      ],
+      "den": [
+       "R",
+       "T"
+      ]
+     },
+     "misconceptions": [
+      "MC_INVERTED_FORMULA"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ideal_gas_j7",
+   "concept": "ideal_gas",
+   "template": "FORMULA_REBUILDER",
+   "purpose": "J_PLUS_7",
+   "prompt": {
+    "en": "Build the ideal gas law for the pressure P.",
+    "fr": "Construis la loi des gaz parfaits pour la pression P.",
+    "es": "Construye la ley de los gases ideales para la presión P."
+   },
+   "glossary": [
+    "ideal_gas_law",
+    "mole"
+   ],
+   "params": {
+    "task": "rebuild",
+    "target": "P",
+    "variables": [
+     {
+      "symbol": "P",
+      "name": {
+       "en": "pressure",
+       "fr": "pression",
+       "es": "presión"
+      },
+      "unit": "kPa"
+     },
+     {
+      "symbol": "V",
+      "name": {
+       "en": "volume",
+       "fr": "volume",
+       "es": "volumen"
+      },
+      "unit": "L"
+     },
+     {
+      "symbol": "n",
+      "name": {
+       "en": "amount of gas",
+       "fr": "quantité de gaz",
+       "es": "cantidad de gas"
+      },
+      "unit": "mol"
+     },
+     {
+      "symbol": "R",
+      "name": {
+       "en": "gas constant",
+       "fr": "constante des gaz",
+       "es": "constante de los gases"
+      },
+      "unit": "L·kPa/(mol·K)"
+     },
+     {
+      "symbol": "T",
+      "name": {
+       "en": "temperature",
+       "fr": "température",
+       "es": "temperatura"
+      },
+      "unit": "K"
+     }
+    ],
+    "expected": {
+     "num": [
+      "n",
+      "R",
+      "T"
+     ],
+     "den": [
+      "V"
+     ]
+    }
+   },
+   "answer": {
+    "target": "P",
+    "num": [
+     "n",
+     "R",
+     "T"
+    ],
+    "den": [
+     "V"
+    ]
+   },
+   "license": "INTERNAL_ORIGINAL",
+   "source": "OmniLearn V0 — contenu original",
+   "reviewStatus": "draft",
+   "steps": [
+    {
+     "id": "formula",
+     "blocks": {
+      "target": "P",
+      "num": [
+       "n",
+       "R",
+       "T"
+      ],
+      "den": [
+       "V"
+      ]
+     },
+     "misconceptions": [
+      "MC_INVERTED_FORMULA"
      ]
     }
    ]
@@ -7822,553 +15005,14 @@
    ]
   },
   {
-   "id": "formula_pre",
-   "concept": "formula_rearrange",
-   "template": "FORMULA_REBUILDER",
-   "purpose": "PRE_TEST",
-   "prompt": {
-    "en": "Moles from a mass: build the formula for n.",
-    "fr": "Moles à partir d'une masse : construis la formule de n.",
-    "es": "Moles a partir de una masa: construye la fórmula de n."
-   },
-   "glossary": [
-    "molar_mass",
-    "mole"
-   ],
-   "params": {
-    "task": "rebuild",
-    "target": "n",
-    "variables": [
-     {
-      "symbol": "n",
-      "name": {
-       "en": "amount of substance",
-       "fr": "quantité de matière",
-       "es": "cantidad de sustancia"
-      },
-      "unit": "mol"
-     },
-     {
-      "symbol": "m",
-      "name": {
-       "en": "mass",
-       "fr": "masse",
-       "es": "masa"
-      },
-      "unit": "g"
-     },
-     {
-      "symbol": "M",
-      "name": {
-       "en": "molar mass",
-       "fr": "masse molaire",
-       "es": "masa molar"
-      },
-      "unit": "g/mol"
-     }
-    ],
-    "expected": {
-     "num": [
-      "m"
-     ],
-     "den": [
-      "M"
-     ]
-    }
-   },
-   "answer": {
-    "target": "n",
-    "num": [
-     "m"
-    ],
-    "den": [
-     "M"
-    ]
-   },
-   "license": "INTERNAL_ORIGINAL",
-   "source": "OmniLearn V0 — contenu original",
-   "reviewStatus": "draft",
-   "steps": [
-    {
-     "id": "formula",
-     "blocks": {
-      "target": "n",
-      "num": [
-       "m"
-      ],
-      "den": [
-       "M"
-      ]
-     },
-     "misconceptions": [
-      "MC_INVERTED_FORMULA"
-     ]
-    }
-   ]
-  },
-  {
-   "id": "formula_001",
-   "concept": "formula_rearrange",
-   "template": "FORMULA_REBUILDER",
-   "purpose": "PRACTICE",
-   "prompt": {
-    "en": "A solution's concentration: build the formula for C.",
-    "fr": "Concentration d'une solution : construis la formule de C.",
-    "es": "Concentración de una disolución: construye la fórmula de C."
-   },
-   "glossary": [
-    "molarity",
-    "mole"
-   ],
-   "params": {
-    "task": "rebuild",
-    "target": "C",
-    "variables": [
-     {
-      "symbol": "C",
-      "name": {
-       "en": "concentration",
-       "fr": "concentration",
-       "es": "concentración"
-      },
-      "unit": "mol/L"
-     },
-     {
-      "symbol": "n",
-      "name": {
-       "en": "amount of substance",
-       "fr": "quantité de matière",
-       "es": "cantidad de sustancia"
-      },
-      "unit": "mol"
-     },
-     {
-      "symbol": "V",
-      "name": {
-       "en": "volume",
-       "fr": "volume",
-       "es": "volumen"
-      },
-      "unit": "L"
-     }
-    ],
-    "expected": {
-     "num": [
-      "n"
-     ],
-     "den": [
-      "V"
-     ]
-    }
-   },
-   "answer": {
-    "target": "C",
-    "num": [
-     "n"
-    ],
-    "den": [
-     "V"
-    ]
-   },
-   "license": "INTERNAL_ORIGINAL",
-   "source": "OmniLearn V0 — contenu original",
-   "reviewStatus": "draft",
-   "steps": [
-    {
-     "id": "formula",
-     "blocks": {
-      "target": "C",
-      "num": [
-       "n"
-      ],
-      "den": [
-       "V"
-      ]
-     },
-     "misconceptions": [
-      "MC_INVERTED_FORMULA"
-     ]
-    }
-   ]
-  },
-  {
-   "id": "formula_002",
-   "concept": "formula_rearrange",
-   "template": "FORMULA_REBUILDER",
-   "purpose": "PRACTICE",
-   "prompt": {
-    "en": "You know n and M. Isolate m in n = m / M.",
-    "fr": "Tu connais n et M. Isole m dans n = m / M.",
-    "es": "Conoces n y M. Despeja m en n = m / M."
-   },
-   "glossary": [
-    "molar_mass",
-    "mole"
-   ],
-   "params": {
-    "task": "isolate",
-    "target": "m",
-    "variables": [
-     {
-      "symbol": "n",
-      "name": {
-       "en": "amount of substance",
-       "fr": "quantité de matière",
-       "es": "cantidad de sustancia"
-      },
-      "unit": "mol"
-     },
-     {
-      "symbol": "m",
-      "name": {
-       "en": "mass",
-       "fr": "masse",
-       "es": "masa"
-      },
-      "unit": "g"
-     },
-     {
-      "symbol": "M",
-      "name": {
-       "en": "molar mass",
-       "fr": "masse molaire",
-       "es": "masa molar"
-      },
-      "unit": "g/mol"
-     }
-    ],
-    "expected": {
-     "num": [
-      "n",
-      "M"
-     ],
-     "den": []
-    },
-    "given": {
-     "target": "n",
-     "num": [
-      "m"
-     ],
-     "den": [
-      "M"
-     ]
-    }
-   },
-   "answer": {
-    "target": "m",
-    "num": [
-     "n",
-     "M"
-    ],
-    "den": []
-   },
-   "license": "INTERNAL_ORIGINAL",
-   "source": "OmniLearn V0 — contenu original",
-   "reviewStatus": "draft",
-   "steps": [
-    {
-     "id": "formula",
-     "blocks": {
-      "target": "m",
-      "num": [
-       "n",
-       "M"
-      ],
-      "den": []
-     },
-     "misconceptions": [
-      "MC_INVERTED_FORMULA"
-     ]
-    }
-   ]
-  },
-  {
-   "id": "formula_003",
-   "concept": "formula_rearrange",
-   "template": "FORMULA_REBUILDER",
-   "purpose": "PRACTICE",
-   "prompt": {
-    "en": "You know the mass and the density. Isolate V in ρ = m / V.",
-    "fr": "Tu connais la masse et la masse volumique. Isole V dans ρ = m / V.",
-    "es": "Conoces la masa y la densidad. Despeja V en ρ = m / V."
-   },
-   "glossary": [
-    "density"
-   ],
-   "params": {
-    "task": "isolate",
-    "target": "V",
-    "variables": [
-     {
-      "symbol": "ρ",
-      "tex": "\\rho",
-      "name": {
-       "en": "density",
-       "fr": "masse volumique",
-       "es": "densidad"
-      },
-      "unit": "g/mL"
-     },
-     {
-      "symbol": "m",
-      "name": {
-       "en": "mass",
-       "fr": "masse",
-       "es": "masa"
-      },
-      "unit": "g"
-     },
-     {
-      "symbol": "V",
-      "name": {
-       "en": "volume",
-       "fr": "volume",
-       "es": "volumen"
-      },
-      "unit": "mL"
-     }
-    ],
-    "expected": {
-     "num": [
-      "m"
-     ],
-     "den": [
-      "ρ"
-     ]
-    },
-    "given": {
-     "target": "ρ",
-     "num": [
-      "m"
-     ],
-     "den": [
-      "V"
-     ]
-    }
-   },
-   "answer": {
-    "target": "V",
-    "num": [
-     "m"
-    ],
-    "den": [
-     "ρ"
-    ]
-   },
-   "license": "INTERNAL_ORIGINAL",
-   "source": "OmniLearn V0 — contenu original",
-   "reviewStatus": "draft",
-   "steps": [
-    {
-     "id": "formula",
-     "blocks": {
-      "target": "V",
-      "num": [
-       "m"
-      ],
-      "den": [
-       "ρ"
-      ]
-     },
-     "misconceptions": [
-      "MC_INVERTED_FORMULA"
-     ]
-    }
-   ]
-  },
-  {
-   "id": "formula_post",
-   "concept": "formula_rearrange",
-   "template": "FORMULA_REBUILDER",
-   "purpose": "POST_TEST",
-   "prompt": {
-    "en": "Isolate n in C = n / V.",
-    "fr": "Isole n dans C = n / V.",
-    "es": "Despeja n en C = n / V."
-   },
-   "glossary": [
-    "molarity",
-    "mole"
-   ],
-   "params": {
-    "task": "isolate",
-    "target": "n",
-    "variables": [
-     {
-      "symbol": "C",
-      "name": {
-       "en": "concentration",
-       "fr": "concentration",
-       "es": "concentración"
-      },
-      "unit": "mol/L"
-     },
-     {
-      "symbol": "n",
-      "name": {
-       "en": "amount of substance",
-       "fr": "quantité de matière",
-       "es": "cantidad de sustancia"
-      },
-      "unit": "mol"
-     },
-     {
-      "symbol": "V",
-      "name": {
-       "en": "volume",
-       "fr": "volume",
-       "es": "volumen"
-      },
-      "unit": "L"
-     }
-    ],
-    "expected": {
-     "num": [
-      "C",
-      "V"
-     ],
-     "den": []
-    },
-    "given": {
-     "target": "C",
-     "num": [
-      "n"
-     ],
-     "den": [
-      "V"
-     ]
-    }
-   },
-   "answer": {
-    "target": "n",
-    "num": [
-     "C",
-     "V"
-    ],
-    "den": []
-   },
-   "license": "INTERNAL_ORIGINAL",
-   "source": "OmniLearn V0 — contenu original",
-   "reviewStatus": "draft",
-   "steps": [
-    {
-     "id": "formula",
-     "blocks": {
-      "target": "n",
-      "num": [
-       "C",
-       "V"
-      ],
-      "den": []
-     },
-     "misconceptions": [
-      "MC_INVERTED_FORMULA"
-     ]
-    }
-   ]
-  },
-  {
-   "id": "formula_j7",
-   "concept": "formula_rearrange",
-   "template": "FORMULA_REBUILDER",
-   "purpose": "J_PLUS_7",
-   "prompt": {
-    "en": "Isolate t in v = d / t.",
-    "fr": "Isole t dans v = d / t.",
-    "es": "Despeja t en v = d / t."
-   },
-   "glossary": [
-    "unit_rate"
-   ],
-   "params": {
-    "task": "isolate",
-    "target": "t",
-    "variables": [
-     {
-      "symbol": "v",
-      "name": {
-       "en": "speed",
-       "fr": "vitesse",
-       "es": "rapidez"
-      },
-      "unit": "m/s"
-     },
-     {
-      "symbol": "d",
-      "name": {
-       "en": "distance",
-       "fr": "distance",
-       "es": "distancia"
-      },
-      "unit": "m"
-     },
-     {
-      "symbol": "t",
-      "name": {
-       "en": "time",
-       "fr": "durée",
-       "es": "tiempo"
-      },
-      "unit": "s"
-     }
-    ],
-    "expected": {
-     "num": [
-      "d"
-     ],
-     "den": [
-      "v"
-     ]
-    },
-    "given": {
-     "target": "v",
-     "num": [
-      "d"
-     ],
-     "den": [
-      "t"
-     ]
-    }
-   },
-   "answer": {
-    "target": "t",
-    "num": [
-     "d"
-    ],
-    "den": [
-     "v"
-    ]
-   },
-   "license": "INTERNAL_ORIGINAL",
-   "source": "OmniLearn V0 — contenu original",
-   "reviewStatus": "draft",
-   "steps": [
-    {
-     "id": "formula",
-     "blocks": {
-      "target": "t",
-      "num": [
-       "d"
-      ],
-      "den": [
-       "v"
-      ]
-     },
-     "misconceptions": [
-      "MC_INVERTED_FORMULA"
-     ]
-    }
-   ]
-  },
-  {
-   "id": "balance_pre",
-   "concept": "equation_balancing",
+   "id": "balancing_more_pre",
+   "concept": "balancing_more",
    "template": "DYNAMIC_BALANCER",
    "purpose": "PRE_TEST",
    "prompt": {
-    "en": "Balance: H2 + O2 → H2O",
-    "fr": "Équilibre : H2 + O2 → H2O",
-    "es": "Ajusta: H2 + O2 → H2O"
+    "en": "Balance: C2H6 + O2 → CO2 + H2O",
+    "fr": "Équilibre : C2H6 + O2 → CO2 + H2O",
+    "es": "Ajusta: C2H6 + O2 → CO2 + H2O"
    },
    "glossary": [
     "stoichiometry",
@@ -8376,109 +15020,7 @@
    ],
    "params": {
     "reactants": [
-     "H2",
-     "O2"
-    ],
-    "products": [
-     "H2O"
-    ],
-    "maxCoefficient": 10
-   },
-   "answer": {
-    "coefficients": [
-     2,
-     1,
-     2
-    ]
-   },
-   "license": "INTERNAL_ORIGINAL",
-   "source": "OmniLearn V0 — contenu original",
-   "reviewStatus": "draft",
-   "steps": [
-    {
-     "id": "balance",
-     "blocks": {
-      "coefficients": [
-       2,
-       1,
-       2
-      ]
-     },
-     "misconceptions": [
-      "MC_CHANGE_SUBSCRIPT",
-      "MC_NOT_LOWEST_TERMS"
-     ]
-    }
-   ]
-  },
-  {
-   "id": "balance_001",
-   "concept": "equation_balancing",
-   "template": "DYNAMIC_BALANCER",
-   "purpose": "PRACTICE",
-   "prompt": {
-    "en": "Balance: N2 + H2 → NH3",
-    "fr": "Équilibre : N2 + H2 → NH3",
-    "es": "Ajusta: N2 + H2 → NH3"
-   },
-   "glossary": [
-    "stoichiometry",
-    "mole_ratio"
-   ],
-   "params": {
-    "reactants": [
-     "N2",
-     "H2"
-    ],
-    "products": [
-     "NH3"
-    ],
-    "maxCoefficient": 10
-   },
-   "answer": {
-    "coefficients": [
-     1,
-     3,
-     2
-    ]
-   },
-   "license": "INTERNAL_ORIGINAL",
-   "source": "OmniLearn V0 — contenu original",
-   "reviewStatus": "draft",
-   "steps": [
-    {
-     "id": "balance",
-     "blocks": {
-      "coefficients": [
-       1,
-       3,
-       2
-      ]
-     },
-     "misconceptions": [
-      "MC_CHANGE_SUBSCRIPT",
-      "MC_NOT_LOWEST_TERMS"
-     ]
-    }
-   ]
-  },
-  {
-   "id": "balance_002",
-   "concept": "equation_balancing",
-   "template": "DYNAMIC_BALANCER",
-   "purpose": "PRACTICE",
-   "prompt": {
-    "en": "Balance: CH4 + O2 → CO2 + H2O",
-    "fr": "Équilibre : CH4 + O2 → CO2 + H2O",
-    "es": "Ajusta: CH4 + O2 → CO2 + H2O"
-   },
-   "glossary": [
-    "stoichiometry",
-    "mole_ratio"
-   ],
-   "params": {
-    "reactants": [
-     "CH4",
+     "C2H6",
      "O2"
     ],
     "products": [
@@ -8489,10 +15031,10 @@
    },
    "answer": {
     "coefficients": [
-     1,
      2,
-     1,
-     2
+     7,
+     4,
+     6
     ]
    },
    "license": "INTERNAL_ORIGINAL",
@@ -8503,10 +15045,10 @@
      "id": "balance",
      "blocks": {
       "coefficients": [
-       1,
        2,
-       1,
-       2
+       7,
+       4,
+       6
       ]
      },
      "misconceptions": [
@@ -8517,14 +15059,14 @@
    ]
   },
   {
-   "id": "balance_003",
-   "concept": "equation_balancing",
+   "id": "balancing_more_001",
+   "concept": "balancing_more",
    "template": "DYNAMIC_BALANCER",
    "purpose": "PRACTICE",
    "prompt": {
-    "en": "Balance: Ca(OH)2 + HCl → CaCl2 + H2O",
-    "fr": "Équilibre : Ca(OH)2 + HCl → CaCl2 + H2O",
-    "es": "Ajusta: Ca(OH)2 + HCl → CaCl2 + H2O"
+    "en": "Balance: Al + O2 → Al2O3",
+    "fr": "Équilibre : Al + O2 → Al2O3",
+    "es": "Ajusta: Al + O2 → Al2O3"
    },
    "glossary": [
     "stoichiometry",
@@ -8532,65 +15074,11 @@
    ],
    "params": {
     "reactants": [
-     "Ca(OH)2",
-     "HCl"
-    ],
-    "products": [
-     "CaCl2",
-     "H2O"
-    ],
-    "maxCoefficient": 10
-   },
-   "answer": {
-    "coefficients": [
-     1,
-     2,
-     1,
-     2
-    ]
-   },
-   "license": "INTERNAL_ORIGINAL",
-   "source": "OmniLearn V0 — contenu original",
-   "reviewStatus": "draft",
-   "steps": [
-    {
-     "id": "balance",
-     "blocks": {
-      "coefficients": [
-       1,
-       2,
-       1,
-       2
-      ]
-     },
-     "misconceptions": [
-      "MC_CHANGE_SUBSCRIPT",
-      "MC_NOT_LOWEST_TERMS"
-     ]
-    }
-   ]
-  },
-  {
-   "id": "balance_post",
-   "concept": "equation_balancing",
-   "template": "DYNAMIC_BALANCER",
-   "purpose": "POST_TEST",
-   "prompt": {
-    "en": "Balance: Fe + O2 → Fe2O3",
-    "fr": "Équilibre : Fe + O2 → Fe2O3",
-    "es": "Ajusta: Fe + O2 → Fe2O3"
-   },
-   "glossary": [
-    "stoichiometry",
-    "mole_ratio"
-   ],
-   "params": {
-    "reactants": [
-     "Fe",
+     "Al",
      "O2"
     ],
     "products": [
-     "Fe2O3"
+     "Al2O3"
     ],
     "maxCoefficient": 10
    },
@@ -8622,14 +15110,14 @@
    ]
   },
   {
-   "id": "balance_j7",
-   "concept": "equation_balancing",
+   "id": "balancing_more_002",
+   "concept": "balancing_more",
    "template": "DYNAMIC_BALANCER",
-   "purpose": "J_PLUS_7",
+   "purpose": "PRACTICE",
    "prompt": {
-    "en": "Balance: C3H8 + O2 → CO2 + H2O",
-    "fr": "Équilibre : C3H8 + O2 → CO2 + H2O",
-    "es": "Ajusta: C3H8 + O2 → CO2 + H2O"
+    "en": "Balance: Na + Cl2 → NaCl",
+    "fr": "Équilibre : Na + Cl2 → NaCl",
+    "es": "Ajusta: Na + Cl2 → NaCl"
    },
    "glossary": [
     "stoichiometry",
@@ -8637,7 +15125,58 @@
    ],
    "params": {
     "reactants": [
-     "C3H8",
+     "Na",
+     "Cl2"
+    ],
+    "products": [
+     "NaCl"
+    ],
+    "maxCoefficient": 10
+   },
+   "answer": {
+    "coefficients": [
+     2,
+     1,
+     2
+    ]
+   },
+   "license": "INTERNAL_ORIGINAL",
+   "source": "OmniLearn V0 — contenu original",
+   "reviewStatus": "draft",
+   "steps": [
+    {
+     "id": "balance",
+     "blocks": {
+      "coefficients": [
+       2,
+       1,
+       2
+      ]
+     },
+     "misconceptions": [
+      "MC_CHANGE_SUBSCRIPT",
+      "MC_NOT_LOWEST_TERMS"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "balancing_more_post",
+   "concept": "balancing_more",
+   "template": "DYNAMIC_BALANCER",
+   "purpose": "POST_TEST",
+   "prompt": {
+    "en": "Balance: C2H6O + O2 → CO2 + H2O",
+    "fr": "Équilibre : C2H6O + O2 → CO2 + H2O",
+    "es": "Ajusta: C2H6O + O2 → CO2 + H2O"
+   },
+   "glossary": [
+    "stoichiometry",
+    "mole_ratio"
+   ],
+   "params": {
+    "reactants": [
+     "C2H6O",
      "O2"
     ],
     "products": [
@@ -8649,9 +15188,9 @@
    "answer": {
     "coefficients": [
      1,
-     5,
      3,
-     4
+     2,
+     3
     ]
    },
    "license": "INTERNAL_ORIGINAL",
@@ -8663,9 +15202,9 @@
      "blocks": {
       "coefficients": [
        1,
-       5,
        3,
-       4
+       2,
+       3
       ]
      },
      "misconceptions": [
@@ -8674,6 +15213,977 @@
      ]
     }
    ]
+  },
+  {
+   "id": "balancing_more_j7",
+   "concept": "balancing_more",
+   "template": "DYNAMIC_BALANCER",
+   "purpose": "J_PLUS_7",
+   "prompt": {
+    "en": "Balance: KClO3 → KCl + O2",
+    "fr": "Équilibre : KClO3 → KCl + O2",
+    "es": "Ajusta: KClO3 → KCl + O2"
+   },
+   "glossary": [
+    "stoichiometry",
+    "mole_ratio"
+   ],
+   "params": {
+    "reactants": [
+     "KClO3"
+    ],
+    "products": [
+     "KCl",
+     "O2"
+    ],
+    "maxCoefficient": 10
+   },
+   "answer": {
+    "coefficients": [
+     2,
+     2,
+     3
+    ]
+   },
+   "license": "INTERNAL_ORIGINAL",
+   "source": "OmniLearn V0 — contenu original",
+   "reviewStatus": "draft",
+   "steps": [
+    {
+     "id": "balance",
+     "blocks": {
+      "coefficients": [
+       2,
+       2,
+       3
+      ]
+     },
+     "misconceptions": [
+      "MC_CHANGE_SUBSCRIPT",
+      "MC_NOT_LOWEST_TERMS"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sat_percent_pre",
+   "concept": "sat_percent",
+   "template": "STEP_SOLVER",
+   "purpose": "PRE_TEST",
+   "prompt": {
+    "en": "A store marks up an item by 40 % and sells it for 84 $. With p the cost: Solve 1.4p = 84.",
+    "fr": "Un magasin augmente un article de 40 % et le vend 84 $. Avec p le prix d'achat : Résous 1,4p = 84.",
+    "es": "Una tienda sube un artículo un 40 % y lo vende a 84 $. Con p el costo: Resuelve 1,4p = 84."
+   },
+   "glossary": [
+    "percent",
+    "percent_change",
+    "equation"
+   ],
+   "params": {
+    "variable": "p",
+    "a": "1.4",
+    "b": "0",
+    "c": "84",
+    "display": "decimal"
+   },
+   "answer": {
+    "value": "60"
+   },
+   "license": "INTERNAL_ORIGINAL",
+   "source": "OmniLearn V0 — contenu original",
+   "reviewStatus": "draft",
+   "steps": [
+    {
+     "id": "s1",
+     "blocks": {
+      "op": "div",
+      "operand": "1.4",
+      "result": "60"
+     },
+     "misconceptions": [
+      "MC_DIVIDE_AS_SUBTRACT"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sat_percent_001",
+   "concept": "sat_percent",
+   "template": "STEP_SOLVER",
+   "purpose": "PRACTICE",
+   "prompt": {
+    "en": "After a 15 % discount, a game costs 102 $. With p the original price: Solve 0.85p = 102.",
+    "fr": "Après une remise de 15 %, un jeu coûte 102 $. Avec p le prix initial : Résous 0,85p = 102.",
+    "es": "Tras un descuento del 15 %, un juego cuesta 102 $. Con p el precio inicial: Resuelve 0,85p = 102."
+   },
+   "glossary": [
+    "percent",
+    "percent_change",
+    "equation"
+   ],
+   "params": {
+    "variable": "p",
+    "a": "0.85",
+    "b": "0",
+    "c": "102",
+    "display": "decimal"
+   },
+   "answer": {
+    "value": "120"
+   },
+   "license": "INTERNAL_ORIGINAL",
+   "source": "OmniLearn V0 — contenu original",
+   "reviewStatus": "draft",
+   "steps": [
+    {
+     "id": "s1",
+     "blocks": {
+      "op": "div",
+      "operand": "0.85",
+      "result": "120"
+     },
+     "misconceptions": [
+      "MC_DIVIDE_AS_SUBTRACT"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sat_percent_002",
+   "concept": "sat_percent",
+   "template": "STEP_SOLVER",
+   "purpose": "PRACTICE",
+   "prompt": {
+    "en": "With an 8 % sales tax, a meal costs 54 $. With p the price before tax: Solve 1.08p = 54.",
+    "fr": "Avec une taxe de 8 %, un repas coûte 54 $. Avec p le prix hors taxe : Résous 1,08p = 54.",
+    "es": "Con un impuesto del 8 %, una comida cuesta 54 $. Con p el precio sin impuesto: Resuelve 1,08p = 54."
+   },
+   "glossary": [
+    "percent",
+    "percent_change",
+    "equation"
+   ],
+   "params": {
+    "variable": "p",
+    "a": "1.08",
+    "b": "0",
+    "c": "54",
+    "display": "decimal"
+   },
+   "answer": {
+    "value": "50"
+   },
+   "license": "INTERNAL_ORIGINAL",
+   "source": "OmniLearn V0 — contenu original",
+   "reviewStatus": "draft",
+   "steps": [
+    {
+     "id": "s1",
+     "blocks": {
+      "op": "div",
+      "operand": "1.08",
+      "result": "50"
+     },
+     "misconceptions": [
+      "MC_DIVIDE_AS_SUBTRACT"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sat_percent_post",
+   "concept": "sat_percent",
+   "template": "STEP_SOLVER",
+   "purpose": "POST_TEST",
+   "prompt": {
+    "en": "A coat is 35 % off and costs 52 $. With p the original price: Solve 0.65p = 52.",
+    "fr": "Un manteau est soldé à −35 % et coûte 52 $. Avec p le prix initial : Résous 0,65p = 52.",
+    "es": "Un abrigo tiene un 35 % de descuento y cuesta 52 $. Con p el precio inicial: Resuelve 0,65p = 52."
+   },
+   "glossary": [
+    "percent",
+    "percent_change",
+    "equation"
+   ],
+   "params": {
+    "variable": "p",
+    "a": "0.65",
+    "b": "0",
+    "c": "52",
+    "display": "decimal"
+   },
+   "answer": {
+    "value": "80"
+   },
+   "license": "INTERNAL_ORIGINAL",
+   "source": "OmniLearn V0 — contenu original",
+   "reviewStatus": "draft",
+   "steps": [
+    {
+     "id": "s1",
+     "blocks": {
+      "op": "div",
+      "operand": "0.65",
+      "result": "80"
+     },
+     "misconceptions": [
+      "MC_DIVIDE_AS_SUBTRACT"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sat_percent_j7",
+   "concept": "sat_percent",
+   "template": "STEP_SOLVER",
+   "purpose": "J_PLUS_7",
+   "prompt": {
+    "en": "A club grew by 25 % to 75 members. With n the members before: Solve 1.25n = 75.",
+    "fr": "Un club a augmenté de 25 % et compte 75 membres. Avec n le nombre de membres d'avant : Résous 1,25n = 75.",
+    "es": "Un club creció un 25 % hasta 75 miembros. Con n los miembros anteriores: Resuelve 1,25n = 75."
+   },
+   "glossary": [
+    "percent",
+    "percent_change",
+    "equation"
+   ],
+   "params": {
+    "variable": "n",
+    "a": "1.25",
+    "b": "0",
+    "c": "75",
+    "display": "decimal"
+   },
+   "answer": {
+    "value": "60"
+   },
+   "license": "INTERNAL_ORIGINAL",
+   "source": "OmniLearn V0 — contenu original",
+   "reviewStatus": "draft",
+   "steps": [
+    {
+     "id": "s1",
+     "blocks": {
+      "op": "div",
+      "operand": "1.25",
+      "result": "60"
+     },
+     "misconceptions": [
+      "MC_DIVIDE_AS_SUBTRACT"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sat_systems_pre",
+   "concept": "sat_systems",
+   "template": "STEP_SOLVER",
+   "purpose": "PRE_TEST",
+   "prompt": {
+    "en": "Adult tickets cost 10 $ more than child tickets (a = c + 10). One of each costs 50 $ (a + c = 50). Substitute: Solve 2c + 10 = 50.",
+    "fr": "Une place adulte coûte 10 $ de plus qu'une place enfant (a = c + 10). Une de chaque coûte 50 $ (a + c = 50). Substitue : Résous 2c + 10 = 50.",
+    "es": "La entrada de adulto cuesta 10 $ más que la de niño (a = c + 10). Una de cada cuesta 50 $ (a + c = 50). Sustituye: Resuelve 2c + 10 = 50."
+   },
+   "glossary": [
+    "system_of_equations",
+    "equation",
+    "unknown"
+   ],
+   "params": {
+    "variable": "c",
+    "a": "2",
+    "b": "10",
+    "c": "50"
+   },
+   "answer": {
+    "value": "20"
+   },
+   "license": "INTERNAL_ORIGINAL",
+   "source": "OmniLearn V0 — contenu original",
+   "reviewStatus": "draft",
+   "steps": [
+    {
+     "id": "s1",
+     "blocks": {
+      "op": "sub",
+      "operand": "10",
+      "result": "40"
+     },
+     "misconceptions": [
+      "MC_INVERSE_OPERATION",
+      "MC_ONE_SIDE_ONLY"
+     ]
+    },
+    {
+     "id": "s2",
+     "blocks": {
+      "op": "div",
+      "operand": "2",
+      "result": "20"
+     },
+     "misconceptions": [
+      "MC_DIVIDE_AS_SUBTRACT"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sat_systems_001",
+   "concept": "sat_systems",
+   "template": "STEP_SOLVER",
+   "purpose": "PRACTICE",
+   "prompt": {
+    "en": "There are twice as many red marbles as blue ones (r = 2b) and 36 marbles in all (r + b = 36). Substitute: Solve 3b = 36.",
+    "fr": "Il y a deux fois plus de billes rouges que de bleues (r = 2b) et 36 billes en tout (r + b = 36). Substitue : Résous 3b = 36.",
+    "es": "Hay el doble de canicas rojas que azules (r = 2b) y 36 canicas en total (r + b = 36). Sustituye: Resuelve 3b = 36."
+   },
+   "glossary": [
+    "system_of_equations",
+    "equation",
+    "unknown"
+   ],
+   "params": {
+    "variable": "b",
+    "a": "3",
+    "b": "0",
+    "c": "36"
+   },
+   "answer": {
+    "value": "12"
+   },
+   "license": "INTERNAL_ORIGINAL",
+   "source": "OmniLearn V0 — contenu original",
+   "reviewStatus": "draft",
+   "steps": [
+    {
+     "id": "s1",
+     "blocks": {
+      "op": "div",
+      "operand": "3",
+      "result": "12"
+     },
+     "misconceptions": [
+      "MC_DIVIDE_AS_SUBTRACT"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sat_systems_002",
+   "concept": "sat_systems",
+   "template": "STEP_SOLVER",
+   "purpose": "PRACTICE",
+   "prompt": {
+    "en": "Two numbers differ by 4 (x = y − 4) and add up to 40 (x + y = 40). Substitute x: Solve 2y − 4 = 40.",
+    "fr": "Deux nombres diffèrent de 4 (x = y − 4) et leur somme vaut 40 (x + y = 40). Remplace x : Résous 2y − 4 = 40.",
+    "es": "Dos números se diferencian en 4 (x = y − 4) y suman 40 (x + y = 40). Sustituye x: Resuelve 2y − 4 = 40."
+   },
+   "glossary": [
+    "system_of_equations",
+    "equation",
+    "unknown"
+   ],
+   "params": {
+    "variable": "y",
+    "a": "2",
+    "b": "-4",
+    "c": "40"
+   },
+   "answer": {
+    "value": "22"
+   },
+   "license": "INTERNAL_ORIGINAL",
+   "source": "OmniLearn V0 — contenu original",
+   "reviewStatus": "draft",
+   "steps": [
+    {
+     "id": "s1",
+     "blocks": {
+      "op": "add",
+      "operand": "4",
+      "result": "44"
+     },
+     "misconceptions": [
+      "MC_INVERSE_OPERATION",
+      "MC_ONE_SIDE_ONLY"
+     ]
+    },
+    {
+     "id": "s2",
+     "blocks": {
+      "op": "div",
+      "operand": "2",
+      "result": "22"
+     },
+     "misconceptions": [
+      "MC_DIVIDE_AS_SUBTRACT"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sat_systems_post",
+   "concept": "sat_systems",
+   "template": "STEP_SOLVER",
+   "purpose": "POST_TEST",
+   "prompt": {
+    "en": "A rectangle is 3 times as long as it is wide (L = 3w); L + w = 48. Substitute: Solve 4w = 48.",
+    "fr": "Un rectangle est 3 fois plus long que large (L = 3w) ; L + w = 48. Substitue : Résous 4w = 48.",
+    "es": "Un rectángulo es 3 veces más largo que ancho (L = 3w); L + w = 48. Sustituye: Resuelve 4w = 48."
+   },
+   "glossary": [
+    "system_of_equations",
+    "equation",
+    "unknown"
+   ],
+   "params": {
+    "variable": "w",
+    "a": "4",
+    "b": "0",
+    "c": "48"
+   },
+   "answer": {
+    "value": "12"
+   },
+   "license": "INTERNAL_ORIGINAL",
+   "source": "OmniLearn V0 — contenu original",
+   "reviewStatus": "draft",
+   "steps": [
+    {
+     "id": "s1",
+     "blocks": {
+      "op": "div",
+      "operand": "4",
+      "result": "12"
+     },
+     "misconceptions": [
+      "MC_DIVIDE_AS_SUBTRACT"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sat_systems_j7",
+   "concept": "sat_systems",
+   "template": "STEP_SOLVER",
+   "purpose": "J_PLUS_7",
+   "prompt": {
+    "en": "Sara has 8 $ more than Leo (s = l + 8); together they have 30 $. Substitute: Solve 2l + 8 = 30.",
+    "fr": "Sara a 8 $ de plus que Léo (s = l + 8) ; ensemble ils ont 30 $. Substitue : Résous 2l + 8 = 30.",
+    "es": "Sara tiene 8 $ más que Leo (s = l + 8); juntos tienen 30 $. Sustituye: Resuelve 2l + 8 = 30."
+   },
+   "glossary": [
+    "system_of_equations",
+    "equation",
+    "unknown"
+   ],
+   "params": {
+    "variable": "l",
+    "a": "2",
+    "b": "8",
+    "c": "30"
+   },
+   "answer": {
+    "value": "11"
+   },
+   "license": "INTERNAL_ORIGINAL",
+   "source": "OmniLearn V0 — contenu original",
+   "reviewStatus": "draft",
+   "steps": [
+    {
+     "id": "s1",
+     "blocks": {
+      "op": "sub",
+      "operand": "8",
+      "result": "22"
+     },
+     "misconceptions": [
+      "MC_INVERSE_OPERATION",
+      "MC_ONE_SIDE_ONLY"
+     ]
+    },
+    {
+     "id": "s2",
+     "blocks": {
+      "op": "div",
+      "operand": "2",
+      "result": "11"
+     },
+     "misconceptions": [
+      "MC_DIVIDE_AS_SUBTRACT"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sat_units_pre",
+   "concept": "sat_units",
+   "template": "DIMENSIONAL_ANALYSIS_BUILDER",
+   "purpose": "PRE_TEST",
+   "prompt": {
+    "en": "A car uses 6 L of fuel per 100 km. How many litres does it use for 250 km?",
+    "fr": "Une voiture consomme 6 L aux 100 km. Combien de litres consomme-t-elle pour 250 km ?",
+    "es": "Un coche gasta 6 L cada 100 km. ¿Cuántos litros gasta en 250 km?"
+   },
+   "glossary": [
+    "unit_rate",
+    "conversion_factor",
+    "unit"
+   ],
+   "params": {
+    "start": {
+     "value": "250",
+     "units": [
+      "km"
+     ]
+    },
+    "target": {
+     "units": [
+      "L"
+     ]
+    },
+    "factors": [
+     {
+      "id": "fuel_6",
+      "top": {
+       "value": "6",
+       "units": [
+        "L"
+       ]
+      },
+      "bottom": {
+       "value": "100",
+       "units": [
+        "km"
+       ]
+      }
+     },
+     {
+      "id": "km_m",
+      "top": {
+       "value": "1000",
+       "units": [
+        "m"
+       ]
+      },
+      "bottom": {
+       "value": "1",
+       "units": [
+        "km"
+       ]
+      }
+     },
+     {
+      "id": "h_min",
+      "top": {
+       "value": "60",
+       "units": [
+        "min"
+       ]
+      },
+      "bottom": {
+       "value": "1",
+       "units": [
+        "h"
+       ]
+      }
+     }
+    ],
+    "solution": [
+     "fuel_6"
+    ],
+    "tolerancePct": 0.5
+   },
+   "answer": {
+    "value": "15",
+    "units": [
+     "L"
+    ]
+   },
+   "license": "INTERNAL_ORIGINAL",
+   "source": "OmniLearn V0 — contenu original",
+   "reviewStatus": "draft",
+   "steps": []
+  },
+  {
+   "id": "sat_units_001",
+   "concept": "sat_units",
+   "template": "DIMENSIONAL_ANALYSIS_BUILDER",
+   "purpose": "PRACTICE",
+   "prompt": {
+    "en": "Ana types 60 words per minute. How many words does she type in 45 min?",
+    "fr": "Ana tape 60 mots par minute. Combien de mots tape-t-elle en 45 min ?",
+    "es": "Ana escribe 60 palabras por minuto. ¿Cuántas palabras escribe en 45 min?"
+   },
+   "glossary": [
+    "unit_rate",
+    "conversion_factor",
+    "unit"
+   ],
+   "params": {
+    "start": {
+     "value": "45",
+     "units": [
+      "min"
+     ]
+    },
+    "target": {
+     "units": [
+      "words"
+     ]
+    },
+    "factors": [
+     {
+      "id": "typing_60",
+      "top": {
+       "value": "60",
+       "units": [
+        "words"
+       ]
+      },
+      "bottom": {
+       "value": "1",
+       "units": [
+        "min"
+       ]
+      }
+     },
+     {
+      "id": "h_min",
+      "top": {
+       "value": "60",
+       "units": [
+        "min"
+       ]
+      },
+      "bottom": {
+       "value": "1",
+       "units": [
+        "h"
+       ]
+      }
+     },
+     {
+      "id": "min_s",
+      "top": {
+       "value": "60",
+       "units": [
+        "s"
+       ]
+      },
+      "bottom": {
+       "value": "1",
+       "units": [
+        "min"
+       ]
+      }
+     }
+    ],
+    "solution": [
+     "typing_60"
+    ],
+    "tolerancePct": 0.5
+   },
+   "answer": {
+    "value": "2700",
+    "units": [
+     "words"
+    ]
+   },
+   "license": "INTERNAL_ORIGINAL",
+   "source": "OmniLearn V0 — contenu original",
+   "reviewStatus": "draft",
+   "steps": []
+  },
+  {
+   "id": "sat_units_002",
+   "concept": "sat_units",
+   "template": "DIMENSIONAL_ANALYSIS_BUILDER",
+   "purpose": "PRACTICE",
+   "prompt": {
+    "en": "A train moves at 15 m/s for 3 h. How many kilometres does it travel?",
+    "fr": "Un train roule à 15 m/s pendant 3 h. Combien de kilomètres parcourt-il ?",
+    "es": "Un tren va a 15 m/s durante 3 h. ¿Cuántos kilómetros recorre?"
+   },
+   "glossary": [
+    "unit_rate",
+    "conversion_factor",
+    "unit"
+   ],
+   "params": {
+    "start": {
+     "value": "3",
+     "units": [
+      "h"
+     ]
+    },
+    "target": {
+     "units": [
+      "km"
+     ]
+    },
+    "factors": [
+     {
+      "id": "speed_15",
+      "top": {
+       "value": "15",
+       "units": [
+        "m"
+       ]
+      },
+      "bottom": {
+       "value": "1",
+       "units": [
+        "s"
+       ]
+      }
+     },
+     {
+      "id": "h_min",
+      "top": {
+       "value": "60",
+       "units": [
+        "min"
+       ]
+      },
+      "bottom": {
+       "value": "1",
+       "units": [
+        "h"
+       ]
+      }
+     },
+     {
+      "id": "min_s",
+      "top": {
+       "value": "60",
+       "units": [
+        "s"
+       ]
+      },
+      "bottom": {
+       "value": "1",
+       "units": [
+        "min"
+       ]
+      }
+     },
+     {
+      "id": "km_m",
+      "top": {
+       "value": "1000",
+       "units": [
+        "m"
+       ]
+      },
+      "bottom": {
+       "value": "1",
+       "units": [
+        "km"
+       ]
+      }
+     }
+    ],
+    "solution": [
+     "h_min",
+     "min_s",
+     "speed_15",
+     "km_m:flipped"
+    ],
+    "tolerancePct": 0.5
+   },
+   "answer": {
+    "value": "162",
+    "units": [
+     "km"
+    ]
+   },
+   "license": "INTERNAL_ORIGINAL",
+   "source": "OmniLearn V0 — contenu original",
+   "reviewStatus": "draft",
+   "steps": []
+  },
+  {
+   "id": "sat_units_post",
+   "concept": "sat_units",
+   "template": "DIMENSIONAL_ANALYSIS_BUILDER",
+   "purpose": "POST_TEST",
+   "prompt": {
+    "en": "A pump moves 12 L per minute. How many litres does it move in 2.5 h?",
+    "fr": "Une pompe débite 12 L par minute. Combien de litres débite-t-elle en 2,5 h ?",
+    "es": "Una bomba mueve 12 L por minuto. ¿Cuántos litros mueve en 2,5 h?"
+   },
+   "glossary": [
+    "unit_rate",
+    "conversion_factor",
+    "unit"
+   ],
+   "params": {
+    "start": {
+     "value": "2.5",
+     "units": [
+      "h"
+     ]
+    },
+    "target": {
+     "units": [
+      "L"
+     ]
+    },
+    "factors": [
+     {
+      "id": "pump_12",
+      "top": {
+       "value": "12",
+       "units": [
+        "L"
+       ]
+      },
+      "bottom": {
+       "value": "1",
+       "units": [
+        "min"
+       ]
+      }
+     },
+     {
+      "id": "h_min",
+      "top": {
+       "value": "60",
+       "units": [
+        "min"
+       ]
+      },
+      "bottom": {
+       "value": "1",
+       "units": [
+        "h"
+       ]
+      }
+     },
+     {
+      "id": "l_ml",
+      "top": {
+       "value": "1000",
+       "units": [
+        "mL"
+       ]
+      },
+      "bottom": {
+       "value": "1",
+       "units": [
+        "L"
+       ]
+      }
+     }
+    ],
+    "solution": [
+     "h_min",
+     "pump_12"
+    ],
+    "tolerancePct": 0.5
+   },
+   "answer": {
+    "value": "1800",
+    "units": [
+     "L"
+    ]
+   },
+   "license": "INTERNAL_ORIGINAL",
+   "source": "OmniLearn V0 — contenu original",
+   "reviewStatus": "draft",
+   "steps": []
+  },
+  {
+   "id": "sat_units_j7",
+   "concept": "sat_units",
+   "template": "DIMENSIONAL_ANALYSIS_BUILDER",
+   "purpose": "J_PLUS_7",
+   "prompt": {
+    "en": "A scooter uses 5 L per 100 km. How much fuel for 400 km?",
+    "fr": "Un scooter consomme 5 L aux 100 km. Combien de carburant pour 400 km ?",
+    "es": "Una moto gasta 5 L cada 100 km. ¿Cuánto combustible para 400 km?"
+   },
+   "glossary": [
+    "unit_rate",
+    "conversion_factor",
+    "unit"
+   ],
+   "params": {
+    "start": {
+     "value": "400",
+     "units": [
+      "km"
+     ]
+    },
+    "target": {
+     "units": [
+      "L"
+     ]
+    },
+    "factors": [
+     {
+      "id": "fuel_5",
+      "top": {
+       "value": "5",
+       "units": [
+        "L"
+       ]
+      },
+      "bottom": {
+       "value": "100",
+       "units": [
+        "km"
+       ]
+      }
+     },
+     {
+      "id": "km_m",
+      "top": {
+       "value": "1000",
+       "units": [
+        "m"
+       ]
+      },
+      "bottom": {
+       "value": "1",
+       "units": [
+        "km"
+       ]
+      }
+     },
+     {
+      "id": "l_ml",
+      "top": {
+       "value": "1000",
+       "units": [
+        "mL"
+       ]
+      },
+      "bottom": {
+       "value": "1",
+       "units": [
+        "L"
+       ]
+      }
+     }
+    ],
+    "solution": [
+     "fuel_5"
+    ],
+    "tolerancePct": 0.5
+   },
+   "answer": {
+    "value": "20",
+    "units": [
+     "L"
+    ]
+   },
+   "license": "INTERNAL_ORIGINAL",
+   "source": "OmniLearn V0 — contenu original",
+   "reviewStatus": "draft",
+   "steps": []
   }
  ]
 }

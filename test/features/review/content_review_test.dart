@@ -198,7 +198,14 @@ void main() {
         const ReviewPreviewScreen(),
       );
       final tile = find.byKey(const Key('review_item_balance_pre'));
-      await tester.scrollUntilVisible(tile, 400);
+      await tester.scrollUntilVisible(
+        tile,
+        1000,
+        scrollable: find.descendant(
+          of: find.byKey(const Key('review_list')),
+          matching: find.byType(Scrollable),
+        ),
+      );
       expect(
         find.descendant(of: tile, matching: find.text('brouillon')),
         findsOneWidget,

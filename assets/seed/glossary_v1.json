@@ -546,6 +546,258 @@
      "reviewer": null
     }
    }
+  },
+  {
+   "id": "decimal",
+   "category": "fractions",
+   "translations": {
+    "en": {
+     "title": "Decimal",
+     "def": "A number written with tenths, hundredths…: 3/10 = 0.3.",
+     "reviewer": null
+    },
+    "fr": {
+     "title": "Nombre décimal",
+     "def": "Nombre écrit avec des dixièmes, des centièmes… : 3/10 = 0,3.",
+     "reviewer": null
+    },
+    "es": {
+     "title": "Número decimal",
+     "def": "Número escrito con décimas, centésimas…: 3/10 = 0,3.",
+     "reviewer": null
+    }
+   }
+  },
+  {
+   "id": "scale",
+   "category": "ratios",
+   "translations": {
+    "en": {
+     "title": "Scale",
+     "def": "The ratio between a length on a map or plan and the real length: 1 cm for 5 km.",
+     "reviewer": null
+    },
+    "fr": {
+     "title": "Échelle",
+     "def": "Rapport entre une longueur sur une carte ou un plan et la longueur réelle : 1 cm pour 5 km.",
+     "reviewer": null
+    },
+    "es": {
+     "title": "Escala",
+     "def": "Razón entre una longitud en un mapa o plano y la longitud real: 1 cm por 5 km.",
+     "reviewer": null
+    }
+   }
+  },
+  {
+   "id": "percent_change",
+   "category": "ratios",
+   "translations": {
+    "en": {
+     "title": "Percent change",
+     "def": "An increase of 20 % multiplies by 1.2; a decrease of 20 % multiplies by 0.8.",
+     "reviewer": null
+    },
+    "fr": {
+     "title": "Pourcentage d'évolution",
+     "def": "Une hausse de 20 % multiplie par 1,2 ; une baisse de 20 % multiplie par 0,8.",
+     "reviewer": null
+    },
+    "es": {
+     "title": "Variación porcentual",
+     "def": "Un aumento del 20 % multiplica por 1,2; una disminución del 20 % multiplica por 0,8.",
+     "reviewer": null
+    }
+   }
+  },
+  {
+   "id": "linear_function",
+   "category": "algebra",
+   "translations": {
+    "en": {
+     "title": "Linear function",
+     "def": "A function f(x) = mx + b: its graph is a straight line with slope m.",
+     "reviewer": null
+    },
+    "fr": {
+     "title": "Fonction affine",
+     "def": "Fonction f(x) = mx + b : sa courbe est une droite de pente m.",
+     "reviewer": null
+    },
+    "es": {
+     "title": "Función lineal",
+     "def": "Función f(x) = mx + b: su gráfica es una recta de pendiente m.",
+     "reviewer": null
+    }
+   }
+  },
+  {
+   "id": "system_of_equations",
+   "category": "algebra",
+   "translations": {
+    "en": {
+     "title": "System of equations",
+     "def": "Several equations that must be true at the same time; substitution replaces one unknown by its expression.",
+     "reviewer": null
+    },
+    "fr": {
+     "title": "Système d'équations",
+     "def": "Plusieurs équations vraies en même temps ; la substitution remplace une inconnue par son expression.",
+     "reviewer": null
+    },
+    "es": {
+     "title": "Sistema de ecuaciones",
+     "def": "Varias ecuaciones que deben cumplirse a la vez; la sustitución reemplaza una incógnita por su expresión.",
+     "reviewer": null
+    }
+   }
+  },
+  {
+   "id": "area",
+   "category": "units",
+   "translations": {
+    "en": {
+     "title": "Area",
+     "def": "The size of a surface, in square units: 1 m² = 100 cm × 100 cm = 10 000 cm².",
+     "reviewer": null
+    },
+    "fr": {
+     "title": "Aire",
+     "def": "Mesure d'une surface, en unités carrées : 1 m² = 100 cm × 100 cm = 10 000 cm².",
+     "reviewer": null
+    },
+    "es": {
+     "title": "Área",
+     "def": "Medida de una superficie, en unidades cuadradas: 1 m² = 100 cm × 100 cm = 10 000 cm².",
+     "reviewer": null
+    }
+   }
+  },
+  {
+   "id": "volume",
+   "category": "units",
+   "translations": {
+    "en": {
+     "title": "Volume",
+     "def": "The space an object takes up: 1 L = 1 dm³ = 1000 cm³.",
+     "reviewer": null
+    },
+    "fr": {
+     "title": "Volume",
+     "def": "Place occupée par un objet : 1 L = 1 dm³ = 1000 cm³.",
+     "reviewer": null
+    },
+    "es": {
+     "title": "Volumen",
+     "def": "Espacio que ocupa un objeto: 1 L = 1 dm³ = 1000 cm³.",
+     "reviewer": null
+    }
+   }
+  },
+  {
+   "id": "power_of_ten",
+   "category": "units",
+   "translations": {
+    "en": {
+     "title": "Power of ten",
+     "def": "Multiplying by 10³ = 1000 moves the decimal point three places: kilo = 10³, milli = 10⁻³.",
+     "reviewer": null
+    },
+    "fr": {
+     "title": "Puissance de 10",
+     "def": "Multiplier par 10³ = 1000 décale la virgule de trois rangs : kilo = 10³, milli = 10⁻³.",
+     "reviewer": null
+    },
+    "es": {
+     "title": "Potencia de 10",
+     "def": "Multiplicar por 10³ = 1000 desplaza la coma tres lugares: kilo = 10³, mili = 10⁻³.",
+     "reviewer": null
+    }
+   }
+  },
+  {
+   "id": "limiting_reagent",
+   "category": "chemistry",
+   "translations": {
+    "en": {
+     "title": "Limiting reagent",
+     "def": "The reactant that runs out first; it decides how much product forms.",
+     "reviewer": null
+    },
+    "fr": {
+     "title": "Réactif limitant",
+     "def": "Réactif épuisé le premier ; c'est lui qui fixe la quantité de produit formée.",
+     "reviewer": null
+    },
+    "es": {
+     "title": "Reactivo limitante",
+     "def": "Reactivo que se agota primero; determina cuánto producto se forma.",
+     "reviewer": null
+    }
+   }
+  },
+  {
+   "id": "percent_yield",
+   "category": "chemistry",
+   "translations": {
+    "en": {
+     "title": "Percent yield",
+     "def": "Actual yield ÷ theoretical yield × 100 %.",
+     "reviewer": null
+    },
+    "fr": {
+     "title": "Rendement",
+     "def": "Masse obtenue ÷ masse théorique × 100 %.",
+     "reviewer": null
+    },
+    "es": {
+     "title": "Rendimiento",
+     "def": "Rendimiento real ÷ rendimiento teórico × 100 %.",
+     "reviewer": null
+    }
+   }
+  },
+  {
+   "id": "dilution",
+   "category": "chemistry",
+   "translations": {
+    "en": {
+     "title": "Dilution",
+     "def": "Adding solvent keeps the amount of solute: C₁V₁ = C₂V₂.",
+     "reviewer": null
+    },
+    "fr": {
+     "title": "Dilution",
+     "def": "Ajouter du solvant conserve la quantité de soluté : C₁V₁ = C₂V₂.",
+     "reviewer": null
+    },
+    "es": {
+     "title": "Dilución",
+     "def": "Añadir disolvente conserva la cantidad de soluto: C₁V₁ = C₂V₂.",
+     "reviewer": null
+    }
+   }
+  },
+  {
+   "id": "ideal_gas_law",
+   "category": "chemistry",
+   "translations": {
+    "en": {
+     "title": "Ideal gas law",
+     "def": "PV = nRT links pressure, volume, amount of gas and temperature (in kelvins).",
+     "reviewer": null
+    },
+    "fr": {
+     "title": "Loi des gaz parfaits",
+     "def": "PV = nRT relie pression, volume, quantité de gaz et température (en kelvins).",
+     "reviewer": null
+    },
+    "es": {
+     "title": "Ley de los gases ideales",
+     "def": "PV = nRT relaciona presión, volumen, cantidad de gas y temperatura (en kelvin).",
+     "reviewer": null
+    }
+   }
   }
  ]
 }

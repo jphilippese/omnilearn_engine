@@ -169,8 +169,11 @@ void main() {
   Future<void> openConcept(WidgetTester tester, String id) async {
     final tile = find.byKey(Key('concept_$id'));
     await tester.scrollUntilVisible(tile, 300);
-    await tester.drag(find.byType(Scrollable).first, const Offset(0, -400));
+    // Centre la tuile (le bord de l'écran de test n'est pas touchable).
+    final scroll =
+        Scrollable.ensureVisible(tester.element(tile), alignment: 0.5);
     await tester.pumpAndSettle();
+    await scroll;
     await tester.tap(tile);
     await tester.pumpAndSettle();
   }

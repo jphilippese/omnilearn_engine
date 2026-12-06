@@ -58,31 +58,52 @@ void main() {
         [
           'frac_represent',
           'frac_equivalent',
+          'frac_compare',
           'frac_simplify',
           'frac_add_like',
           'frac_add',
+          'frac_multiply_whole',
+          'frac_decimal',
+          'frac_add_to_one',
+          'frac_word_problems',
           'ratio_proportion',
           'unit_rate',
           'percent',
+          'ratio_scale',
+          'percent_change',
           'eq_one_step',
           'eq_two_step',
           'eq_negative',
           'eq_fraction_coeff',
+          'eq_word_problems',
           'slope_proportional',
+          'linear_function',
+          'system_substitution',
           'unit_conversion',
           'unit_speed',
           'density',
+          'area_conversion',
+          'volume_conversion',
+          'powers_of_ten',
           'mole_mass',
           'molar_mass_other',
           'formula_rearrange',
           'molarity',
           'equation_balancing',
           'stoichiometry',
+          'limiting_reagent',
+          'percent_yield',
+          'dilution',
           'sat_rates',
+          'ideal_gas',
           'sat_linear',
+          'balancing_more',
+          'sat_percent',
+          'sat_systems',
+          'sat_units',
         ],
       );
-      expect(seed.items.length, greaterThanOrEqualTo(80));
+      expect(seed.items.length, greaterThanOrEqualTo(180));
       // Chaque concept : ≥ 2 items de pratique, un pré-test, un post-test
       // et un rappel J+7 (T3.4).
       for (final c in seed.concepts) {
@@ -146,7 +167,7 @@ void main() {
         expect(LearningItem.decodeI18n(c.nameI18nJson).keys,
             containsAll(['en', 'fr', 'es']));
       }
-      expect(seed.glossary, hasLength(26));
+      expect(seed.glossary, hasLength(38));
       for (final g in seed.glossary) {
         final t = GlossaryTranslations.decode(g.translationsJson);
         expect(t.entries.keys, containsAll(AppLocale.values));
@@ -255,10 +276,10 @@ void main() {
       await importer.import(seed);
       await importer.import(seed);
 
-      expect(await db.select(db.concepts).get(), hasLength(24));
+      expect(await db.select(db.concepts).get(), hasLength(45));
       expect(await db.select(db.items).get(), hasLength(seed.items.length));
       expect(await db.select(db.itemSteps).get(), hasLength(seed.steps.length));
-      expect(await db.select(db.glossaryTerms).get(), hasLength(26));
+      expect(await db.select(db.glossaryTerms).get(), hasLength(38));
       expect(await db.select(db.misconceptions).get(), hasLength(10));
 
       final prereqs = await db.conceptGraphDao.allPrerequisites('mole_mass');
@@ -287,7 +308,7 @@ void main() {
       expect(eq.nameFor(AppLocale.fr), 'Équations à deux étapes');
 
       final high = await repo.conceptPath('p1', AgeBand.high15to18);
-      expect(high.last.conceptId, 'sat_linear');
+      expect(high.last.conceptId, 'sat_units');
       expect(high.map((c) => c.conceptId), contains('mole_mass'));
       expect(
         await repo.practiceItemIds('p1', 'mole_mass'),

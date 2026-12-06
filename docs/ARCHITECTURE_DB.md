@@ -41,6 +41,7 @@
 - Version 2 (T3.5) : 22 concepts, 123 items (pratique, pré-/post-tests, J+7, positionnement), 7 erreurs types, 26 termes de glossaire.
 - Version 3 (T4.1) : + concept `formula_rearrange` (6 items `FORMULA_REBUILDER`) et erreur type `MC_INVERTED_FORMULA` — 23 concepts, 8 erreurs types.
 - Version 3 (T4.2) : + concept `equation_balancing` (6 items `DYNAMIC_BALANCER`, prérequis de `stoichiometry`) et erreurs types `MC_CHANGE_SUBSCRIPT`, `MC_NOT_LOWEST_TERMS` — 24 concepts, 10 erreurs types.
+- Version 4 (T4.4) : fil complet — 45 concepts (primaire 10, collège 19, lycée 16), 240 items (chaque concept : pré-test, ≥ 2 pratiques, post-test, J+7 ; positionnement dans les 3 tranches), 10 erreurs types, 38 termes de glossaire. Tout en `draft` jusqu'à la relecture (`docs/review/RAPPORT_RELECTURE.md`).
 - `review_status` : le seed est livré en `draft`. Les builds release ne servent que les items `signed` ; les traductions du glossaire ont `reviewer = null` (l'espagnol non relu se replie sur l'anglais).
 
 ## Séances, reprise et FSRS (T2.4)

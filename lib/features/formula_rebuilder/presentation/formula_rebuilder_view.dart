@@ -362,18 +362,21 @@ class _Tile extends StatelessWidget {
         child: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Text(variable.symbol, style: theme.textTheme.titleLarge),
-                Text(
-                  unit == null
-                      ? variable.nameFor(languageCode)
-                      : '${variable.nameFor(languageCode)} ($unit)',
-                  style: theme.textTheme.bodySmall,
-                ),
-              ],
+            // Le nom passe à la ligne plutôt que de déborder (texte agrandi).
+            Flexible(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Text(variable.symbol, style: theme.textTheme.titleLarge),
+                  Text(
+                    unit == null
+                        ? variable.nameFor(languageCode)
+                        : '${variable.nameFor(languageCode)} ($unit)',
+                    style: theme.textTheme.bodySmall,
+                  ),
+                ],
+              ),
             ),
             IconButton(
               key: Key('fx_top_${variable.symbol}'),
