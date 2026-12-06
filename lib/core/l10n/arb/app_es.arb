@@ -149,5 +149,8 @@
   "homeResume": "Seguir donde lo dejé",
   "homeWarmUp": "{count, plural, =1{Calentamiento: 1 repaso rápido} other{Calentamiento: {count} repasos rápidos}}",
   "homeTimeLeft": "{minutes, plural, =1{Queda 1 minuto hoy} other{Quedan {minutes} minutos hoy}}",
-  "homeTimeUp": "El tiempo de pantalla terminó por hoy. ¡Hasta mañana!"
+  "homeTimeUp": "El tiempo de pantalla terminó por hoy. ¡Hasta mañana!",
+  "homePath": "Mi recorrido",
+  "homeMastery": "Dominio: {percent} %",
+  "homeRecommendedFirst": "Recomendado antes: {concepts}"
 }

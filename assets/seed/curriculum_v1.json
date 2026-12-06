@@ -1,0 +1,1246 @@
+{
+ "version": 1,
+ "concepts": [
+  {
+   "id": "frac_represent",
+   "order": 10,
+   "gradeBand": "PRIMARY_6_10",
+   "name": {
+    "en": "Representing fractions",
+    "fr": "Représenter une fraction",
+    "es": "Representar una fracción"
+   },
+   "prerequisites": []
+  },
+  {
+   "id": "frac_equivalent",
+   "order": 20,
+   "gradeBand": "PRIMARY_6_10",
+   "name": {
+    "en": "Equivalent fractions",
+    "fr": "Fractions équivalentes",
+    "es": "Fracciones equivalentes"
+   },
+   "prerequisites": [
+    "frac_represent"
+   ]
+  },
+  {
+   "id": "frac_add",
+   "order": 30,
+   "gradeBand": "PRIMARY_6_10",
+   "name": {
+    "en": "Adding fractions",
+    "fr": "Additionner des fractions",
+    "es": "Sumar fracciones"
+   },
+   "prerequisites": [
+    "frac_equivalent"
+   ]
+  },
+  {
+   "id": "ratio_proportion",
+   "order": 40,
+   "gradeBand": "MIDDLE_11_14",
+   "name": {
+    "en": "Ratios and proportions",
+    "fr": "Rapports et proportions",
+    "es": "Razones y proporciones"
+   },
+   "prerequisites": [
+    "frac_equivalent"
+   ]
+  },
+  {
+   "id": "eq_one_step",
+   "order": 50,
+   "gradeBand": "MIDDLE_11_14",
+   "name": {
+    "en": "One-step equations",
+    "fr": "Équations à une étape",
+    "es": "Ecuaciones de un paso"
+   },
+   "prerequisites": [
+    "ratio_proportion"
+   ]
+  },
+  {
+   "id": "eq_two_step",
+   "order": 60,
+   "gradeBand": "MIDDLE_11_14",
+   "name": {
+    "en": "Two-step equations",
+    "fr": "Équations à deux étapes",
+    "es": "Ecuaciones de dos pasos"
+   },
+   "prerequisites": [
+    "eq_one_step"
+   ]
+  },
+  {
+   "id": "unit_conversion",
+   "order": 70,
+   "gradeBand": "MIDDLE_11_14",
+   "name": {
+    "en": "Unit conversions",
+    "fr": "Conversions d'unités",
+    "es": "Conversiones de unidades"
+   },
+   "prerequisites": [
+    "ratio_proportion"
+   ]
+  },
+  {
+   "id": "mole_mass",
+   "order": 80,
+   "gradeBand": "HIGH_15_18",
+   "name": {
+    "en": "Moles and grams (NaCl)",
+    "fr": "Moles et grammes (NaCl)",
+    "es": "Moles y gramos (NaCl)"
+   },
+   "prerequisites": [
+    "unit_conversion",
+    "eq_two_step"
+   ]
+  }
+ ],
+ "misconceptions": [
+  {
+   "id": "MC_ADD_NUM_DEN",
+   "remediationConcept": "frac_equivalent",
+   "description": {
+    "en": "Adds numerators and denominators: 1/4 + 1/2 = 2/6.",
+    "fr": "Additionne numérateurs et dénominateurs : 1/4 + 1/2 = 2/6."
+   },
+   "learnerHints": {
+    "en": [
+     "Is 2/6 bigger than 1/2 alone? Look at the model.",
+     "Cut both fractions into parts of the same size.",
+     "1/2 = 2/4, so 1/4 + 2/4 = 3/4."
+    ],
+    "fr": [
+     "2/6 est-il plus grand que 1/2 tout seul ? Regarde le modèle.",
+     "Découpe les deux fractions en parts de même taille.",
+     "1/2 = 2/4, donc 1/4 + 2/4 = 3/4."
+    ]
+   },
+   "tutorQuestion": {
+    "en": "Can a sum be smaller than one of the numbers added?",
+    "fr": "Une somme peut-elle être plus petite qu'un des nombres ajoutés ?"
+   }
+  },
+  {
+   "id": "MC_INVERSE_OPERATION",
+   "remediationConcept": "eq_one_step",
+   "description": {
+    "en": "Repeats the operation instead of undoing it (3x + 5 = 20 → 3x = 25).",
+    "fr": "Refait l'opération au lieu de l'annuler (3x + 5 = 20 → 3x = 25)."
+   },
+   "learnerHints": {
+    "en": [
+     "What is done to x?",
+     "Which operation undoes it?",
+     "Undo + 5 with − 5 on both sides."
+    ],
+    "fr": [
+     "Que fait-on subir à x ?",
+     "Quelle opération l'annule ?",
+     "Annule + 5 avec − 5 des deux côtés."
+    ]
+   },
+   "tutorQuestion": {
+    "en": "If you add 5 and then add 5 again, are you back where you started?",
+    "fr": "Si tu ajoutes 5 puis encore 5, reviens-tu au départ ?"
+   }
+  },
+  {
+   "id": "MC_ONE_SIDE_ONLY",
+   "remediationConcept": "eq_one_step",
+   "description": {
+    "en": "Changes only one side of the equation.",
+    "fr": "Ne transforme qu'un seul membre de l'équation."
+   },
+   "learnerHints": {
+    "en": [
+     "An equation is like a balanced scale.",
+     "What happens if you take weight off one pan only?",
+     "Apply the operation to both sides."
+    ],
+    "fr": [
+     "Une équation est comme une balance en équilibre.",
+     "Que se passe-t-il si on retire un poids d'un seul plateau ?",
+     "Applique l'opération aux deux membres."
+    ]
+   },
+   "tutorQuestion": {
+    "en": "Is the scale still balanced after your step?",
+    "fr": "La balance est-elle encore en équilibre après ton étape ?"
+   }
+  },
+  {
+   "id": "MC_DIVIDE_AS_SUBTRACT",
+   "remediationConcept": "eq_one_step",
+   "description": {
+    "en": "Subtracts the coefficient instead of dividing (3x = 15 → x = 12).",
+    "fr": "Soustrait le coefficient au lieu de diviser (3x = 15 → x = 12)."
+   },
+   "learnerHints": {
+    "en": [
+     "3x means 3 times x.",
+     "Which operation undoes \"times 3\"?",
+     "Divide both sides by 3."
+    ],
+    "fr": [
+     "3x veut dire 3 fois x.",
+     "Quelle opération annule « fois 3 » ?",
+     "Divise les deux membres par 3."
+    ]
+   },
+   "tutorQuestion": {
+    "en": "If 3 bags weigh 15 kg, how much does one bag weigh?",
+    "fr": "Si 3 sacs pèsent 15 kg, combien pèse un sac ?"
+   }
+  },
+  {
+   "id": "MC_INVERTED_FACTOR",
+   "remediationConcept": "unit_conversion",
+   "description": {
+    "en": "Places a conversion factor upside down, so units do not cancel.",
+    "fr": "Place un facteur de conversion à l'envers : les unités ne se simplifient pas."
+   },
+   "learnerHints": {
+    "en": [
+     "Which unit do you want to get rid of?",
+     "That unit must appear in the denominator of the factor.",
+     "Flip the factor so the unit cancels."
+    ],
+    "fr": [
+     "Quelle unité veux-tu faire disparaître ?",
+     "Cette unité doit être au dénominateur du facteur.",
+     "Retourne le facteur pour que l'unité se simplifie."
+    ]
+   },
+   "tutorQuestion": {
+    "en": "Which units are crossed out? Which ones are left?",
+    "fr": "Quelles unités sont rayées ? Lesquelles restent ?"
+   }
+  }
+ ],
+ "items": [
+  {
+   "id": "frac_represent_001",
+   "concept": "frac_represent",
+   "template": "FRACTION_MODEL",
+   "purpose": "PRACTICE",
+   "prompt": {
+    "en": "A chocolate bar is cut into equal pieces. Show 3/4 of the bar.",
+    "fr": "Une tablette de chocolat est coupée en parts égales. Montre les 3/4 de la tablette.",
+    "es": "Una tableta de chocolate se corta en partes iguales. Muestra 3/4 de la tableta."
+   },
+   "glossary": [
+    "fraction",
+    "numerator",
+    "denominator"
+   ],
+   "params": {
+    "task": "represent",
+    "shape": "bar",
+    "target": {
+     "num": 3,
+     "den": 4
+    }
+   },
+   "answer": {
+    "fraction": "3/4"
+   },
+   "license": "INTERNAL_ORIGINAL",
+   "source": "OmniLearn V0 — contenu original",
+   "reviewStatus": "draft",
+   "steps": []
+  },
+  {
+   "id": "frac_represent_002",
+   "concept": "frac_represent",
+   "template": "FRACTION_MODEL",
+   "purpose": "PRACTICE",
+   "prompt": {
+    "en": "A pizza is shared fairly. Show 2/3 of the pizza.",
+    "fr": "Une pizza est partagée équitablement. Montre les 2/3 de la pizza.",
+    "es": "Una pizza se reparte en partes iguales. Muestra 2/3 de la pizza."
+   },
+   "glossary": [
+    "fraction"
+   ],
+   "params": {
+    "task": "represent",
+    "shape": "circle",
+    "target": {
+     "num": 2,
+     "den": 3
+    }
+   },
+   "answer": {
+    "fraction": "2/3"
+   },
+   "license": "INTERNAL_ORIGINAL",
+   "source": "OmniLearn V0 — contenu original",
+   "reviewStatus": "draft",
+   "steps": []
+  },
+  {
+   "id": "frac_equivalent_001",
+   "concept": "frac_equivalent",
+   "template": "FRACTION_MODEL",
+   "purpose": "PRACTICE",
+   "prompt": {
+    "en": "Half of the garden is planted. Show the same amount using 4 equal parts.",
+    "fr": "La moitié du jardin est plantée. Montre la même quantité avec 4 parts égales.",
+    "es": "La mitad del jardín está plantada. Muestra la misma cantidad con 4 partes iguales."
+   },
+   "glossary": [
+    "equivalent_fractions"
+   ],
+   "params": {
+    "task": "equivalent",
+    "shape": "bar",
+    "given": {
+     "num": 1,
+     "den": 2
+    },
+    "targetDen": 4
+   },
+   "answer": {
+    "fraction": "2/4"
+   },
+   "license": "INTERNAL_ORIGINAL",
+   "source": "OmniLearn V0 — contenu original",
+   "reviewStatus": "draft",
+   "steps": []
+  },
+  {
+   "id": "frac_equivalent_002",
+   "concept": "frac_equivalent",
+   "template": "FRACTION_MODEL",
+   "purpose": "PRACTICE",
+   "prompt": {
+    "en": "Build a fraction equal to 2/3 using 6 equal parts.",
+    "fr": "Construis une fraction égale à 2/3 avec 6 parts égales.",
+    "es": "Construye una fracción igual a 2/3 con 6 partes iguales."
+   },
+   "glossary": [
+    "equivalent_fractions"
+   ],
+   "params": {
+    "task": "equivalent",
+    "shape": "bar",
+    "given": {
+     "num": 2,
+     "den": 3
+    },
+    "targetDen": 6
+   },
+   "answer": {
+    "fraction": "4/6"
+   },
+   "license": "INTERNAL_ORIGINAL",
+   "source": "OmniLearn V0 — contenu original",
+   "reviewStatus": "draft",
+   "steps": []
+  },
+  {
+   "id": "frac_equivalent_003",
+   "concept": "frac_equivalent",
+   "template": "FRACTION_MODEL",
+   "purpose": "PRACTICE",
+   "prompt": {
+    "en": "Build a fraction equal to 3/4 using 8 equal parts.",
+    "fr": "Construis une fraction égale à 3/4 avec 8 parts égales.",
+    "es": "Construye una fracción igual a 3/4 con 8 partes iguales."
+   },
+   "glossary": [
+    "equivalent_fractions"
+   ],
+   "params": {
+    "task": "equivalent",
+    "shape": "circle",
+    "given": {
+     "num": 3,
+     "den": 4
+    },
+    "targetDen": 8
+   },
+   "answer": {
+    "fraction": "6/8"
+   },
+   "license": "INTERNAL_ORIGINAL",
+   "source": "OmniLearn V0 — contenu original",
+   "reviewStatus": "draft",
+   "steps": []
+  },
+  {
+   "id": "frac_add_001",
+   "concept": "frac_add",
+   "template": "FRACTION_MODEL",
+   "purpose": "PRACTICE",
+   "prompt": {
+    "en": "Léa eats 1/4 of a pie, then 1/2 of the same pie. How much did she eat?",
+    "fr": "Léa mange 1/4 d'une tarte, puis 1/2 de la même tarte. Quelle part a-t-elle mangée ?",
+    "es": "Lea come 1/4 de una tarta y luego 1/2 de la misma tarta. ¿Cuánto comió?"
+   },
+   "glossary": [
+    "fraction",
+    "denominator"
+   ],
+   "params": {
+    "task": "add",
+    "shape": "circle",
+    "operands": [
+     {
+      "num": 1,
+      "den": 4
+     },
+     {
+      "num": 1,
+      "den": 2
+     }
+    ]
+   },
+   "answer": {
+    "fraction": "3/4"
+   },
+   "license": "INTERNAL_ORIGINAL",
+   "source": "OmniLearn V0 — contenu original",
+   "reviewStatus": "draft",
+   "steps": []
+  },
+  {
+   "id": "frac_add_002",
+   "concept": "frac_add",
+   "template": "FRACTION_MODEL",
+   "purpose": "PRACTICE",
+   "prompt": {
+    "en": "A ribbon: 1/3 is red and 1/6 is blue. Which fraction of the ribbon is colored?",
+    "fr": "Un ruban : 1/3 est rouge et 1/6 est bleu. Quelle fraction du ruban est colorée ?",
+    "es": "Una cinta: 1/3 es roja y 1/6 es azul. ¿Qué fracción de la cinta está coloreada?"
+   },
+   "glossary": [
+    "fraction",
+    "equivalent_fractions"
+   ],
+   "params": {
+    "task": "add",
+    "shape": "bar",
+    "operands": [
+     {
+      "num": 1,
+      "den": 3
+     },
+     {
+      "num": 1,
+      "den": 6
+     }
+    ]
+   },
+   "answer": {
+    "fraction": "1/2"
+   },
+   "license": "INTERNAL_ORIGINAL",
+   "source": "OmniLearn V0 — contenu original",
+   "reviewStatus": "draft",
+   "steps": []
+  },
+  {
+   "id": "ratio_proportion_001",
+   "concept": "ratio_proportion",
+   "template": "STEP_SOLVER",
+   "purpose": "PRACTICE",
+   "prompt": {
+    "en": "A recipe uses 6 eggs for 8 people. Solve x/4 = 6/8 to find the eggs needed for 4 people.",
+    "fr": "Une recette utilise 6 œufs pour 8 personnes. Résous x/4 = 6/8 pour trouver les œufs nécessaires pour 4 personnes.",
+    "es": "Una receta usa 6 huevos para 8 personas. Resuelve x/4 = 6/8 para hallar los huevos para 4 personas."
+   },
+   "glossary": [
+    "proportion",
+    "ratio"
+   ],
+   "params": {
+    "variable": "x",
+    "a": "1/4",
+    "b": "0",
+    "c": "3/4"
+   },
+   "answer": {
+    "value": "3"
+   },
+   "license": "INTERNAL_ORIGINAL",
+   "source": "OmniLearn V0 — contenu original",
+   "reviewStatus": "draft",
+   "steps": [
+    {
+     "id": "s1",
+     "blocks": {
+      "op": "mul",
+      "operand": "4",
+      "result": "3"
+     },
+     "misconceptions": [
+      "MC_INVERSE_OPERATION",
+      "MC_ONE_SIDE_ONLY"
+     ],
+     "hints": {
+      "en": [
+       "x is divided by 4.",
+       "Which operation undoes \"divided by 4\"?",
+       "Multiply both sides by 4."
+      ],
+      "fr": [
+       "x est divisé par 4.",
+       "Quelle opération annule « divisé par 4 » ?",
+       "Multiplie les deux membres par 4."
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "ratio_proportion_002",
+   "concept": "ratio_proportion",
+   "template": "STEP_SOLVER",
+   "purpose": "PRACTICE",
+   "prompt": {
+    "en": "3 out of 5 students walk to school. In a school of 20 students, how many walk? Solve x/20 = 3/5.",
+    "fr": "3 élèves sur 5 vont à l'école à pied. Dans une école de 20 élèves, combien y vont à pied ? Résous x/20 = 3/5.",
+    "es": "3 de cada 5 alumnos van a pie a la escuela. En una escuela de 20 alumnos, ¿cuántos van a pie? Resuelve x/20 = 3/5."
+   },
+   "glossary": [
+    "proportion",
+    "ratio"
+   ],
+   "params": {
+    "variable": "x",
+    "a": "1/20",
+    "b": "0",
+    "c": "3/5"
+   },
+   "answer": {
+    "value": "12"
+   },
+   "license": "INTERNAL_ORIGINAL",
+   "source": "OmniLearn V0 — contenu original",
+   "reviewStatus": "draft",
+   "steps": [
+    {
+     "id": "s1",
+     "blocks": {
+      "op": "mul",
+      "operand": "20",
+      "result": "12"
+     },
+     "misconceptions": [
+      "MC_INVERSE_OPERATION",
+      "MC_ONE_SIDE_ONLY"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "eq_one_step_001",
+   "concept": "eq_one_step",
+   "template": "STEP_SOLVER",
+   "purpose": "PRACTICE",
+   "prompt": {
+    "en": "Solve x + 7 = 12.",
+    "fr": "Résous x + 7 = 12.",
+    "es": "Resuelve x + 7 = 12."
+   },
+   "glossary": [
+    "equation",
+    "unknown",
+    "inverse_operation"
+   ],
+   "params": {
+    "variable": "x",
+    "a": "1",
+    "b": "7",
+    "c": "12"
+   },
+   "answer": {
+    "value": "5"
+   },
+   "license": "INTERNAL_ORIGINAL",
+   "source": "OmniLearn V0 — contenu original",
+   "reviewStatus": "draft",
+   "steps": [
+    {
+     "id": "s1",
+     "blocks": {
+      "op": "sub",
+      "operand": "7",
+      "result": "5"
+     },
+     "misconceptions": [
+      "MC_INVERSE_OPERATION",
+      "MC_ONE_SIDE_ONLY"
+     ],
+     "hints": {
+      "en": [
+       "What is added to x?",
+       "Undo + 7 with the inverse operation.",
+       "Subtract 7 from both sides."
+      ],
+      "fr": [
+       "Qu'ajoute-t-on à x ?",
+       "Annule + 7 avec l'opération réciproque.",
+       "Soustrais 7 aux deux membres."
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "eq_one_step_002",
+   "concept": "eq_one_step",
+   "template": "STEP_SOLVER",
+   "purpose": "PRACTICE",
+   "prompt": {
+    "en": "4 identical notebooks cost 28 €. Solve 4n = 28 to find the price of one notebook.",
+    "fr": "4 cahiers identiques coûtent 28 €. Résous 4n = 28 pour trouver le prix d'un cahier.",
+    "es": "4 cuadernos iguales cuestan 28 €. Resuelve 4n = 28 para hallar el precio de un cuaderno."
+   },
+   "glossary": [
+    "equation",
+    "unknown"
+   ],
+   "params": {
+    "variable": "n",
+    "a": "4",
+    "b": "0",
+    "c": "28"
+   },
+   "answer": {
+    "value": "7"
+   },
+   "license": "INTERNAL_ORIGINAL",
+   "source": "OmniLearn V0 — contenu original",
+   "reviewStatus": "draft",
+   "steps": [
+    {
+     "id": "s1",
+     "blocks": {
+      "op": "div",
+      "operand": "4",
+      "result": "7"
+     },
+     "misconceptions": [
+      "MC_DIVIDE_AS_SUBTRACT",
+      "MC_ONE_SIDE_ONLY"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "eq_two_step_001",
+   "concept": "eq_two_step",
+   "template": "STEP_SOLVER",
+   "purpose": "PRACTICE",
+   "prompt": {
+    "en": "Solve 3x + 5 = 20.",
+    "fr": "Résous 3x + 5 = 20.",
+    "es": "Resuelve 3x + 5 = 20."
+   },
+   "glossary": [
+    "equation",
+    "inverse_operation"
+   ],
+   "params": {
+    "variable": "x",
+    "a": "3",
+    "b": "5",
+    "c": "20"
+   },
+   "answer": {
+    "value": "5"
+   },
+   "license": "INTERNAL_ORIGINAL",
+   "source": "OmniLearn V0 — contenu original",
+   "reviewStatus": "draft",
+   "steps": [
+    {
+     "id": "s1",
+     "blocks": {
+      "op": "sub",
+      "operand": "5",
+      "result": "15"
+     },
+     "misconceptions": [
+      "MC_INVERSE_OPERATION",
+      "MC_ONE_SIDE_ONLY"
+     ],
+     "hints": {
+      "en": [
+       "Two things happen to x: × 3, then + 5. Undo the last one first.",
+       "Undo + 5 with its inverse operation.",
+       "Subtract 5 from both sides."
+      ],
+      "fr": [
+       "On fait deux choses à x : × 3, puis + 5. Annule d'abord la dernière.",
+       "Annule + 5 avec l'opération réciproque.",
+       "Soustrais 5 aux deux membres."
+      ]
+     }
+    },
+    {
+     "id": "s2",
+     "blocks": {
+      "op": "div",
+      "operand": "3",
+      "result": "5"
+     },
+     "misconceptions": [
+      "MC_DIVIDE_AS_SUBTRACT"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "eq_two_step_002",
+   "concept": "eq_two_step",
+   "template": "STEP_SOLVER",
+   "purpose": "PRACTICE",
+   "prompt": {
+    "en": "Solve 2x − 3 = 11.",
+    "fr": "Résous 2x − 3 = 11.",
+    "es": "Resuelve 2x − 3 = 11."
+   },
+   "glossary": [
+    "equation",
+    "inverse_operation"
+   ],
+   "params": {
+    "variable": "x",
+    "a": "2",
+    "b": "-3",
+    "c": "11"
+   },
+   "answer": {
+    "value": "7"
+   },
+   "license": "INTERNAL_ORIGINAL",
+   "source": "OmniLearn V0 — contenu original",
+   "reviewStatus": "draft",
+   "steps": [
+    {
+     "id": "s1",
+     "blocks": {
+      "op": "add",
+      "operand": "3",
+      "result": "14"
+     },
+     "misconceptions": [
+      "MC_INVERSE_OPERATION",
+      "MC_ONE_SIDE_ONLY"
+     ]
+    },
+    {
+     "id": "s2",
+     "blocks": {
+      "op": "div",
+      "operand": "2",
+      "result": "7"
+     },
+     "misconceptions": [
+      "MC_DIVIDE_AS_SUBTRACT"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "eq_two_step_003",
+   "concept": "eq_two_step",
+   "template": "STEP_SOLVER",
+   "purpose": "PRACTICE",
+   "prompt": {
+    "en": "A taxi charges 1.50 € plus 2 € per km. The ride cost 6.50 €. Solve 2d + 1.5 = 6.5.",
+    "fr": "Un taxi facture 1,50 € plus 2 € par km. La course a coûté 6,50 €. Résous 2d + 1,5 = 6,5.",
+    "es": "Un taxi cobra 1,50 € más 2 € por km. El viaje costó 6,50 €. Resuelve 2d + 1,5 = 6,5."
+   },
+   "glossary": [
+    "equation",
+    "unknown"
+   ],
+   "params": {
+    "variable": "d",
+    "a": "2",
+    "b": "1.5",
+    "c": "6.5",
+    "display": "decimal"
+   },
+   "answer": {
+    "value": "2.5"
+   },
+   "license": "INTERNAL_ORIGINAL",
+   "source": "OmniLearn V0 — contenu original",
+   "reviewStatus": "draft",
+   "steps": [
+    {
+     "id": "s1",
+     "blocks": {
+      "op": "sub",
+      "operand": "1.5",
+      "result": "5"
+     },
+     "misconceptions": [
+      "MC_INVERSE_OPERATION",
+      "MC_ONE_SIDE_ONLY"
+     ]
+    },
+    {
+     "id": "s2",
+     "blocks": {
+      "op": "div",
+      "operand": "2",
+      "result": "2.5"
+     },
+     "misconceptions": [
+      "MC_DIVIDE_AS_SUBTRACT"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "unit_conversion_001",
+   "concept": "unit_conversion",
+   "template": "DIMENSIONAL_ANALYSIS_BUILDER",
+   "purpose": "PRACTICE",
+   "prompt": {
+    "en": "A school run is 2.5 km long. How many metres is that?",
+    "fr": "Le parcours de l'école mesure 2,5 km. Combien de mètres cela fait-il ?",
+    "es": "El recorrido escolar mide 2,5 km. ¿Cuántos metros son?"
+   },
+   "glossary": [
+    "unit",
+    "conversion_factor"
+   ],
+   "params": {
+    "start": {
+     "value": "2.5",
+     "units": [
+      "km"
+     ]
+    },
+    "target": {
+     "units": [
+      "m"
+     ]
+    },
+    "factors": [
+     {
+      "id": "h_min",
+      "top": {
+       "value": "60",
+       "units": [
+        "min"
+       ]
+      },
+      "bottom": {
+       "value": "1",
+       "units": [
+        "h"
+       ]
+      }
+     },
+     {
+      "id": "km_m",
+      "top": {
+       "value": "1000",
+       "units": [
+        "m"
+       ]
+      },
+      "bottom": {
+       "value": "1",
+       "units": [
+        "km"
+       ]
+      }
+     }
+    ],
+    "solution": [
+     "km_m"
+    ]
+   },
+   "answer": {
+    "value": "2500",
+    "units": [
+     "m"
+    ]
+   },
+   "license": "INTERNAL_ORIGINAL",
+   "source": "OmniLearn V0 — contenu original",
+   "reviewStatus": "draft",
+   "steps": []
+  },
+  {
+   "id": "unit_conversion_002",
+   "concept": "unit_conversion",
+   "template": "DIMENSIONAL_ANALYSIS_BUILDER",
+   "purpose": "PRACTICE",
+   "prompt": {
+    "en": "A train travels at 90 km/h. What is its speed in m/s?",
+    "fr": "Un train roule à 90 km/h. Quelle est sa vitesse en m/s ?",
+    "es": "Un tren va a 90 km/h. ¿Cuál es su velocidad en m/s?"
+   },
+   "glossary": [
+    "unit",
+    "conversion_factor"
+   ],
+   "params": {
+    "start": {
+     "value": "90",
+     "units": [
+      "km"
+     ],
+     "per": [
+      "h"
+     ]
+    },
+    "target": {
+     "units": [
+      "m"
+     ],
+     "per": [
+      "s"
+     ]
+    },
+    "factors": [
+     {
+      "id": "min_s",
+      "top": {
+       "value": "60",
+       "units": [
+        "s"
+       ]
+      },
+      "bottom": {
+       "value": "1",
+       "units": [
+        "min"
+       ]
+      }
+     },
+     {
+      "id": "km_m",
+      "top": {
+       "value": "1000",
+       "units": [
+        "m"
+       ]
+      },
+      "bottom": {
+       "value": "1",
+       "units": [
+        "km"
+       ]
+      }
+     },
+     {
+      "id": "l_ml",
+      "top": {
+       "value": "1000",
+       "units": [
+        "mL"
+       ]
+      },
+      "bottom": {
+       "value": "1",
+       "units": [
+        "L"
+       ]
+      }
+     },
+     {
+      "id": "h_min",
+      "top": {
+       "value": "60",
+       "units": [
+        "min"
+       ]
+      },
+      "bottom": {
+       "value": "1",
+       "units": [
+        "h"
+       ]
+      }
+     }
+    ],
+    "solution": [
+     "km_m",
+     "h_min:flipped",
+     "min_s:flipped"
+    ]
+   },
+   "answer": {
+    "value": "25",
+    "units": [
+     "m"
+    ],
+    "per": [
+     "s"
+    ]
+   },
+   "license": "INTERNAL_ORIGINAL",
+   "source": "OmniLearn V0 — contenu original",
+   "reviewStatus": "draft",
+   "steps": []
+  },
+  {
+   "id": "mole_mass_001",
+   "concept": "mole_mass",
+   "template": "DIMENSIONAL_ANALYSIS_BUILDER",
+   "purpose": "PRACTICE",
+   "prompt": {
+    "en": "What is the mass of 2.50 mol of sodium chloride (NaCl, M = 58.44 g/mol)?",
+    "fr": "Quelle est la masse de 2,50 mol de chlorure de sodium (NaCl, M = 58,44 g/mol) ?",
+    "es": "¿Cuál es la masa de 2,50 mol de cloruro de sodio (NaCl, M = 58,44 g/mol)?"
+   },
+   "glossary": [
+    "mole",
+    "molar_mass",
+    "significant_figures"
+   ],
+   "params": {
+    "start": {
+     "value": "2.50",
+     "units": [
+      "mol NaCl"
+     ]
+    },
+    "target": {
+     "units": [
+      "g NaCl"
+     ]
+    },
+    "factors": [
+     {
+      "id": "nacl_molar_mass",
+      "top": {
+       "value": "58.44",
+       "units": [
+        "g NaCl"
+       ]
+      },
+      "bottom": {
+       "value": "1",
+       "units": [
+        "mol NaCl"
+       ]
+      }
+     },
+     {
+      "id": "l_ml",
+      "top": {
+       "value": "1000",
+       "units": [
+        "mL"
+       ]
+      },
+      "bottom": {
+       "value": "1",
+       "units": [
+        "L"
+       ]
+      }
+     }
+    ],
+    "solution": [
+     "nacl_molar_mass"
+    ],
+    "sigFigs": 3,
+    "tolerancePct": 0.5
+   },
+   "answer": {
+    "value": "146",
+    "units": [
+     "g NaCl"
+    ],
+    "sigFigs": 3
+   },
+   "license": "INTERNAL_ORIGINAL",
+   "source": "OmniLearn V0 — contenu original",
+   "reviewStatus": "draft",
+   "steps": []
+  },
+  {
+   "id": "mole_mass_002",
+   "concept": "mole_mass",
+   "template": "DIMENSIONAL_ANALYSIS_BUILDER",
+   "purpose": "PRACTICE",
+   "prompt": {
+    "en": "How many moles are in 29.22 g of NaCl (M = 58.44 g/mol)?",
+    "fr": "Combien de moles y a-t-il dans 29,22 g de NaCl (M = 58,44 g/mol) ?",
+    "es": "¿Cuántos moles hay en 29,22 g de NaCl (M = 58,44 g/mol)?"
+   },
+   "glossary": [
+    "mole",
+    "molar_mass",
+    "significant_figures"
+   ],
+   "params": {
+    "start": {
+     "value": "29.22",
+     "units": [
+      "g NaCl"
+     ]
+    },
+    "target": {
+     "units": [
+      "mol NaCl"
+     ]
+    },
+    "factors": [
+     {
+      "id": "nacl_molar_mass",
+      "top": {
+       "value": "58.44",
+       "units": [
+        "g NaCl"
+       ]
+      },
+      "bottom": {
+       "value": "1",
+       "units": [
+        "mol NaCl"
+       ]
+      }
+     },
+     {
+      "id": "kg_g",
+      "top": {
+       "value": "1000",
+       "units": [
+        "g NaCl"
+       ]
+      },
+      "bottom": {
+       "value": "1",
+       "units": [
+        "kg NaCl"
+       ]
+      }
+     }
+    ],
+    "solution": [
+     "nacl_molar_mass:flipped"
+    ],
+    "sigFigs": 4,
+    "tolerancePct": 0.5
+   },
+   "answer": {
+    "value": "0.5000",
+    "units": [
+     "mol NaCl"
+    ],
+    "sigFigs": 4
+   },
+   "license": "INTERNAL_ORIGINAL",
+   "source": "OmniLearn V0 — contenu original",
+   "reviewStatus": "draft",
+   "steps": []
+  },
+  {
+   "id": "mole_mass_003",
+   "concept": "mole_mass",
+   "template": "DIMENSIONAL_ANALYSIS_BUILDER",
+   "purpose": "PRACTICE",
+   "prompt": {
+    "en": "A bag holds 0.117 kg of NaCl. How many moles of NaCl is that (M = 58.44 g/mol)?",
+    "fr": "Un sachet contient 0,117 kg de NaCl. Combien de moles de NaCl cela représente-t-il (M = 58,44 g/mol) ?",
+    "es": "Una bolsa contiene 0,117 kg de NaCl. ¿Cuántos moles de NaCl son (M = 58,44 g/mol)?"
+   },
+   "glossary": [
+    "mole",
+    "molar_mass",
+    "significant_figures"
+   ],
+   "params": {
+    "start": {
+     "value": "0.117",
+     "units": [
+      "kg NaCl"
+     ]
+    },
+    "target": {
+     "units": [
+      "mol NaCl"
+     ]
+    },
+    "factors": [
+     {
+      "id": "nacl_molar_mass",
+      "top": {
+       "value": "58.44",
+       "units": [
+        "g NaCl"
+       ]
+      },
+      "bottom": {
+       "value": "1",
+       "units": [
+        "mol NaCl"
+       ]
+      }
+     },
+     {
+      "id": "kg_g",
+      "top": {
+       "value": "1000",
+       "units": [
+        "g NaCl"
+       ]
+      },
+      "bottom": {
+       "value": "1",
+       "units": [
+        "kg NaCl"
+       ]
+      }
+     },
+     {
+      "id": "l_ml",
+      "top": {
+       "value": "1000",
+       "units": [
+        "mL"
+       ]
+      },
+      "bottom": {
+       "value": "1",
+       "units": [
+        "L"
+       ]
+      }
+     }
+    ],
+    "solution": [
+     "kg_g",
+     "nacl_molar_mass:flipped"
+    ],
+    "sigFigs": 3,
+    "tolerancePct": 0.5
+   },
+   "answer": {
+    "value": "2.00",
+    "units": [
+     "mol NaCl"
+    ],
+    "sigFigs": 3
+   },
+   "license": "INTERNAL_ORIGINAL",
+   "source": "OmniLearn V0 — contenu original",
+   "reviewStatus": "draft",
+   "steps": []
+  }
+ ]
+}

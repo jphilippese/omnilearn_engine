@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/content/glossary.dart';
 import '../../../core/database/app_database.dart';
 import '../../../core/l10n/l10n.dart';
 import '../../dimensional_analysis/domain/da_engine.dart';
@@ -43,6 +44,7 @@ class LearningSessionScreen extends ConsumerStatefulWidget {
 class _LearningSessionScreenState extends ConsumerState<LearningSessionScreen> {
   late SessionPlan _plan = widget.plan;
   LearningItem? _item;
+  List<GlossaryTermRow> _glossary = const [];
   Object? _loadError;
   Map<String, Object?>? _initialTemplateState;
   int _stepIndex = 0;
@@ -140,15 +142,21 @@ class _LearningSessionScreenState extends ConsumerState<LearningSessionScreen> {
   Future<void> _loadCurrentItem() async {
     LearningItem? item;
     Object? error;
+    var glossary = const <GlossaryTermRow>[];
     try {
       item = await _repo.loadItem(_plan.currentItemId);
-      if (item == null) error = StateError('Item introuvable');
+      if (item == null) {
+        error = StateError('Item introuvable');
+      } else {
+        glossary = await _repo.glossaryTerms(item.glossaryIds);
+      }
     } on FormatException catch (e) {
       error = e;
     }
     if (!mounted) return;
     setState(() {
       _item = item;
+      _glossary = glossary;
       _loadError = error;
       _itemDone = item != null && _isDoneState(item, _initialTemplateState);
     });
@@ -443,6 +451,17 @@ class _LearningSessionScreenState extends ConsumerState<LearningSessionScreen> {
           key: const Key('item_prompt'),
           style: theme.textTheme.titleLarge,
         ),
+        if (_glossary.isNotEmpty) ...[
+          const SizedBox(height: 8),
+          Wrap(
+            spacing: 6,
+            runSpacing: 4,
+            children: [
+              for (final term in _glossary)
+                _GlossaryChip(term: term, locale: locale),
+            ],
+          ),
+        ],
         const SizedBox(height: 12),
         if (_warmUpExpired)
           Text(l10n.sessionWarmUpExpired, key: const Key('warm_up_expired'))
@@ -471,6 +490,42 @@ class _LearningSessionScreenState extends ConsumerState<LearningSessionScreen> {
     } on FormatException {
       return null;
     }
+  }
+}
+
+/// Terme du glossaire lié à l'item : sa définition s'ouvre dans la langue
+/// de l'apprenant (repli anglais tant que l'espagnol n'est pas relu).
+class _GlossaryChip extends StatelessWidget {
+  const _GlossaryChip({required this.term, required this.locale});
+
+  final GlossaryTermRow term;
+  final AppLocale locale;
+
+  @override
+  Widget build(BuildContext context) {
+    final entry =
+        GlossaryTranslations.decode(term.translationsJson).forLocale(locale);
+    return ActionChip(
+      key: Key('glossary_${term.termId}'),
+      avatar: const Icon(Icons.menu_book_outlined, size: 18),
+      label: Text(entry.title),
+      onPressed: () => showModalBottomSheet<void>(
+        context: context,
+        builder: (context) => Padding(
+          padding: const EdgeInsets.all(24),
+          child: Column(
+            key: const Key('glossary_sheet'),
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(entry.title, style: Theme.of(context).textTheme.titleLarge),
+              const SizedBox(height: 8),
+              Text(entry.definition),
+            ],
+          ),
+        ),
+      ),
+    );
   }
 }
 

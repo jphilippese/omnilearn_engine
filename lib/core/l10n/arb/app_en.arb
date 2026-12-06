@@ -393,5 +393,22 @@
       }
     }
   },
-  "homeTimeUp": "Screen time is over for today. See you tomorrow!"
+  "homeTimeUp": "Screen time is over for today. See you tomorrow!",
+  "homePath": "My path",
+  "homeMastery": "Mastery: {percent} %",
+  "@homeMastery": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "homeRecommendedFirst": "Recommended first: {concepts}",
+  "@homeRecommendedFirst": {
+    "placeholders": {
+      "concepts": {
+        "type": "String"
+      }
+    }
+  }
 }

@@ -1,0 +1,61 @@
+{
+  "version": 1,
+  "terms": [
+    {"id": "fraction", "category": "fractions", "translations": {
+      "en": {"title": "Fraction", "def": "A number that names equal parts of a whole: 3/4 means 3 parts out of 4 equal parts.", "reviewer": null},
+      "fr": {"title": "Fraction", "def": "Nombre qui désigne des parts égales d'un tout : 3/4 signifie 3 parts sur 4 parts égales.", "reviewer": null},
+      "es": {"title": "Fracción", "def": "Número que nombra partes iguales de un todo: 3/4 significa 3 partes de 4 partes iguales.", "reviewer": null}}},
+    {"id": "numerator", "category": "fractions", "translations": {
+      "en": {"title": "Numerator", "def": "The top number of a fraction: how many equal parts are taken.", "reviewer": null},
+      "fr": {"title": "Numérateur", "def": "Le nombre du haut d'une fraction : combien de parts égales on prend.", "reviewer": null},
+      "es": {"title": "Numerador", "def": "El número de arriba de una fracción: cuántas partes iguales se toman.", "reviewer": null}}},
+    {"id": "denominator", "category": "fractions", "translations": {
+      "en": {"title": "Denominator", "def": "The bottom number of a fraction: into how many equal parts the whole is cut.", "reviewer": null},
+      "fr": {"title": "Dénominateur", "def": "Le nombre du bas d'une fraction : en combien de parts égales on coupe le tout.", "reviewer": null},
+      "es": {"title": "Denominador", "def": "El número de abajo de una fracción: en cuántas partes iguales se divide el todo.", "reviewer": null}}},
+    {"id": "equivalent_fractions", "category": "fractions", "translations": {
+      "en": {"title": "Equivalent fractions", "def": "Fractions that name the same amount, such as 1/2 and 2/4.", "reviewer": null},
+      "fr": {"title": "Fractions équivalentes", "def": "Fractions qui désignent la même quantité, comme 1/2 et 2/4.", "reviewer": null},
+      "es": {"title": "Fracciones equivalentes", "def": "Fracciones que representan la misma cantidad, como 1/2 y 2/4.", "reviewer": null}}},
+    {"id": "ratio", "category": "proportions", "translations": {
+      "en": {"title": "Ratio", "def": "A comparison of two quantities by division, such as 3 to 5 or 3/5.", "reviewer": null},
+      "fr": {"title": "Rapport", "def": "Comparaison de deux quantités par division, comme 3 pour 5 ou 3/5.", "reviewer": null},
+      "es": {"title": "Razón", "def": "Comparación de dos cantidades mediante una división, como 3 a 5 o 3/5.", "reviewer": null}}},
+    {"id": "proportion", "category": "proportions", "translations": {
+      "en": {"title": "Proportion", "def": "An equation stating that two ratios are equal, such as x/4 = 6/8.", "reviewer": null},
+      "fr": {"title": "Proportion", "def": "Égalité entre deux rapports, comme x/4 = 6/8.", "reviewer": null},
+      "es": {"title": "Proporción", "def": "Igualdad entre dos razones, como x/4 = 6/8.", "reviewer": null}}},
+    {"id": "equation", "category": "algebra", "translations": {
+      "en": {"title": "Equation", "def": "A statement that two expressions are equal. Solving it means finding the value of the unknown.", "reviewer": null},
+      "fr": {"title": "Équation", "def": "Égalité entre deux expressions. La résoudre, c'est trouver la valeur de l'inconnue.", "reviewer": null},
+      "es": {"title": "Ecuación", "def": "Igualdad entre dos expresiones. Resolverla es hallar el valor de la incógnita.", "reviewer": null}}},
+    {"id": "unknown", "category": "algebra", "translations": {
+      "en": {"title": "Unknown", "def": "The letter (often x) that stands for the number we are looking for.", "reviewer": null},
+      "fr": {"title": "Inconnue", "def": "La lettre (souvent x) qui représente le nombre que l'on cherche.", "reviewer": null},
+      "es": {"title": "Incógnita", "def": "La letra (a menudo x) que representa el número que buscamos.", "reviewer": null}}},
+    {"id": "inverse_operation", "category": "algebra", "translations": {
+      "en": {"title": "Inverse operation", "def": "The operation that undoes another one: subtraction undoes addition, division undoes multiplication.", "reviewer": null},
+      "fr": {"title": "Opération réciproque", "def": "L'opération qui annule une autre : la soustraction annule l'addition, la division annule la multiplication.", "reviewer": null},
+      "es": {"title": "Operación inversa", "def": "La operación que deshace otra: la resta deshace la suma, la división deshace la multiplicación.", "reviewer": null}}},
+    {"id": "unit", "category": "units", "translations": {
+      "en": {"title": "Unit", "def": "A standard amount used to measure, such as the metre (m), the second (s) or the gram (g).", "reviewer": null},
+      "fr": {"title": "Unité", "def": "Quantité de référence pour mesurer, comme le mètre (m), la seconde (s) ou le gramme (g).", "reviewer": null},
+      "es": {"title": "Unidad", "def": "Cantidad de referencia para medir, como el metro (m), el segundo (s) o el gramo (g).", "reviewer": null}}},
+    {"id": "conversion_factor", "category": "units", "translations": {
+      "en": {"title": "Conversion factor", "def": "A fraction equal to 1 whose top and bottom are the same quantity in different units, such as 1000 m / 1 km.", "reviewer": null},
+      "fr": {"title": "Facteur de conversion", "def": "Fraction égale à 1 dont le haut et le bas sont la même quantité dans des unités différentes, comme 1000 m / 1 km.", "reviewer": null},
+      "es": {"title": "Factor de conversión", "def": "Fracción igual a 1 cuyo numerador y denominador son la misma cantidad en unidades distintas, como 1000 m / 1 km.", "reviewer": null}}},
+    {"id": "significant_figures", "category": "units", "translations": {
+      "en": {"title": "Significant figures", "def": "The meaningful digits of a measured value, counted from the first non-zero digit: 146 has 3, 0.0250 has 3.", "reviewer": null},
+      "fr": {"title": "Chiffres significatifs", "def": "Les chiffres porteurs d'information d'une mesure, comptés à partir du premier chiffre non nul : 146 en a 3, 0,0250 en a 3.", "reviewer": null},
+      "es": {"title": "Cifras significativas", "def": "Los dígitos con información de una medida, contados desde el primer dígito distinto de cero: 146 tiene 3, 0,0250 tiene 3.", "reviewer": null}}},
+    {"id": "mole", "category": "chemistry", "translations": {
+      "en": {"title": "Mole", "def": "The unit (mol) for an amount of substance: one mole contains about 6.022 × 10²³ particles.", "reviewer": null},
+      "fr": {"title": "Mole", "def": "Unité (mol) de quantité de matière : une mole contient environ 6,022 × 10²³ entités.", "reviewer": null},
+      "es": {"title": "Mol", "def": "Unidad (mol) de cantidad de sustancia: un mol contiene unas 6,022 × 10²³ partículas.", "reviewer": null}}},
+    {"id": "molar_mass", "category": "chemistry", "translations": {
+      "en": {"title": "Molar mass", "def": "The mass of one mole of a substance, in g/mol. For sodium chloride (NaCl): 58.44 g/mol.", "reviewer": null},
+      "fr": {"title": "Masse molaire", "def": "Masse d'une mole d'une substance, en g/mol. Pour le chlorure de sodium (NaCl) : 58,44 g/mol.", "reviewer": null},
+      "es": {"title": "Masa molar", "def": "Masa de un mol de una sustancia, en g/mol. Para el cloruro de sodio (NaCl): 58,44 g/mol.", "reviewer": null}}}
+  ]
+}

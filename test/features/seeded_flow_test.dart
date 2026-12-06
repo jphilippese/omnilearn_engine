@@ -1,0 +1,132 @@
+import 'dart:io';
+
+import 'package:flutter/material.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:omnilearn_engine/core/content/seed/seed_bundle.dart';
+import 'package:omnilearn_engine/core/content/seed/seed_importer.dart';
+import 'package:omnilearn_engine/core/database/app_database.dart';
+import 'package:omnilearn_engine/core/l10n/l10n.dart';
+import 'package:omnilearn_engine/features/profiles/presentation/learner_home_screen.dart';
+import 'package:omnilearn_engine/features/session/app_session.dart';
+
+import '../helpers/app_harness.dart';
+import '../helpers/content_fixtures.dart';
+import '../helpers/test_database.dart';
+import '../helpers/widget_helpers.dart';
+
+void main() {
+  late AppDatabase db;
+
+  setUp(() async {
+    db = openTestDatabase();
+    await SeedImporter(db).import(
+      SeedBundle.parse(
+        curriculumJson: File(SeedAssets.curriculum).readAsStringSync(),
+        glossaryJson: File(SeedAssets.glossary).readAsStringSync(),
+      ),
+    );
+  });
+
+  Future<void> pumpHome(
+    WidgetTester tester, {
+    required AgeBand ageBand,
+    AppLocale locale = AppLocale.fr,
+  }) async {
+    await insertProfile(db, ageBand: ageBand, locale: locale);
+    tester.view.physicalSize = const Size(1200, 2800);
+    tester.view.devicePixelRatio = 2.0;
+    addTearDown(tester.view.reset);
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          ...testOverrides(db),
+          activeProfileIdProvider.overrideWith((ref) => 'p1'),
+        ],
+        child: Consumer(
+          builder: (context, ref, _) => MaterialApp(
+            locale: toFlutterLocale(ref.watch(appLocaleProvider)),
+            supportedLocales: AppLocalizations.supportedLocales,
+            localizationsDelegates: const [
+              AppLocalizations.delegate,
+              GlobalMaterialLocalizations.delegate,
+              GlobalWidgetsLocalizations.delegate,
+              GlobalCupertinoLocalizations.delegate,
+            ],
+            home: const LearnerHomeScreen(profileId: 'p1'),
+          ),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+  }
+
+  Future<void> dispose(WidgetTester tester) async {
+    await tester.pumpWidget(const SizedBox.shrink());
+    await tester.pump(const Duration(seconds: 1));
+    await tester.runAsync(db.close);
+  }
+
+  testWidgets('collège (FR) : parcours, équation, glossaire', (tester) async {
+    await pumpHome(tester, ageBand: AgeBand.middle11to14);
+    expect(find.text('Mon parcours'), findsOneWidget);
+    expect(find.text('Fractions équivalentes'), findsOneWidget);
+    expect(find.text('Conversions d\'unités'), findsOneWidget);
+    expect(find.byKey(const Key('concept_mole_mass')), findsNothing);
+    expect(find.byKey(const Key('concept_hint_eq_one_step')), findsOneWidget);
+
+    await tapKey(tester, 'concept_eq_one_step');
+    await tester.pumpAndSettle();
+    expect(find.text('Résous x + 7 = 12.'), findsOneWidget);
+    expect(find.text('Activité 1/2'), findsOneWidget);
+
+    await tapKey(tester, 'glossary_inverse_operation');
+    await tester.pumpAndSettle();
+    expect(find.text('Opération réciproque'), findsWidgets);
+    expect(find.textContaining('la soustraction annule l\'addition'),
+        findsOneWidget);
+    await tester.tapAt(const Offset(20, 20));
+    await tester.pumpAndSettle();
+
+    // Indice de l'item (contenu FR du seed).
+    await tapKey(tester, 'ss_hint');
+    expect(find.text('1. Qu\'ajoute-t-on à x ?'), findsOneWidget);
+
+    await tapKey(tester, 'ss_op_sub');
+    await typeNumber(tester, '7');
+    await tapKey(tester, 'ss_apply');
+    await typeNumber(tester, '5');
+    await tapKey(tester, 'ss_check');
+    await tester.pumpAndSettle();
+    expect(find.text('Résolu : x = 5'), findsOneWidget);
+    expect(await db.select(db.attemptEvents).get(), hasLength(2));
+    await dispose(tester);
+  });
+
+  testWidgets('lycée (EN) : 2.50 mol NaCl → 146 g NaCl', (tester) async {
+    await pumpHome(tester, ageBand: AgeBand.high15to18, locale: AppLocale.en);
+    expect(find.text('Moles and grams (NaCl)'), findsOneWidget);
+
+    await tapKey(tester, 'concept_mole_mass');
+    await tester.pumpAndSettle();
+    expect(
+      find.text('What is the mass of 2.50 mol of sodium chloride '
+          '(NaCl, M = 58.44 g/mol)?'),
+      findsOneWidget,
+    );
+
+    await tapKey(tester, 'da_tray_nacl_molar_mass');
+    await tapKey(tester, 'da_check_chain');
+    await tester.pumpAndSettle();
+    await typeNumber(tester, '146');
+    await tapKey(tester, 'da_check_value');
+    await tester.pumpAndSettle();
+    expect(find.text('Excellent! Conversion complete.'), findsOneWidget);
+
+    final review = await db.select(db.reviewStates).getSingle();
+    expect(review.conceptId, 'mole_mass');
+    expect(review.proceduralMasteryPct, 40);
+    await dispose(tester);
+  });
+}

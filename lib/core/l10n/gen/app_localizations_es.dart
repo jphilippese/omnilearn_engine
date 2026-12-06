@@ -559,4 +559,17 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get homeTimeUp =>
       'El tiempo de pantalla terminó por hoy. ¡Hasta mañana!';
+
+  @override
+  String get homePath => 'Mi recorrido';
+
+  @override
+  String homeMastery(int percent) {
+    return 'Dominio: $percent %';
+  }
+
+  @override
+  String homeRecommendedFirst(String concepts) {
+    return 'Recomendado antes: $concepts';
+  }
 }

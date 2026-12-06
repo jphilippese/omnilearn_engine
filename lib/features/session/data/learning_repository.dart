@@ -69,6 +69,40 @@ class SessionSnapshot {
       });
 }
 
+/// Étape du fil proportionnel telle que vue par un apprenant.
+class ConceptProgress {
+  const ConceptProgress({
+    required this.concept,
+    required this.name,
+    required this.itemCount,
+    required this.proceduralMasteryPct,
+    required this.conceptualMasteryPct,
+    required this.missingPrerequisites,
+  });
+
+  final ConceptRow concept;
+
+  /// Nom par code de langue.
+  final Map<String, String> name;
+  final int itemCount;
+  final double proceduralMasteryPct;
+  final double conceptualMasteryPct;
+
+  /// Prérequis directs non encore maîtrisés (conseil, non bloquant : aucun
+  /// test de positionnement n'existe encore en V0).
+  final List<ConceptRow> missingPrerequisites;
+
+  String get conceptId => concept.conceptId;
+
+  /// Maîtrise globale : la plus faible des deux dimensions.
+  double get masteryPct => proceduralMasteryPct < conceptualMasteryPct
+      ? proceduralMasteryPct
+      : conceptualMasteryPct;
+
+  String nameFor(AppLocale locale) =>
+      name[locale.code] ?? name[AppLocale.en.code] ?? concept.conceptId;
+}
+
 /// Persistance de l'apprentissage : tentatives, instantanés de reprise,
 /// états FSRS, planification des révisions et temps d'écran du jour.
 class LearningRepository {
@@ -276,36 +310,98 @@ class LearningRepository {
     final ids = <String>[];
     for (final state in due) {
       if (ids.length >= max) break;
-      final itemId = await _leastRecentItem(profileId, state.conceptId);
-      if (itemId != null) ids.add(itemId);
+      final queue = await practiceItemIds(profileId, state.conceptId, max: 1);
+      ids.addAll(queue);
     }
     return ids;
   }
 
-  Future<String?> _leastRecentItem(String profileId, String conceptId) async {
+  /// File de pratique d'un concept : jusqu'à [max] items jouables, jamais
+  /// tentés d'abord puis les moins récents.
+  Future<List<String>> practiceItemIds(
+    String profileId,
+    String conceptId, {
+    int max = 3,
+  }) async {
     final candidates = await playableItems(conceptId);
-    if (candidates.isEmpty) return null;
+    final last = await _lastAttemptByItem(profileId);
+    candidates.sort((a, b) {
+      final la = last[a.itemId] ?? -1;
+      final lb = last[b.itemId] ?? -1;
+      return la != lb ? la.compareTo(lb) : a.itemId.compareTo(b.itemId);
+    });
+    return [for (final i in candidates.take(max)) i.itemId];
+  }
+
+  /// Concepts du fil jusqu'à la tranche d'âge du profil (incluse), dans
+  /// l'ordre du fil, avec maîtrise et prérequis manquants. Seuls les
+  /// concepts ayant au moins un item jouable sont listés.
+  Future<List<ConceptProgress>> conceptPath(
+    String profileId,
+    AgeBand ageBand, {
+    double masteryThresholdPct = 80,
+  }) async {
+    final visibleBands = AgeBand.values
+        .take(AgeBand.values.indexOf(ageBand) + 1)
+        .map((b) => b.code)
+        .toList();
+    final concepts = await (_db.select(_db.concepts)
+          ..where((c) => c.gradeBand.isIn(visibleBands))
+          ..orderBy([(c) => OrderingTerm.asc(c.sequenceOrder)]))
+        .get();
+    final states = {
+      for (final r in await (_db.select(_db.reviewStates)
+            ..where((r) => r.profileId.equals(profileId)))
+          .get())
+        r.conceptId: r,
+    };
+    final path = <ConceptProgress>[];
+    for (final concept in concepts) {
+      final count = (await playableItems(concept.conceptId)).length;
+      if (count == 0) continue;
+      final state = states[concept.conceptId];
+      path.add(
+        ConceptProgress(
+          concept: concept,
+          name: LearningItem.decodeI18n(concept.nameI18nJson),
+          itemCount: count,
+          proceduralMasteryPct: state?.proceduralMasteryPct ?? 0,
+          conceptualMasteryPct: state?.conceptualMasteryPct ?? 0,
+          missingPrerequisites: await _db.conceptGraphDao.missingPrerequisites(
+            profileId: profileId,
+            conceptId: concept.conceptId,
+            masteryThresholdPct: masteryThresholdPct,
+          ),
+        ),
+      );
+    }
+    return path;
+  }
+
+  /// Termes du glossaire demandés, dans l'ordre donné (absents ignorés).
+  Future<List<GlossaryTermRow>> glossaryTerms(List<String> ids) async {
+    if (ids.isEmpty) return const [];
+    final rows = await (_db.select(_db.glossaryTerms)
+          ..where((g) => g.termId.isIn(ids)))
+        .get();
+    final byId = {for (final r in rows) r.termId: r};
+    return [
+      for (final id in ids)
+        if (byId[id] case final row?) row,
+    ];
+  }
+
+  Future<Map<String, int>> _lastAttemptByItem(String profileId) async {
     final rows = await _db.customSelect(
       'SELECT item_id, MAX(recorded_at) AS last FROM attempt_events '
       'WHERE profile_id = ?1 GROUP BY item_id',
       variables: [Variable.withString(profileId)],
       readsFrom: {_db.attemptEvents},
     ).get();
-    final last = {
+    return {
       for (final r in rows) r.read<String>('item_id'): r.read<int>('last'),
     };
-    candidates.sort((a, b) {
-      final la = last[a.itemId] ?? -1;
-      final lb = last[b.itemId] ?? -1;
-      return la != lb ? la.compareTo(lb) : a.itemId.compareTo(b.itemId);
-    });
-    return candidates.first.itemId;
   }
-
-  /// Prochain item de pratique d'un concept : jamais tenté d'abord, sinon le
-  /// moins récent.
-  Future<String?> nextPracticeItem(String profileId, String conceptId) =>
-      _leastRecentItem(profileId, conceptId);
 
   // --- Temps d'écran -----------------------------------------------------
 

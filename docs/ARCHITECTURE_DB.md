@@ -33,3 +33,15 @@
 - Conteneur : `"OMNI"` · version (1 o) · itérations PBKDF2 (uint32) · sel (16 o) · nonce (12 o) · AES-256-GCM(gzip(JSON)), tag 128 bits, en-tête authentifié (AAD).
 - Clé : PBKDF2-HMAC-SHA256(PIN parent, sel, 200 000 itérations). ⚠️ Un PIN à 4 chiffres n'offre que 10 000 combinaisons : le coût de dérivation ralentit une attaque hors-ligne sans l'empêcher. Le fichier doit rester sous le contrôle de la famille.
 - Restauration : transaction unique qui remplace les données utilisateur ; noms de colonnes validés contre le schéma, valeurs liées ; les lignes référant à un concept/item absent sont ignorées et comptées.
+
+## Contenu initial embarqué (T2.5)
+- Fichiers : `assets/seed/curriculum_v1.json` (concepts + prérequis, erreurs types, items + étapes) et `assets/seed/glossary_v1.json` (termes EN/FR/ES).
+- Validation stricte avant toute écriture (`SeedBundle.parse`) : licences (`LicensePolicy`), textes `en` + `fr` obligatoires, termes de glossaire et erreurs types référencés existants, prérequis placés avant le concept sur le fil (graphe acyclique), consignes décodées par les moteurs des gabarits et réponse déclarée vérifiée par ces moteurs (tolérance et chiffres significatifs compris).
+- Import idempotent à chaque démarrage (`SeedImporter`, une transaction, upsert ; étapes d'un item remplacées en bloc) : les profils, tentatives et états FSRS ne sont jamais modifiés.
+- `review_status` : le seed est livré en `draft`. Les builds release ne servent que les items `signed` ; les traductions du glossaire ont `reviewer = null` (l'espagnol non relu se replie sur l'anglais).
+
+## Séances, reprise et FSRS (T2.4)
+- `attempt_events.step_id` : identifiant d'étape `item_steps.step_id` (STEP_SOLVER), `chain` / `value` (DIMENSIONAL_ANALYSIS_BUILDER) ou `model` (FRACTION_MODEL) ; `duration_ms` = temps depuis l'action précédente. Le temps d'écran du jour est la somme de ces durées depuis minuit (heure locale).
+- `active_session_snapshots.serialized_state_json` : `{"plan": {"mode", "itemIds", "index"}, "state": <état du gabarit>, "itemElapsedMs"}` ; réécrit après chaque action validée, supprimé en fin de séance.
+- `review_states` : FSRS-4.5 (poids par défaut, rétention 0,9) ; maîtrises procédurale/conceptuelle en moyenne mobile (poids 0,4).
+- Profils `EARLY` : aucune ligne écrite dans ces trois tables.

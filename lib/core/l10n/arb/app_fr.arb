@@ -148,5 +148,8 @@
   "homeResume": "Reprendre là où j'en étais",
   "homeWarmUp": "{count, plural, =1{Échauffement : 1 révision express} other{Échauffement : {count} révisions express}}",
   "homeTimeLeft": "{minutes, plural, =1{Encore 1 minute aujourd'hui} other{Encore {minutes} minutes aujourd'hui}}",
-  "homeTimeUp": "Le temps d'écran est terminé pour aujourd'hui. À demain !"
+  "homeTimeUp": "Le temps d'écran est terminé pour aujourd'hui. À demain !",
+  "homePath": "Mon parcours",
+  "homeMastery": "Maîtrise : {percent} %",
+  "homeRecommendedFirst": "Conseillé avant : {concepts}"
 }

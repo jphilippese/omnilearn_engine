@@ -993,6 +993,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Screen time is over for today. See you tomorrow!'**
   String get homeTimeUp;
+
+  /// No description provided for @homePath.
+  ///
+  /// In en, this message translates to:
+  /// **'My path'**
+  String get homePath;
+
+  /// No description provided for @homeMastery.
+  ///
+  /// In en, this message translates to:
+  /// **'Mastery: {percent} %'**
+  String homeMastery(int percent);
+
+  /// No description provided for @homeRecommendedFirst.
+  ///
+  /// In en, this message translates to:
+  /// **'Recommended first: {concepts}'**
+  String homeRecommendedFirst(String concepts);
 }
 
 class _AppLocalizationsDelegate
