@@ -294,6 +294,17 @@ class SeedBundle {
             'réponse $target = ${declared.toPlain()} ≠ ${task.expectedPlain}',
           );
         }
+      case BalanceItemTask(:final task):
+        final declared = _list(answer['coefficients'], 'answer.coefficients');
+        if (declared.length != task.solution.length ||
+            [
+              for (var i = 0; i < declared.length; i++)
+                declared[i] == task.solution[i]
+            ].contains(false)) {
+          throw FormatException(
+            'réponse $declared ≠ ${task.solution} (${task.plainSpecies()})',
+          );
+        }
       case DimensionalAnalysisItemTask(:final task):
         final value = _string(answer['value'], 'answer.value');
         final expected = DaEngine.checkContent(task).value;

@@ -28,6 +28,12 @@ abstract final class MisconceptionIds {
   /// Formule reconstruite à l'envers (`n = M / m` au lieu de `n = m / M`).
   static const invertedFormula = 'MC_INVERTED_FORMULA';
 
+  /// Modifie l'indice d'une formule au lieu du coefficient (H2O → H2O2).
+  static const changeSubscript = 'MC_CHANGE_SUBSCRIPT';
+
+  /// Équation équilibrée avec des coefficients non réduits (4, 2, 4).
+  static const notLowestTerms = 'MC_NOT_LOWEST_TERMS';
+
   /// Tous les identifiants connus du moteur (contrôle du seed).
   static const all = {
     addNumeratorsAndDenominators,
@@ -38,5 +44,7 @@ abstract final class MisconceptionIds {
     unrelatedFactor,
     significantFigures,
     invertedFormula,
+    changeSubscript,
+    notLowestTerms,
   };
 }

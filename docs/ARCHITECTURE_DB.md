@@ -40,6 +40,7 @@
 - Import idempotent à chaque démarrage (`SeedImporter`, une transaction, upsert ; étapes d'un item remplacées en bloc) : les profils, tentatives et états FSRS ne sont jamais modifiés.
 - Version 2 (T3.5) : 22 concepts, 123 items (pratique, pré-/post-tests, J+7, positionnement), 7 erreurs types, 26 termes de glossaire.
 - Version 3 (T4.1) : + concept `formula_rearrange` (6 items `FORMULA_REBUILDER`) et erreur type `MC_INVERTED_FORMULA` — 23 concepts, 8 erreurs types.
+- Version 3 (T4.2) : + concept `equation_balancing` (6 items `DYNAMIC_BALANCER`, prérequis de `stoichiometry`) et erreurs types `MC_CHANGE_SUBSCRIPT`, `MC_NOT_LOWEST_TERMS` — 24 concepts, 10 erreurs types.
 - `review_status` : le seed est livré en `draft`. Les builds release ne servent que les items `signed` ; les traductions du glossaire ont `reviewer = null` (l'espagnol non relu se replie sur l'anglais).
 
 ## Séances, reprise et FSRS (T2.4)
@@ -59,3 +60,8 @@
 - `answer_json` : `{"target", "num", "den"}` ; le validateur du seed exige qu'elle soit équivalente à `expected`, et pour `isolate` que `expected` soit bien `given` résolue pour la cible (sinon l'import échoue).
 - Équivalence par monômes (`{symbole: exposant}`) : l'ordre et la répartition haut/bas réécrite sont indifférents ; formule à l'envers → `MC_INVERTED_FORMULA`.
 - `attempt_events` : `step_id = "formula"`, `submitted_blocks_json = {"num", "den"}`. État de reprise : `{"num", "den", "hintLevel", "feedback", "done"}`.
+
+## Gabarit `DYNAMIC_BALANCER` (T4.2)
+- `params_json` : `{"reactants": ["CH4", "O2"], "products": ["CO2", "H2O"], "maxCoefficient"?: 2–20}`. Formules avec parenthèses (`Ca(OH)2`, `Fe2(SO4)3`).
+- Les plus petits coefficients entiers sont calculés par élimination exacte (rationnels) ; le contenu est rejeté si l'équation n'a pas exactement un équilibrage (noyau de dimension 1), si un élément manque d'un côté ou si un coefficient dépasse `maxCoefficient`. `answer_json` = `{"coefficients": [1, 2, 1, 2]}` doit être cette solution.
+- `attempt_events` : `step_id = "balance"`, `submitted_blocks_json = {"coefficients": […]}` (+ `"subscript": [espèce, partie]` quand l'élève touche un indice → `MC_CHANGE_SUBSCRIPT`). Coefficients équilibrés mais divisibles → `MC_NOT_LOWEST_TERMS`. État de reprise : `{"coefficients", "hintLevel", "feedback", "done"}`.

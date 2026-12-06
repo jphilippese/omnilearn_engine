@@ -1479,6 +1479,132 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Well done! {formula}'**
   String fxCorrect(String formula);
+
+  /// No description provided for @dbPrompt.
+  ///
+  /// In en, this message translates to:
+  /// **'Balance the equation: adjust the coefficients.'**
+  String get dbPrompt;
+
+  /// No description provided for @dbReactants.
+  ///
+  /// In en, this message translates to:
+  /// **'Reactants'**
+  String get dbReactants;
+
+  /// No description provided for @dbProducts.
+  ///
+  /// In en, this message translates to:
+  /// **'Products'**
+  String get dbProducts;
+
+  /// No description provided for @dbIncrease.
+  ///
+  /// In en, this message translates to:
+  /// **'More {formula}'**
+  String dbIncrease(String formula);
+
+  /// No description provided for @dbDecrease.
+  ///
+  /// In en, this message translates to:
+  /// **'Less {formula}'**
+  String dbDecrease(String formula);
+
+  /// No description provided for @dbSubscriptLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'subscript {n} in {formula}'**
+  String dbSubscriptLabel(int n, String formula);
+
+  /// No description provided for @dbAtomCount.
+  ///
+  /// In en, this message translates to:
+  /// **'Atom count'**
+  String get dbAtomCount;
+
+  /// No description provided for @dbLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'Left'**
+  String get dbLeft;
+
+  /// No description provided for @dbRight.
+  ///
+  /// In en, this message translates to:
+  /// **'Right'**
+  String get dbRight;
+
+  /// No description provided for @dbElementRow.
+  ///
+  /// In en, this message translates to:
+  /// **'{element}: {left} on the left, {right} on the right'**
+  String dbElementRow(String element, int left, int right);
+
+  /// No description provided for @dbBalanceTilted.
+  ///
+  /// In en, this message translates to:
+  /// **'The balance is tilted.'**
+  String get dbBalanceTilted;
+
+  /// No description provided for @dbBalanceLevel.
+  ///
+  /// In en, this message translates to:
+  /// **'The balance is level.'**
+  String get dbBalanceLevel;
+
+  /// No description provided for @dbCheck.
+  ///
+  /// In en, this message translates to:
+  /// **'Check'**
+  String get dbCheck;
+
+  /// No description provided for @dbUnbalanced.
+  ///
+  /// In en, this message translates to:
+  /// **'Not balanced yet: look at the red rows.'**
+  String get dbUnbalanced;
+
+  /// No description provided for @dbNotLowest.
+  ///
+  /// In en, this message translates to:
+  /// **'Balanced, but every coefficient can be divided by the same number.'**
+  String get dbNotLowest;
+
+  /// No description provided for @dbChangeSubscript.
+  ///
+  /// In en, this message translates to:
+  /// **'The small numbers belong to the substance: changing them makes a different substance. Change the coefficient in front instead.'**
+  String get dbChangeSubscript;
+
+  /// No description provided for @dbCorrect.
+  ///
+  /// In en, this message translates to:
+  /// **'Balanced! {equation}'**
+  String dbCorrect(String equation);
+
+  /// No description provided for @dbHint1.
+  ///
+  /// In en, this message translates to:
+  /// **'Count each element on both sides. Start with the element that appears in the fewest substances.'**
+  String get dbHint1;
+
+  /// No description provided for @dbHint2.
+  ///
+  /// In en, this message translates to:
+  /// **'Look at {element}: {left} on the left, {right} on the right.'**
+  String dbHint2(String element, int left, int right);
+
+  /// No description provided for @dbHint2Done.
+  ///
+  /// In en, this message translates to:
+  /// **'Every element is balanced: can the coefficients be smaller?'**
+  String get dbHint2Done;
+
+  /// No description provided for @dbHint3.
+  ///
+  /// In en, this message translates to:
+  /// **'The coefficients are {coefficients}.'**
+  String dbHint3(String coefficients);
 }
 
 class _AppLocalizationsDelegate

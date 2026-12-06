@@ -873,4 +873,86 @@ class AppLocalizationsFr extends AppLocalizations {
   String fxCorrect(String formula) {
     return 'Bravo ! $formula';
   }
+
+  @override
+  String get dbPrompt => 'Équilibre l\'équation : ajuste les coefficients.';
+
+  @override
+  String get dbReactants => 'Réactifs';
+
+  @override
+  String get dbProducts => 'Produits';
+
+  @override
+  String dbIncrease(String formula) {
+    return 'Plus de $formula';
+  }
+
+  @override
+  String dbDecrease(String formula) {
+    return 'Moins de $formula';
+  }
+
+  @override
+  String dbSubscriptLabel(int n, String formula) {
+    return 'indice $n dans $formula';
+  }
+
+  @override
+  String get dbAtomCount => 'Décompte des atomes';
+
+  @override
+  String get dbLeft => 'Gauche';
+
+  @override
+  String get dbRight => 'Droite';
+
+  @override
+  String dbElementRow(String element, int left, int right) {
+    return '$element : $left à gauche, $right à droite';
+  }
+
+  @override
+  String get dbBalanceTilted => 'La balance penche.';
+
+  @override
+  String get dbBalanceLevel => 'La balance est à l\'équilibre.';
+
+  @override
+  String get dbCheck => 'Vérifier';
+
+  @override
+  String get dbUnbalanced =>
+      'Pas encore équilibrée : regarde les lignes en rouge.';
+
+  @override
+  String get dbNotLowest =>
+      'Équilibrée, mais tous les coefficients peuvent être divisés par un même nombre.';
+
+  @override
+  String get dbChangeSubscript =>
+      'Les petits chiffres font partie de la substance : les changer en fait une autre. Change plutôt le coefficient devant.';
+
+  @override
+  String dbCorrect(String equation) {
+    return 'Équilibrée ! $equation';
+  }
+
+  @override
+  String get dbHint1 =>
+      'Compte chaque élément des deux côtés. Commence par l\'élément présent dans le moins de substances.';
+
+  @override
+  String dbHint2(String element, int left, int right) {
+    return 'Regarde $element : $left à gauche, $right à droite.';
+  }
+
+  @override
+  String get dbHint2Done =>
+      'Chaque élément est équilibré : les coefficients peuvent-ils être plus petits ?';
+
+  @override
+  String dbHint3(String coefficients) {
+    return 'Les coefficients sont $coefficients.';
+  }
 }

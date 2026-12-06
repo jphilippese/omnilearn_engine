@@ -11,6 +11,8 @@ import '../../../core/tts/speech_service.dart';
 import '../../assessment/data/assessment_repository.dart';
 import '../../dimensional_analysis/domain/da_engine.dart';
 import '../../dimensional_analysis/presentation/da_builder_view.dart';
+import '../../dynamic_balancer/domain/balance_engine.dart';
+import '../../dynamic_balancer/presentation/balancer_view.dart';
 import '../../formula_rebuilder/domain/formula_engine.dart';
 import '../../formula_rebuilder/presentation/formula_rebuilder_view.dart';
 import '../../fraction_model/domain/fraction_model_state.dart';
@@ -227,6 +229,7 @@ class _LearningSessionScreenState extends ConsumerState<LearningSessionScreen> {
         DimensionalAnalysisItemTask() => DaState.fromJson(state).isDone,
         FractionModelItemTask() => state['done'] == true,
         FormulaItemTask() => FormulaState.fromJson(state).done,
+        BalanceItemTask(:final task) => BalanceState.fromJson(task, state).done,
       };
     } on Object {
       return false;
@@ -519,6 +522,23 @@ class _LearningSessionScreenState extends ConsumerState<LearningSessionScreen> {
           allowHints: !item.purpose.isAssessment,
           onAttempt: (a) => _onAttempt(
             stepId: FormulaAttempt.stepId,
+            submitted: a.submitted,
+            isCorrect: a.isCorrect,
+            misconceptionId: a.misconceptionId,
+            hintLevel: a.hintLevel,
+            completesItem: a.isCorrect,
+          ),
+        ),
+      BalanceItemTask(:final task) => BalancerView(
+          key: key,
+          task: task,
+          initialState: initial == null
+              ? null
+              : _tryParse(() => BalanceState.fromJson(task, initial)),
+          onStateChanged: (s) => _onStateChanged(s.toJson(), 0),
+          allowHints: !item.purpose.isAssessment,
+          onAttempt: (a) => _onAttempt(
+            stepId: BalanceAttempt.stepId,
             submitted: a.submitted,
             isCorrect: a.isCorrect,
             misconceptionId: a.misconceptionId,

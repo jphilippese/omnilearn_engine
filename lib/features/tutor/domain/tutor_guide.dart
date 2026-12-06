@@ -52,6 +52,9 @@ class TutorExpectation {
               : '${task.given!.target} = ${task.given!.expression.toPlain()}'
                   ' → ${task.expectedPlain}',
         ),
+      BalanceItemTask(:final task) => TutorExpectation(
+          answer: task.plain(task.solution),
+        ),
       DimensionalAnalysisItemTask(:final task) => TutorExpectation(
           answer: [
             localized('${item.answer['value'] ?? '?'}'),

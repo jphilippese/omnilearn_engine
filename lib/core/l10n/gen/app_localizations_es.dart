@@ -878,4 +878,86 @@ class AppLocalizationsEs extends AppLocalizations {
   String fxCorrect(String formula) {
     return '¡Muy bien! $formula';
   }
+
+  @override
+  String get dbPrompt => 'Ajusta la ecuación: cambia los coeficientes.';
+
+  @override
+  String get dbReactants => 'Reactivos';
+
+  @override
+  String get dbProducts => 'Productos';
+
+  @override
+  String dbIncrease(String formula) {
+    return 'Más $formula';
+  }
+
+  @override
+  String dbDecrease(String formula) {
+    return 'Menos $formula';
+  }
+
+  @override
+  String dbSubscriptLabel(int n, String formula) {
+    return 'subíndice $n en $formula';
+  }
+
+  @override
+  String get dbAtomCount => 'Recuento de átomos';
+
+  @override
+  String get dbLeft => 'Izquierda';
+
+  @override
+  String get dbRight => 'Derecha';
+
+  @override
+  String dbElementRow(String element, int left, int right) {
+    return '$element: $left a la izquierda, $right a la derecha';
+  }
+
+  @override
+  String get dbBalanceTilted => 'La balanza está inclinada.';
+
+  @override
+  String get dbBalanceLevel => 'La balanza está equilibrada.';
+
+  @override
+  String get dbCheck => 'Comprobar';
+
+  @override
+  String get dbUnbalanced =>
+      'Todavía no está ajustada: mira las filas en rojo.';
+
+  @override
+  String get dbNotLowest =>
+      'Ajustada, pero todos los coeficientes se pueden dividir por el mismo número.';
+
+  @override
+  String get dbChangeSubscript =>
+      'Los números pequeños son parte de la sustancia: cambiarlos crea otra sustancia. Cambia el coeficiente de delante.';
+
+  @override
+  String dbCorrect(String equation) {
+    return '¡Ajustada! $equation';
+  }
+
+  @override
+  String get dbHint1 =>
+      'Cuenta cada elemento a ambos lados. Empieza por el elemento que aparece en menos sustancias.';
+
+  @override
+  String dbHint2(String element, int left, int right) {
+    return 'Mira $element: $left a la izquierda, $right a la derecha.';
+  }
+
+  @override
+  String get dbHint2Done =>
+      'Todos los elementos están ajustados: ¿pueden ser menores los coeficientes?';
+
+  @override
+  String dbHint3(String coefficients) {
+    return 'Los coeficientes son $coefficients.';
+  }
 }

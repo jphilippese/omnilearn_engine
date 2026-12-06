@@ -868,4 +868,85 @@ class AppLocalizationsEn extends AppLocalizations {
   String fxCorrect(String formula) {
     return 'Well done! $formula';
   }
+
+  @override
+  String get dbPrompt => 'Balance the equation: adjust the coefficients.';
+
+  @override
+  String get dbReactants => 'Reactants';
+
+  @override
+  String get dbProducts => 'Products';
+
+  @override
+  String dbIncrease(String formula) {
+    return 'More $formula';
+  }
+
+  @override
+  String dbDecrease(String formula) {
+    return 'Less $formula';
+  }
+
+  @override
+  String dbSubscriptLabel(int n, String formula) {
+    return 'subscript $n in $formula';
+  }
+
+  @override
+  String get dbAtomCount => 'Atom count';
+
+  @override
+  String get dbLeft => 'Left';
+
+  @override
+  String get dbRight => 'Right';
+
+  @override
+  String dbElementRow(String element, int left, int right) {
+    return '$element: $left on the left, $right on the right';
+  }
+
+  @override
+  String get dbBalanceTilted => 'The balance is tilted.';
+
+  @override
+  String get dbBalanceLevel => 'The balance is level.';
+
+  @override
+  String get dbCheck => 'Check';
+
+  @override
+  String get dbUnbalanced => 'Not balanced yet: look at the red rows.';
+
+  @override
+  String get dbNotLowest =>
+      'Balanced, but every coefficient can be divided by the same number.';
+
+  @override
+  String get dbChangeSubscript =>
+      'The small numbers belong to the substance: changing them makes a different substance. Change the coefficient in front instead.';
+
+  @override
+  String dbCorrect(String equation) {
+    return 'Balanced! $equation';
+  }
+
+  @override
+  String get dbHint1 =>
+      'Count each element on both sides. Start with the element that appears in the fewest substances.';
+
+  @override
+  String dbHint2(String element, int left, int right) {
+    return 'Look at $element: $left on the left, $right on the right.';
+  }
+
+  @override
+  String get dbHint2Done =>
+      'Every element is balanced: can the coefficients be smaller?';
+
+  @override
+  String dbHint3(String coefficients) {
+    return 'The coefficients are $coefficients.';
+  }
 }

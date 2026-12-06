@@ -262,6 +262,19 @@
    ]
   },
   {
+   "id": "equation_balancing",
+   "order": 85,
+   "gradeBand": "HIGH_15_18",
+   "name": {
+    "en": "Balancing chemical equations",
+    "fr": "Équilibrer une équation chimique",
+    "es": "Ajustar ecuaciones químicas"
+   },
+   "prerequisites": [
+    "mole_mass"
+   ]
+  },
+  {
    "id": "stoichiometry",
    "order": 86,
    "gradeBand": "HIGH_15_18",
@@ -271,7 +284,8 @@
     "es": "Estequiometría simple (2 H₂ + O₂ → 2 H₂O)"
    },
    "prerequisites": [
-    "molar_mass_other"
+    "molar_mass_other",
+    "equation_balancing"
    ]
   },
   {
@@ -513,6 +527,68 @@
     "en": "What happens to your result if the top quantity doubles? Is that what should happen?",
     "fr": "Que devient ton résultat si la grandeur du haut double ? Est-ce ce qui devrait arriver ?",
     "es": "¿Qué le pasa a tu resultado si la magnitud de arriba se duplica? ¿Es lo que debería pasar?"
+   }
+  },
+  {
+   "id": "MC_CHANGE_SUBSCRIPT",
+   "remediationConcept": "equation_balancing",
+   "description": {
+    "en": "Changes a subscript (H2O → H2O2) instead of a coefficient to balance an equation.",
+    "fr": "Modifie un indice (H2O → H2O2) au lieu d'un coefficient pour équilibrer.",
+    "es": "Cambia un subíndice (H2O → H2O2) en lugar de un coeficiente para ajustar."
+   },
+   "learnerHints": {
+    "en": [
+     "Is H2O2 still water?",
+     "The small numbers describe the substance itself.",
+     "Put a number in front of the formula: 2 H2O means two water molecules."
+    ],
+    "fr": [
+     "H2O2, est-ce encore de l'eau ?",
+     "Les petits chiffres décrivent la substance elle-même.",
+     "Mets un nombre devant la formule : 2 H2O, ce sont deux molécules d'eau."
+    ],
+    "es": [
+     "¿H2O2 sigue siendo agua?",
+     "Los números pequeños describen la propia sustancia.",
+     "Pon un número delante de la fórmula: 2 H2O son dos moléculas de agua."
+    ]
+   },
+   "tutorQuestion": {
+    "en": "If you change the small number, is it still the same substance?",
+    "fr": "Si tu changes le petit chiffre, est-ce encore la même substance ?",
+    "es": "Si cambias el número pequeño, ¿sigue siendo la misma sustancia?"
+   }
+  },
+  {
+   "id": "MC_NOT_LOWEST_TERMS",
+   "remediationConcept": "frac_simplify",
+   "description": {
+    "en": "Balances with coefficients that can still be divided (4, 2, 4 instead of 2, 1, 2).",
+    "fr": "Équilibre avec des coefficients encore divisibles (4, 2, 4 au lieu de 2, 1, 2).",
+    "es": "Ajusta con coeficientes que aún se pueden dividir (4, 2, 4 en lugar de 2, 1, 2)."
+   },
+   "learnerHints": {
+    "en": [
+     "Are all your coefficients even?",
+     "Divide every coefficient by the same number.",
+     "Like simplifying a fraction: look for a common divisor."
+    ],
+    "fr": [
+     "Tous tes coefficients sont-ils pairs ?",
+     "Divise tous les coefficients par un même nombre.",
+     "Comme pour simplifier une fraction : cherche un diviseur commun."
+    ],
+    "es": [
+     "¿Todos tus coeficientes son pares?",
+     "Divide todos los coeficientes por el mismo número.",
+     "Como al simplificar una fracción: busca un divisor común."
+    ]
+   },
+   "tutorQuestion": {
+    "en": "Is there a number that divides all your coefficients?",
+    "fr": "Y a-t-il un nombre qui divise tous tes coefficients ?",
+    "es": "¿Hay un número que divida todos tus coeficientes?"
    }
   }
  ],
@@ -8280,6 +8356,321 @@
      },
      "misconceptions": [
       "MC_INVERTED_FORMULA"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "balance_pre",
+   "concept": "equation_balancing",
+   "template": "DYNAMIC_BALANCER",
+   "purpose": "PRE_TEST",
+   "prompt": {
+    "en": "Balance: H2 + O2 → H2O",
+    "fr": "Équilibre : H2 + O2 → H2O",
+    "es": "Ajusta: H2 + O2 → H2O"
+   },
+   "glossary": [
+    "stoichiometry",
+    "mole_ratio"
+   ],
+   "params": {
+    "reactants": [
+     "H2",
+     "O2"
+    ],
+    "products": [
+     "H2O"
+    ],
+    "maxCoefficient": 10
+   },
+   "answer": {
+    "coefficients": [
+     2,
+     1,
+     2
+    ]
+   },
+   "license": "INTERNAL_ORIGINAL",
+   "source": "OmniLearn V0 — contenu original",
+   "reviewStatus": "draft",
+   "steps": [
+    {
+     "id": "balance",
+     "blocks": {
+      "coefficients": [
+       2,
+       1,
+       2
+      ]
+     },
+     "misconceptions": [
+      "MC_CHANGE_SUBSCRIPT",
+      "MC_NOT_LOWEST_TERMS"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "balance_001",
+   "concept": "equation_balancing",
+   "template": "DYNAMIC_BALANCER",
+   "purpose": "PRACTICE",
+   "prompt": {
+    "en": "Balance: N2 + H2 → NH3",
+    "fr": "Équilibre : N2 + H2 → NH3",
+    "es": "Ajusta: N2 + H2 → NH3"
+   },
+   "glossary": [
+    "stoichiometry",
+    "mole_ratio"
+   ],
+   "params": {
+    "reactants": [
+     "N2",
+     "H2"
+    ],
+    "products": [
+     "NH3"
+    ],
+    "maxCoefficient": 10
+   },
+   "answer": {
+    "coefficients": [
+     1,
+     3,
+     2
+    ]
+   },
+   "license": "INTERNAL_ORIGINAL",
+   "source": "OmniLearn V0 — contenu original",
+   "reviewStatus": "draft",
+   "steps": [
+    {
+     "id": "balance",
+     "blocks": {
+      "coefficients": [
+       1,
+       3,
+       2
+      ]
+     },
+     "misconceptions": [
+      "MC_CHANGE_SUBSCRIPT",
+      "MC_NOT_LOWEST_TERMS"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "balance_002",
+   "concept": "equation_balancing",
+   "template": "DYNAMIC_BALANCER",
+   "purpose": "PRACTICE",
+   "prompt": {
+    "en": "Balance: CH4 + O2 → CO2 + H2O",
+    "fr": "Équilibre : CH4 + O2 → CO2 + H2O",
+    "es": "Ajusta: CH4 + O2 → CO2 + H2O"
+   },
+   "glossary": [
+    "stoichiometry",
+    "mole_ratio"
+   ],
+   "params": {
+    "reactants": [
+     "CH4",
+     "O2"
+    ],
+    "products": [
+     "CO2",
+     "H2O"
+    ],
+    "maxCoefficient": 10
+   },
+   "answer": {
+    "coefficients": [
+     1,
+     2,
+     1,
+     2
+    ]
+   },
+   "license": "INTERNAL_ORIGINAL",
+   "source": "OmniLearn V0 — contenu original",
+   "reviewStatus": "draft",
+   "steps": [
+    {
+     "id": "balance",
+     "blocks": {
+      "coefficients": [
+       1,
+       2,
+       1,
+       2
+      ]
+     },
+     "misconceptions": [
+      "MC_CHANGE_SUBSCRIPT",
+      "MC_NOT_LOWEST_TERMS"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "balance_003",
+   "concept": "equation_balancing",
+   "template": "DYNAMIC_BALANCER",
+   "purpose": "PRACTICE",
+   "prompt": {
+    "en": "Balance: Ca(OH)2 + HCl → CaCl2 + H2O",
+    "fr": "Équilibre : Ca(OH)2 + HCl → CaCl2 + H2O",
+    "es": "Ajusta: Ca(OH)2 + HCl → CaCl2 + H2O"
+   },
+   "glossary": [
+    "stoichiometry",
+    "mole_ratio"
+   ],
+   "params": {
+    "reactants": [
+     "Ca(OH)2",
+     "HCl"
+    ],
+    "products": [
+     "CaCl2",
+     "H2O"
+    ],
+    "maxCoefficient": 10
+   },
+   "answer": {
+    "coefficients": [
+     1,
+     2,
+     1,
+     2
+    ]
+   },
+   "license": "INTERNAL_ORIGINAL",
+   "source": "OmniLearn V0 — contenu original",
+   "reviewStatus": "draft",
+   "steps": [
+    {
+     "id": "balance",
+     "blocks": {
+      "coefficients": [
+       1,
+       2,
+       1,
+       2
+      ]
+     },
+     "misconceptions": [
+      "MC_CHANGE_SUBSCRIPT",
+      "MC_NOT_LOWEST_TERMS"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "balance_post",
+   "concept": "equation_balancing",
+   "template": "DYNAMIC_BALANCER",
+   "purpose": "POST_TEST",
+   "prompt": {
+    "en": "Balance: Fe + O2 → Fe2O3",
+    "fr": "Équilibre : Fe + O2 → Fe2O3",
+    "es": "Ajusta: Fe + O2 → Fe2O3"
+   },
+   "glossary": [
+    "stoichiometry",
+    "mole_ratio"
+   ],
+   "params": {
+    "reactants": [
+     "Fe",
+     "O2"
+    ],
+    "products": [
+     "Fe2O3"
+    ],
+    "maxCoefficient": 10
+   },
+   "answer": {
+    "coefficients": [
+     4,
+     3,
+     2
+    ]
+   },
+   "license": "INTERNAL_ORIGINAL",
+   "source": "OmniLearn V0 — contenu original",
+   "reviewStatus": "draft",
+   "steps": [
+    {
+     "id": "balance",
+     "blocks": {
+      "coefficients": [
+       4,
+       3,
+       2
+      ]
+     },
+     "misconceptions": [
+      "MC_CHANGE_SUBSCRIPT",
+      "MC_NOT_LOWEST_TERMS"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "balance_j7",
+   "concept": "equation_balancing",
+   "template": "DYNAMIC_BALANCER",
+   "purpose": "J_PLUS_7",
+   "prompt": {
+    "en": "Balance: C3H8 + O2 → CO2 + H2O",
+    "fr": "Équilibre : C3H8 + O2 → CO2 + H2O",
+    "es": "Ajusta: C3H8 + O2 → CO2 + H2O"
+   },
+   "glossary": [
+    "stoichiometry",
+    "mole_ratio"
+   ],
+   "params": {
+    "reactants": [
+     "C3H8",
+     "O2"
+    ],
+    "products": [
+     "CO2",
+     "H2O"
+    ],
+    "maxCoefficient": 10
+   },
+   "answer": {
+    "coefficients": [
+     1,
+     5,
+     3,
+     4
+    ]
+   },
+   "license": "INTERNAL_ORIGINAL",
+   "source": "OmniLearn V0 — contenu original",
+   "reviewStatus": "draft",
+   "steps": [
+    {
+     "id": "balance",
+     "blocks": {
+      "coefficients": [
+       1,
+       5,
+       3,
+       4
+      ]
+     },
+     "misconceptions": [
+      "MC_CHANGE_SUBSCRIPT",
+      "MC_NOT_LOWEST_TERMS"
      ]
     }
    ]

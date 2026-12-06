@@ -76,6 +76,7 @@ void main() {
           'molar_mass_other',
           'formula_rearrange',
           'molarity',
+          'equation_balancing',
           'stoichiometry',
           'sat_rates',
           'sat_linear',
@@ -119,6 +120,7 @@ void main() {
         ItemTemplate.stepSolver,
         ItemTemplate.dimensionalAnalysisBuilder,
         ItemTemplate.formulaRebuilder,
+        ItemTemplate.dynamicBalancer,
       });
       expect(
         seed.items.where(
@@ -253,11 +255,11 @@ void main() {
       await importer.import(seed);
       await importer.import(seed);
 
-      expect(await db.select(db.concepts).get(), hasLength(23));
+      expect(await db.select(db.concepts).get(), hasLength(24));
       expect(await db.select(db.items).get(), hasLength(seed.items.length));
       expect(await db.select(db.itemSteps).get(), hasLength(seed.steps.length));
       expect(await db.select(db.glossaryTerms).get(), hasLength(26));
-      expect(await db.select(db.misconceptions).get(), hasLength(8));
+      expect(await db.select(db.misconceptions).get(), hasLength(10));
 
       final prereqs = await db.conceptGraphDao.allPrerequisites('mole_mass');
       expect(

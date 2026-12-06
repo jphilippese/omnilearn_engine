@@ -667,5 +667,90 @@
         "type": "String"
       }
     }
+  },
+  "dbPrompt": "Balance the equation: adjust the coefficients.",
+  "dbReactants": "Reactants",
+  "dbProducts": "Products",
+  "dbIncrease": "More {formula}",
+  "@dbIncrease": {
+    "placeholders": {
+      "formula": {
+        "type": "String"
+      }
+    }
+  },
+  "dbDecrease": "Less {formula}",
+  "@dbDecrease": {
+    "placeholders": {
+      "formula": {
+        "type": "String"
+      }
+    }
+  },
+  "dbSubscriptLabel": "subscript {n} in {formula}",
+  "@dbSubscriptLabel": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "formula": {
+        "type": "String"
+      }
+    }
+  },
+  "dbAtomCount": "Atom count",
+  "dbLeft": "Left",
+  "dbRight": "Right",
+  "dbElementRow": "{element}: {left} on the left, {right} on the right",
+  "@dbElementRow": {
+    "placeholders": {
+      "element": {
+        "type": "String"
+      },
+      "left": {
+        "type": "int"
+      },
+      "right": {
+        "type": "int"
+      }
+    }
+  },
+  "dbBalanceTilted": "The balance is tilted.",
+  "dbBalanceLevel": "The balance is level.",
+  "dbCheck": "Check",
+  "dbUnbalanced": "Not balanced yet: look at the red rows.",
+  "dbNotLowest": "Balanced, but every coefficient can be divided by the same number.",
+  "dbChangeSubscript": "The small numbers belong to the substance: changing them makes a different substance. Change the coefficient in front instead.",
+  "dbCorrect": "Balanced! {equation}",
+  "@dbCorrect": {
+    "placeholders": {
+      "equation": {
+        "type": "String"
+      }
+    }
+  },
+  "dbHint1": "Count each element on both sides. Start with the element that appears in the fewest substances.",
+  "dbHint2": "Look at {element}: {left} on the left, {right} on the right.",
+  "@dbHint2": {
+    "placeholders": {
+      "element": {
+        "type": "String"
+      },
+      "left": {
+        "type": "int"
+      },
+      "right": {
+        "type": "int"
+      }
+    }
+  },
+  "dbHint2Done": "Every element is balanced: can the coefficients be smaller?",
+  "dbHint3": "The coefficients are {coefficients}.",
+  "@dbHint3": {
+    "placeholders": {
+      "coefficients": {
+        "type": "String"
+      }
+    }
   }
 }
