@@ -98,7 +98,13 @@ void main() {
     await tapKey(tester, 'session_next');
     await tester.pumpAndSettle();
 
+    // Concept nouveau : la micro-leçon s'ouvre après le pré-test (T5.3).
+    expect(find.text('Carte 1 sur 3'), findsOneWidget);
+    expect(find.textContaining('Une équation est une balance'), findsOneWidget);
+    await finishLesson(tester);
+
     expect(find.text('Résous x + 7 = 12.'), findsOneWidget);
+    expect(find.byKey(const Key('session_review_lesson')), findsOneWidget);
     expect(find.text('Activité 2/3'), findsOneWidget);
 
     await tapKey(tester, 'glossary_inverse_operation');
@@ -145,6 +151,9 @@ void main() {
     expect(await db.select(db.reviewStates).get(), isEmpty);
     await tapKey(tester, 'session_next');
     await tester.pumpAndSettle();
+    expect(find.text('Card 1 of 3'), findsOneWidget);
+    expect(find.textContaining('The mole counts particles'), findsOneWidget);
+    await finishLesson(tester);
 
     expect(
       find.text('What is the mass of 2.50 mol of sodium chloride '
@@ -196,6 +205,8 @@ void main() {
     expect(find.text('Bravo ! n = m / M'), findsOneWidget);
     await tapKey(tester, 'session_next');
     await tester.pumpAndSettle();
+    expect(find.text('Carte 1 sur 3'), findsOneWidget);
+    await finishLesson(tester);
     expect(
         find.text('Concentration d\'une solution : construis la formule '
             'de C.'),
@@ -242,6 +253,10 @@ void main() {
     await tester.pumpAndSettle();
     await tapKey(tester, 'session_next');
     await tester.pumpAndSettle();
+    // Micro-leçon en espagnol (brouillon servi en debug).
+    expect(find.text('Tarjeta 1 de 3'), findsOneWidget);
+    expect(find.textContaining('Una ecuación es una balanza'), findsOneWidget);
+    await finishLesson(tester);
     expect(find.text('Resuelve x + 7 = 12.'), findsOneWidget);
 
     // Indice de l'item en espagnol (contenu du seed).

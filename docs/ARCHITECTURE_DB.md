@@ -42,6 +42,7 @@
 - Version 3 (T4.1) : + concept `formula_rearrange` (6 items `FORMULA_REBUILDER`) et erreur type `MC_INVERTED_FORMULA` — 23 concepts, 8 erreurs types.
 - Version 3 (T4.2) : + concept `equation_balancing` (6 items `DYNAMIC_BALANCER`, prérequis de `stoichiometry`) et erreurs types `MC_CHANGE_SUBSCRIPT`, `MC_NOT_LOWEST_TERMS` — 24 concepts, 10 erreurs types.
 - Version 4 (T4.4) : fil complet — 45 concepts (primaire 10, collège 19, lycée 16), 240 items (chaque concept : pré-test, ≥ 2 pratiques, post-test, J+7 ; positionnement dans les 3 tranches), 10 erreurs types, 38 termes de glossaire. Tout en `draft` jusqu'à la relecture (`docs/review/RAPPORT_RELECTURE.md`).
+- Version 5 (T5.4) : + une micro-leçon par concept (45 leçons EN/FR/ES en `draft`) ; items, erreurs types et glossaire inchangés.
 - `review_status` : le seed est livré en `draft`. Les builds release ne servent que les items `signed` ; les traductions du glossaire ont `reviewer = null` (l'espagnol non relu se replie sur l'anglais).
 
 ## Séances, reprise et FSRS (T2.4)
@@ -103,3 +104,10 @@
   - `reviewStatus` (`draft` | `signed`) et `reviewer` (« Nom (AAAA-MM-JJ) », obligatoire si signée).
 - Validation : `en` + `fr` obligatoires, langues connues uniquement, 3–4 étapes, TeX non vide à accolades équilibrées (l'analyse complète par `flutter_math_fork` est faite par les tests de rendu).
 - Relecture : `dart run tool/review_content.dart sign-lesson --reviewer "Nom" (--concept ID,ID | --all) [--date AAAA-MM-JJ]` ; le rapport comporte une section « Micro-leçon » par concept. La relecture d'une leçon est indépendante de celle des items.
+
+## Micro-leçons : lecture, parcours et séance (T5.2 – T5.4)
+- Lecture : `LessonRepository` (`lib/features/lesson/data/`) relit les colonnes de `concepts`. En release (`allowDraftContent = false`, comme pour les items), une leçon `draft` n'est jamais montrée : ni icône, ni ouverture automatique, ni bouton en séance.
+- Ouverture automatique (`shouldAutoOpen`) : leçon affichable, `MIN(procedural_mastery_pct, conceptual_mastery_pct) < 20` (0 sans ligne `review_states`) et aucune ligne `attempt_events` sur un item `PRACTICE` du concept. Les tentatives de `PRE_TEST` ne comptent pas : dans la séance d'un concept, la leçon s'ouvre juste avant le premier item de pratique, après le pré-test, pour ne pas fausser le gain pré → post.
+- Séance : bouton « Revoir la leçon » sur les items `PRACTICE` d'une séance `practice` uniquement (jamais pendant positionnement, pré-/post-tests ni échauffement J+7). La leçon s'ouvre par-dessus la séance : l'état du gabarit et `active_session_snapshots` restent inchangés, les chronomètres de l'item (`duration_ms`, temps d'écran) sont suspendus pendant la lecture. Consulter une leçon n'écrit aucune ligne.
+- Contenu (T5.4) : 45 leçons (une par concept) en EN/FR/ES, toutes en `draft` ; exemples résolus différents des items de pratique. Contrôles : `test/features/lesson/lesson_content_test.dart` (rendu des 45 leçons à 360 dp en FR ×2 et EN ×1, formules analysées par `flutter_math_fork`, lecture vocale de chaque carte et étape) et `test/l10n/spanish_coverage_test.dart` (tout texte de leçon en `es`).
+- Taille (6 déc. 2026, après Sprint 5) : arm64-v8a 24,63 Mo · armeabi-v7a 20,98 Mo · x86_64 26,24 Mo (+0,2 Mo environ), aucune permission réseau. `check_release_size.sh` avertit tant qu'aucune leçon n'est signée.

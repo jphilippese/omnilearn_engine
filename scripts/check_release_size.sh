@@ -63,7 +63,16 @@ for apk in build/app/outputs/flutter-apk/app-*-release.apk; do
   fi
 done
 # Contenu : en release, seuls les items signés sont servis.
-signed=$(grep -c '"reviewStatus": "signed"' assets/seed/curriculum_v1.json || true)
+# Une leçon signée porte aussi `reviewStatus: signed` et, elle seule, une clé
+# `reviewer` (T5.1) : on la décompte des items.
+signed_all=$(grep -c '"reviewStatus": "signed"' assets/seed/curriculum_v1.json || true)
+lessons_signed=$(grep -c '"reviewer": "' assets/seed/curriculum_v1.json || true)
+signed=$((signed_all - lessons_signed))
+if (( lessons_signed == 0 )); then
+  echo "AVERTISSEMENT : aucune micro-leçon signée — l'APK release n'affichera aucune leçon (dart run tool/review_content.dart sign-lesson)."
+else
+  echo "OK    contenu : $lessons_signed micro-leçon(s) signée(s)"
+fi
 if (( signed == 0 )); then
   echo "AVERTISSEMENT : aucun item signé — l'APK release ne proposera aucune activité (voir docs/RELEASE.md)."
 else

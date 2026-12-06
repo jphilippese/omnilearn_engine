@@ -36,8 +36,9 @@ void main() {
     expect(missing, isEmpty, reason: missing.join(', '));
   });
 
-  test('contenu : consignes, indices, erreurs types, noms et glossaire en ES',
-      () {
+  test(
+      'contenu : consignes, indices, erreurs types, noms, leçons et glossaire '
+      'en ES', () {
     final curriculum = json(SeedAssets.curriculum);
     final glossary = json(SeedAssets.glossary);
     final missing = <String>[];
@@ -62,6 +63,21 @@ void main() {
     for (final c
         in (curriculum['concepts']! as List).cast<Map<String, Object?>>()) {
       text(c['name'], 'concept ${c['id']}');
+      // Micro-leçon (T5.4) : chaque texte lu ou affiché.
+      final lesson = c['lesson'] as Map<String, Object?>?;
+      if (lesson == null) continue;
+      final key = lesson['keyIdea']! as Map<String, Object?>;
+      text(key['text'], '${c['id']}.lesson.keyIdea.text');
+      text(key['analogy'], '${c['id']}.lesson.keyIdea.analogy');
+      final example = lesson['workedExample']! as Map<String, Object?>;
+      text(example['problem'], '${c['id']}.lesson.problem');
+      for (final (i, step)
+          in (example['steps']! as List).cast<Map<String, Object?>>().indexed) {
+        text(step['text'], '${c['id']}.lesson.steps[$i]');
+      }
+      final pitfall = lesson['commonPitfall']! as Map<String, Object?>;
+      text(pitfall['mistake'], '${c['id']}.lesson.mistake');
+      text(pitfall['fix'], '${c['id']}.lesson.fix');
     }
     for (final m in (curriculum['misconceptions']! as List)
         .cast<Map<String, Object?>>()) {

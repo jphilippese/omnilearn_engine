@@ -16,10 +16,15 @@ import '../../helpers/test_database.dart';
 final curriculumText = File(SeedAssets.curriculum).readAsStringSync();
 final glossaryText = File(SeedAssets.glossary).readAsStringSync();
 
-/// Curriculum du seed avec [lesson] posée sur le premier concept.
+/// Curriculum du seed sans ses leçons, avec [lesson] posée sur le premier
+/// concept.
 Map<String, Object?> withLesson(Map<String, Object?>? lesson) {
   final json = ContentReview.decode(curriculumText);
-  final first = (json['concepts']! as List).first as Map<String, Object?>;
+  final concepts = (json['concepts']! as List).cast<Map<String, Object?>>();
+  for (final c in concepts) {
+    c.remove('lesson');
+  }
+  final first = concepts.first;
   if (lesson == null) {
     first.remove('lesson');
   } else {

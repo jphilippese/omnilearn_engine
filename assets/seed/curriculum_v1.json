@@ -1,5 +1,5 @@
 {
- "version": 4,
+ "version": 5,
  "concepts": [
   {
    "id": "frac_represent",
@@ -10,7 +10,65 @@
     "fr": "Représenter une fraction",
     "es": "Representar una fracción"
    },
-   "prerequisites": []
+   "prerequisites": [],
+   "lesson": {
+    "reviewStatus": "draft",
+    "keyIdea": {
+     "text": {
+      "en": "A fraction names equal parts of one whole: the bottom number says how many equal parts, the top number says how many we take.",
+      "fr": "Une fraction désigne des parts égales d'un tout : le nombre du bas dit en combien de parts égales on coupe, le nombre du haut dit combien on en prend.",
+      "es": "Una fracción nombra partes iguales de un todo: el número de abajo dice en cuántas partes iguales se corta y el de arriba cuántas se toman."
+     },
+     "analogy": {
+      "en": "Cut a cake into 4 equal slices and eat 3 of them: you have eaten 3/4 of the cake.",
+      "fr": "Coupe un gâteau en 4 parts égales et manges-en 3 : tu as mangé les 3/4 du gâteau.",
+      "es": "Corta un pastel en 4 trozos iguales y cómete 3: te has comido 3/4 del pastel."
+     }
+    },
+    "workedExample": {
+     "problem": {
+      "en": "Show 2/5 of a chocolate bar.",
+      "fr": "Montre les 2/5 d'une tablette de chocolat.",
+      "es": "Muestra 2/5 de una tableta de chocolate."
+     },
+     "steps": [
+      {
+       "text": {
+        "en": "Look at the bottom number, 5: cut the bar into 5 equal parts.",
+        "fr": "Regarde le nombre du bas, 5 : coupe la tablette en 5 parts égales.",
+        "es": "Mira el número de abajo, 5: corta la tableta en 5 partes iguales."
+       }
+      },
+      {
+       "text": {
+        "en": "Look at the top number, 2: colour 2 of these parts.",
+        "fr": "Regarde le nombre du haut, 2 : colorie 2 de ces parts.",
+        "es": "Mira el número de arriba, 2: colorea 2 de esas partes."
+       }
+      },
+      {
+       "text": {
+        "en": "2 coloured parts out of 5 equal parts: that is 2/5 of the bar.",
+        "fr": "2 parts coloriées sur 5 parts égales : ce sont les 2/5 de la tablette.",
+        "es": "2 partes coloreadas de 5 partes iguales: son 2/5 de la tableta."
+       },
+       "tex": "\\frac{2}{5}"
+      }
+     ]
+    },
+    "commonPitfall": {
+     "mistake": {
+      "en": "Cutting the bar into parts of different sizes.",
+      "fr": "Couper la tablette en parts de tailles différentes.",
+      "es": "Cortar la tableta en partes de tamaños distintos."
+     },
+     "fix": {
+      "en": "All the parts must be the same size, otherwise it is not a fraction of the bar.",
+      "fr": "Toutes les parts doivent avoir la même taille, sinon ce n'est pas une fraction de la tablette.",
+      "es": "Todas las partes deben tener el mismo tamaño; si no, no es una fracción de la tableta."
+     }
+    }
+   }
   },
   {
    "id": "frac_equivalent",
@@ -23,7 +81,69 @@
    },
    "prerequisites": [
     "frac_represent"
-   ]
+   ],
+   "lesson": {
+    "reviewStatus": "draft",
+    "keyIdea": {
+     "text": {
+      "en": "Equivalent fractions show the same amount with a different number of parts: multiply (or divide) the top and the bottom by the same number.",
+      "fr": "Des fractions équivalentes montrent la même quantité avec un nombre de parts différent : on multiplie (ou on divise) le haut et le bas par le même nombre.",
+      "es": "Las fracciones equivalentes muestran la misma cantidad con otro número de partes: se multiplica (o divide) arriba y abajo por el mismo número."
+     },
+     "analogy": {
+      "en": "Half a pizza cut into 2 big slices or into 4 smaller slices is still the same amount of pizza.",
+      "fr": "Une demi-pizza coupée en 2 grandes parts ou en 4 plus petites, c'est toujours la même quantité de pizza.",
+      "es": "Media pizza cortada en 2 trozos grandes o en 4 más pequeños sigue siendo la misma cantidad de pizza."
+     }
+    },
+    "workedExample": {
+     "problem": {
+      "en": "Write 2/3 with 9 equal parts.",
+      "fr": "Écris 2/3 avec 9 parts égales.",
+      "es": "Escribe 2/3 con 9 partes iguales."
+     },
+     "steps": [
+      {
+       "text": {
+        "en": "We go from 3 parts to 9 parts: 3 × 3 = 9. Each part is cut into 3.",
+        "fr": "On passe de 3 parts à 9 parts : 3 × 3 = 9. Chaque part est coupée en 3.",
+        "es": "Pasamos de 3 partes a 9 partes: 3 × 3 = 9. Cada parte se corta en 3."
+       },
+       "tex": "3 \\times 3 = 9"
+      },
+      {
+       "text": {
+        "en": "Multiply the top by 3 as well: 2 × 3 = 6.",
+        "fr": "Multiplie aussi le haut par 3 : 2 × 3 = 6.",
+        "es": "Multiplica también el de arriba por 3: 2 × 3 = 6."
+       },
+       "tex": "2 \\times 3 = 6"
+      },
+      {
+       "text": {
+        "en": "So 2/3 = 6/9: the same amount, with smaller parts.",
+        "fr": "Donc 2/3 = 6/9 : la même quantité, avec des parts plus petites.",
+        "es": "Así que 2/3 = 6/9: la misma cantidad, con partes más pequeñas."
+       },
+       "tex": "\\frac{2}{3} = \\frac{2 \\times 3}{3 \\times 3} = \\frac{6}{9}"
+      }
+     ]
+    },
+    "commonPitfall": {
+     "mistake": {
+      "en": "Adding the same number to the top and the bottom: 2/3 is not equal to 3/4.",
+      "fr": "Ajouter le même nombre en haut et en bas : 2/3 n'est pas égal à 3/4.",
+      "es": "Sumar el mismo número arriba y abajo: 2/3 no es igual a 3/4."
+     },
+     "fix": {
+      "en": "Always multiply (or divide) the top and the bottom by the same number.",
+      "fr": "Multiplie (ou divise) toujours le haut et le bas par le même nombre.",
+      "es": "Multiplica (o divide) siempre arriba y abajo por el mismo número."
+     },
+     "wrongTex": "\\frac{2+1}{3+1} = \\frac{3}{4}",
+     "rightTex": "\\frac{2 \\times 3}{3 \\times 3} = \\frac{6}{9}"
+    }
+   }
   },
   {
    "id": "frac_compare",
@@ -36,7 +156,77 @@
    },
    "prerequisites": [
     "frac_equivalent"
-   ]
+   ],
+   "lesson": {
+    "reviewStatus": "draft",
+    "keyIdea": {
+     "text": {
+      "en": "To compare two fractions, write them with the same number of parts (the same denominator), then compare the tops.",
+      "fr": "Pour comparer deux fractions, écris-les avec le même nombre de parts (le même dénominateur), puis compare les nombres du haut.",
+      "es": "Para comparar dos fracciones, escríbelas con el mismo número de partes (el mismo denominador) y compara los números de arriba."
+     },
+     "analogy": {
+      "en": "It is hard to compare 2 big slices with 3 small slices: cut everything the same size, then just count.",
+      "fr": "Difficile de comparer 2 grandes parts et 3 petites : coupe tout à la même taille, puis compte.",
+      "es": "Es difícil comparar 2 trozos grandes con 3 pequeños: córtalo todo del mismo tamaño y luego cuenta."
+     }
+    },
+    "workedExample": {
+     "problem": {
+      "en": "Which is bigger: 3/5 or 2/3?",
+      "fr": "Qui est le plus grand : 3/5 ou 2/3 ?",
+      "es": "¿Cuál es mayor: 3/5 o 2/3?"
+     },
+     "steps": [
+      {
+       "text": {
+        "en": "Find a number of parts that works for both: 5 × 3 = 15.",
+        "fr": "Trouve un nombre de parts qui convient aux deux : 5 × 3 = 15.",
+        "es": "Busca un número de partes que sirva para las dos: 5 × 3 = 15."
+       },
+       "tex": "5 \\times 3 = 15"
+      },
+      {
+       "text": {
+        "en": "3/5 = 9/15.",
+        "fr": "3/5 = 9/15.",
+        "es": "3/5 = 9/15."
+       },
+       "tex": "\\frac{3}{5} = \\frac{3 \\times 3}{5 \\times 3} = \\frac{9}{15}"
+      },
+      {
+       "text": {
+        "en": "2/3 = 10/15.",
+        "fr": "2/3 = 10/15.",
+        "es": "2/3 = 10/15."
+       },
+       "tex": "\\frac{2}{3} = \\frac{2 \\times 5}{3 \\times 5} = \\frac{10}{15}"
+      },
+      {
+       "text": {
+        "en": "10 parts is more than 9 parts of the same size: 2/3 is bigger than 3/5.",
+        "fr": "10 parts, c'est plus que 9 parts de même taille : 2/3 est plus grand que 3/5.",
+        "es": "10 partes son más que 9 partes del mismo tamaño: 2/3 es mayor que 3/5."
+       },
+       "tex": "\\frac{10}{15} > \\frac{9}{15}"
+      }
+     ]
+    },
+    "commonPitfall": {
+     "mistake": {
+      "en": "Thinking that 1/8 is bigger than 1/4 because 8 is bigger than 4.",
+      "fr": "Croire que 1/8 est plus grand que 1/4 parce que 8 est plus grand que 4.",
+      "es": "Creer que 1/8 es mayor que 1/4 porque 8 es mayor que 4."
+     },
+     "fix": {
+      "en": "The more parts you cut, the smaller each part: 1/8 is smaller than 1/4.",
+      "fr": "Plus on coupe de parts, plus chaque part est petite : 1/8 est plus petit que 1/4.",
+      "es": "Cuantas más partes cortas, más pequeña es cada una: 1/8 es menor que 1/4."
+     },
+     "wrongTex": "\\frac{1}{8} > \\frac{1}{4}",
+     "rightTex": "\\frac{1}{8} < \\frac{1}{4}"
+    }
+   }
   },
   {
    "id": "frac_simplify",
@@ -49,7 +239,69 @@
    },
    "prerequisites": [
     "frac_equivalent"
-   ]
+   ],
+   "lesson": {
+    "reviewStatus": "draft",
+    "keyIdea": {
+     "text": {
+      "en": "Simplifying a fraction means writing the same amount with fewer, bigger parts: divide the top and the bottom by the same number.",
+      "fr": "Simplifier une fraction, c'est écrire la même quantité avec moins de parts, plus grandes : on divise le haut et le bas par le même nombre.",
+      "es": "Simplificar una fracción es escribir la misma cantidad con menos partes, más grandes: se divide arriba y abajo por el mismo número."
+     },
+     "analogy": {
+      "en": "6 small slices out of 8 of a pizza is the same as 3 big slices out of 4.",
+      "fr": "6 petites parts sur 8 d'une pizza, c'est pareil que 3 grandes parts sur 4.",
+      "es": "6 trozos pequeños de 8 de una pizza es lo mismo que 3 trozos grandes de 4."
+     }
+    },
+    "workedExample": {
+     "problem": {
+      "en": "Simplify 9/12.",
+      "fr": "Simplifie 9/12.",
+      "es": "Simplifica 9/12."
+     },
+     "steps": [
+      {
+       "text": {
+        "en": "Find a number that divides both 9 and 12: 3.",
+        "fr": "Trouve un nombre qui divise à la fois 9 et 12 : 3.",
+        "es": "Busca un número que divida a la vez 9 y 12: 3."
+       },
+       "tex": "9 = 3 \\times 3 \\qquad 12 = 3 \\times 4"
+      },
+      {
+       "text": {
+        "en": "Divide the top and the bottom by 3.",
+        "fr": "Divise le haut et le bas par 3.",
+        "es": "Divide arriba y abajo entre 3."
+       },
+       "tex": "\\frac{9}{12} = \\frac{9 \\div 3}{12 \\div 3}"
+      },
+      {
+       "text": {
+        "en": "9/12 = 3/4. 3 and 4 have no common divisor left: the fraction is fully simplified.",
+        "fr": "9/12 = 3/4. 3 et 4 n'ont plus de diviseur commun : la fraction est entièrement simplifiée.",
+        "es": "9/12 = 3/4. 3 y 4 ya no tienen divisor común: la fracción está totalmente simplificada."
+       },
+       "tex": "\\frac{9}{12} = \\frac{3}{4}"
+      }
+     ]
+    },
+    "commonPitfall": {
+     "mistake": {
+      "en": "Dividing only the top, or only the bottom.",
+      "fr": "Diviser seulement le haut, ou seulement le bas.",
+      "es": "Dividir solo el número de arriba, o solo el de abajo."
+     },
+     "fix": {
+      "en": "Divide the top AND the bottom by the same number.",
+      "fr": "Divise le haut ET le bas par le même nombre.",
+      "es": "Divide arriba Y abajo entre el mismo número."
+     },
+     "wrongTex": "\\frac{9}{12} = \\frac{3}{12}",
+     "rightTex": "\\frac{9 \\div 3}{12 \\div 3} = \\frac{3}{4}"
+    }
+   }
   },
   {
    "id": "frac_add_like",
@@ -62,7 +314,68 @@
    },
    "prerequisites": [
     "frac_represent"
-   ]
+   ],
+   "lesson": {
+    "reviewStatus": "draft",
+    "keyIdea": {
+     "text": {
+      "en": "When the parts are the same size (same denominator), add the tops and keep the bottom.",
+      "fr": "Quand les parts ont la même taille (même dénominateur), on additionne les nombres du haut et on garde celui du bas.",
+      "es": "Cuando las partes son del mismo tamaño (mismo denominador), se suman los de arriba y se conserva el de abajo."
+     },
+     "analogy": {
+      "en": "2 slices plus 3 slices of the same pizza make 5 slices: the slices did not change size.",
+      "fr": "2 parts plus 3 parts de la même pizza font 5 parts : les parts n'ont pas changé de taille.",
+      "es": "2 trozos más 3 trozos de la misma pizza son 5 trozos: los trozos no cambiaron de tamaño."
+     }
+    },
+    "workedExample": {
+     "problem": {
+      "en": "Mia reads 2/7 of a book on Monday and 3/7 on Tuesday. How much has she read?",
+      "fr": "Mia lit 2/7 d'un livre lundi et 3/7 mardi. Quelle part a-t-elle lue ?",
+      "es": "Mía lee 2/7 de un libro el lunes y 3/7 el martes. ¿Qué parte ha leído?"
+     },
+     "steps": [
+      {
+       "text": {
+        "en": "Same denominator, 7: the parts are the same size.",
+        "fr": "Même dénominateur, 7 : les parts ont la même taille.",
+        "es": "Mismo denominador, 7: las partes son del mismo tamaño."
+       }
+      },
+      {
+       "text": {
+        "en": "Add the tops: 2 + 3 = 5.",
+        "fr": "Additionne les nombres du haut : 2 + 3 = 5.",
+        "es": "Suma los de arriba: 2 + 3 = 5."
+       },
+       "tex": "2 + 3 = 5"
+      },
+      {
+       "text": {
+        "en": "Keep the bottom: she has read 5/7 of the book.",
+        "fr": "Garde celui du bas : elle a lu les 5/7 du livre.",
+        "es": "Conserva el de abajo: ha leído 5/7 del libro."
+       },
+       "tex": "\\frac{2}{7} + \\frac{3}{7} = \\frac{5}{7}"
+      }
+     ]
+    },
+    "commonPitfall": {
+     "mistake": {
+      "en": "Adding the bottoms too.",
+      "fr": "Additionner aussi les nombres du bas.",
+      "es": "Sumar también los de abajo."
+     },
+     "fix": {
+      "en": "The size of the parts does not change: keep the denominator 7.",
+      "fr": "La taille des parts ne change pas : garde le dénominateur 7.",
+      "es": "El tamaño de las partes no cambia: conserva el denominador 7."
+     },
+     "wrongTex": "\\frac{2}{7} + \\frac{3}{7} = \\frac{5}{14}",
+     "rightTex": "\\frac{2}{7} + \\frac{3}{7} = \\frac{5}{7}"
+    }
+   }
   },
   {
    "id": "frac_add",
@@ -75,7 +388,69 @@
    },
    "prerequisites": [
     "frac_equivalent"
-   ]
+   ],
+   "lesson": {
+    "reviewStatus": "draft",
+    "keyIdea": {
+     "text": {
+      "en": "To add fractions with different denominators, first cut them into parts of the same size, then add the tops.",
+      "fr": "Pour additionner des fractions de dénominateurs différents, coupe-les d'abord en parts de même taille, puis additionne les nombres du haut.",
+      "es": "Para sumar fracciones con denominadores distintos, córtalas primero en partes del mismo tamaño y luego suma los de arriba."
+     },
+     "analogy": {
+      "en": "You cannot add 1 big slice and 1 small slice directly: cut the big one so that all the slices are the same size.",
+      "fr": "On ne peut pas additionner directement 1 grande part et 1 petite : coupe la grande pour que toutes les parts aient la même taille.",
+      "es": "No puedes sumar directamente 1 trozo grande y 1 pequeño: corta el grande para que todos los trozos tengan el mismo tamaño."
+     }
+    },
+    "workedExample": {
+     "problem": {
+      "en": "Add 1/2 + 1/8.",
+      "fr": "Calcule 1/2 + 1/8.",
+      "es": "Calcula 1/2 + 1/8."
+     },
+     "steps": [
+      {
+       "text": {
+        "en": "Common denominator: 8, because 2 × 4 = 8.",
+        "fr": "Dénominateur commun : 8, car 2 × 4 = 8.",
+        "es": "Denominador común: 8, porque 2 × 4 = 8."
+       },
+       "tex": "2 \\times 4 = 8"
+      },
+      {
+       "text": {
+        "en": "Write 1/2 in eighths: 1/2 = 4/8.",
+        "fr": "Écris 1/2 en huitièmes : 1/2 = 4/8.",
+        "es": "Escribe 1/2 en octavos: 1/2 = 4/8."
+       },
+       "tex": "\\frac{1}{2} = \\frac{1 \\times 4}{2 \\times 4} = \\frac{4}{8}"
+      },
+      {
+       "text": {
+        "en": "Add the tops: 4/8 + 1/8 = 5/8.",
+        "fr": "Additionne les nombres du haut : 4/8 + 1/8 = 5/8.",
+        "es": "Suma los de arriba: 4/8 + 1/8 = 5/8."
+       },
+       "tex": "\\frac{4}{8} + \\frac{1}{8} = \\frac{5}{8}"
+      }
+     ]
+    },
+    "commonPitfall": {
+     "mistake": {
+      "en": "Adding the tops together and the bottoms together.",
+      "fr": "Additionner les nombres du haut entre eux et ceux du bas entre eux.",
+      "es": "Sumar los de arriba entre sí y los de abajo entre sí."
+     },
+     "fix": {
+      "en": "First the same denominator, then add only the tops.",
+      "fr": "D'abord le même dénominateur, puis on additionne seulement les nombres du haut.",
+      "es": "Primero el mismo denominador y luego suma solo los de arriba."
+     },
+     "wrongTex": "\\frac{1}{2} + \\frac{1}{8} = \\frac{2}{10}",
+     "rightTex": "\\frac{4}{8} + \\frac{1}{8} = \\frac{5}{8}"
+    }
+   }
   },
   {
    "id": "frac_multiply_whole",
@@ -88,7 +463,69 @@
    },
    "prerequisites": [
     "frac_add_like"
-   ]
+   ],
+   "lesson": {
+    "reviewStatus": "draft",
+    "keyIdea": {
+     "text": {
+      "en": "Multiplying a fraction by a whole number means adding it several times: multiply the top, keep the bottom.",
+      "fr": "Multiplier une fraction par un nombre entier, c'est l'additionner plusieurs fois : on multiplie le haut et on garde le bas.",
+      "es": "Multiplicar una fracción por un número entero es sumarla varias veces: se multiplica el de arriba y se conserva el de abajo."
+     },
+     "analogy": {
+      "en": "3 friends each eat 2/10 of a cake: together they eat 6/10 of the cake.",
+      "fr": "3 amis mangent chacun 2/10 d'un gâteau : ensemble, ils en mangent les 6/10.",
+      "es": "3 amigos se comen cada uno 2/10 de un pastel: juntos se comen 6/10 del pastel."
+     }
+    },
+    "workedExample": {
+     "problem": {
+      "en": "Calculate 4 × 2/9.",
+      "fr": "Calcule 4 × 2/9.",
+      "es": "Calcula 4 × 2/9."
+     },
+     "steps": [
+      {
+       "text": {
+        "en": "4 × 2/9 means 2/9 + 2/9 + 2/9 + 2/9.",
+        "fr": "4 × 2/9, c'est 2/9 + 2/9 + 2/9 + 2/9.",
+        "es": "4 × 2/9 es 2/9 + 2/9 + 2/9 + 2/9."
+       },
+       "tex": "4 \\times \\frac{2}{9} = \\frac{2}{9} + \\frac{2}{9} + \\frac{2}{9} + \\frac{2}{9}"
+      },
+      {
+       "text": {
+        "en": "Multiply the top: 4 × 2 = 8.",
+        "fr": "Multiplie le haut : 4 × 2 = 8.",
+        "es": "Multiplica el de arriba: 4 × 2 = 8."
+       },
+       "tex": "4 \\times 2 = 8"
+      },
+      {
+       "text": {
+        "en": "Keep the bottom: 4 × 2/9 = 8/9.",
+        "fr": "Garde le bas : 4 × 2/9 = 8/9.",
+        "es": "Conserva el de abajo: 4 × 2/9 = 8/9."
+       },
+       "tex": "4 \\times \\frac{2}{9} = \\frac{8}{9}"
+      }
+     ]
+    },
+    "commonPitfall": {
+     "mistake": {
+      "en": "Multiplying the bottom as well.",
+      "fr": "Multiplier aussi le nombre du bas.",
+      "es": "Multiplicar también el de abajo."
+     },
+     "fix": {
+      "en": "Only the number of parts grows; the parts are still ninths.",
+      "fr": "Seul le nombre de parts augmente ; les parts restent des neuvièmes.",
+      "es": "Solo aumenta el número de partes; las partes siguen siendo novenos."
+     },
+     "wrongTex": "4 \\times \\frac{2}{9} = \\frac{8}{36}",
+     "rightTex": "4 \\times \\frac{2}{9} = \\frac{8}{9}"
+    }
+   }
   },
   {
    "id": "frac_decimal",
@@ -101,7 +538,69 @@
    },
    "prerequisites": [
     "frac_equivalent"
-   ]
+   ],
+   "lesson": {
+    "reviewStatus": "draft",
+    "keyIdea": {
+     "text": {
+      "en": "Tenths link fractions and decimals: 1/10 = 0.1. Write the fraction with 10 parts, then read it as a decimal.",
+      "fr": "Les dixièmes relient fractions et nombres décimaux : 1/10 = 0,1. Écris la fraction avec 10 parts, puis lis-la comme un nombre décimal.",
+      "es": "Las décimas unen fracciones y decimales: 1/10 = 0,1. Escribe la fracción con 10 partes y léela como un número decimal."
+     },
+     "analogy": {
+      "en": "On a ruler, each centimetre is cut into 10 millimetres: 7 millimetres is 7/10 of a centimetre, or 0.7 cm.",
+      "fr": "Sur une règle, chaque centimètre est coupé en 10 millimètres : 7 millimètres, c'est 7/10 de centimètre, soit 0,7 cm.",
+      "es": "En una regla, cada centímetro se divide en 10 milímetros: 7 milímetros son 7/10 de centímetro, o sea 0,7 cm."
+     }
+    },
+    "workedExample": {
+     "problem": {
+      "en": "Write 1/2 as a decimal.",
+      "fr": "Écris 1/2 sous forme de nombre décimal.",
+      "es": "Escribe 1/2 como número decimal."
+     },
+     "steps": [
+      {
+       "text": {
+        "en": "To get 10 parts, multiply 2 by 5.",
+        "fr": "Pour obtenir 10 parts, multiplie 2 par 5.",
+        "es": "Para obtener 10 partes, multiplica 2 por 5."
+       },
+       "tex": "2 \\times 5 = 10"
+      },
+      {
+       "text": {
+        "en": "Do the same to the top: 1/2 = 5/10.",
+        "fr": "Fais pareil en haut : 1/2 = 5/10.",
+        "es": "Haz lo mismo arriba: 1/2 = 5/10."
+       },
+       "tex": "\\frac{1}{2} = \\frac{1 \\times 5}{2 \\times 5} = \\frac{5}{10}"
+      },
+      {
+       "text": {
+        "en": "5 tenths is 0.5.",
+        "fr": "5 dixièmes, c'est 0,5.",
+        "es": "5 décimas son 0,5."
+       },
+       "tex": "\\frac{5}{10} = 0.5"
+      }
+     ]
+    },
+    "commonPitfall": {
+     "mistake": {
+      "en": "Writing the digits of the fraction side by side: 1/2 is not 1.2.",
+      "fr": "Écrire les chiffres de la fraction côte à côte : 1/2 n'est pas 1,2.",
+      "es": "Escribir las cifras de la fracción una al lado de otra: 1/2 no es 1,2."
+     },
+     "fix": {
+      "en": "First write the fraction in tenths: the decimal shows the number of tenths.",
+      "fr": "Écris d'abord la fraction en dixièmes : le nombre décimal montre le nombre de dixièmes.",
+      "es": "Escribe primero la fracción en décimas: el decimal muestra el número de décimas."
+     },
+     "wrongTex": "\\frac{1}{2} = 1.2",
+     "rightTex": "\\frac{1}{2} = \\frac{5}{10} = 0.5"
+    }
+   }
   },
   {
    "id": "frac_add_to_one",
@@ -114,7 +613,69 @@
    },
    "prerequisites": [
     "frac_add_like"
-   ]
+   ],
+   "lesson": {
+    "reviewStatus": "draft",
+    "keyIdea": {
+     "text": {
+      "en": "A whole is all the parts together: 7/7 = 1. To complete the whole, count the missing parts.",
+      "fr": "Un tout, ce sont toutes les parts réunies : 7/7 = 1. Pour compléter le tout, compte les parts qui manquent.",
+      "es": "Un todo son todas las partes juntas: 7/7 = 1. Para completar el todo, cuenta las partes que faltan."
+     },
+     "analogy": {
+      "en": "A box of 6 eggs holds 4 eggs: 2 more eggs fill it. 4/6 + 2/6 = 6/6 = 1 full box.",
+      "fr": "Une boîte de 6 œufs en contient 4 : 2 œufs de plus la remplissent. 4/6 + 2/6 = 6/6 = 1 boîte pleine.",
+      "es": "Una caja de 6 huevos tiene 4: con 2 huevos más se llena. 4/6 + 2/6 = 6/6 = 1 caja llena."
+     }
+    },
+    "workedExample": {
+     "problem": {
+      "en": "A tank is 3/7 full. How much is needed to fill it?",
+      "fr": "Une cuve est remplie aux 3/7. Combien faut-il ajouter pour la remplir ?",
+      "es": "Un depósito está lleno en 3/7. ¿Cuánto falta para llenarlo?"
+     },
+     "steps": [
+      {
+       "text": {
+        "en": "Full means 7/7.",
+        "fr": "Pleine, c'est 7/7.",
+        "es": "Lleno significa 7/7."
+       },
+       "tex": "1 = \\frac{7}{7}"
+      },
+      {
+       "text": {
+        "en": "Missing parts: 7 − 3 = 4.",
+        "fr": "Parts manquantes : 7 − 3 = 4.",
+        "es": "Partes que faltan: 7 − 3 = 4."
+       },
+       "tex": "7 - 3 = 4"
+      },
+      {
+       "text": {
+        "en": "We need 4/7 more: 3/7 + 4/7 = 7/7 = 1.",
+        "fr": "Il faut encore 4/7 : 3/7 + 4/7 = 7/7 = 1.",
+        "es": "Faltan 4/7: 3/7 + 4/7 = 7/7 = 1."
+       },
+       "tex": "\\frac{3}{7} + \\frac{4}{7} = \\frac{7}{7} = 1"
+      }
+     ]
+    },
+    "commonPitfall": {
+     "mistake": {
+      "en": "Forgetting the denominator: 1 − 3/7 is not 4.",
+      "fr": "Oublier le dénominateur : 1 − 3/7, ce n'est pas 4.",
+      "es": "Olvidar el denominador: 1 − 3/7 no es 4."
+     },
+     "fix": {
+      "en": "The answer is a number of sevenths: 4/7.",
+      "fr": "La réponse est un nombre de septièmes : 4/7.",
+      "es": "La respuesta es un número de séptimos: 4/7."
+     },
+     "wrongTex": "1 - \\frac{3}{7} = 4",
+     "rightTex": "1 - \\frac{3}{7} = \\frac{4}{7}"
+    }
+   }
   },
   {
    "id": "frac_word_problems",
@@ -127,7 +688,76 @@
    },
    "prerequisites": [
     "frac_add"
-   ]
+   ],
+   "lesson": {
+    "reviewStatus": "draft",
+    "keyIdea": {
+     "text": {
+      "en": "Read the story, find the whole and the parts, then choose the operation: putting together means adding, taking away means subtracting.",
+      "fr": "Lis l'histoire, trouve le tout et les parts, puis choisis l'opération : réunir, c'est additionner ; enlever, c'est soustraire.",
+      "es": "Lee la historia, busca el todo y las partes y elige la operación: juntar es sumar; quitar es restar."
+     },
+     "analogy": {
+      "en": "Be a detective: first find the clues (the fractions), then decide what happens to them.",
+      "fr": "Sois détective : trouve d'abord les indices (les fractions), puis décide ce qui leur arrive.",
+      "es": "Sé detective: primero busca las pistas (las fracciones) y luego decide qué les pasa."
+     }
+    },
+    "workedExample": {
+     "problem": {
+      "en": "Sam walks 1/4 of a path before lunch and 3/8 after lunch. What part of the path has he walked?",
+      "fr": "Sam parcourt 1/4 d'un chemin avant le déjeuner et 3/8 après. Quelle part du chemin a-t-il parcourue ?",
+      "es": "Sam recorre 1/4 de un camino antes de comer y 3/8 después. ¿Qué parte del camino ha recorrido?"
+     },
+     "steps": [
+      {
+       "text": {
+        "en": "Clues: 1/4 and 3/8 of the same path. He walks both parts: we add.",
+        "fr": "Indices : 1/4 et 3/8 du même chemin. Il parcourt les deux : on additionne.",
+        "es": "Pistas: 1/4 y 3/8 del mismo camino. Recorre las dos partes: sumamos."
+       },
+       "tex": "\\frac{1}{4} + \\frac{3}{8}"
+      },
+      {
+       "text": {
+        "en": "Common denominator 8: 1/4 = 2/8.",
+        "fr": "Dénominateur commun 8 : 1/4 = 2/8.",
+        "es": "Denominador común 8: 1/4 = 2/8."
+       },
+       "tex": "\\frac{1}{4} = \\frac{2}{8}"
+      },
+      {
+       "text": {
+        "en": "2/8 + 3/8 = 5/8.",
+        "fr": "2/8 + 3/8 = 5/8.",
+        "es": "2/8 + 3/8 = 5/8."
+       },
+       "tex": "\\frac{2}{8} + \\frac{3}{8} = \\frac{5}{8}"
+      },
+      {
+       "text": {
+        "en": "Answer with a sentence: Sam has walked 5/8 of the path.",
+        "fr": "Réponds par une phrase : Sam a parcouru les 5/8 du chemin.",
+        "es": "Responde con una frase: Sam ha recorrido 5/8 del camino."
+       }
+      }
+     ]
+    },
+    "commonPitfall": {
+     "mistake": {
+      "en": "Adding the fractions before giving them the same denominator.",
+      "fr": "Additionner les fractions avant de leur donner le même dénominateur.",
+      "es": "Sumar las fracciones antes de darles el mismo denominador."
+     },
+     "fix": {
+      "en": "Same denominator first, then add the tops, and check that the answer makes sense in the story.",
+      "fr": "D'abord le même dénominateur, ensuite on additionne les nombres du haut, puis on vérifie que la réponse a du sens dans l'histoire.",
+      "es": "Primero el mismo denominador, luego suma los de arriba y comprueba que la respuesta tiene sentido en la historia."
+     },
+     "wrongTex": "\\frac{1}{4} + \\frac{3}{8} = \\frac{4}{12}",
+     "rightTex": "\\frac{2}{8} + \\frac{3}{8} = \\frac{5}{8}"
+    }
+   }
   },
   {
    "id": "ratio_proportion",
@@ -140,7 +770,77 @@
    },
    "prerequisites": [
     "frac_equivalent"
-   ]
+   ],
+   "lesson": {
+    "reviewStatus": "draft",
+    "keyIdea": {
+     "text": {
+      "en": "A proportion says that two ratios are equal: a/b = c/d. To find a missing value, multiply both sides to get it alone.",
+      "fr": "Une proportion dit que deux rapports sont égaux : a/b = c/d. Pour trouver une valeur manquante, multiplie les deux membres pour l'isoler.",
+      "es": "Una proporción dice que dos razones son iguales: a/b = c/d. Para hallar un valor que falta, multiplica los dos miembros para dejarlo solo."
+     },
+     "analogy": {
+      "en": "A recipe for 4 people made for 8: every ingredient is multiplied by the same number, 2.",
+      "fr": "Une recette pour 4 personnes préparée pour 8 : chaque ingrédient est multiplié par le même nombre, 2.",
+      "es": "Una receta para 4 personas preparada para 8: cada ingrediente se multiplica por el mismo número, 2."
+     }
+    },
+    "workedExample": {
+     "problem": {
+      "en": "A drink uses 2 L of syrup for 5 L of water. How much syrup s for 15 L of water? Solve s/15 = 2/5.",
+      "fr": "Une boisson utilise 2 L de sirop pour 5 L d'eau. Combien de sirop s pour 15 L d'eau ? Résous s/15 = 2/5.",
+      "es": "Una bebida usa 2 L de jarabe por 5 L de agua. ¿Cuánto jarabe s para 15 L de agua? Resuelve s/15 = 2/5."
+     },
+     "steps": [
+      {
+       "text": {
+        "en": "Write the proportion with the unknown on top.",
+        "fr": "Écris la proportion avec l'inconnue en haut.",
+        "es": "Escribe la proporción con la incógnita arriba."
+       },
+       "tex": "\\frac{s}{15} = \\frac{2}{5}"
+      },
+      {
+       "text": {
+        "en": "Multiply both sides by 15.",
+        "fr": "Multiplie les deux membres par 15.",
+        "es": "Multiplica los dos miembros por 15."
+       },
+       "tex": "s = \\frac{2}{5} \\times 15"
+      },
+      {
+       "text": {
+        "en": "2 × 15 = 30, then 30 ÷ 5 = 6.",
+        "fr": "2 × 15 = 30, puis 30 ÷ 5 = 6.",
+        "es": "2 × 15 = 30 y luego 30 ÷ 5 = 6."
+       },
+       "tex": "s = \\frac{30}{5} = 6"
+      },
+      {
+       "text": {
+        "en": "Check: 6/15 = 2/5. You need 6 L of syrup.",
+        "fr": "Vérifie : 6/15 = 2/5. Il faut 6 L de sirop.",
+        "es": "Comprueba: 6/15 = 2/5. Hacen falta 6 L de jarabe."
+       },
+       "tex": "\\frac{6}{15} = \\frac{2}{5}"
+      }
+     ]
+    },
+    "commonPitfall": {
+     "mistake": {
+      "en": "Adding instead of multiplying: water goes from 5 to 15, so adding 10 to the syrup.",
+      "fr": "Additionner au lieu de multiplier : l'eau passe de 5 à 15, alors on ajoute 10 au sirop.",
+      "es": "Sumar en lugar de multiplicar: el agua pasa de 5 a 15, así que se suma 10 al jarabe."
+     },
+     "fix": {
+      "en": "Proportions work by multiplying: the water is multiplied by 3, so the syrup is multiplied by 3.",
+      "fr": "Les proportions fonctionnent par multiplication : l'eau est multipliée par 3, donc le sirop aussi.",
+      "es": "Las proporciones funcionan multiplicando: el agua se multiplica por 3, así que el jarabe también."
+     },
+     "wrongTex": "s = 2 + 10 = 12",
+     "rightTex": "s = 2 \\times 3 = 6"
+    }
+   }
   },
   {
    "id": "unit_rate",
@@ -153,7 +853,69 @@
    },
    "prerequisites": [
     "ratio_proportion"
-   ]
+   ],
+   "lesson": {
+    "reviewStatus": "draft",
+    "keyIdea": {
+     "text": {
+      "en": "A unit rate is the amount for ONE unit: the price of 1 item, the distance in 1 hour. Divide the total by the number of units.",
+      "fr": "Un taux unitaire, c'est la quantité pour UNE unité : le prix d'un article, la distance en une heure. On divise le total par le nombre d'unités.",
+      "es": "Una tasa unitaria es la cantidad para UNA unidad: el precio de un artículo, la distancia en una hora. Se divide el total entre el número de unidades."
+     },
+     "analogy": {
+      "en": "If 4 tickets cost 20 €, one ticket costs 20 ÷ 4 = 5 €.",
+      "fr": "Si 4 billets coûtent 20 €, un billet coûte 20 ÷ 4 = 5 €.",
+      "es": "Si 4 entradas cuestan 20 €, una entrada cuesta 20 ÷ 4 = 5 €."
+     }
+    },
+    "workedExample": {
+     "problem": {
+      "en": "6 bottles cost 9 €. Find the price p of one bottle. Solve 6p = 9.",
+      "fr": "6 bouteilles coûtent 9 €. Trouve le prix p d'une bouteille. Résous 6p = 9.",
+      "es": "6 botellas cuestan 9 €. Halla el precio p de una botella. Resuelve 6p = 9."
+     },
+     "steps": [
+      {
+       "text": {
+        "en": "6 times the price of one bottle equals 9.",
+        "fr": "6 fois le prix d'une bouteille égale 9.",
+        "es": "6 veces el precio de una botella es igual a 9."
+       },
+       "tex": "6p = 9"
+      },
+      {
+       "text": {
+        "en": "Divide both sides by 6.",
+        "fr": "Divise les deux membres par 6.",
+        "es": "Divide los dos miembros entre 6."
+       },
+       "tex": "\\frac{6p}{6} = \\frac{9}{6}"
+      },
+      {
+       "text": {
+        "en": "p = 1.5: one bottle costs 1.50 €.",
+        "fr": "p = 1,5 : une bouteille coûte 1,50 €.",
+        "es": "p = 1,5: una botella cuesta 1,50 €."
+       },
+       "tex": "p = 1.5"
+      }
+     ]
+    },
+    "commonPitfall": {
+     "mistake": {
+      "en": "Dividing the wrong way: 6 ÷ 9 gives bottles per euro, not the price of a bottle.",
+      "fr": "Diviser dans le mauvais sens : 6 ÷ 9 donne des bouteilles par euro, pas le prix d'une bouteille.",
+      "es": "Dividir al revés: 6 ÷ 9 da botellas por euro, no el precio de una botella."
+     },
+     "fix": {
+      "en": "Price of one bottle = total price ÷ number of bottles.",
+      "fr": "Prix d'une bouteille = prix total ÷ nombre de bouteilles.",
+      "es": "Precio de una botella = precio total ÷ número de botellas."
+     },
+     "wrongTex": "p = \\frac{6}{9}",
+     "rightTex": "p = \\frac{9}{6} = 1.5"
+    }
+   }
   },
   {
    "id": "percent",
@@ -166,7 +928,77 @@
    },
    "prerequisites": [
     "ratio_proportion"
-   ]
+   ],
+   "lesson": {
+    "reviewStatus": "draft",
+    "keyIdea": {
+     "text": {
+      "en": "A percentage is a fraction out of 100: 30 % = 30/100 = 0.3. Taking 30 % of a number means multiplying it by 0.3.",
+      "fr": "Un pourcentage est une fraction sur 100 : 30 % = 30/100 = 0,3. Prendre 30 % d'un nombre, c'est le multiplier par 0,3.",
+      "es": "Un porcentaje es una fracción sobre 100: 30 % = 30/100 = 0,3. Tomar el 30 % de un número es multiplicarlo por 0,3."
+     },
+     "analogy": {
+      "en": "A battery at 60 %: out of 100 small squares, 60 are full.",
+      "fr": "Une batterie à 60 % : sur 100 petits carrés, 60 sont pleins.",
+      "es": "Una batería al 60 %: de 100 cuadritos, 60 están llenos."
+     }
+    },
+    "workedExample": {
+     "problem": {
+      "en": "30 % of a number n is 12. Find n. Solve 0.3n = 12.",
+      "fr": "30 % d'un nombre n valent 12. Trouve n. Résous 0,3n = 12.",
+      "es": "El 30 % de un número n es 12. Halla n. Resuelve 0,3n = 12."
+     },
+     "steps": [
+      {
+       "text": {
+        "en": "Write 30 % as a decimal: 30/100 = 0.3.",
+        "fr": "Écris 30 % en décimal : 30/100 = 0,3.",
+        "es": "Escribe 30 % como decimal: 30/100 = 0,3."
+       },
+       "tex": "30\\,\\% = \\frac{30}{100} = 0.3"
+      },
+      {
+       "text": {
+        "en": "Write the equation.",
+        "fr": "Écris l'équation.",
+        "es": "Escribe la ecuación."
+       },
+       "tex": "0.3n = 12"
+      },
+      {
+       "text": {
+        "en": "Divide both sides by 0.3: n = 40.",
+        "fr": "Divise les deux membres par 0,3 : n = 40.",
+        "es": "Divide los dos miembros entre 0,3: n = 40."
+       },
+       "tex": "n = \\frac{12}{0.3} = 40"
+      },
+      {
+       "text": {
+        "en": "Check: 30 % of 40 is 12.",
+        "fr": "Vérifie : 30 % de 40 font 12.",
+        "es": "Comprueba: el 30 % de 40 es 12."
+       },
+       "tex": "0.3 \\times 40 = 12"
+      }
+     ]
+    },
+    "commonPitfall": {
+     "mistake": {
+      "en": "Using 30 instead of 0.3 in the calculation.",
+      "fr": "Utiliser 30 au lieu de 0,3 dans le calcul.",
+      "es": "Usar 30 en lugar de 0,3 en el cálculo."
+     },
+     "fix": {
+      "en": "Always divide the percentage by 100 first: 30 % = 0.3.",
+      "fr": "Divise toujours le pourcentage par 100 d'abord : 30 % = 0,3.",
+      "es": "Divide siempre primero el porcentaje entre 100: 30 % = 0,3."
+     },
+     "wrongTex": "30n = 12",
+     "rightTex": "0.3n = 12"
+    }
+   }
   },
   {
    "id": "ratio_scale",
@@ -179,7 +1011,69 @@
    },
    "prerequisites": [
     "ratio_proportion"
-   ]
+   ],
+   "lesson": {
+    "reviewStatus": "draft",
+    "keyIdea": {
+     "text": {
+      "en": "A scale links a length on the map to the real length: multiply the map length by the scale ratio, and keep track of the units.",
+      "fr": "Une échelle relie une longueur sur la carte à la longueur réelle : multiplie la longueur sur la carte par le rapport de l'échelle, en suivant les unités.",
+      "es": "Una escala relaciona una longitud del mapa con la longitud real: multiplica la longitud del mapa por la razón de la escala, vigilando las unidades."
+     },
+     "analogy": {
+      "en": "A toy car at scale 1 to 43 is 43 times smaller than the real car.",
+      "fr": "Une petite voiture à l'échelle 1/43 est 43 fois plus petite que la vraie.",
+      "es": "Un coche de juguete a escala 1:43 es 43 veces más pequeño que el coche real."
+     }
+    },
+    "workedExample": {
+     "problem": {
+      "en": "On a map, 1 cm represents 5 km. A river is 3.2 cm long on the map. How long is it really?",
+      "fr": "Sur une carte, 1 cm représente 5 km. Une rivière mesure 3,2 cm sur la carte. Quelle est sa vraie longueur ?",
+      "es": "En un mapa, 1 cm representa 5 km. Un río mide 3,2 cm en el mapa. ¿Cuánto mide en realidad?"
+     },
+     "steps": [
+      {
+       "text": {
+        "en": "The scale as a ratio: 5 km for 1 cm.",
+        "fr": "L'échelle en rapport : 5 km pour 1 cm.",
+        "es": "La escala como razón: 5 km por cada 1 cm."
+       },
+       "tex": "\\frac{5\\text{ km}}{1\\text{ cm}}"
+      },
+      {
+       "text": {
+        "en": "Multiply the map length by this ratio: the centimetres cancel.",
+        "fr": "Multiplie la longueur sur la carte par ce rapport : les centimètres se simplifient.",
+        "es": "Multiplica la longitud del mapa por esta razón: los centímetros se simplifican."
+       },
+       "tex": "3.2\\text{ cm} \\times \\frac{5\\text{ km}}{1\\text{ cm}}"
+      },
+      {
+       "text": {
+        "en": "3.2 × 5 = 16: the river is 16 km long.",
+        "fr": "3,2 × 5 = 16 : la rivière mesure 16 km.",
+        "es": "3,2 × 5 = 16: el río mide 16 km."
+       },
+       "tex": "= 16\\text{ km}"
+      }
+     ]
+    },
+    "commonPitfall": {
+     "mistake": {
+      "en": "Dividing by the scale instead of multiplying.",
+      "fr": "Diviser par l'échelle au lieu de multiplier.",
+      "es": "Dividir entre la escala en lugar de multiplicar."
+     },
+     "fix": {
+      "en": "Real lengths are bigger than on the map: the result must be bigger.",
+      "fr": "Les longueurs réelles sont plus grandes que sur la carte : le résultat doit être plus grand.",
+      "es": "Las longitudes reales son mayores que en el mapa: el resultado debe ser mayor."
+     },
+     "wrongTex": "3.2 \\div 5 = 0.64\\text{ km}",
+     "rightTex": "3.2 \\times 5 = 16\\text{ km}"
+    }
+   }
   },
   {
    "id": "percent_change",
@@ -192,7 +1086,77 @@
    },
    "prerequisites": [
     "percent"
-   ]
+   ],
+   "lesson": {
+    "reviewStatus": "draft",
+    "keyIdea": {
+     "text": {
+      "en": "An increase of x % multiplies by (1 + x/100); a decrease of x % multiplies by (1 − x/100). To go back to the starting value, divide.",
+      "fr": "Une hausse de x % multiplie par (1 + x/100) ; une baisse de x % multiplie par (1 − x/100). Pour retrouver la valeur de départ, on divise.",
+      "es": "Un aumento del x % multiplica por (1 + x/100); una bajada del x % multiplica por (1 − x/100). Para volver al valor inicial, se divide."
+     },
+     "analogy": {
+      "en": "A 20 % sale: you pay 80 % of the price, so the price is multiplied by 0.8.",
+      "fr": "Des soldes de 20 % : tu paies 80 % du prix, donc le prix est multiplié par 0,8.",
+      "es": "Rebajas del 20 %: pagas el 80 % del precio, así que el precio se multiplica por 0,8."
+     }
+    },
+    "workedExample": {
+     "problem": {
+      "en": "After a 20 % increase, a ticket costs 30 €. What was the price p before? Solve 1.2p = 30.",
+      "fr": "Après une hausse de 20 %, un billet coûte 30 €. Quel était le prix p avant ? Résous 1,2p = 30.",
+      "es": "Tras una subida del 20 %, una entrada cuesta 30 €. ¿Cuál era el precio p antes? Resuelve 1,2p = 30."
+     },
+     "steps": [
+      {
+       "text": {
+        "en": "An increase of 20 % means multiplying by 1.2.",
+        "fr": "Une hausse de 20 %, c'est multiplier par 1,2.",
+        "es": "Subir un 20 % es multiplicar por 1,2."
+       },
+       "tex": "1 + \\frac{20}{100} = 1.2"
+      },
+      {
+       "text": {
+        "en": "Write the equation.",
+        "fr": "Écris l'équation.",
+        "es": "Escribe la ecuación."
+       },
+       "tex": "1.2p = 30"
+      },
+      {
+       "text": {
+        "en": "Divide by 1.2: p = 25 €.",
+        "fr": "Divise par 1,2 : p = 25 €.",
+        "es": "Divide entre 1,2: p = 25 €."
+       },
+       "tex": "p = \\frac{30}{1.2} = 25"
+      },
+      {
+       "text": {
+        "en": "Check: 25 × 1.2 = 30.",
+        "fr": "Vérifie : 25 × 1,2 = 30.",
+        "es": "Comprueba: 25 × 1,2 = 30."
+       },
+       "tex": "25 \\times 1.2 = 30"
+      }
+     ]
+    },
+    "commonPitfall": {
+     "mistake": {
+      "en": "Taking 20 % off the new price to go back: that gives 24 €, not 25 €.",
+      "fr": "Retirer 20 % au nouveau prix pour revenir en arrière : on obtient 24 €, pas 25 €.",
+      "es": "Quitar un 20 % al precio nuevo para volver atrás: da 24 €, no 25 €."
+     },
+     "fix": {
+      "en": "The 20 % was calculated on the old price: divide by 1.2 to undo it.",
+      "fr": "Les 20 % ont été calculés sur l'ancien prix : divise par 1,2 pour revenir en arrière.",
+      "es": "El 20 % se calculó sobre el precio antiguo: divide entre 1,2 para deshacerlo."
+     },
+     "wrongTex": "30 \\times 0.8 = 24",
+     "rightTex": "30 \\div 1.2 = 25"
+    }
+   }
   },
   {
    "id": "eq_one_step",
@@ -205,7 +1169,69 @@
    },
    "prerequisites": [
     "ratio_proportion"
-   ]
+   ],
+   "lesson": {
+    "reviewStatus": "draft",
+    "keyIdea": {
+     "text": {
+      "en": "An equation is a balance: do the same operation on both sides to get x alone. Undo + with −, and × with ÷.",
+      "fr": "Une équation est une balance : fais la même opération des deux côtés pour isoler x. On défait + avec −, et × avec ÷.",
+      "es": "Una ecuación es una balanza: haz la misma operación en los dos lados para dejar x sola. Se deshace + con − y × con ÷."
+     },
+     "analogy": {
+      "en": "A balanced seesaw: if you take 3 kg off one side, take 3 kg off the other side too.",
+      "fr": "Une balance en équilibre : si tu enlèves 3 kg d'un côté, enlève aussi 3 kg de l'autre.",
+      "es": "Un balancín equilibrado: si quitas 3 kg de un lado, quita también 3 kg del otro."
+     }
+    },
+    "workedExample": {
+     "problem": {
+      "en": "Solve x + 9 = 15.",
+      "fr": "Résous x + 9 = 15.",
+      "es": "Resuelve x + 9 = 15."
+     },
+     "steps": [
+      {
+       "text": {
+        "en": "x has + 9 with it: undo it with − 9.",
+        "fr": "x est accompagné de + 9 : on le défait avec − 9.",
+        "es": "x va acompañada de + 9: se deshace con − 9."
+       },
+       "tex": "x + 9 = 15"
+      },
+      {
+       "text": {
+        "en": "Subtract 9 from both sides.",
+        "fr": "Soustrais 9 des deux côtés.",
+        "es": "Resta 9 en los dos lados."
+       },
+       "tex": "x + 9 - 9 = 15 - 9"
+      },
+      {
+       "text": {
+        "en": "x = 6. Check: 6 + 9 = 15.",
+        "fr": "x = 6. Vérifie : 6 + 9 = 15.",
+        "es": "x = 6. Comprueba: 6 + 9 = 15."
+       },
+       "tex": "x = 6"
+      }
+     ]
+    },
+    "commonPitfall": {
+     "mistake": {
+      "en": "Doing the operation on one side only.",
+      "fr": "Faire l'opération d'un seul côté.",
+      "es": "Hacer la operación solo en un lado."
+     },
+     "fix": {
+      "en": "Whatever you do on the left, do it on the right.",
+      "fr": "Tout ce que tu fais à gauche, fais-le aussi à droite.",
+      "es": "Todo lo que hagas a la izquierda, hazlo también a la derecha."
+     },
+     "wrongTex": "x + 9 - 9 = 15",
+     "rightTex": "x + 9 - 9 = 15 - 9"
+    }
+   }
   },
   {
    "id": "eq_two_step",
@@ -218,7 +1244,77 @@
    },
    "prerequisites": [
     "eq_one_step"
-   ]
+   ],
+   "lesson": {
+    "reviewStatus": "draft",
+    "keyIdea": {
+     "text": {
+      "en": "With two operations, undo them in reverse order: first the + or −, then the × or ÷.",
+      "fr": "Avec deux opérations, on les défait dans l'ordre inverse : d'abord le + ou le −, ensuite le × ou le ÷.",
+      "es": "Con dos operaciones, se deshacen en orden inverso: primero el + o el −, después el × o el ÷."
+     },
+     "analogy": {
+      "en": "Getting undressed: you take off your coat before your jumper, the reverse of getting dressed.",
+      "fr": "Se déshabiller : on enlève le manteau avant le pull, à l'inverse de quand on s'habille.",
+      "es": "Desvestirse: te quitas el abrigo antes que el jersey, al revés que al vestirte."
+     }
+    },
+    "workedExample": {
+     "problem": {
+      "en": "Solve 4x − 7 = 13.",
+      "fr": "Résous 4x − 7 = 13.",
+      "es": "Resuelve 4x − 7 = 13."
+     },
+     "steps": [
+      {
+       "text": {
+        "en": "Undo − 7: add 7 to both sides.",
+        "fr": "Défais − 7 : ajoute 7 des deux côtés.",
+        "es": "Deshaz − 7: suma 7 en los dos lados."
+       },
+       "tex": "4x - 7 + 7 = 13 + 7"
+      },
+      {
+       "text": {
+        "en": "Now 4x = 20.",
+        "fr": "On obtient 4x = 20.",
+        "es": "Ahora 4x = 20."
+       },
+       "tex": "4x = 20"
+      },
+      {
+       "text": {
+        "en": "Undo × 4: divide both sides by 4.",
+        "fr": "Défais × 4 : divise les deux côtés par 4.",
+        "es": "Deshaz × 4: divide los dos lados entre 4."
+       },
+       "tex": "x = \\frac{20}{4} = 5"
+      },
+      {
+       "text": {
+        "en": "Check: 4 × 5 − 7 = 13.",
+        "fr": "Vérifie : 4 × 5 − 7 = 13.",
+        "es": "Comprueba: 4 × 5 − 7 = 13."
+       },
+       "tex": "4 \\times 5 - 7 = 13"
+      }
+     ]
+    },
+    "commonPitfall": {
+     "mistake": {
+      "en": "Dividing by 4 first and forgetting to divide the − 7 as well.",
+      "fr": "Diviser d'abord par 4 en oubliant de diviser aussi le − 7.",
+      "es": "Dividir primero entre 4 y olvidar dividir también el − 7."
+     },
+     "fix": {
+      "en": "Remove the + or − first, then divide.",
+      "fr": "Enlève d'abord le + ou le −, puis divise.",
+      "es": "Quita primero el + o el − y luego divide."
+     },
+     "wrongTex": "x - 7 = \\frac{13}{4}",
+     "rightTex": "4x = 20 \\;\\Rightarrow\\; x = 5"
+    }
+   }
   },
   {
    "id": "eq_negative",
@@ -231,7 +1327,77 @@
    },
    "prerequisites": [
     "eq_two_step"
-   ]
+   ],
+   "lesson": {
+    "reviewStatus": "draft",
+    "keyIdea": {
+     "text": {
+      "en": "Negative numbers follow the same balance rules, but watch the signs: dividing by a negative number changes the sign.",
+      "fr": "Les nombres négatifs suivent les mêmes règles de la balance, mais attention aux signes : diviser par un nombre négatif change le signe.",
+      "es": "Los números negativos siguen las mismas reglas de la balanza, pero cuidado con los signos: dividir entre un número negativo cambia el signo."
+     },
+     "analogy": {
+      "en": "A thermometer: from −2 °C, going down 3 degrees lands on −5 °C.",
+      "fr": "Un thermomètre : à partir de −2 °C, descendre de 3 degrés mène à −5 °C.",
+      "es": "Un termómetro: desde −2 °C, bajar 3 grados lleva a −5 °C."
+     }
+    },
+    "workedExample": {
+     "problem": {
+      "en": "Solve −3x + 4 = 19.",
+      "fr": "Résous −3x + 4 = 19.",
+      "es": "Resuelve −3x + 4 = 19."
+     },
+     "steps": [
+      {
+       "text": {
+        "en": "Subtract 4 from both sides.",
+        "fr": "Soustrais 4 des deux côtés.",
+        "es": "Resta 4 en los dos lados."
+       },
+       "tex": "-3x = 19 - 4 = 15"
+      },
+      {
+       "text": {
+        "en": "Divide both sides by −3.",
+        "fr": "Divise les deux côtés par −3.",
+        "es": "Divide los dos lados entre −3."
+       },
+       "tex": "x = \\frac{15}{-3}"
+      },
+      {
+       "text": {
+        "en": "A positive number divided by a negative number is negative: x = −5.",
+        "fr": "Un positif divisé par un négatif donne un négatif : x = −5.",
+        "es": "Un positivo dividido entre un negativo da negativo: x = −5."
+       },
+       "tex": "x = -5"
+      },
+      {
+       "text": {
+        "en": "Check: −3 × (−5) + 4 = 15 + 4 = 19.",
+        "fr": "Vérifie : −3 × (−5) + 4 = 15 + 4 = 19.",
+        "es": "Comprueba: −3 × (−5) + 4 = 15 + 4 = 19."
+       },
+       "tex": "-3 \\times (-5) + 4 = 19"
+      }
+     ]
+    },
+    "commonPitfall": {
+     "mistake": {
+      "en": "Dividing by 3 instead of −3 and losing the sign.",
+      "fr": "Diviser par 3 au lieu de −3 et perdre le signe.",
+      "es": "Dividir entre 3 en lugar de −3 y perder el signo."
+     },
+     "fix": {
+      "en": "Divide by the whole coefficient, sign included.",
+      "fr": "Divise par le coefficient entier, signe compris.",
+      "es": "Divide entre el coeficiente completo, con su signo."
+     },
+     "wrongTex": "x = \\frac{15}{3} = 5",
+     "rightTex": "x = \\frac{15}{-3} = -5"
+    }
+   }
   },
   {
    "id": "eq_fraction_coeff",
@@ -244,7 +1410,77 @@
    },
    "prerequisites": [
     "eq_two_step"
-   ]
+   ],
+   "lesson": {
+    "reviewStatus": "draft",
+    "keyIdea": {
+     "text": {
+      "en": "If x is multiplied by a fraction a/b, multiply both sides by the inverse fraction b/a.",
+      "fr": "Si x est multiplié par une fraction a/b, multiplie les deux membres par la fraction inverse b/a.",
+      "es": "Si x está multiplicada por una fracción a/b, multiplica los dos miembros por la fracción inversa b/a."
+     },
+     "analogy": {
+      "en": "To undo 'take 3/5 of', you scale back up by 5/3.",
+      "fr": "Pour défaire « prendre les 3/5 de », on agrandit de 5/3.",
+      "es": "Para deshacer «tomar 3/5 de», se amplía por 5/3."
+     }
+    },
+    "workedExample": {
+     "problem": {
+      "en": "Solve (3/5)x − 2 = 7.",
+      "fr": "Résous (3/5)x − 2 = 7.",
+      "es": "Resuelve (3/5)x − 2 = 7."
+     },
+     "steps": [
+      {
+       "text": {
+        "en": "Add 2 to both sides.",
+        "fr": "Ajoute 2 des deux côtés.",
+        "es": "Suma 2 en los dos lados."
+       },
+       "tex": "\\frac{3}{5}x = 9"
+      },
+      {
+       "text": {
+        "en": "Multiply both sides by 5/3, the inverse of 3/5.",
+        "fr": "Multiplie les deux côtés par 5/3, l'inverse de 3/5.",
+        "es": "Multiplica los dos lados por 5/3, la inversa de 3/5."
+       },
+       "tex": "x = 9 \\times \\frac{5}{3}"
+      },
+      {
+       "text": {
+        "en": "9 × 5 = 45 and 45 ÷ 3 = 15.",
+        "fr": "9 × 5 = 45 et 45 ÷ 3 = 15.",
+        "es": "9 × 5 = 45 y 45 ÷ 3 = 15."
+       },
+       "tex": "x = \\frac{45}{3} = 15"
+      },
+      {
+       "text": {
+        "en": "Check: 3/5 of 15 is 9, and 9 − 2 = 7.",
+        "fr": "Vérifie : les 3/5 de 15 font 9, et 9 − 2 = 7.",
+        "es": "Comprueba: 3/5 de 15 es 9, y 9 − 2 = 7."
+       },
+       "tex": "\\frac{3}{5} \\times 15 - 2 = 7"
+      }
+     ]
+    },
+    "commonPitfall": {
+     "mistake": {
+      "en": "Multiplying by 3/5 again instead of its inverse.",
+      "fr": "Multiplier encore par 3/5 au lieu de son inverse.",
+      "es": "Multiplicar otra vez por 3/5 en lugar de por su inversa."
+     },
+     "fix": {
+      "en": "Undo a multiplication by 3/5 with a multiplication by 5/3.",
+      "fr": "On défait une multiplication par 3/5 avec une multiplication par 5/3.",
+      "es": "Una multiplicación por 3/5 se deshace multiplicando por 5/3."
+     },
+     "wrongTex": "x = 9 \\times \\frac{3}{5}",
+     "rightTex": "x = 9 \\times \\frac{5}{3} = 15"
+    }
+   }
   },
   {
    "id": "eq_word_problems",
@@ -257,7 +1493,75 @@
    },
    "prerequisites": [
     "eq_two_step"
-   ]
+   ],
+   "lesson": {
+    "reviewStatus": "draft",
+    "keyIdea": {
+     "text": {
+      "en": "To turn a problem into an equation: name the unknown with a letter, translate each sentence, then solve.",
+      "fr": "Pour mettre un problème en équation : nomme l'inconnue par une lettre, traduis chaque phrase, puis résous.",
+      "es": "Para plantear un problema como ecuación: nombra la incógnita con una letra, traduce cada frase y resuelve."
+     },
+     "analogy": {
+      "en": "Like translating from one language to another: '8 € per ticket' becomes 8n.",
+      "fr": "Comme traduire d'une langue à une autre : « 8 € par billet » devient 8n.",
+      "es": "Como traducir de un idioma a otro: «8 € por entrada» se convierte en 8n."
+     }
+    },
+    "workedExample": {
+     "problem": {
+      "en": "A cinema charges 8 € per ticket plus a 5 € booking fee. A group pays 61 €. How many tickets n?",
+      "fr": "Un cinéma facture 8 € par billet plus 5 € de frais de réservation. Un groupe paie 61 €. Combien de billets n ?",
+      "es": "Un cine cobra 8 € por entrada más 5 € de gastos de reserva. Un grupo paga 61 €. ¿Cuántas entradas n?"
+     },
+     "steps": [
+      {
+       "text": {
+        "en": "The unknown: n, the number of tickets.",
+        "fr": "L'inconnue : n, le nombre de billets.",
+        "es": "La incógnita: n, el número de entradas."
+       }
+      },
+      {
+       "text": {
+        "en": "Translate: 8 € per ticket gives 8n, plus 5 € once, for a total of 61.",
+        "fr": "Traduis : 8 € par billet donne 8n, plus 5 € une fois, pour un total de 61.",
+        "es": "Traduce: 8 € por entrada da 8n, más 5 € una vez, para un total de 61."
+       },
+       "tex": "8n + 5 = 61"
+      },
+      {
+       "text": {
+        "en": "Solve: 8n = 56, so n = 7.",
+        "fr": "Résous : 8n = 56, donc n = 7.",
+        "es": "Resuelve: 8n = 56, así que n = 7."
+       },
+       "tex": "8n = 56 \\;\\Rightarrow\\; n = 7"
+      },
+      {
+       "text": {
+        "en": "Answer with a sentence: the group bought 7 tickets.",
+        "fr": "Réponds par une phrase : le groupe a acheté 7 billets.",
+        "es": "Responde con una frase: el grupo compró 7 entradas."
+       }
+      }
+     ]
+    },
+    "commonPitfall": {
+     "mistake": {
+      "en": "Attaching the fixed fee to the unknown: (8 + 5)n.",
+      "fr": "Accrocher les frais fixes à l'inconnue : (8 + 5)n.",
+      "es": "Unir los gastos fijos a la incógnita: (8 + 5)n."
+     },
+     "fix": {
+      "en": "Only the amount that repeats goes with n; the fixed fee is added once.",
+      "fr": "Seule la quantité qui se répète va avec n ; les frais fixes s'ajoutent une seule fois.",
+      "es": "Solo la cantidad que se repite va con n; los gastos fijos se suman una vez."
+     },
+     "wrongTex": "13n = 61",
+     "rightTex": "8n + 5 = 61"
+    }
+   }
   },
   {
    "id": "slope_proportional",
@@ -271,7 +1575,69 @@
    "prerequisites": [
     "ratio_proportion",
     "eq_one_step"
-   ]
+   ],
+   "lesson": {
+    "reviewStatus": "draft",
+    "keyIdea": {
+     "text": {
+      "en": "In a proportional situation, y = kx: the slope k is the amount of y for 1 unit of x, so k = y ÷ x.",
+      "fr": "Dans une situation de proportionnalité, y = kx : la pente k est la quantité de y pour 1 unité de x, donc k = y ÷ x.",
+      "es": "En una situación proporcional, y = kx: la pendiente k es la cantidad de y por cada unidad de x, así que k = y ÷ x."
+     },
+     "analogy": {
+      "en": "Fuel: if 1 litre costs k euros, x litres cost k times x.",
+      "fr": "Le carburant : si 1 litre coûte k euros, x litres coûtent k fois x.",
+      "es": "El combustible: si 1 litro cuesta k euros, x litros cuestan k por x."
+     }
+    },
+    "workedExample": {
+     "problem": {
+      "en": "A candle burns 15 mm in 5 minutes (y = kx). Find k.",
+      "fr": "Une bougie brûle de 15 mm en 5 minutes (y = kx). Trouve k.",
+      "es": "Una vela se consume 15 mm en 5 minutos (y = kx). Halla k."
+     },
+     "steps": [
+      {
+       "text": {
+        "en": "Replace x by 5 and y by 15.",
+        "fr": "Remplace x par 5 et y par 15.",
+        "es": "Sustituye x por 5 e y por 15."
+       },
+       "tex": "5k = 15"
+      },
+      {
+       "text": {
+        "en": "Divide both sides by 5.",
+        "fr": "Divise les deux membres par 5.",
+        "es": "Divide los dos miembros entre 5."
+       },
+       "tex": "k = \\frac{15}{5} = 3"
+      },
+      {
+       "text": {
+        "en": "k = 3 mm per minute, so y = 3x.",
+        "fr": "k = 3 mm par minute, donc y = 3x.",
+        "es": "k = 3 mm por minuto, así que y = 3x."
+       },
+       "tex": "y = 3x"
+      }
+     ]
+    },
+    "commonPitfall": {
+     "mistake": {
+      "en": "Computing x ÷ y instead of y ÷ x.",
+      "fr": "Calculer x ÷ y au lieu de y ÷ x.",
+      "es": "Calcular x ÷ y en lugar de y ÷ x."
+     },
+     "fix": {
+      "en": "The slope is 'y per x': y on top, x underneath.",
+      "fr": "La pente, c'est « y par x » : y en haut, x en bas.",
+      "es": "La pendiente es «y por cada x»: y arriba, x abajo."
+     },
+     "wrongTex": "k = \\frac{5}{15}",
+     "rightTex": "k = \\frac{15}{5} = 3"
+    }
+   }
   },
   {
    "id": "linear_function",
@@ -285,7 +1651,77 @@
    "prerequisites": [
     "slope_proportional",
     "eq_two_step"
-   ]
+   ],
+   "lesson": {
+    "reviewStatus": "draft",
+    "keyIdea": {
+     "text": {
+      "en": "In f(x) = mx + b, b is the starting value and m is how much f changes when x grows by 1. To find x for a given output, solve mx + b = that output.",
+      "fr": "Dans f(x) = mx + b, b est la valeur de départ et m indique de combien f change quand x augmente de 1. Pour trouver x à partir d'une image, résous mx + b = cette image.",
+      "es": "En f(x) = mx + b, b es el valor inicial y m indica cuánto cambia f cuando x aumenta 1. Para hallar x a partir de un resultado, resuelve mx + b = ese resultado."
+     },
+     "analogy": {
+      "en": "A taxi: b is the pick-up fee and m is the price per kilometre.",
+      "fr": "Un taxi : b est la prise en charge et m le prix par kilomètre.",
+      "es": "Un taxi: b es la bajada de bandera y m el precio por kilómetro."
+     }
+    },
+    "workedExample": {
+     "problem": {
+      "en": "f(x) = 3x + 2. For which x is f(x) = 20?",
+      "fr": "f(x) = 3x + 2. Pour quel x a-t-on f(x) = 20 ?",
+      "es": "f(x) = 3x + 2. ¿Para qué x se cumple f(x) = 20?"
+     },
+     "steps": [
+      {
+       "text": {
+        "en": "Write the equation.",
+        "fr": "Écris l'équation.",
+        "es": "Escribe la ecuación."
+       },
+       "tex": "3x + 2 = 20"
+      },
+      {
+       "text": {
+        "en": "Subtract 2 from both sides.",
+        "fr": "Soustrais 2 des deux côtés.",
+        "es": "Resta 2 en los dos lados."
+       },
+       "tex": "3x = 18"
+      },
+      {
+       "text": {
+        "en": "Divide by 3: x = 6.",
+        "fr": "Divise par 3 : x = 6.",
+        "es": "Divide entre 3: x = 6."
+       },
+       "tex": "x = 6"
+      },
+      {
+       "text": {
+        "en": "Check: f(6) = 3 × 6 + 2 = 20.",
+        "fr": "Vérifie : f(6) = 3 × 6 + 2 = 20.",
+        "es": "Comprueba: f(6) = 3 × 6 + 2 = 20."
+       },
+       "tex": "f(6) = 3 \\times 6 + 2 = 20"
+      }
+     ]
+    },
+    "commonPitfall": {
+     "mistake": {
+      "en": "Computing f(20) instead of solving f(x) = 20.",
+      "fr": "Calculer f(20) au lieu de résoudre f(x) = 20.",
+      "es": "Calcular f(20) en lugar de resolver f(x) = 20."
+     },
+     "fix": {
+      "en": "f(x) = 20 means the output is 20: look for the input x.",
+      "fr": "f(x) = 20 veut dire que l'image vaut 20 : on cherche l'antécédent x.",
+      "es": "f(x) = 20 significa que el resultado es 20: se busca la x de entrada."
+     },
+     "wrongTex": "f(20) = 62",
+     "rightTex": "3x + 2 = 20 \\;\\Rightarrow\\; x = 6"
+    }
+   }
   },
   {
    "id": "system_substitution",
@@ -298,7 +1734,74 @@
    },
    "prerequisites": [
     "linear_function"
-   ]
+   ],
+   "lesson": {
+    "reviewStatus": "draft",
+    "keyIdea": {
+     "text": {
+      "en": "If one equation gives y in terms of x, replace y in the other equation: you get an equation with x only.",
+      "fr": "Si une équation donne y en fonction de x, remplace y dans l'autre équation : tu obtiens une équation avec x seulement.",
+      "es": "Si una ecuación da y en función de x, sustituye y en la otra ecuación: obtienes una ecuación solo con x."
+     },
+     "analogy": {
+      "en": "Swapping a word for its synonym: the sentence keeps the same meaning.",
+      "fr": "Remplacer un mot par son synonyme : la phrase garde le même sens.",
+      "es": "Cambiar una palabra por su sinónimo: la frase conserva el mismo sentido."
+     }
+    },
+    "workedExample": {
+     "problem": {
+      "en": "y = 2x and x + y = 21. Find x and y.",
+      "fr": "y = 2x et x + y = 21. Trouve x et y.",
+      "es": "y = 2x y x + y = 21. Halla x e y."
+     },
+     "steps": [
+      {
+       "text": {
+        "en": "Replace y by 2x in the second equation.",
+        "fr": "Remplace y par 2x dans la deuxième équation.",
+        "es": "Sustituye y por 2x en la segunda ecuación."
+       },
+       "tex": "x + 2x = 21"
+      },
+      {
+       "text": {
+        "en": "3x = 21, so x = 7.",
+        "fr": "3x = 21, donc x = 7.",
+        "es": "3x = 21, así que x = 7."
+       },
+       "tex": "3x = 21 \\;\\Rightarrow\\; x = 7"
+      },
+      {
+       "text": {
+        "en": "Then y = 2 × 7 = 14.",
+        "fr": "Puis y = 2 × 7 = 14.",
+        "es": "Después y = 2 × 7 = 14."
+       },
+       "tex": "y = 2 \\times 7 = 14"
+      },
+      {
+       "text": {
+        "en": "Check in both equations: 14 = 2 × 7 and 7 + 14 = 21.",
+        "fr": "Vérifie dans les deux équations : 14 = 2 × 7 et 7 + 14 = 21.",
+        "es": "Comprueba en las dos ecuaciones: 14 = 2 × 7 y 7 + 14 = 21."
+       }
+      }
+     ]
+    },
+    "commonPitfall": {
+     "mistake": {
+      "en": "Stopping after finding x and forgetting y.",
+      "fr": "S'arrêter après avoir trouvé x et oublier y.",
+      "es": "Detenerse tras hallar x y olvidar y."
+     },
+     "fix": {
+      "en": "Once x is found, put it back into an equation to get y.",
+      "fr": "Une fois x trouvé, remets-le dans une équation pour obtenir y.",
+      "es": "Cuando tengas x, sustitúyela en una ecuación para obtener y."
+     }
+    }
+   }
   },
   {
    "id": "unit_conversion",
@@ -311,7 +1814,69 @@
    },
    "prerequisites": [
     "ratio_proportion"
-   ]
+   ],
+   "lesson": {
+    "reviewStatus": "draft",
+    "keyIdea": {
+     "text": {
+      "en": "To convert, multiply by a conversion factor equal to 1, such as 1000 m / 1 km: the old unit cancels, the new one remains.",
+      "fr": "Pour convertir, multiplie par un facteur de conversion égal à 1, comme 1000 m / 1 km : l'ancienne unité se simplifie, la nouvelle reste.",
+      "es": "Para convertir, multiplica por un factor de conversión igual a 1, como 1000 m / 1 km: la unidad antigua se simplifica y queda la nueva."
+     },
+     "analogy": {
+      "en": "Changing a note for coins: the amount is the same, only the coins differ.",
+      "fr": "Faire la monnaie d'un billet : la somme est la même, seules les pièces changent.",
+      "es": "Cambiar un billete por monedas: la cantidad es la misma, solo cambian las monedas."
+     }
+    },
+    "workedExample": {
+     "problem": {
+      "en": "Convert 72 km/h into m/s.",
+      "fr": "Convertis 72 km/h en m/s.",
+      "es": "Convierte 72 km/h en m/s."
+     },
+     "steps": [
+      {
+       "text": {
+        "en": "Kilometres to metres: multiply by 1000 m / 1 km.",
+        "fr": "Des kilomètres aux mètres : multiplie par 1000 m / 1 km.",
+        "es": "De kilómetros a metros: multiplica por 1000 m / 1 km."
+       },
+       "tex": "72\\,\\frac{\\text{km}}{\\text{h}} \\times \\frac{1000\\text{ m}}{1\\text{ km}}"
+      },
+      {
+       "text": {
+        "en": "Hours to seconds: multiply by 1 h / 3600 s.",
+        "fr": "Des heures aux secondes : multiplie par 1 h / 3600 s.",
+        "es": "De horas a segundos: multiplica por 1 h / 3600 s."
+       },
+       "tex": "\\times \\frac{1\\text{ h}}{3600\\text{ s}}"
+      },
+      {
+       "text": {
+        "en": "72 × 1000 ÷ 3600 = 20: the speed is 20 m/s.",
+        "fr": "72 × 1000 ÷ 3600 = 20 : la vitesse est de 20 m/s.",
+        "es": "72 × 1000 ÷ 3600 = 20: la velocidad es 20 m/s."
+       },
+       "tex": "= 20\\,\\frac{\\text{m}}{\\text{s}}"
+      }
+     ]
+    },
+    "commonPitfall": {
+     "mistake": {
+      "en": "Writing the factor upside down: the unit does not cancel.",
+      "fr": "Écrire le facteur à l'envers : l'unité ne se simplifie pas.",
+      "es": "Escribir el factor al revés: la unidad no se simplifica."
+     },
+     "fix": {
+      "en": "Put the unit you want to remove on the opposite side of the fraction so that it cancels.",
+      "fr": "Place l'unité à faire disparaître de l'autre côté de la fraction pour qu'elle se simplifie.",
+      "es": "Pon la unidad que quieres quitar en el lado opuesto de la fracción para que se simplifique."
+     },
+     "wrongTex": "72\\text{ km} \\times \\frac{1\\text{ km}}{1000\\text{ m}}",
+     "rightTex": "72\\text{ km} \\times \\frac{1000\\text{ m}}{1\\text{ km}}"
+    }
+   }
   },
   {
    "id": "unit_speed",
@@ -324,7 +1889,69 @@
    },
    "prerequisites": [
     "unit_conversion"
-   ]
+   ],
+   "lesson": {
+    "reviewStatus": "draft",
+    "keyIdea": {
+     "text": {
+      "en": "A rate has two units, like m/s or L/min. Convert the unit on top and the unit underneath, one at a time.",
+      "fr": "Un débit ou une vitesse a deux unités, comme m/s ou L/min. Convertis l'unité du haut puis celle du bas, une à la fois.",
+      "es": "Un caudal o una velocidad tiene dos unidades, como m/s o L/min. Convierte la unidad de arriba y luego la de abajo, una cada vez."
+     },
+     "analogy": {
+      "en": "Two doors to open: the unit on top, then the unit underneath.",
+      "fr": "Deux portes à ouvrir : l'unité du haut, puis celle du bas.",
+      "es": "Dos puertas que abrir: la unidad de arriba y luego la de abajo."
+     }
+    },
+    "workedExample": {
+     "problem": {
+      "en": "A pump delivers 3 L/min. What is that in mL/s?",
+      "fr": "Une pompe débite 3 L/min. Combien cela fait-il en mL/s ?",
+      "es": "Una bomba da 3 L/min. ¿Cuánto es en mL/s?"
+     },
+     "steps": [
+      {
+       "text": {
+        "en": "Litres to millilitres on top: multiply by 1000 mL / 1 L.",
+        "fr": "En haut, des litres aux millilitres : multiplie par 1000 mL / 1 L.",
+        "es": "Arriba, de litros a mililitros: multiplica por 1000 mL / 1 L."
+       },
+       "tex": "3\\,\\frac{\\text{L}}{\\text{min}} \\times \\frac{1000\\text{ mL}}{1\\text{ L}}"
+      },
+      {
+       "text": {
+        "en": "Minutes to seconds underneath: multiply by 1 min / 60 s.",
+        "fr": "En bas, des minutes aux secondes : multiplie par 1 min / 60 s.",
+        "es": "Abajo, de minutos a segundos: multiplica por 1 min / 60 s."
+       },
+       "tex": "\\times \\frac{1\\text{ min}}{60\\text{ s}}"
+      },
+      {
+       "text": {
+        "en": "3 × 1000 ÷ 60 = 50: the pump delivers 50 mL/s.",
+        "fr": "3 × 1000 ÷ 60 = 50 : la pompe débite 50 mL/s.",
+        "es": "3 × 1000 ÷ 60 = 50: la bomba da 50 mL/s."
+       },
+       "tex": "= 50\\,\\frac{\\text{mL}}{\\text{s}}"
+      }
+     ]
+    },
+    "commonPitfall": {
+     "mistake": {
+      "en": "Multiplying by 60 instead of dividing.",
+      "fr": "Multiplier par 60 au lieu de diviser.",
+      "es": "Multiplicar por 60 en lugar de dividir."
+     },
+     "fix": {
+      "en": "Ask yourself: in one second, is there more or less than in one minute? Less, so divide.",
+      "fr": "Demande-toi : en une seconde, y en a-t-il plus ou moins qu'en une minute ? Moins, donc on divise.",
+      "es": "Pregúntate: en un segundo, ¿hay más o menos que en un minuto? Menos, así que se divide."
+     },
+     "wrongTex": "3000 \\times 60 = 180\\,000",
+     "rightTex": "3000 \\div 60 = 50"
+    }
+   }
   },
   {
    "id": "density",
@@ -337,7 +1964,69 @@
    },
    "prerequisites": [
     "unit_conversion"
-   ]
+   ],
+   "lesson": {
+    "reviewStatus": "draft",
+    "keyIdea": {
+     "text": {
+      "en": "Density ρ = m / V is the mass of one unit of volume. So m = ρ × V and V = m / ρ.",
+      "fr": "La masse volumique ρ = m / V est la masse d'une unité de volume. Donc m = ρ × V et V = m / ρ.",
+      "es": "La densidad ρ = m / V es la masa de una unidad de volumen. Así, m = ρ × V y V = m / ρ."
+     },
+     "analogy": {
+      "en": "A suitcase full of books is heavier than one full of clothes: same volume, more mass.",
+      "fr": "Une valise pleine de livres est plus lourde qu'une valise pleine de vêtements : même volume, plus de masse.",
+      "es": "Una maleta llena de libros pesa más que una llena de ropa: mismo volumen, más masa."
+     }
+    },
+    "workedExample": {
+     "problem": {
+      "en": "Olive oil has a density of 0.92 g/mL. What is the mass of 500 mL?",
+      "fr": "L'huile d'olive a une masse volumique de 0,92 g/mL. Quelle est la masse de 500 mL ?",
+      "es": "El aceite de oliva tiene una densidad de 0,92 g/mL. ¿Cuál es la masa de 500 mL?"
+     },
+     "steps": [
+      {
+       "text": {
+        "en": "We want a mass: m = ρ × V.",
+        "fr": "On cherche une masse : m = ρ × V.",
+        "es": "Buscamos una masa: m = ρ × V."
+       },
+       "tex": "m = \\rho \\times V"
+      },
+      {
+       "text": {
+        "en": "Replace the values: the millilitres cancel.",
+        "fr": "Remplace par les valeurs : les millilitres se simplifient.",
+        "es": "Sustituye los valores: los mililitros se simplifican."
+       },
+       "tex": "m = 0.92\\,\\frac{\\text{g}}{\\text{mL}} \\times 500\\text{ mL}"
+      },
+      {
+       "text": {
+        "en": "m = 460 g.",
+        "fr": "m = 460 g.",
+        "es": "m = 460 g."
+       },
+       "tex": "m = 460\\text{ g}"
+      }
+     ]
+    },
+    "commonPitfall": {
+     "mistake": {
+      "en": "Dividing the volume by the density to get a mass.",
+      "fr": "Diviser le volume par la masse volumique pour obtenir une masse.",
+      "es": "Dividir el volumen entre la densidad para obtener una masa."
+     },
+     "fix": {
+      "en": "Follow the units: g/mL × mL gives g.",
+      "fr": "Suis les unités : g/mL × mL donne des g.",
+      "es": "Sigue las unidades: g/mL × mL da g."
+     },
+     "wrongTex": "500 \\div 0.92 \\approx 543\\text{ g}",
+     "rightTex": "0.92 \\times 500 = 460\\text{ g}"
+    }
+   }
   },
   {
    "id": "area_conversion",
@@ -350,7 +2039,69 @@
    },
    "prerequisites": [
     "unit_conversion"
-   ]
+   ],
+   "lesson": {
+    "reviewStatus": "draft",
+    "keyIdea": {
+     "text": {
+      "en": "An area has squared units: 1 m = 100 cm, so 1 m² = 100 × 100 = 10 000 cm².",
+      "fr": "Une aire a des unités au carré : 1 m = 100 cm, donc 1 m² = 100 × 100 = 10 000 cm².",
+      "es": "Un área tiene unidades al cuadrado: 1 m = 100 cm, así que 1 m² = 100 × 100 = 10 000 cm²."
+     },
+     "analogy": {
+      "en": "A square tile of 1 m by 1 m holds 100 rows of 100 small squares of 1 cm.",
+      "fr": "Un carreau de 1 m sur 1 m contient 100 rangées de 100 petits carrés de 1 cm.",
+      "es": "Una baldosa de 1 m por 1 m contiene 100 filas de 100 cuadraditos de 1 cm."
+     }
+    },
+    "workedExample": {
+     "problem": {
+      "en": "A table top measures 1.5 m². What is that in cm²?",
+      "fr": "Un plateau de table mesure 1,5 m². Combien cela fait-il en cm² ?",
+      "es": "Un tablero de mesa mide 1,5 m². ¿Cuánto es en cm²?"
+     },
+     "steps": [
+      {
+       "text": {
+        "en": "1 m² = 100 × 100 = 10 000 cm².",
+        "fr": "1 m² = 100 × 100 = 10 000 cm².",
+        "es": "1 m² = 100 × 100 = 10 000 cm²."
+       },
+       "tex": "1\\text{ m}^2 = 100 \\times 100 = 10\\,000\\text{ cm}^2"
+      },
+      {
+       "text": {
+        "en": "Multiply by 10 000 cm² / 1 m².",
+        "fr": "Multiplie par 10 000 cm² / 1 m².",
+        "es": "Multiplica por 10 000 cm² / 1 m²."
+       },
+       "tex": "1.5\\text{ m}^2 \\times \\frac{10\\,000\\text{ cm}^2}{1\\text{ m}^2}"
+      },
+      {
+       "text": {
+        "en": "The table top measures 15 000 cm².",
+        "fr": "Le plateau mesure 15 000 cm².",
+        "es": "El tablero mide 15 000 cm²."
+       },
+       "tex": "= 15\\,000\\text{ cm}^2"
+      }
+     ]
+    },
+    "commonPitfall": {
+     "mistake": {
+      "en": "Using the length factor 100 for an area.",
+      "fr": "Utiliser le facteur 100 des longueurs pour une aire.",
+      "es": "Usar el factor 100 de las longitudes para un área."
+     },
+     "fix": {
+      "en": "For areas, square the factor: 100 × 100 = 10 000.",
+      "fr": "Pour les aires, on élève le facteur au carré : 100 × 100 = 10 000.",
+      "es": "Para áreas, eleva el factor al cuadrado: 100 × 100 = 10 000."
+     },
+     "wrongTex": "1.5\\text{ m}^2 = 150\\text{ cm}^2",
+     "rightTex": "1.5\\text{ m}^2 = 15\\,000\\text{ cm}^2"
+    }
+   }
   },
   {
    "id": "volume_conversion",
@@ -363,7 +2114,69 @@
    },
    "prerequisites": [
     "area_conversion"
-   ]
+   ],
+   "lesson": {
+    "reviewStatus": "draft",
+    "keyIdea": {
+     "text": {
+      "en": "Volumes have cubed units: 1 dm = 10 cm, so 1 dm³ = 1000 cm³. And 1 L = 1 dm³ = 1000 cm³, so 1 mL = 1 cm³.",
+      "fr": "Les volumes ont des unités au cube : 1 dm = 10 cm, donc 1 dm³ = 1000 cm³. Et 1 L = 1 dm³ = 1000 cm³, donc 1 mL = 1 cm³.",
+      "es": "Los volúmenes tienen unidades al cubo: 1 dm = 10 cm, así que 1 dm³ = 1000 cm³. Y 1 L = 1 dm³ = 1000 cm³, así que 1 mL = 1 cm³."
+     },
+     "analogy": {
+      "en": "A one-litre carton is a cube of 10 cm by 10 cm by 10 cm.",
+      "fr": "Une brique d'un litre, c'est un cube de 10 cm sur 10 cm sur 10 cm.",
+      "es": "Un envase de un litro es un cubo de 10 cm por 10 cm por 10 cm."
+     }
+    },
+    "workedExample": {
+     "problem": {
+      "en": "An aquarium holds 45 000 cm³. How many litres is that?",
+      "fr": "Un aquarium contient 45 000 cm³. Combien de litres cela fait-il ?",
+      "es": "Un acuario contiene 45 000 cm³. ¿Cuántos litros son?"
+     },
+     "steps": [
+      {
+       "text": {
+        "en": "1 L = 1000 cm³.",
+        "fr": "1 L = 1000 cm³.",
+        "es": "1 L = 1000 cm³."
+       },
+       "tex": "1\\text{ L} = 1000\\text{ cm}^3"
+      },
+      {
+       "text": {
+        "en": "Multiply by 1 L / 1000 cm³.",
+        "fr": "Multiplie par 1 L / 1000 cm³.",
+        "es": "Multiplica por 1 L / 1000 cm³."
+       },
+       "tex": "45\\,000\\text{ cm}^3 \\times \\frac{1\\text{ L}}{1000\\text{ cm}^3}"
+      },
+      {
+       "text": {
+        "en": "The aquarium holds 45 L.",
+        "fr": "L'aquarium contient 45 L.",
+        "es": "El acuario contiene 45 L."
+       },
+       "tex": "= 45\\text{ L}"
+      }
+     ]
+    },
+    "commonPitfall": {
+     "mistake": {
+      "en": "Using 100 instead of 1000 for volumes.",
+      "fr": "Utiliser 100 au lieu de 1000 pour les volumes.",
+      "es": "Usar 100 en lugar de 1000 para los volúmenes."
+     },
+     "fix": {
+      "en": "For volumes, cube the factor: 10 × 10 × 10 = 1000.",
+      "fr": "Pour les volumes, on élève le facteur au cube : 10 × 10 × 10 = 1000.",
+      "es": "Para volúmenes, eleva el factor al cubo: 10 × 10 × 10 = 1000."
+     },
+     "wrongTex": "45\\,000\\text{ cm}^3 = 450\\text{ L}",
+     "rightTex": "45\\,000\\text{ cm}^3 = 45\\text{ L}"
+    }
+   }
   },
   {
    "id": "powers_of_ten",
@@ -376,7 +2189,69 @@
    },
    "prerequisites": [
     "unit_conversion"
-   ]
+   ],
+   "lesson": {
+    "reviewStatus": "draft",
+    "keyIdea": {
+     "text": {
+      "en": "Very big or very small numbers use powers of 10: 3 600 000 = 3.6 × 10⁶. Converting often means multiplying or dividing by a power of 10.",
+      "fr": "Les très grands ou très petits nombres s'écrivent avec des puissances de 10 : 3 600 000 = 3,6 × 10⁶. Convertir revient souvent à multiplier ou diviser par une puissance de 10.",
+      "es": "Los números muy grandes o muy pequeños se escriben con potencias de 10: 3 600 000 = 3,6 × 10⁶. Convertir suele ser multiplicar o dividir por una potencia de 10."
+     },
+     "analogy": {
+      "en": "Each power of 10 moves the decimal point one place, like a lift going up or down one floor.",
+      "fr": "Chaque puissance de 10 déplace la virgule d'un rang, comme un ascenseur qui monte ou descend d'un étage.",
+      "es": "Cada potencia de 10 mueve la coma un lugar, como un ascensor que sube o baja un piso."
+     }
+    },
+    "workedExample": {
+     "problem": {
+      "en": "A runner trains for 7 200 000 ms in a week. How many hours is that?",
+      "fr": "Une coureuse s'entraîne 7 200 000 ms dans la semaine. Combien d'heures cela fait-il ?",
+      "es": "Una corredora entrena 7 200 000 ms en una semana. ¿Cuántas horas son?"
+     },
+     "steps": [
+      {
+       "text": {
+        "en": "Milliseconds to seconds: divide by 1000, which is 10 to the power 3.",
+        "fr": "Des millisecondes aux secondes : divise par 1000, c'est-à-dire 10 puissance 3.",
+        "es": "De milisegundos a segundos: divide entre 1000, es decir, 10 elevado a 3."
+       },
+       "tex": "7\\,200\\,000\\text{ ms} \\times \\frac{1\\text{ s}}{10^3\\text{ ms}} = 7200\\text{ s}"
+      },
+      {
+       "text": {
+        "en": "Seconds to hours: divide by 3600.",
+        "fr": "Des secondes aux heures : divise par 3600.",
+        "es": "De segundos a horas: divide entre 3600."
+       },
+       "tex": "7200\\text{ s} \\times \\frac{1\\text{ h}}{3600\\text{ s}}"
+      },
+      {
+       "text": {
+        "en": "That is 2 hours.",
+        "fr": "Cela fait 2 heures.",
+        "es": "Son 2 horas."
+       },
+       "tex": "= 2\\text{ h}"
+      }
+     ]
+    },
+    "commonPitfall": {
+     "mistake": {
+      "en": "Losing count of the zeros when dividing by 1000.",
+      "fr": "Perdre le compte des zéros en divisant par 1000.",
+      "es": "Perder la cuenta de los ceros al dividir entre 1000."
+     },
+     "fix": {
+      "en": "Dividing by 10³ moves the decimal point 3 places to the left: count them.",
+      "fr": "Diviser par 10³ déplace la virgule de 3 rangs vers la gauche : compte-les.",
+      "es": "Dividir entre 10³ mueve la coma 3 lugares a la izquierda: cuéntalos."
+     },
+     "wrongTex": "7\\,200\\,000 \\div 10^3 = 72\\,000",
+     "rightTex": "7\\,200\\,000 \\div 10^3 = 7200"
+    }
+   }
   },
   {
    "id": "mole_mass",
@@ -390,7 +2265,69 @@
    "prerequisites": [
     "unit_conversion",
     "eq_two_step"
-   ]
+   ],
+   "lesson": {
+    "reviewStatus": "draft",
+    "keyIdea": {
+     "text": {
+      "en": "The mole counts particles in packs. The molar mass M (in g/mol) converts between moles and grams: m = n × M and n = m / M.",
+      "fr": "La mole compte les particules par paquets. La masse molaire M (en g/mol) fait le lien entre moles et grammes : m = n × M et n = m / M.",
+      "es": "El mol cuenta partículas por paquetes. La masa molar M (en g/mol) relaciona moles y gramos: m = n × M y n = m / M."
+     },
+     "analogy": {
+      "en": "Like buying eggs by the dozen: count the dozens, then multiply by the mass of one dozen.",
+      "fr": "Comme acheter des œufs à la douzaine : on compte les douzaines, puis on multiplie par la masse d'une douzaine.",
+      "es": "Como comprar huevos por docenas: cuentas las docenas y multiplicas por la masa de una docena."
+     }
+    },
+    "workedExample": {
+     "problem": {
+      "en": "What is the mass of 0.250 mol of NaCl (M = 58.44 g/mol)?",
+      "fr": "Quelle est la masse de 0,250 mol de NaCl (M = 58,44 g/mol) ?",
+      "es": "¿Cuál es la masa de 0,250 mol de NaCl (M = 58,44 g/mol)?"
+     },
+     "steps": [
+      {
+       "text": {
+        "en": "We want a mass: m = n × M.",
+        "fr": "On cherche une masse : m = n × M.",
+        "es": "Buscamos una masa: m = n × M."
+       },
+       "tex": "m = n \\times M"
+      },
+      {
+       "text": {
+        "en": "Replace the values: the moles cancel.",
+        "fr": "Remplace par les valeurs : les moles se simplifient.",
+        "es": "Sustituye los valores: los moles se simplifican."
+       },
+       "tex": "m = 0.250\\text{ mol} \\times 58.44\\,\\frac{\\text{g}}{\\text{mol}}"
+      },
+      {
+       "text": {
+        "en": "m = 14.61 g, which is 14.6 g with 3 significant figures.",
+        "fr": "m = 14,61 g, soit 14,6 g avec 3 chiffres significatifs.",
+        "es": "m = 14,61 g, es decir, 14,6 g con 3 cifras significativas."
+       },
+       "tex": "m = 14.61\\text{ g} \\approx 14.6\\text{ g}"
+      }
+     ]
+    },
+    "commonPitfall": {
+     "mistake": {
+      "en": "Dividing by the molar mass when looking for a mass.",
+      "fr": "Diviser par la masse molaire quand on cherche une masse.",
+      "es": "Dividir entre la masa molar cuando se busca una masa."
+     },
+     "fix": {
+      "en": "Check the units: mol × g/mol gives g.",
+      "fr": "Vérifie les unités : mol × g/mol donne des g.",
+      "es": "Comprueba las unidades: mol × g/mol da g."
+     },
+     "wrongTex": "0.250 \\div 58.44 \\approx 0.00428",
+     "rightTex": "0.250 \\times 58.44 \\approx 14.6\\text{ g}"
+    }
+   }
   },
   {
    "id": "molar_mass_other",
@@ -403,7 +2340,69 @@
    },
    "prerequisites": [
     "mole_mass"
-   ]
+   ],
+   "lesson": {
+    "reviewStatus": "draft",
+    "keyIdea": {
+     "text": {
+      "en": "The molar mass of a compound is the sum of the molar masses of all its atoms: for H₂O, 2 × 1.008 + 16.00 = 18.02 g/mol.",
+      "fr": "La masse molaire d'un composé est la somme des masses molaires de tous ses atomes : pour H₂O, 2 × 1,008 + 16,00 = 18,02 g/mol.",
+      "es": "La masa molar de un compuesto es la suma de las masas molares de todos sus átomos: para H₂O, 2 × 1,008 + 16,00 = 18,02 g/mol."
+     },
+     "analogy": {
+      "en": "The price of a basket is the sum of the prices of everything inside it.",
+      "fr": "Le prix d'un panier, c'est la somme des prix de tout ce qu'il contient.",
+      "es": "El precio de una cesta es la suma de los precios de todo lo que contiene."
+     }
+    },
+    "workedExample": {
+     "problem": {
+      "en": "How many moles are there in 88.02 g of CO₂? (C = 12.01 g/mol, O = 16.00 g/mol)",
+      "fr": "Combien de moles y a-t-il dans 88,02 g de CO₂ ? (C = 12,01 g/mol, O = 16,00 g/mol)",
+      "es": "¿Cuántos moles hay en 88,02 g de CO₂? (C = 12,01 g/mol, O = 16,00 g/mol)"
+     },
+     "steps": [
+      {
+       "text": {
+        "en": "Molar mass of CO₂: one carbon and two oxygens, 12.01 + 2 × 16.00 = 44.01 g/mol.",
+        "fr": "Masse molaire de CO₂ : un carbone et deux oxygènes, 12,01 + 2 × 16,00 = 44,01 g/mol.",
+        "es": "Masa molar del CO₂: un carbono y dos oxígenos, 12,01 + 2 × 16,00 = 44,01 g/mol."
+       },
+       "tex": "M = 12.01 + 2 \\times 16.00 = 44.01\\,\\text{g/mol}"
+      },
+      {
+       "text": {
+        "en": "n = m / M.",
+        "fr": "n = m / M.",
+        "es": "n = m / M."
+       },
+       "tex": "n = \\frac{88.02\\text{ g}}{44.01\\text{ g/mol}}"
+      },
+      {
+       "text": {
+        "en": "n = 2.000 mol.",
+        "fr": "n = 2,000 mol.",
+        "es": "n = 2,000 mol."
+       },
+       "tex": "n = 2.000\\text{ mol}"
+      }
+     ]
+    },
+    "commonPitfall": {
+     "mistake": {
+      "en": "Forgetting the subscript and counting only one oxygen in CO₂.",
+      "fr": "Oublier l'indice et ne compter qu'un oxygène dans CO₂.",
+      "es": "Olvidar el subíndice y contar solo un oxígeno en el CO₂."
+     },
+     "fix": {
+      "en": "Multiply each atom's molar mass by its subscript.",
+      "fr": "Multiplie la masse molaire de chaque atome par son indice.",
+      "es": "Multiplica la masa molar de cada átomo por su subíndice."
+     },
+     "wrongTex": "M = 12.01 + 16.00 = 28.01",
+     "rightTex": "M = 12.01 + 2 \\times 16.00 = 44.01"
+    }
+   }
   },
   {
    "id": "formula_rearrange",
@@ -416,7 +2415,69 @@
    },
    "prerequisites": [
     "mole_mass"
-   ]
+   ],
+   "lesson": {
+    "reviewStatus": "draft",
+    "keyIdea": {
+     "text": {
+      "en": "To isolate a variable in a formula, use the same balance moves as in an equation: multiply or divide both sides by the same quantity.",
+      "fr": "Pour isoler une grandeur dans une formule, utilise les mêmes gestes que pour une équation : multiplie ou divise les deux membres par la même grandeur.",
+      "es": "Para despejar una magnitud de una fórmula, usa los mismos pasos que en una ecuación: multiplica o divide los dos miembros por la misma magnitud."
+     },
+     "analogy": {
+      "en": "A formula is a recipe you can read in any direction.",
+      "fr": "Une formule est une recette qu'on peut lire dans tous les sens.",
+      "es": "Una fórmula es una receta que se puede leer en cualquier sentido."
+     }
+    },
+    "workedExample": {
+     "problem": {
+      "en": "Isolate the volume V in ρ = m / V.",
+      "fr": "Isole le volume V dans ρ = m / V.",
+      "es": "Despeja el volumen V en ρ = m / V."
+     },
+     "steps": [
+      {
+       "text": {
+        "en": "Multiply both sides by V.",
+        "fr": "Multiplie les deux membres par V.",
+        "es": "Multiplica los dos miembros por V."
+       },
+       "tex": "\\rho \\times V = m"
+      },
+      {
+       "text": {
+        "en": "Divide both sides by the density ρ.",
+        "fr": "Divise les deux membres par la masse volumique ρ.",
+        "es": "Divide los dos miembros entre la densidad ρ."
+       },
+       "tex": "V = \\frac{m}{\\rho}"
+      },
+      {
+       "text": {
+        "en": "Check with the units: grams divided by grams per millilitre gives millilitres, a volume.",
+        "fr": "Vérifie avec les unités : des grammes divisés par des grammes par millilitre donnent des millilitres, un volume.",
+        "es": "Comprueba con las unidades: gramos entre gramos por mililitro dan mililitros, un volumen."
+       },
+       "tex": "\\frac{\\text{g}}{\\text{g/mL}} = \\text{mL}"
+      }
+     ]
+    },
+    "commonPitfall": {
+     "mistake": {
+      "en": "Turning the formula upside down: V = ρ / m.",
+      "fr": "Renverser la formule : V = ρ / m.",
+      "es": "Dar la vuelta a la fórmula: V = ρ / m."
+     },
+     "fix": {
+      "en": "Check with simple numbers: 10 g at 2 g/mL fills 5 mL, so V = m / ρ.",
+      "fr": "Vérifie avec des nombres simples : 10 g à 2 g/mL occupent 5 mL, donc V = m / ρ.",
+      "es": "Comprueba con números sencillos: 10 g a 2 g/mL ocupan 5 mL, así que V = m / ρ."
+     },
+     "wrongTex": "V = \\frac{\\rho}{m}",
+     "rightTex": "V = \\frac{m}{\\rho}"
+    }
+   }
   },
   {
    "id": "molarity",
@@ -429,7 +2490,69 @@
    },
    "prerequisites": [
     "mole_mass"
-   ]
+   ],
+   "lesson": {
+    "reviewStatus": "draft",
+    "keyIdea": {
+     "text": {
+      "en": "Molar concentration C = n / V, in mol/L: the moles of solute per litre of solution. So n = C × V.",
+      "fr": "La concentration molaire C = n / V, en mol/L : les moles de soluté par litre de solution. Donc n = C × V.",
+      "es": "La concentración molar C = n / V, en mol/L: los moles de soluto por litro de disolución. Así, n = C × V."
+     },
+     "analogy": {
+      "en": "Sugar in lemonade: the same spoons of sugar in less water make it sweeter.",
+      "fr": "Le sucre dans une limonade : les mêmes cuillères de sucre dans moins d'eau la rendent plus sucrée.",
+      "es": "El azúcar en una limonada: las mismas cucharadas de azúcar en menos agua la hacen más dulce."
+     }
+    },
+    "workedExample": {
+     "problem": {
+      "en": "How many moles of sugar are in 400 mL of a 0.250 mol/L solution?",
+      "fr": "Combien de moles de sucre y a-t-il dans 400 mL d'une solution à 0,250 mol/L ?",
+      "es": "¿Cuántos moles de azúcar hay en 400 mL de una disolución de 0,250 mol/L?"
+     },
+     "steps": [
+      {
+       "text": {
+        "en": "Convert the volume into litres: 400 mL = 0.400 L.",
+        "fr": "Convertis le volume en litres : 400 mL = 0,400 L.",
+        "es": "Convierte el volumen a litros: 400 mL = 0,400 L."
+       },
+       "tex": "400\\text{ mL} = 0.400\\text{ L}"
+      },
+      {
+       "text": {
+        "en": "n = C × V: the litres cancel.",
+        "fr": "n = C × V : les litres se simplifient.",
+        "es": "n = C × V: los litros se simplifican."
+       },
+       "tex": "n = 0.250\\,\\frac{\\text{mol}}{\\text{L}} \\times 0.400\\text{ L}"
+      },
+      {
+       "text": {
+        "en": "n = 0.100 mol.",
+        "fr": "n = 0,100 mol.",
+        "es": "n = 0,100 mol."
+       },
+       "tex": "n = 0.100\\text{ mol}"
+      }
+     ]
+    },
+    "commonPitfall": {
+     "mistake": {
+      "en": "Using millilitres directly with a concentration in mol/L.",
+      "fr": "Utiliser directement des millilitres avec une concentration en mol/L.",
+      "es": "Usar directamente mililitros con una concentración en mol/L."
+     },
+     "fix": {
+      "en": "Convert mL into L before multiplying.",
+      "fr": "Convertis les mL en L avant de multiplier.",
+      "es": "Convierte los mL a L antes de multiplicar."
+     },
+     "wrongTex": "0.250 \\times 400 = 100\\text{ mol}",
+     "rightTex": "0.250 \\times 0.400 = 0.100\\text{ mol}"
+    }
+   }
   },
   {
    "id": "equation_balancing",
@@ -442,7 +2565,76 @@
    },
    "prerequisites": [
     "mole_mass"
-   ]
+   ],
+   "lesson": {
+    "reviewStatus": "draft",
+    "keyIdea": {
+     "text": {
+      "en": "Atoms are neither created nor destroyed: each kind of atom must appear the same number of times on both sides. Change only the coefficients, the big numbers in front.",
+      "fr": "Les atomes ne sont ni créés ni détruits : chaque sorte d'atome doit apparaître le même nombre de fois des deux côtés. On change seulement les coefficients, les grands nombres devant.",
+      "es": "Los átomos no se crean ni se destruyen: cada tipo de átomo debe aparecer el mismo número de veces en los dos lados. Solo se cambian los coeficientes, los números grandes de delante."
+     },
+     "analogy": {
+      "en": "Building bricks: you can take a model apart and build another one, but you finish with the same bricks.",
+      "fr": "Des briques de construction : on peut démonter un modèle et en construire un autre, mais on finit avec les mêmes briques.",
+      "es": "Piezas de construcción: puedes desmontar un modelo y construir otro, pero terminas con las mismas piezas."
+     }
+    },
+    "workedExample": {
+     "problem": {
+      "en": "Balance Mg + O₂ → MgO.",
+      "fr": "Équilibre Mg + O₂ → MgO.",
+      "es": "Ajusta Mg + O₂ → MgO."
+     },
+     "steps": [
+      {
+       "text": {
+        "en": "Count: on the left 1 Mg and 2 O; on the right 1 Mg and 1 O.",
+        "fr": "Compte : à gauche 1 Mg et 2 O ; à droite 1 Mg et 1 O.",
+        "es": "Cuenta: a la izquierda 1 Mg y 2 O; a la derecha 1 Mg y 1 O."
+       },
+       "tex": "\\text{Mg} + \\text{O}_2 \\rightarrow \\text{MgO}"
+      },
+      {
+       "text": {
+        "en": "Balance oxygen: put 2 in front of MgO.",
+        "fr": "Équilibre l'oxygène : mets 2 devant MgO.",
+        "es": "Ajusta el oxígeno: pon 2 delante de MgO."
+       },
+       "tex": "\\text{Mg} + \\text{O}_2 \\rightarrow 2\\,\\text{MgO}"
+      },
+      {
+       "text": {
+        "en": "Now there are 2 Mg on the right: put 2 in front of Mg.",
+        "fr": "Il y a maintenant 2 Mg à droite : mets 2 devant Mg.",
+        "es": "Ahora hay 2 Mg a la derecha: pon 2 delante de Mg."
+       },
+       "tex": "2\\,\\text{Mg} + \\text{O}_2 \\rightarrow 2\\,\\text{MgO}"
+      },
+      {
+       "text": {
+        "en": "Check: 2 Mg and 2 O on each side.",
+        "fr": "Vérifie : 2 Mg et 2 O de chaque côté.",
+        "es": "Comprueba: 2 Mg y 2 O en cada lado."
+       }
+      }
+     ]
+    },
+    "commonPitfall": {
+     "mistake": {
+      "en": "Changing a subscript: writing MgO₂ changes the substance.",
+      "fr": "Modifier un indice : écrire MgO₂ change la substance.",
+      "es": "Cambiar un subíndice: escribir MgO₂ cambia la sustancia."
+     },
+     "fix": {
+      "en": "Never touch the small numbers; adjust only the coefficients.",
+      "fr": "Ne touche jamais aux petits chiffres ; ajuste seulement les coefficients.",
+      "es": "No toques nunca los números pequeños; ajusta solo los coeficientes."
+     },
+     "wrongTex": "\\text{Mg} + \\text{O}_2 \\rightarrow \\text{MgO}_2",
+     "rightTex": "2\\,\\text{Mg} + \\text{O}_2 \\rightarrow 2\\,\\text{MgO}"
+    }
+   }
   },
   {
    "id": "stoichiometry",
@@ -456,7 +2648,69 @@
    "prerequisites": [
     "molar_mass_other",
     "equation_balancing"
-   ]
+   ],
+   "lesson": {
+    "reviewStatus": "draft",
+    "keyIdea": {
+     "text": {
+      "en": "The coefficients of a balanced equation give the mole ratio: 2 H₂ + O₂ → 2 H₂O means 2 mol of H₂ react with 1 mol of O₂ to give 2 mol of H₂O.",
+      "fr": "Les coefficients d'une équation équilibrée donnent le rapport des moles : 2 H₂ + O₂ → 2 H₂O signifie que 2 mol de H₂ réagissent avec 1 mol de O₂ pour donner 2 mol de H₂O.",
+      "es": "Los coeficientes de una ecuación ajustada dan la proporción de moles: 2 H₂ + O₂ → 2 H₂O significa que 2 mol de H₂ reaccionan con 1 mol de O₂ para dar 2 mol de H₂O."
+     },
+     "analogy": {
+      "en": "A sandwich recipe: 2 slices of bread + 1 slice of cheese give 1 sandwich.",
+      "fr": "Une recette de sandwich : 2 tranches de pain + 1 tranche de fromage donnent 1 sandwich.",
+      "es": "Una receta de sándwich: 2 rebanadas de pan + 1 loncha de queso dan 1 sándwich."
+     }
+    },
+    "workedExample": {
+     "problem": {
+      "en": "N₂ + 3 H₂ → 2 NH₃. How many moles of NH₃ form from 6.00 mol of H₂?",
+      "fr": "N₂ + 3 H₂ → 2 NH₃. Combien de moles de NH₃ se forment à partir de 6,00 mol de H₂ ?",
+      "es": "N₂ + 3 H₂ → 2 NH₃. ¿Cuántos moles de NH₃ se forman a partir de 6,00 mol de H₂?"
+     },
+     "steps": [
+      {
+       "text": {
+        "en": "Ratio from the coefficients: 2 mol of NH₃ for 3 mol of H₂.",
+        "fr": "Rapport donné par les coefficients : 2 mol de NH₃ pour 3 mol de H₂.",
+        "es": "Proporción según los coeficientes: 2 mol de NH₃ por cada 3 mol de H₂."
+       },
+       "tex": "\\frac{2\\text{ mol NH}_3}{3\\text{ mol H}_2}"
+      },
+      {
+       "text": {
+        "en": "Multiply: the moles of H₂ cancel.",
+        "fr": "Multiplie : les moles de H₂ se simplifient.",
+        "es": "Multiplica: los moles de H₂ se simplifican."
+       },
+       "tex": "6.00\\text{ mol H}_2 \\times \\frac{2\\text{ mol NH}_3}{3\\text{ mol H}_2}"
+      },
+      {
+       "text": {
+        "en": "4.00 mol of NH₃ form.",
+        "fr": "Il se forme 4,00 mol de NH₃.",
+        "es": "Se forman 4,00 mol de NH₃."
+       },
+       "tex": "= 4.00\\text{ mol NH}_3"
+      }
+     ]
+    },
+    "commonPitfall": {
+     "mistake": {
+      "en": "Using a 1 to 1 ratio and forgetting the coefficients.",
+      "fr": "Utiliser un rapport 1 pour 1 en oubliant les coefficients.",
+      "es": "Usar una proporción 1 a 1 y olvidar los coeficientes."
+     },
+     "fix": {
+      "en": "Always read the ratio from the balanced equation.",
+      "fr": "Lis toujours le rapport dans l'équation équilibrée.",
+      "es": "Lee siempre la proporción en la ecuación ajustada."
+     },
+     "wrongTex": "6.00\\text{ mol H}_2 \\rightarrow 6.00\\text{ mol NH}_3",
+     "rightTex": "6.00 \\times \\frac{2}{3} = 4.00\\text{ mol NH}_3"
+    }
+   }
   },
   {
    "id": "limiting_reagent",
@@ -469,7 +2723,69 @@
    },
    "prerequisites": [
     "stoichiometry"
-   ]
+   ],
+   "lesson": {
+    "reviewStatus": "draft",
+    "keyIdea": {
+     "text": {
+      "en": "The limiting reagent runs out first and decides how much product forms. Compare what each reactant needs with what is available.",
+      "fr": "Le réactif limitant s'épuise en premier et fixe la quantité de produit formé. Compare ce dont chaque réactif a besoin avec ce qui est disponible.",
+      "es": "El reactivo limitante se agota primero y fija cuánto producto se forma. Compara lo que necesita cada reactivo con lo que hay disponible."
+     },
+     "analogy": {
+      "en": "With 10 slices of bread and 3 slices of cheese, you make only 3 sandwiches: the cheese is limiting.",
+      "fr": "Avec 10 tranches de pain et 3 tranches de fromage, on ne fait que 3 sandwichs : le fromage est limitant.",
+      "es": "Con 10 rebanadas de pan y 3 lonchas de queso solo haces 3 sándwiches: el queso es el limitante."
+     }
+    },
+    "workedExample": {
+     "problem": {
+      "en": "2 H₂ + O₂ → 2 H₂O with 4.00 mol of H₂ and 3.00 mol of O₂. How much water forms?",
+      "fr": "2 H₂ + O₂ → 2 H₂O avec 4,00 mol de H₂ et 3,00 mol de O₂. Quelle quantité d'eau se forme ?",
+      "es": "2 H₂ + O₂ → 2 H₂O con 4,00 mol de H₂ y 3,00 mol de O₂. ¿Cuánta agua se forma?"
+     },
+     "steps": [
+      {
+       "text": {
+        "en": "4.00 mol of H₂ need 2.00 mol of O₂ (ratio 2 to 1).",
+        "fr": "4,00 mol de H₂ demandent 2,00 mol de O₂ (rapport 2 pour 1).",
+        "es": "4,00 mol de H₂ necesitan 2,00 mol de O₂ (proporción 2 a 1)."
+       },
+       "tex": "4.00\\text{ mol H}_2 \\times \\frac{1\\text{ mol O}_2}{2\\text{ mol H}_2} = 2.00\\text{ mol O}_2"
+      },
+      {
+       "text": {
+        "en": "There are 3.00 mol of O₂, more than needed: H₂ runs out first, it is the limiting reagent.",
+        "fr": "On dispose de 3,00 mol de O₂, plus que nécessaire : H₂ s'épuise en premier, c'est le réactif limitant.",
+        "es": "Hay 3,00 mol de O₂, más de lo necesario: el H₂ se agota primero, es el reactivo limitante."
+       },
+       "tex": "2.00 < 3.00"
+      },
+      {
+       "text": {
+        "en": "Calculate from H₂: 2 mol of H₂O for 2 mol of H₂, so 4.00 mol of water.",
+        "fr": "Calcule à partir de H₂ : 2 mol de H₂O pour 2 mol de H₂, donc 4,00 mol d'eau.",
+        "es": "Calcula a partir del H₂: 2 mol de H₂O por cada 2 mol de H₂, así que 4,00 mol de agua."
+       },
+       "tex": "4.00\\text{ mol H}_2 \\times \\frac{2\\text{ mol H}_2\\text{O}}{2\\text{ mol H}_2} = 4.00\\text{ mol H}_2\\text{O}"
+      }
+     ]
+    },
+    "commonPitfall": {
+     "mistake": {
+      "en": "Choosing the reactant with the smaller number of moles as the limiting reagent.",
+      "fr": "Choisir comme réactif limitant celui qui a le moins de moles.",
+      "es": "Elegir como limitante el reactivo con menos moles."
+     },
+     "fix": {
+      "en": "Compare with the needs given by the coefficients, not the raw numbers.",
+      "fr": "Compare avec les besoins donnés par les coefficients, pas avec les nombres bruts.",
+      "es": "Compara con lo que piden los coeficientes, no con los números sin más."
+     },
+     "wrongTex": "3.00 < 4.00 \\;\\Rightarrow\\; \\text{O}_2",
+     "rightTex": "2.00 < 3.00 \\;\\Rightarrow\\; \\text{H}_2"
+    }
+   }
   },
   {
    "id": "percent_yield",
@@ -482,7 +2798,69 @@
    },
    "prerequisites": [
     "stoichiometry"
-   ]
+   ],
+   "lesson": {
+    "reviewStatus": "draft",
+    "keyIdea": {
+     "text": {
+      "en": "Percent yield = actual mass ÷ theoretical mass × 100 %. The actual mass is never larger than the theoretical mass.",
+      "fr": "Rendement = masse obtenue ÷ masse théorique × 100 %. La masse obtenue n'est jamais plus grande que la masse théorique.",
+      "es": "Rendimiento = masa obtenida ÷ masa teórica × 100 %. La masa obtenida nunca es mayor que la teórica."
+     },
+     "analogy": {
+      "en": "Baking 20 cookies from a recipe meant for 25: the yield is 80 %.",
+      "fr": "Cuire 20 biscuits avec une recette prévue pour 25 : le rendement est de 80 %.",
+      "es": "Hornear 20 galletas con una receta para 25: el rendimiento es del 80 %."
+     }
+    },
+    "workedExample": {
+     "problem": {
+      "en": "A reaction gives 42 g of product with an 84 % yield. Find the theoretical mass m. Solve 0.84m = 42.",
+      "fr": "Une réaction donne 42 g de produit avec un rendement de 84 %. Trouve la masse théorique m. Résous 0,84m = 42.",
+      "es": "Una reacción da 42 g de producto con un rendimiento del 84 %. Halla la masa teórica m. Resuelve 0,84m = 42."
+     },
+     "steps": [
+      {
+       "text": {
+        "en": "84 % of the theoretical mass gives 42 g.",
+        "fr": "84 % de la masse théorique donnent 42 g.",
+        "es": "El 84 % de la masa teórica da 42 g."
+       },
+       "tex": "0.84m = 42"
+      },
+      {
+       "text": {
+        "en": "Divide both sides by 0.84.",
+        "fr": "Divise les deux membres par 0,84.",
+        "es": "Divide los dos miembros entre 0,84."
+       },
+       "tex": "m = \\frac{42}{0.84}"
+      },
+      {
+       "text": {
+        "en": "m = 50 g. Check: 84 % of 50 g is 42 g.",
+        "fr": "m = 50 g. Vérifie : 84 % de 50 g font 42 g.",
+        "es": "m = 50 g. Comprueba: el 84 % de 50 g es 42 g."
+       },
+       "tex": "m = 50\\text{ g}"
+      }
+     ]
+    },
+    "commonPitfall": {
+     "mistake": {
+      "en": "Multiplying by the yield instead of dividing: the theoretical mass would be smaller than the mass obtained.",
+      "fr": "Multiplier par le rendement au lieu de diviser : la masse théorique serait plus petite que la masse obtenue.",
+      "es": "Multiplicar por el rendimiento en lugar de dividir: la masa teórica sería menor que la obtenida."
+     },
+     "fix": {
+      "en": "The theoretical mass is always the larger one: divide by 0.84.",
+      "fr": "La masse théorique est toujours la plus grande : divise par 0,84.",
+      "es": "La masa teórica es siempre la mayor: divide entre 0,84."
+     },
+     "wrongTex": "m = 42 \\times 0.84 \\approx 35.3\\text{ g}",
+     "rightTex": "m = 42 \\div 0.84 = 50\\text{ g}"
+    }
+   }
   },
   {
    "id": "dilution",
@@ -496,7 +2874,69 @@
    "prerequisites": [
     "molarity",
     "formula_rearrange"
-   ]
+   ],
+   "lesson": {
+    "reviewStatus": "draft",
+    "keyIdea": {
+     "text": {
+      "en": "When you dilute, the amount of solute does not change: C₁V₁ = C₂V₂. Isolate the unknown.",
+      "fr": "Quand on dilue, la quantité de soluté ne change pas : C₁V₁ = C₂V₂. On isole l'inconnue.",
+      "es": "Al diluir, la cantidad de soluto no cambia: C₁V₁ = C₂V₂. Se despeja la incógnita."
+     },
+     "analogy": {
+      "en": "Adding water to fruit syrup: the same syrup, more water, a paler drink.",
+      "fr": "Ajouter de l'eau au sirop : le même sirop, plus d'eau, une boisson plus pâle.",
+      "es": "Añadir agua al jarabe: el mismo jarabe, más agua, una bebida más clara."
+     }
+    },
+    "workedExample": {
+     "problem": {
+      "en": "50 mL of a 2.0 mol/L solution is diluted to 250 mL. What is the new concentration C₂?",
+      "fr": "On dilue 50 mL d'une solution à 2,0 mol/L jusqu'à 250 mL. Quelle est la nouvelle concentration C₂ ?",
+      "es": "Se diluyen 50 mL de una disolución de 2,0 mol/L hasta 250 mL. ¿Cuál es la nueva concentración C₂?"
+     },
+     "steps": [
+      {
+       "text": {
+        "en": "Isolate C₂: divide both sides by V₂.",
+        "fr": "Isole C₂ : divise les deux membres par V₂.",
+        "es": "Despeja C₂: divide los dos miembros entre V₂."
+       },
+       "tex": "C_2 = \\frac{C_1 V_1}{V_2}"
+      },
+      {
+       "text": {
+        "en": "Replace the values: the millilitres cancel.",
+        "fr": "Remplace par les valeurs : les millilitres se simplifient.",
+        "es": "Sustituye los valores: los mililitros se simplifican."
+       },
+       "tex": "C_2 = \\frac{2.0 \\times 50}{250}"
+      },
+      {
+       "text": {
+        "en": "C₂ = 0.40 mol/L: five times the volume, five times less concentrated.",
+        "fr": "C₂ = 0,40 mol/L : cinq fois plus de volume, cinq fois moins concentrée.",
+        "es": "C₂ = 0,40 mol/L: cinco veces más volumen, cinco veces menos concentrada."
+       },
+       "tex": "C_2 = 0.40\\,\\text{mol/L}"
+      }
+     ]
+    },
+    "commonPitfall": {
+     "mistake": {
+      "en": "Thinking that the concentration increases when you add water.",
+      "fr": "Croire que la concentration augmente quand on ajoute de l'eau.",
+      "es": "Creer que la concentración aumenta al añadir agua."
+     },
+     "fix": {
+      "en": "A diluted solution is always less concentrated: check that C₂ is smaller than C₁.",
+      "fr": "Une solution diluée est toujours moins concentrée : vérifie que C₂ est plus petite que C₁.",
+      "es": "Una disolución diluida siempre está menos concentrada: comprueba que C₂ es menor que C₁."
+     },
+     "wrongTex": "C_2 = \\frac{2.0 \\times 250}{50} = 10",
+     "rightTex": "C_2 = \\frac{2.0 \\times 50}{250} = 0.40"
+    }
+   }
   },
   {
    "id": "sat_rates",
@@ -509,7 +2949,69 @@
    },
    "prerequisites": [
     "unit_rate"
-   ]
+   ],
+   "lesson": {
+    "reviewStatus": "draft",
+    "keyIdea": {
+     "text": {
+      "en": "Rate problems are proportions: write two equal ratios, with the same units in the same positions.",
+      "fr": "Les problèmes de taux sont des proportions : écris deux rapports égaux, avec les mêmes unités aux mêmes places.",
+      "es": "Los problemas de tasas son proporciones: escribe dos razones iguales, con las mismas unidades en los mismos lugares."
+     },
+     "analogy": {
+      "en": "Walking at a steady pace: double the time, double the distance.",
+      "fr": "Marcher à allure régulière : deux fois plus de temps, deux fois plus de distance.",
+      "es": "Caminar a ritmo constante: el doble de tiempo, el doble de distancia."
+     }
+    },
+    "workedExample": {
+     "problem": {
+      "en": "A printer prints 45 pages in 3 minutes. How many pages p in 8 minutes? Solve p/8 = 45/3.",
+      "fr": "Une imprimante imprime 45 pages en 3 minutes. Combien de pages p en 8 minutes ? Résous p/8 = 45/3.",
+      "es": "Una impresora imprime 45 páginas en 3 minutos. ¿Cuántas páginas p en 8 minutos? Resuelve p/8 = 45/3."
+     },
+     "steps": [
+      {
+       "text": {
+        "en": "Pages over minutes on both sides.",
+        "fr": "Des pages sur des minutes des deux côtés.",
+        "es": "Páginas entre minutos en los dos lados."
+       },
+       "tex": "\\frac{p}{8} = \\frac{45}{3}"
+      },
+      {
+       "text": {
+        "en": "45 ÷ 3 = 15 pages per minute.",
+        "fr": "45 ÷ 3 = 15 pages par minute.",
+        "es": "45 ÷ 3 = 15 páginas por minuto."
+       },
+       "tex": "\\frac{p}{8} = 15"
+      },
+      {
+       "text": {
+        "en": "Multiply by 8: p = 120 pages.",
+        "fr": "Multiplie par 8 : p = 120 pages.",
+        "es": "Multiplica por 8: p = 120 páginas."
+       },
+       "tex": "p = 15 \\times 8 = 120"
+      }
+     ]
+    },
+    "commonPitfall": {
+     "mistake": {
+      "en": "Mixing up the positions: pages over minutes on one side, minutes over pages on the other.",
+      "fr": "Mélanger les places : pages sur minutes d'un côté, minutes sur pages de l'autre.",
+      "es": "Mezclar los lugares: páginas entre minutos en un lado y minutos entre páginas en el otro."
+     },
+     "fix": {
+      "en": "Keep the same unit on top on both sides.",
+      "fr": "Garde la même unité en haut des deux côtés.",
+      "es": "Mantén la misma unidad arriba en los dos lados."
+     },
+     "wrongTex": "\\frac{p}{8} = \\frac{3}{45}",
+     "rightTex": "\\frac{p}{8} = \\frac{45}{3}"
+    }
+   }
   },
   {
    "id": "ideal_gas",
@@ -522,7 +3024,69 @@
    },
    "prerequisites": [
     "formula_rearrange"
-   ]
+   ],
+   "lesson": {
+    "reviewStatus": "draft",
+    "keyIdea": {
+     "text": {
+      "en": "PV = nRT links pressure, volume, amount of gas and temperature in kelvin. Isolate the unknown as in any equation.",
+      "fr": "PV = nRT relie la pression, le volume, la quantité de gaz et la température en kelvins. On isole l'inconnue comme dans toute équation.",
+      "es": "PV = nRT relaciona presión, volumen, cantidad de gas y temperatura en kelvin. Se despeja la incógnita como en cualquier ecuación."
+     },
+     "analogy": {
+      "en": "A bicycle pump: squeeze the volume and the pressure goes up.",
+      "fr": "Une pompe à vélo : on réduit le volume et la pression monte.",
+      "es": "Una bomba de bicicleta: reduces el volumen y la presión sube."
+     }
+    },
+    "workedExample": {
+     "problem": {
+      "en": "Find T when P = 100 kPa, V = 24.9 L and n = 1.00 mol (R = 8.31 L·kPa/(mol·K)).",
+      "fr": "Trouve T quand P = 100 kPa, V = 24,9 L et n = 1,00 mol (R = 8,31 L·kPa/(mol·K)).",
+      "es": "Halla T cuando P = 100 kPa, V = 24,9 L y n = 1,00 mol (R = 8,31 L·kPa/(mol·K))."
+     },
+     "steps": [
+      {
+       "text": {
+        "en": "Isolate T: divide both sides by n times R.",
+        "fr": "Isole T : divise les deux membres par n fois R.",
+        "es": "Despeja T: divide los dos miembros entre n por R."
+       },
+       "tex": "T = \\frac{PV}{nR}"
+      },
+      {
+       "text": {
+        "en": "Replace the values.",
+        "fr": "Remplace par les valeurs.",
+        "es": "Sustituye los valores."
+       },
+       "tex": "T = \\frac{100 \\times 24.9}{1.00 \\times 8.31}"
+      },
+      {
+       "text": {
+        "en": "T is about 300 K, which is about 27 °C.",
+        "fr": "T vaut environ 300 K, soit environ 27 °C.",
+        "es": "T vale unos 300 K, es decir, unos 27 °C."
+       },
+       "tex": "T \\approx 300\\text{ K}"
+      }
+     ]
+    },
+    "commonPitfall": {
+     "mistake": {
+      "en": "Using degrees Celsius for the temperature.",
+      "fr": "Utiliser des degrés Celsius pour la température.",
+      "es": "Usar grados Celsius para la temperatura."
+     },
+     "fix": {
+      "en": "In PV = nRT the temperature is always in kelvin: add 273 to the Celsius value.",
+      "fr": "Dans PV = nRT, la température est toujours en kelvins : ajoute 273 à la valeur en Celsius.",
+      "es": "En PV = nRT la temperatura siempre va en kelvin: suma 273 al valor en Celsius."
+     },
+     "wrongTex": "T = 27",
+     "rightTex": "T = 27 + 273 = 300\\text{ K}"
+    }
+   }
   },
   {
    "id": "sat_linear",
@@ -535,7 +3099,69 @@
    },
    "prerequisites": [
     "eq_two_step"
-   ]
+   ],
+   "lesson": {
+    "reviewStatus": "draft",
+    "keyIdea": {
+     "text": {
+      "en": "In context, a linear equation often reads 'starting amount + rate × quantity = total'. Find each part in the text.",
+      "fr": "En contexte, une équation linéaire se lit souvent « montant de départ + taux × quantité = total ». Repère chaque partie dans le texte.",
+      "es": "En contexto, una ecuación lineal suele leerse «cantidad inicial + tasa × cantidad = total». Busca cada parte en el texto."
+     },
+     "analogy": {
+      "en": "A phone plan: a fixed monthly fee plus a price for each gigabyte.",
+      "fr": "Un forfait téléphonique : un prix fixe par mois plus un prix pour chaque gigaoctet.",
+      "es": "Una tarifa de móvil: una cuota fija al mes más un precio por cada gigabyte."
+     }
+    },
+    "workedExample": {
+     "problem": {
+      "en": "A plumber charges 40 $ for the visit plus 35 $ per hour. The bill is 180 $. How many hours h did the plumber work?",
+      "fr": "Un plombier facture 40 $ le déplacement plus 35 $ de l'heure. La facture est de 180 $. Combien d'heures h a-t-il travaillé ?",
+      "es": "Un fontanero cobra 40 $ por la visita más 35 $ por hora. La factura es de 180 $. ¿Cuántas horas h trabajó?"
+     },
+     "steps": [
+      {
+       "text": {
+        "en": "Fixed part 40, rate 35 per hour, total 180.",
+        "fr": "Partie fixe 40, taux 35 par heure, total 180.",
+        "es": "Parte fija 40, tasa 35 por hora, total 180."
+       },
+       "tex": "35h + 40 = 180"
+      },
+      {
+       "text": {
+        "en": "Subtract 40 from both sides.",
+        "fr": "Soustrais 40 des deux côtés.",
+        "es": "Resta 40 en los dos lados."
+       },
+       "tex": "35h = 140"
+      },
+      {
+       "text": {
+        "en": "Divide by 35: h = 4 hours.",
+        "fr": "Divise par 35 : h = 4 heures.",
+        "es": "Divide entre 35: h = 4 horas."
+       },
+       "tex": "h = 4"
+      }
+     ]
+    },
+    "commonPitfall": {
+     "mistake": {
+      "en": "Dividing the total by the rate without removing the fixed fee.",
+      "fr": "Diviser le total par le taux sans retirer la partie fixe.",
+      "es": "Dividir el total entre la tasa sin quitar la parte fija."
+     },
+     "fix": {
+      "en": "Remove the one-off amount first, then divide by the rate.",
+      "fr": "Retire d'abord le montant fixe, puis divise par le taux.",
+      "es": "Quita primero la cantidad fija y luego divide entre la tasa."
+     },
+     "wrongTex": "h = 180 \\div 35 \\approx 5.1",
+     "rightTex": "h = (180 - 40) \\div 35 = 4"
+    }
+   }
   },
   {
    "id": "balancing_more",
@@ -548,7 +3174,77 @@
    },
    "prerequisites": [
     "equation_balancing"
-   ]
+   ],
+   "lesson": {
+    "reviewStatus": "draft",
+    "keyIdea": {
+     "text": {
+      "en": "For a combustion, balance carbon first, then hydrogen, and oxygen last because O₂ stands alone. If you get a half, multiply everything by 2.",
+      "fr": "Pour une combustion, équilibre d'abord le carbone, puis l'hydrogène, et l'oxygène en dernier car O₂ est seul. Si tu obtiens une moitié, multiplie tout par 2.",
+      "es": "En una combustión, ajusta primero el carbono, luego el hidrógeno y el oxígeno al final, porque el O₂ va solo. Si sale una mitad, multiplica todo por 2."
+     },
+     "analogy": {
+      "en": "Like a puzzle: start with the pieces that fit in only one place.",
+      "fr": "Comme un puzzle : commence par les pièces qui ne vont qu'à un seul endroit.",
+      "es": "Como un rompecabezas: empieza por las piezas que solo encajan en un sitio."
+     }
+    },
+    "workedExample": {
+     "problem": {
+      "en": "Balance C₂H₆ + O₂ → CO₂ + H₂O.",
+      "fr": "Équilibre C₂H₆ + O₂ → CO₂ + H₂O.",
+      "es": "Ajusta C₂H₆ + O₂ → CO₂ + H₂O."
+     },
+     "steps": [
+      {
+       "text": {
+        "en": "Carbon: 2 on the left, so 2 CO₂.",
+        "fr": "Carbone : 2 à gauche, donc 2 CO₂.",
+        "es": "Carbono: 2 a la izquierda, así que 2 CO₂."
+       },
+       "tex": "\\text{C}_2\\text{H}_6 + \\text{O}_2 \\rightarrow 2\\,\\text{CO}_2 + \\text{H}_2\\text{O}"
+      },
+      {
+       "text": {
+        "en": "Hydrogen: 6 on the left, so 3 H₂O.",
+        "fr": "Hydrogène : 6 à gauche, donc 3 H₂O.",
+        "es": "Hidrógeno: 6 a la izquierda, así que 3 H₂O."
+       },
+       "tex": "\\text{C}_2\\text{H}_6 + \\text{O}_2 \\rightarrow 2\\,\\text{CO}_2 + 3\\,\\text{H}_2\\text{O}"
+      },
+      {
+       "text": {
+        "en": "Oxygen on the right: 4 + 3 = 7 atoms, so 7/2 O₂. A half!",
+        "fr": "Oxygène à droite : 4 + 3 = 7 atomes, donc 7/2 O₂. Une moitié !",
+        "es": "Oxígeno a la derecha: 4 + 3 = 7 átomos, así que 7/2 O₂. ¡Una mitad!"
+       },
+       "tex": "\\text{C}_2\\text{H}_6 + \\frac{7}{2}\\,\\text{O}_2 \\rightarrow 2\\,\\text{CO}_2 + 3\\,\\text{H}_2\\text{O}"
+      },
+      {
+       "text": {
+        "en": "Multiply everything by 2 to get whole numbers.",
+        "fr": "Multiplie tout par 2 pour obtenir des nombres entiers.",
+        "es": "Multiplica todo por 2 para obtener números enteros."
+       },
+       "tex": "2\\,\\text{C}_2\\text{H}_6 + 7\\,\\text{O}_2 \\rightarrow 4\\,\\text{CO}_2 + 6\\,\\text{H}_2\\text{O}"
+      }
+     ]
+    },
+    "commonPitfall": {
+     "mistake": {
+      "en": "Leaving a fraction as a coefficient.",
+      "fr": "Laisser une fraction comme coefficient.",
+      "es": "Dejar una fracción como coeficiente."
+     },
+     "fix": {
+      "en": "Coefficients must be the smallest whole numbers: multiply everything to remove the half.",
+      "fr": "Les coefficients doivent être les plus petits nombres entiers : multiplie tout pour faire disparaître la moitié.",
+      "es": "Los coeficientes deben ser los enteros más pequeños: multiplica todo para quitar la mitad."
+     },
+     "wrongTex": "\\text{C}_2\\text{H}_6 + \\frac{7}{2}\\,\\text{O}_2 \\rightarrow 2\\,\\text{CO}_2 + 3\\,\\text{H}_2\\text{O}",
+     "rightTex": "2\\,\\text{C}_2\\text{H}_6 + 7\\,\\text{O}_2 \\rightarrow 4\\,\\text{CO}_2 + 6\\,\\text{H}_2\\text{O}"
+    }
+   }
   },
   {
    "id": "sat_percent",
@@ -561,7 +3257,69 @@
    },
    "prerequisites": [
     "percent_change"
-   ]
+   ],
+   "lesson": {
+    "reviewStatus": "draft",
+    "keyIdea": {
+     "text": {
+      "en": "Percent change: new value = original × (1 ± rate). To find the original value, divide the new value by that multiplier.",
+      "fr": "Évolution en pourcentage : nouvelle valeur = valeur initiale × (1 ± taux). Pour retrouver la valeur initiale, divise la nouvelle valeur par ce coefficient.",
+      "es": "Variación porcentual: valor nuevo = valor inicial × (1 ± tasa). Para hallar el valor inicial, divide el valor nuevo entre ese multiplicador."
+     },
+     "analogy": {
+      "en": "A price after tax is a stretched copy of the original price.",
+      "fr": "Un prix taxes comprises est une copie agrandie du prix de départ.",
+      "es": "Un precio con impuestos es una copia ampliada del precio inicial."
+     }
+    },
+    "workedExample": {
+     "problem": {
+      "en": "With a 6 % sales tax, a bike costs 318 $. What is the price p before tax? Solve 1.06p = 318.",
+      "fr": "Avec une taxe de 6 %, un vélo coûte 318 $. Quel est le prix p hors taxe ? Résous 1,06p = 318.",
+      "es": "Con un impuesto del 6 %, una bici cuesta 318 $. ¿Cuál es el precio p sin impuesto? Resuelve 1,06p = 318."
+     },
+     "steps": [
+      {
+       "text": {
+        "en": "Adding 6 % means multiplying by 1.06.",
+        "fr": "Ajouter 6 %, c'est multiplier par 1,06.",
+        "es": "Sumar un 6 % es multiplicar por 1,06."
+       },
+       "tex": "1.06p = 318"
+      },
+      {
+       "text": {
+        "en": "Divide both sides by 1.06.",
+        "fr": "Divise les deux membres par 1,06.",
+        "es": "Divide los dos miembros entre 1,06."
+       },
+       "tex": "p = \\frac{318}{1.06}"
+      },
+      {
+       "text": {
+        "en": "p = 300 $.",
+        "fr": "p = 300 $.",
+        "es": "p = 300 $."
+       },
+       "tex": "p = 300"
+      }
+     ]
+    },
+    "commonPitfall": {
+     "mistake": {
+      "en": "Taking 6 % off the final price.",
+      "fr": "Retirer 6 % au prix final.",
+      "es": "Quitar un 6 % al precio final."
+     },
+     "fix": {
+      "en": "The tax was calculated on the original price: divide by 1.06.",
+      "fr": "La taxe a été calculée sur le prix de départ : divise par 1,06.",
+      "es": "El impuesto se calculó sobre el precio inicial: divide entre 1,06."
+     },
+     "wrongTex": "318 \\times 0.94 \\approx 298.92",
+     "rightTex": "318 \\div 1.06 = 300"
+    }
+   }
   },
   {
    "id": "sat_systems",
@@ -574,7 +3332,74 @@
    },
    "prerequisites": [
     "system_substitution"
-   ]
+   ],
+   "lesson": {
+    "reviewStatus": "draft",
+    "keyIdea": {
+     "text": {
+      "en": "In a system, use one equation to express one variable, then substitute it into the other equation.",
+      "fr": "Dans un système, utilise une équation pour exprimer une inconnue, puis remplace-la dans l'autre équation.",
+      "es": "En un sistema, usa una ecuación para expresar una incógnita y sustitúyela en la otra ecuación."
+     },
+     "analogy": {
+      "en": "Two clues in a riddle: each one alone is not enough, together they give the answer.",
+      "fr": "Deux indices dans une énigme : chacun seul ne suffit pas, ensemble ils donnent la réponse.",
+      "es": "Dos pistas en un acertijo: cada una sola no basta, juntas dan la respuesta."
+     }
+    },
+    "workedExample": {
+     "problem": {
+      "en": "There are a adult tickets and c child tickets, with a = c + 5 and a + c = 25. Find c.",
+      "fr": "Il y a a billets adultes et c billets enfants, avec a = c + 5 et a + c = 25. Trouve c.",
+      "es": "Hay a entradas de adulto y c de niño, con a = c + 5 y a + c = 25. Halla c."
+     },
+     "steps": [
+      {
+       "text": {
+        "en": "Replace a by c + 5 in the second equation.",
+        "fr": "Remplace a par c + 5 dans la deuxième équation.",
+        "es": "Sustituye a por c + 5 en la segunda ecuación."
+       },
+       "tex": "(c + 5) + c = 25"
+      },
+      {
+       "text": {
+        "en": "2c + 5 = 25, so 2c = 20.",
+        "fr": "2c + 5 = 25, donc 2c = 20.",
+        "es": "2c + 5 = 25, así que 2c = 20."
+       },
+       "tex": "2c = 20"
+      },
+      {
+       "text": {
+        "en": "c = 10, and then a = 15.",
+        "fr": "c = 10, puis a = 15.",
+        "es": "c = 10, y entonces a = 15."
+       },
+       "tex": "c = 10, \\quad a = 15"
+      },
+      {
+       "text": {
+        "en": "Check: 15 + 10 = 25 and 15 = 10 + 5.",
+        "fr": "Vérifie : 15 + 10 = 25 et 15 = 10 + 5.",
+        "es": "Comprueba: 15 + 10 = 25 y 15 = 10 + 5."
+       }
+      }
+     ]
+    },
+    "commonPitfall": {
+     "mistake": {
+      "en": "Answering with the wrong variable: the question asks for c, not a.",
+      "fr": "Répondre avec la mauvaise inconnue : la question demande c, pas a.",
+      "es": "Responder con la incógnita equivocada: la pregunta pide c, no a."
+     },
+     "fix": {
+      "en": "Re-read the question before giving the answer.",
+      "fr": "Relis la question avant de donner la réponse.",
+      "es": "Vuelve a leer la pregunta antes de responder."
+     }
+    }
+   }
   },
   {
    "id": "sat_units",
@@ -587,7 +3412,69 @@
    },
    "prerequisites": [
     "unit_speed"
-   ]
+   ],
+   "lesson": {
+    "reviewStatus": "draft",
+    "keyIdea": {
+     "text": {
+      "en": "Chain the rates so that the units cancel: (words per minute) × minutes = words.",
+      "fr": "Enchaîne les taux pour que les unités se simplifient : (mots par minute) × minutes = mots.",
+      "es": "Encadena las tasas para que las unidades se simplifiquen: (palabras por minuto) × minutos = palabras."
+     },
+     "analogy": {
+      "en": "Like a row of dominoes: each fraction knocks down one unit.",
+      "fr": "Comme une rangée de dominos : chaque fraction fait tomber une unité.",
+      "es": "Como una fila de fichas de dominó: cada fracción tumba una unidad."
+     }
+    },
+    "workedExample": {
+     "problem": {
+      "en": "A tap drips 4 mL per minute. How many litres drip in 1 day?",
+      "fr": "Un robinet goutte à 4 mL par minute. Combien de litres s'écoulent en 1 jour ?",
+      "es": "Un grifo gotea 4 mL por minuto. ¿Cuántos litros caen en 1 día?"
+     },
+     "steps": [
+      {
+       "text": {
+        "en": "1 day = 24 hours = 24 × 60 = 1440 minutes.",
+        "fr": "1 jour = 24 heures = 24 × 60 = 1440 minutes.",
+        "es": "1 día = 24 horas = 24 × 60 = 1440 minutos."
+       },
+       "tex": "24 \\times 60 = 1440\\text{ min}"
+      },
+      {
+       "text": {
+        "en": "Multiply the rate by the time: the minutes cancel.",
+        "fr": "Multiplie le taux par la durée : les minutes se simplifient.",
+        "es": "Multiplica la tasa por el tiempo: los minutos se simplifican."
+       },
+       "tex": "4\\,\\frac{\\text{mL}}{\\text{min}} \\times 1440\\text{ min} = 5760\\text{ mL}"
+      },
+      {
+       "text": {
+        "en": "Convert into litres: 5.76 L.",
+        "fr": "Convertis en litres : 5,76 L.",
+        "es": "Convierte a litros: 5,76 L."
+       },
+       "tex": "5760\\text{ mL} \\times \\frac{1\\text{ L}}{1000\\text{ mL}} = 5.76\\text{ L}"
+      }
+     ]
+    },
+    "commonPitfall": {
+     "mistake": {
+      "en": "Forgetting a conversion: one day is not 24 minutes.",
+      "fr": "Oublier une conversion : un jour, ce n'est pas 24 minutes.",
+      "es": "Olvidar una conversión: un día no son 24 minutos."
+     },
+     "fix": {
+      "en": "Write every unit and check that they cancel.",
+      "fr": "Écris toutes les unités et vérifie qu'elles se simplifient.",
+      "es": "Escribe todas las unidades y comprueba que se simplifican."
+     },
+     "wrongTex": "4 \\times 24 = 96\\text{ mL}",
+     "rightTex": "4 \\times 1440 = 5760\\text{ mL}"
+    }
+   }
   }
  ],
  "misconceptions": [

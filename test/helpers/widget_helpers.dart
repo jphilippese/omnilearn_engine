@@ -42,3 +42,20 @@ Future<void> typeNumber(WidgetTester tester, String canonical) async {
     );
   }
 }
+
+/// Parcourt la micro-leçon ouverte (3 cartes, exemple entièrement révélé)
+/// puis appuie sur le bouton final (« Passer à la pratique »).
+Future<void> finishLesson(WidgetTester tester) async {
+  Future<void> tap(String key) async {
+    await tester.ensureVisible(find.byKey(Key(key)));
+    await tester.tap(find.byKey(Key(key)));
+    await tester.pumpAndSettle();
+  }
+
+  await tap('lesson_next');
+  while (find.byKey(const Key('lesson_reveal_step')).evaluate().isNotEmpty) {
+    await tap('lesson_reveal_step');
+  }
+  await tap('lesson_next');
+  await tap('lesson_finish');
+}
