@@ -8,12 +8,12 @@
     "en": {
      "title": "Fraction",
      "def": "A number that names equal parts of a whole: 3/4 means 3 parts out of 4 equal parts.",
-     "reviewer": null
+     "reviewer": "Philippe Segoulin (2026-12-06)"
     },
     "fr": {
      "title": "Fraction",
      "def": "Nombre qui désigne des parts égales d'un tout : 3/4 signifie 3 parts sur 4 parts égales.",
-     "reviewer": null
+     "reviewer": "Philippe Segoulin (2026-12-06)"
     },
     "es": {
      "title": "Fracción",
@@ -29,12 +29,12 @@
     "en": {
      "title": "Numerator",
      "def": "The top number of a fraction: how many equal parts are taken.",
-     "reviewer": null
+     "reviewer": "Philippe Segoulin (2026-12-06)"
     },
     "fr": {
      "title": "Numérateur",
      "def": "Le nombre du haut d'une fraction : combien de parts égales on prend.",
-     "reviewer": null
+     "reviewer": "Philippe Segoulin (2026-12-06)"
     },
     "es": {
      "title": "Numerador",
@@ -50,12 +50,12 @@
     "en": {
      "title": "Denominator",
      "def": "The bottom number of a fraction: into how many equal parts the whole is cut.",
-     "reviewer": null
+     "reviewer": "Philippe Segoulin (2026-12-06)"
     },
     "fr": {
      "title": "Dénominateur",
      "def": "Le nombre du bas d'une fraction : en combien de parts égales on coupe le tout.",
-     "reviewer": null
+     "reviewer": "Philippe Segoulin (2026-12-06)"
     },
     "es": {
      "title": "Denominador",
@@ -71,12 +71,12 @@
     "en": {
      "title": "Equivalent fractions",
      "def": "Fractions that name the same amount, such as 1/2 and 2/4.",
-     "reviewer": null
+     "reviewer": "Philippe Segoulin (2026-12-06)"
     },
     "fr": {
      "title": "Fractions équivalentes",
      "def": "Fractions qui désignent la même quantité, comme 1/2 et 2/4.",
-     "reviewer": null
+     "reviewer": "Philippe Segoulin (2026-12-06)"
     },
     "es": {
      "title": "Fracciones equivalentes",
@@ -92,12 +92,12 @@
     "en": {
      "title": "Ratio",
      "def": "A comparison of two quantities by division, such as 3 to 5 or 3/5.",
-     "reviewer": null
+     "reviewer": "Philippe Segoulin (2026-12-06)"
     },
     "fr": {
      "title": "Rapport",
      "def": "Comparaison de deux quantités par division, comme 3 pour 5 ou 3/5.",
-     "reviewer": null
+     "reviewer": "Philippe Segoulin (2026-12-06)"
     },
     "es": {
      "title": "Razón",
@@ -113,12 +113,12 @@
     "en": {
      "title": "Proportion",
      "def": "An equation stating that two ratios are equal, such as x/4 = 6/8.",
-     "reviewer": null
+     "reviewer": "Philippe Segoulin (2026-12-06)"
     },
     "fr": {
      "title": "Proportion",
      "def": "Égalité entre deux rapports, comme x/4 = 6/8.",
-     "reviewer": null
+     "reviewer": "Philippe Segoulin (2026-12-06)"
     },
     "es": {
      "title": "Proporción",
@@ -134,12 +134,12 @@
     "en": {
      "title": "Equation",
      "def": "A statement that two expressions are equal. Solving it means finding the value of the unknown.",
-     "reviewer": null
+     "reviewer": "Philippe Segoulin (2026-12-06)"
     },
     "fr": {
      "title": "Équation",
      "def": "Égalité entre deux expressions. La résoudre, c'est trouver la valeur de l'inconnue.",
-     "reviewer": null
+     "reviewer": "Philippe Segoulin (2026-12-06)"
     },
     "es": {
      "title": "Ecuación",
@@ -155,12 +155,12 @@
     "en": {
      "title": "Unknown",
      "def": "The letter (often x) that stands for the number we are looking for.",
-     "reviewer": null
+     "reviewer": "Philippe Segoulin (2026-12-06)"
     },
     "fr": {
      "title": "Inconnue",
      "def": "La lettre (souvent x) qui représente le nombre que l'on cherche.",
-     "reviewer": null
+     "reviewer": "Philippe Segoulin (2026-12-06)"
     },
     "es": {
      "title": "Incógnita",
@@ -176,12 +176,12 @@
     "en": {
      "title": "Inverse operation",
      "def": "The operation that undoes another one: subtraction undoes addition, division undoes multiplication.",
-     "reviewer": null
+     "reviewer": "Philippe Segoulin (2026-12-06)"
     },
     "fr": {
      "title": "Opération réciproque",
      "def": "L'opération qui annule une autre : la soustraction annule l'addition, la division annule la multiplication.",
-     "reviewer": null
+     "reviewer": "Philippe Segoulin (2026-12-06)"
     },
     "es": {
      "title": "Operación inversa",
@@ -197,12 +197,12 @@
     "en": {
      "title": "Unit",
      "def": "A standard amount used to measure, such as the metre (m), the second (s) or the gram (g).",
-     "reviewer": null
+     "reviewer": "Philippe Segoulin (2026-12-06)"
     },
     "fr": {
      "title": "Unité",
      "def": "Quantité de référence pour mesurer, comme le mètre (m), la seconde (s) ou le gramme (g).",
-     "reviewer": null
+     "reviewer": "Philippe Segoulin (2026-12-06)"
     },
     "es": {
      "title": "Unidad",
@@ -218,12 +218,12 @@
     "en": {
      "title": "Conversion factor",
      "def": "A fraction equal to 1 whose top and bottom are the same quantity in different units, such as 1000 m / 1 km.",
-     "reviewer": null
+     "reviewer": "Philippe Segoulin (2026-12-06)"
     },
     "fr": {
      "title": "Facteur de conversion",
      "def": "Fraction égale à 1 dont le haut et le bas sont la même quantité dans des unités différentes, comme 1000 m / 1 km.",
-     "reviewer": null
+     "reviewer": "Philippe Segoulin (2026-12-06)"
     },
     "es": {
      "title": "Factor de conversión",
@@ -239,12 +239,12 @@
     "en": {
      "title": "Significant figures",
      "def": "The meaningful digits of a measured value, counted from the first non-zero digit: 146 has 3, 0.0250 has 3.",
-     "reviewer": null
+     "reviewer": "Philippe Segoulin (2026-12-06)"
     },
     "fr": {
      "title": "Chiffres significatifs",
      "def": "Les chiffres porteurs d'information d'une mesure, comptés à partir du premier chiffre non nul : 146 en a 3, 0,0250 en a 3.",
-     "reviewer": null
+     "reviewer": "Philippe Segoulin (2026-12-06)"
     },
     "es": {
      "title": "Cifras significativas",
@@ -260,12 +260,12 @@
     "en": {
      "title": "Mole",
      "def": "The unit (mol) for an amount of substance: one mole contains about 6.022 × 10²³ particles.",
-     "reviewer": null
+     "reviewer": "Philippe Segoulin (2026-12-06)"
     },
     "fr": {
      "title": "Mole",
      "def": "Unité (mol) de quantité de matière : une mole contient environ 6,022 × 10²³ entités.",
-     "reviewer": null
+     "reviewer": "Philippe Segoulin (2026-12-06)"
     },
     "es": {
      "title": "Mol",
@@ -281,12 +281,12 @@
     "en": {
      "title": "Molar mass",
      "def": "The mass of one mole of a substance, in g/mol. For sodium chloride (NaCl): 58.44 g/mol.",
-     "reviewer": null
+     "reviewer": "Philippe Segoulin (2026-12-06)"
     },
     "fr": {
      "title": "Masse molaire",
      "def": "Masse d'une mole d'une substance, en g/mol. Pour le chlorure de sodium (NaCl) : 58,44 g/mol.",
-     "reviewer": null
+     "reviewer": "Philippe Segoulin (2026-12-06)"
     },
     "es": {
      "title": "Masa molar",
@@ -302,12 +302,12 @@
     "en": {
      "title": "Simplest form",
      "def": "A fraction whose numerator and denominator have no common factor other than 1: 4/8 = 1/2.",
-     "reviewer": null
+     "reviewer": "Philippe Segoulin (2026-12-06)"
     },
     "fr": {
      "title": "Fraction irréductible",
      "def": "Fraction dont le numérateur et le dénominateur n'ont pas d'autre diviseur commun que 1 : 4/8 = 1/2.",
-     "reviewer": null
+     "reviewer": "Philippe Segoulin (2026-12-06)"
     },
     "es": {
      "title": "Fracción irreducible",
@@ -323,12 +323,12 @@
     "en": {
      "title": "Same denominator",
      "def": "Fractions cut into parts of the same size: add the numerators, keep the denominator.",
-     "reviewer": null
+     "reviewer": "Philippe Segoulin (2026-12-06)"
     },
     "fr": {
      "title": "Même dénominateur",
      "def": "Fractions découpées en parts de même taille : on additionne les numérateurs et on garde le dénominateur.",
-     "reviewer": null
+     "reviewer": "Philippe Segoulin (2026-12-06)"
     },
     "es": {
      "title": "Mismo denominador",
@@ -344,12 +344,12 @@
     "en": {
      "title": "Unit rate",
      "def": "A rate for one unit: 12 € for 4 kg is 3 € per kg.",
-     "reviewer": null
+     "reviewer": "Philippe Segoulin (2026-12-06)"
     },
     "fr": {
      "title": "Taux unitaire",
      "def": "Quantité pour une unité : 12 € pour 4 kg font 3 € par kg.",
-     "reviewer": null
+     "reviewer": "Philippe Segoulin (2026-12-06)"
     },
     "es": {
      "title": "Tasa unitaria",
@@ -365,12 +365,12 @@
     "en": {
      "title": "Percent",
      "def": "A ratio out of 100: 25 % means 25/100, or 0.25.",
-     "reviewer": null
+     "reviewer": "Philippe Segoulin (2026-12-06)"
     },
     "fr": {
      "title": "Pourcentage",
      "def": "Rapport sur 100 : 25 % signifie 25/100, soit 0,25.",
-     "reviewer": null
+     "reviewer": "Philippe Segoulin (2026-12-06)"
     },
     "es": {
      "title": "Porcentaje",
@@ -386,12 +386,12 @@
     "en": {
      "title": "Negative number",
      "def": "A number less than zero, such as −3. Dividing by a negative number changes the sign.",
-     "reviewer": null
+     "reviewer": "Philippe Segoulin (2026-12-06)"
     },
     "fr": {
      "title": "Nombre négatif",
      "def": "Nombre inférieur à zéro, comme −3. Diviser par un nombre négatif change le signe.",
-     "reviewer": null
+     "reviewer": "Philippe Segoulin (2026-12-06)"
     },
     "es": {
      "title": "Número negativo",
@@ -407,12 +407,12 @@
     "en": {
      "title": "Coefficient",
      "def": "The number that multiplies the unknown: in 3x + 5, the coefficient of x is 3.",
-     "reviewer": null
+     "reviewer": "Philippe Segoulin (2026-12-06)"
     },
     "fr": {
      "title": "Coefficient",
      "def": "Nombre qui multiplie l'inconnue : dans 3x + 5, le coefficient de x est 3.",
-     "reviewer": null
+     "reviewer": "Philippe Segoulin (2026-12-06)"
     },
     "es": {
      "title": "Coeficiente",
@@ -428,12 +428,12 @@
     "en": {
      "title": "Reciprocal",
      "def": "The fraction turned upside down: the reciprocal of 2/3 is 3/2. Multiplying by it undoes × 2/3.",
-     "reviewer": null
+     "reviewer": "Philippe Segoulin (2026-12-06)"
     },
     "fr": {
      "title": "Inverse",
      "def": "La fraction retournée : l'inverse de 2/3 est 3/2. Multiplier par l'inverse annule × 2/3.",
-     "reviewer": null
+     "reviewer": "Philippe Segoulin (2026-12-06)"
     },
     "es": {
      "title": "Inverso",
@@ -449,12 +449,12 @@
     "en": {
      "title": "Slope",
      "def": "How much y changes when x increases by 1. For y = kx, the slope is k.",
-     "reviewer": null
+     "reviewer": "Philippe Segoulin (2026-12-06)"
     },
     "fr": {
      "title": "Pente",
      "def": "Variation de y quand x augmente de 1. Pour y = kx, la pente est k.",
-     "reviewer": null
+     "reviewer": "Philippe Segoulin (2026-12-06)"
     },
     "es": {
      "title": "Pendiente",
@@ -470,12 +470,12 @@
     "en": {
      "title": "Density",
      "def": "Mass per unit of volume: 1.03 g/mL means each millilitre weighs 1.03 g.",
-     "reviewer": null
+     "reviewer": "Philippe Segoulin (2026-12-06)"
     },
     "fr": {
      "title": "Masse volumique",
      "def": "Masse par unité de volume : 1,03 g/mL signifie que chaque millilitre pèse 1,03 g.",
-     "reviewer": null
+     "reviewer": "Philippe Segoulin (2026-12-06)"
     },
     "es": {
      "title": "Densidad",
@@ -491,12 +491,12 @@
     "en": {
      "title": "Molar concentration",
      "def": "Moles of solute per litre of solution, in mol/L.",
-     "reviewer": null
+     "reviewer": "Philippe Segoulin (2026-12-06)"
     },
     "fr": {
      "title": "Concentration molaire",
      "def": "Quantité de soluté (en moles) par litre de solution, en mol/L.",
-     "reviewer": null
+     "reviewer": "Philippe Segoulin (2026-12-06)"
     },
     "es": {
      "title": "Concentración molar",
@@ -512,12 +512,12 @@
     "en": {
      "title": "Stoichiometry",
      "def": "Using a balanced equation to find how much of each substance reacts or forms.",
-     "reviewer": null
+     "reviewer": "Philippe Segoulin (2026-12-06)"
     },
     "fr": {
      "title": "Stœchiométrie",
      "def": "Utiliser une équation équilibrée pour trouver quelle quantité de chaque substance réagit ou se forme.",
-     "reviewer": null
+     "reviewer": "Philippe Segoulin (2026-12-06)"
     },
     "es": {
      "title": "Estequiometría",
@@ -533,12 +533,12 @@
     "en": {
      "title": "Mole ratio",
      "def": "The ratio of coefficients in a balanced equation: 2 H₂ + O₂ → 2 H₂O gives 2 mol H₂O per 1 mol O₂.",
-     "reviewer": null
+     "reviewer": "Philippe Segoulin (2026-12-06)"
     },
     "fr": {
      "title": "Rapport molaire",
      "def": "Rapport des coefficients d’une équation équilibrée : 2 H₂ + O₂ → 2 H₂O donne 2 mol de H₂O pour 1 mol de O₂.",
-     "reviewer": null
+     "reviewer": "Philippe Segoulin (2026-12-06)"
     },
     "es": {
      "title": "Relación molar",
@@ -554,12 +554,12 @@
     "en": {
      "title": "Decimal",
      "def": "A number written with tenths, hundredths…: 3/10 = 0.3.",
-     "reviewer": null
+     "reviewer": "Philippe Segoulin (2026-12-06)"
     },
     "fr": {
      "title": "Nombre décimal",
      "def": "Nombre écrit avec des dixièmes, des centièmes… : 3/10 = 0,3.",
-     "reviewer": null
+     "reviewer": "Philippe Segoulin (2026-12-06)"
     },
     "es": {
      "title": "Número decimal",
@@ -575,12 +575,12 @@
     "en": {
      "title": "Scale",
      "def": "The ratio between a length on a map or plan and the real length: 1 cm for 5 km.",
-     "reviewer": null
+     "reviewer": "Philippe Segoulin (2026-12-06)"
     },
     "fr": {
      "title": "Échelle",
      "def": "Rapport entre une longueur sur une carte ou un plan et la longueur réelle : 1 cm pour 5 km.",
-     "reviewer": null
+     "reviewer": "Philippe Segoulin (2026-12-06)"
     },
     "es": {
      "title": "Escala",
@@ -596,12 +596,12 @@
     "en": {
      "title": "Percent change",
      "def": "An increase of 20 % multiplies by 1.2; a decrease of 20 % multiplies by 0.8.",
-     "reviewer": null
+     "reviewer": "Philippe Segoulin (2026-12-06)"
     },
     "fr": {
      "title": "Pourcentage d'évolution",
      "def": "Une hausse de 20 % multiplie par 1,2 ; une baisse de 20 % multiplie par 0,8.",
-     "reviewer": null
+     "reviewer": "Philippe Segoulin (2026-12-06)"
     },
     "es": {
      "title": "Variación porcentual",
@@ -617,12 +617,12 @@
     "en": {
      "title": "Linear function",
      "def": "A function f(x) = mx + b: its graph is a straight line with slope m.",
-     "reviewer": null
+     "reviewer": "Philippe Segoulin (2026-12-06)"
     },
     "fr": {
      "title": "Fonction affine",
      "def": "Fonction f(x) = mx + b : sa courbe est une droite de pente m.",
-     "reviewer": null
+     "reviewer": "Philippe Segoulin (2026-12-06)"
     },
     "es": {
      "title": "Función lineal",
@@ -638,12 +638,12 @@
     "en": {
      "title": "System of equations",
      "def": "Several equations that must be true at the same time; substitution replaces one unknown by its expression.",
-     "reviewer": null
+     "reviewer": "Philippe Segoulin (2026-12-06)"
     },
     "fr": {
      "title": "Système d'équations",
      "def": "Plusieurs équations vraies en même temps ; la substitution remplace une inconnue par son expression.",
-     "reviewer": null
+     "reviewer": "Philippe Segoulin (2026-12-06)"
     },
     "es": {
      "title": "Sistema de ecuaciones",
@@ -659,12 +659,12 @@
     "en": {
      "title": "Area",
      "def": "The size of a surface, in square units: 1 m² = 100 cm × 100 cm = 10 000 cm².",
-     "reviewer": null
+     "reviewer": "Philippe Segoulin (2026-12-06)"
     },
     "fr": {
      "title": "Aire",
      "def": "Mesure d'une surface, en unités carrées : 1 m² = 100 cm × 100 cm = 10 000 cm².",
-     "reviewer": null
+     "reviewer": "Philippe Segoulin (2026-12-06)"
     },
     "es": {
      "title": "Área",
@@ -680,12 +680,12 @@
     "en": {
      "title": "Volume",
      "def": "The space an object takes up: 1 L = 1 dm³ = 1000 cm³.",
-     "reviewer": null
+     "reviewer": "Philippe Segoulin (2026-12-06)"
     },
     "fr": {
      "title": "Volume",
      "def": "Place occupée par un objet : 1 L = 1 dm³ = 1000 cm³.",
-     "reviewer": null
+     "reviewer": "Philippe Segoulin (2026-12-06)"
     },
     "es": {
      "title": "Volumen",
@@ -701,12 +701,12 @@
     "en": {
      "title": "Power of ten",
      "def": "Multiplying by 10³ = 1000 moves the decimal point three places: kilo = 10³, milli = 10⁻³.",
-     "reviewer": null
+     "reviewer": "Philippe Segoulin (2026-12-06)"
     },
     "fr": {
      "title": "Puissance de 10",
      "def": "Multiplier par 10³ = 1000 décale la virgule de trois rangs : kilo = 10³, milli = 10⁻³.",
-     "reviewer": null
+     "reviewer": "Philippe Segoulin (2026-12-06)"
     },
     "es": {
      "title": "Potencia de 10",
@@ -722,12 +722,12 @@
     "en": {
      "title": "Limiting reagent",
      "def": "The reactant that runs out first; it decides how much product forms.",
-     "reviewer": null
+     "reviewer": "Philippe Segoulin (2026-12-06)"
     },
     "fr": {
      "title": "Réactif limitant",
      "def": "Réactif épuisé le premier ; c'est lui qui fixe la quantité de produit formée.",
-     "reviewer": null
+     "reviewer": "Philippe Segoulin (2026-12-06)"
     },
     "es": {
      "title": "Reactivo limitante",
@@ -743,12 +743,12 @@
     "en": {
      "title": "Percent yield",
      "def": "Actual yield ÷ theoretical yield × 100 %.",
-     "reviewer": null
+     "reviewer": "Philippe Segoulin (2026-12-06)"
     },
     "fr": {
      "title": "Rendement",
      "def": "Masse obtenue ÷ masse théorique × 100 %.",
-     "reviewer": null
+     "reviewer": "Philippe Segoulin (2026-12-06)"
     },
     "es": {
      "title": "Rendimiento",
@@ -764,12 +764,12 @@
     "en": {
      "title": "Dilution",
      "def": "Adding solvent keeps the amount of solute: C₁V₁ = C₂V₂.",
-     "reviewer": null
+     "reviewer": "Philippe Segoulin (2026-12-06)"
     },
     "fr": {
      "title": "Dilution",
      "def": "Ajouter du solvant conserve la quantité de soluté : C₁V₁ = C₂V₂.",
-     "reviewer": null
+     "reviewer": "Philippe Segoulin (2026-12-06)"
     },
     "es": {
      "title": "Dilución",
@@ -785,12 +785,12 @@
     "en": {
      "title": "Ideal gas law",
      "def": "PV = nRT links pressure, volume, amount of gas and temperature (in kelvins).",
-     "reviewer": null
+     "reviewer": "Philippe Segoulin (2026-12-06)"
     },
     "fr": {
      "title": "Loi des gaz parfaits",
      "def": "PV = nRT relie pression, volume, quantité de gaz et température (en kelvins).",
-     "reviewer": null
+     "reviewer": "Philippe Segoulin (2026-12-06)"
     },
     "es": {
      "title": "Ley de los gases ideales",
