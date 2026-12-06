@@ -82,23 +82,31 @@ class ProfileSelectionScreen extends ConsumerWidget {
     final l10n = context.l10n;
     final profilesAsync = ref.watch(profilesProvider);
     final mode = ref.watch(usageModeProvider).valueOrNull ?? UsageMode.family;
+    final areaLabel =
+        mode == UsageMode.family ? l10n.parentArea : l10n.settings;
+    final areaIcon =
+        mode == UsageMode.family ? Icons.lock_outline : Icons.settings_outlined;
 
     return Scaffold(
       appBar: AppBar(
         title: Text(l10n.appTitle),
         actions: [
-          TextButton.icon(
-            key: const Key('open_parent_area'),
-            onPressed: () => _openParentArea(context, ref),
-            icon: Icon(
-              mode == UsageMode.family
-                  ? Icons.lock_outline
-                  : Icons.settings_outlined,
+          // Texte agrandi : icône + infobulle (même libellé lu), pour que
+          // le titre et l'action tiennent sur une ligne à 360 dp.
+          if (MediaQuery.textScalerOf(context).scale(1) > 1.3)
+            IconButton(
+              key: const Key('open_parent_area'),
+              tooltip: areaLabel,
+              onPressed: () => _openParentArea(context, ref),
+              icon: Icon(areaIcon),
+            )
+          else
+            TextButton.icon(
+              key: const Key('open_parent_area'),
+              onPressed: () => _openParentArea(context, ref),
+              icon: Icon(areaIcon),
+              label: Text(areaLabel),
             ),
-            label: Text(
-              mode == UsageMode.family ? l10n.parentArea : l10n.settings,
-            ),
-          ),
         ],
       ),
       body: SafeArea(
@@ -130,18 +138,12 @@ class ProfileSelectionScreen extends ConsumerWidget {
                 )
               else
                 SliverPadding(
-                  padding: const EdgeInsets.all(16),
-                  sliver: SliverGrid.extent(
-                    maxCrossAxisExtent: 180,
-                    mainAxisSpacing: 12,
-                    crossAxisSpacing: 12,
-                    children: [
-                      for (final profile in profiles)
-                        _ProfileTile(
-                          profile: profile,
-                          onTap: () => _openProfile(context, ref, profile),
-                        ),
-                    ],
+                  padding: EdgeInsets.all(context.omni.spacing.l),
+                  sliver: SliverToBoxAdapter(
+                    child: _ProfileGrid(
+                      profiles: profiles,
+                      onTap: (profile) => _openProfile(context, ref, profile),
+                    ),
                   ),
                 ),
               // Club Famille (T4.7) : défi coopératif et mur des exploits.
@@ -159,6 +161,52 @@ class ProfileSelectionScreen extends ConsumerWidget {
   }
 }
 
+/// Grille des profils : colonnes d'environ 170 dp, tuiles d'une même
+/// rangée à hauteur égale. Le texte agrandi fait grandir les tuiles au lieu
+/// d'être réduit.
+class _ProfileGrid extends StatelessWidget {
+  const _ProfileGrid({required this.profiles, required this.onTap});
+
+  final List<LearnerProfileRow> profiles;
+  final ValueChanged<LearnerProfileRow> onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final gap = context.omni.spacing.m;
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final columns = (constraints.maxWidth / 170).floor().clamp(2, 6);
+        return Column(
+          children: [
+            for (var start = 0; start < profiles.length; start += columns)
+              Padding(
+                padding: EdgeInsets.only(bottom: gap),
+                child: IntrinsicHeight(
+                  child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      for (var i = start; i < start + columns; i++) ...[
+                        if (i > start) SizedBox(width: gap),
+                        Expanded(
+                          child: i < profiles.length
+                              ? _ProfileTile(
+                                  profile: profiles[i],
+                                  onTap: () => onTap(profiles[i]),
+                                )
+                              : const SizedBox.shrink(),
+                        ),
+                      ],
+                    ],
+                  ),
+                ),
+              ),
+          ],
+        );
+      },
+    );
+  }
+}
+
 class _ProfileTile extends StatelessWidget {
   const _ProfileTile({required this.profile, required this.onTap});
 
@@ -166,34 +214,44 @@ class _ProfileTile extends StatelessWidget {
   final VoidCallback onTap;
 
   @override
-  Widget build(BuildContext context) => Card(
-        clipBehavior: Clip.antiAlias,
-        child: InkWell(
-          key: Key('profile_${profile.profileId}'),
-          onTap: onTap,
-          // Réduit plutôt que de déborder quand le texte est agrandi.
-          child: Padding(
-            padding: const EdgeInsets.all(8),
-            child: FittedBox(
-              child: Column(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  Text(
-                    Avatars.glyph(profile.avatarId),
-                    style: TextStyle(fontSize: context.omni.avatarLarge),
-                  ),
-                  const SizedBox(height: 8),
-                  Text(
-                    profile.displayName,
-                    style: Theme.of(context).textTheme.titleMedium,
-                  ),
-                  StreakBadge(profileId: profile.profileId),
-                ],
+  Widget build(BuildContext context) {
+    final omni = context.omni;
+    return Card(
+      margin: EdgeInsets.zero,
+      clipBehavior: Clip.antiAlias,
+      child: InkWell(
+        key: Key('profile_${profile.profileId}'),
+        onTap: onTap,
+        child: Padding(
+          padding: EdgeInsets.all(omni.spacing.m),
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Container(
+                padding: EdgeInsets.all(omni.spacing.s),
+                decoration: BoxDecoration(
+                  color: omni.palette.primaryContainer,
+                  shape: BoxShape.circle,
+                ),
+                child: Text(
+                  Avatars.glyph(profile.avatarId),
+                  style: TextStyle(fontSize: omni.avatarLarge),
+                ),
               ),
-            ),
+              SizedBox(height: omni.spacing.s),
+              Text(
+                profile.displayName,
+                textAlign: TextAlign.center,
+                style: Theme.of(context).textTheme.titleMedium,
+              ),
+              SizedBox(height: omni.spacing.xs),
+              StreakBadge(profileId: profile.profileId),
+            ],
           ),
         ),
-      );
+      ),
+    );
+  }
 }
 
 /// Saisie du PIN dans une boîte de dialogue ; renvoie `true` si accepté.

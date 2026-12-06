@@ -4,6 +4,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/theme/omni_theme_data.dart';
 import '../../../core/database/app_database.dart';
 import '../../../core/l10n/l10n.dart';
+import '../../../core/theme/omni_theme.dart';
+import '../../../core/widgets/progress_banner.dart';
 import '../../profiles/data/profile_repository.dart';
 import '../../profiles/domain/avatars.dart';
 import '../../session/app_session.dart';
@@ -72,62 +74,35 @@ class FamilyClubSection extends ConsumerWidget {
               ),
           ],
         ),
-        const SizedBox(height: 8),
-        Card(
+        SizedBox(height: context.omni.spacing.s),
+        ProgressBanner(
           key: const Key('family_challenge'),
-          child: Padding(
-            padding: const EdgeInsets.all(16),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                Text(
-                  l10n.clubChallengeTitle,
-                  style: theme.textTheme.titleMedium,
-                ),
-                const SizedBox(height: 8),
-                LinearProgressIndicator(
-                  value: challenge.fraction,
-                  minHeight: 10,
-                  borderRadius: BorderRadius.circular(5),
-                  semanticsLabel: l10n.clubChallengeTitle,
-                  semanticsValue: l10n.clubChallengeProgress(
-                    challenge.progress,
-                    challenge.goal,
-                  ),
-                ),
-                const SizedBox(height: 8),
-                Text(
-                  challenge.reached
-                      ? l10n.clubChallengeReached
-                      : l10n.clubChallengeProgress(
-                          challenge.progress,
-                          challenge.goal,
-                        ),
-                  key: const Key('family_challenge_progress'),
-                ),
-              ],
-            ),
-          ),
+          title: l10n.clubChallengeTitle,
+          fraction: challenge.fraction,
+          reached: challenge.reached,
+          semanticsValue:
+              l10n.clubChallengeProgress(challenge.progress, challenge.goal),
+          statusKey: const Key('family_challenge_progress'),
+          status: challenge.reached
+              ? l10n.clubChallengeReached
+              : l10n.clubChallengeProgress(challenge.progress, challenge.goal),
         ),
-        const SizedBox(height: 8),
+        SizedBox(height: context.omni.spacing.l),
         Text(l10n.clubWallTitle, style: theme.textTheme.titleMedium),
         if (board.wall.isEmpty)
           Padding(
-            padding: const EdgeInsets.symmetric(vertical: 8),
+            padding: EdgeInsets.symmetric(vertical: context.omni.spacing.s),
             child: Text(l10n.clubWallEmpty, key: const Key('club_wall_empty')),
           ),
         for (final a in board.wall)
-          ListTile(
+          _WallEntry(
             key: Key('wall_${a.id}'),
-            contentPadding: EdgeInsets.zero,
-            leading: Text(
-              a.profileId == null
-                  ? '🏆'
-                  : Avatars.glyph(names[a.profileId]?.avatarId ?? ''),
-              style: TextStyle(fontSize: context.omni.avatarSmall),
-            ),
-            title: Text(text(a)),
-            trailing: canKudos && a.profileId != null
+            achievement: a,
+            avatar: a.profileId == null
+                ? null
+                : Avatars.glyph(names[a.profileId]?.avatarId ?? ''),
+            text: text(a),
+            kudos: canKudos && a.profileId != null
                 ? IconButton(
                     key: Key('kudos_${a.id}'),
                     tooltip: l10n.clubKudosTo(names[a.profileId]!.displayName),
@@ -138,6 +113,74 @@ class FamilyClubSection extends ConsumerWidget {
                 : null,
           ),
       ],
+    );
+  }
+}
+
+/// Exploit du mur : avatar, pictogramme du type d'exploit, texte, kudos.
+class _WallEntry extends StatelessWidget {
+  const _WallEntry({
+    super.key,
+    required this.achievement,
+    required this.avatar,
+    required this.text,
+    this.kudos,
+  });
+
+  final Achievement achievement;
+
+  /// Glyphe de l'avatar (null : exploit collectif).
+  final String? avatar;
+  final String text;
+  final Widget? kudos;
+
+  @override
+  Widget build(BuildContext context) {
+    final omni = context.omni;
+    final p = omni.palette;
+    final (IconData icon, Color color) = switch (achievement.kind) {
+      AchievementKind.conceptMastered => (Icons.verified_outlined, p.success),
+      AchievementKind.postTestPassed => (Icons.flag_outlined, p.primary),
+      AchievementKind.streak => (Icons.spa_outlined, p.success),
+      AchievementKind.familyChallenge => (Icons.groups_outlined, p.accent),
+    };
+    return Card(
+      margin: EdgeInsets.only(top: omni.spacing.s),
+      child: Padding(
+        padding: EdgeInsets.symmetric(
+          horizontal: omni.spacing.m,
+          vertical: omni.spacing.s,
+        ),
+        child: Row(
+          children: [
+            Container(
+              width: omni.avatarMedium,
+              height: omni.avatarMedium,
+              alignment: Alignment.center,
+              decoration: BoxDecoration(
+                color: p.cardHigh,
+                shape: BoxShape.circle,
+              ),
+              child: avatar == null
+                  ? Icon(Icons.groups_outlined, color: p.accent)
+                  : FittedBox(
+                      child: Padding(
+                        padding: EdgeInsets.all(omni.spacing.xs),
+                        child: Text(
+                          avatar!,
+                          style: TextStyle(fontSize: omni.avatarSmall),
+                        ),
+                      ),
+                    ),
+            ),
+            SizedBox(width: omni.spacing.m),
+            Icon(icon, color: color, size: omni.avatarSmall * 0.8),
+            SizedBox(width: omni.spacing.s),
+            Expanded(child: Text(text)),
+            if (kudos != null) kudos!,
+          ],
+        ),
+      ),
     );
   }
 }
@@ -285,25 +328,53 @@ class KudosInbox extends ConsumerWidget {
           const <LearnerProfileRow>[])
         p.profileId: p,
     };
+    final omni = context.omni;
+    final p = omni.palette;
+    final onBg = TextStyle(color: p.onAccentContainer);
     return Card(
       key: const Key('kudos_inbox'),
+      color: p.accentContainer,
       child: Padding(
-        padding: const EdgeInsets.all(12),
+        padding: EdgeInsets.all(omni.spacing.m),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Text(
-              l10n.kudosReceivedTitle,
-              style: Theme.of(context).textTheme.titleMedium,
+            Row(
+              children: [
+                Icon(Icons.favorite, color: p.onAccentContainer),
+                SizedBox(width: omni.spacing.s),
+                Expanded(
+                  child: Text(
+                    l10n.kudosReceivedTitle,
+                    style: Theme.of(context)
+                        .textTheme
+                        .titleMedium
+                        ?.copyWith(color: p.onAccentContainer),
+                  ),
+                ),
+              ],
             ),
             for (final k in kudos.take(5))
               Padding(
-                padding: const EdgeInsets.only(top: 6),
-                child: Text(
-                  '${k.message.emoji}  ${l10n.kudosReceivedFrom(
-                    profiles[k.fromProfileId]?.displayName ?? '?',
-                    kudosLabel(l10n, k.message),
-                  )}',
+                padding: EdgeInsets.only(top: omni.spacing.s),
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      k.message.emoji,
+                      style: TextStyle(fontSize: omni.avatarSmall * 0.8),
+                    ),
+                    SizedBox(width: omni.spacing.s),
+                    Expanded(
+                      child: Text(
+                        l10n.kudosReceivedFrom(
+                          profiles[k.fromProfileId]?.displayName ?? '?',
+                          kudosLabel(l10n, k.message),
+                        ),
+                        style: onBg,
+                      ),
+                    ),
+                  ],
                 ),
               ),
             Align(
@@ -343,7 +414,38 @@ class StreakBadge extends ConsumerWidget {
     return Semantics(
       label: context.l10n.clubStreakBadge(streak),
       excludeSemantics: true,
-      child: Text('🔥 $streak', key: Key('streak_$profileId')),
+      // Une pousse qui grandit : encouragement, jamais compte à rebours.
+      child: OmniStreakChip(days: streak, key: Key('streak_$profileId')),
+    );
+  }
+}
+
+/// Pastille de série : 🌱 et le nombre de jours, sur fond succès doux.
+class OmniStreakChip extends StatelessWidget {
+  const OmniStreakChip({super.key, required this.days});
+
+  final int days;
+
+  @override
+  Widget build(BuildContext context) {
+    final omni = context.omni;
+    final p = omni.palette;
+    return Container(
+      padding: EdgeInsets.symmetric(
+        horizontal: omni.spacing.s,
+        vertical: omni.spacing.xs / 2,
+      ),
+      decoration: BoxDecoration(
+        color: p.successContainer,
+        borderRadius: BorderRadius.circular(omni.radiusControl),
+      ),
+      child: Text(
+        '${OmniTheme.streakSymbol} $days',
+        style: Theme.of(context)
+            .textTheme
+            .labelLarge
+            ?.copyWith(color: p.onSuccessContainer),
+      ),
     );
   }
 }

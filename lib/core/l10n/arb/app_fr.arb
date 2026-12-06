@@ -399,5 +399,9 @@
   "importOutdated": "Ce résumé de {name} est plus ancien que celui déjà importé : ignoré.",
   "importWrongCode": "Code incorrect ou fichier abîmé.",
   "importInvalid": "Ce fichier n'est pas un résumé de progression lisible.",
-  "importOpen": "Importer"
+  "importOpen": "Importer",
+  "homeYouAreHere": "Tu en es ici",
+  "homeAssignedBadge": "Devoir",
+  "homeMasteredBadge": "Maîtrisé",
+  "homePathSummary": "{done, plural, =1{1 concept maîtrisé sur {total}} other{{done} concepts maîtrisés sur {total}}}"
 }

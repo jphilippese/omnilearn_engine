@@ -110,7 +110,9 @@ void main() {
       const LearnerHomeScreen(profileId: 'lea'),
     );
     expect(find.byKey(const Key('kudos_inbox')), findsOneWidget);
-    expect(find.text('🌟  Tom : Quelle fierté !'), findsOneWidget);
+    // T7.2 : l'emoji du kudos est affiché à part, en pastille.
+    expect(find.text('Tom : Quelle fierté !'), findsOneWidget);
+    expect(find.text('🌟'), findsOneWidget);
     await tapKey(tester, 'kudos_thanks');
     await tester.pumpAndSettle();
     expect(find.byKey(const Key('kudos_inbox')), findsNothing);

@@ -187,7 +187,7 @@ enum KudosMessage implements CodedEnum {
   keepGoing('KEEP_GOING', '💪'),
   proudOfYou('PROUD_OF_YOU', '🌟'),
   greatTeamwork('GREAT_TEAMWORK', '🤝'),
-  niceStreak('NICE_STREAK', '🔥'),
+  niceStreak('NICE_STREAK', '🌱'),
   youCanDoIt('YOU_CAN_DO_IT', '🚀');
 
   const KudosMessage(this.code, this.emoji);

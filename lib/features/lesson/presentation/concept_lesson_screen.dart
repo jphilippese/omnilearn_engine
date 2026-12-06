@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/database/app_database.dart';
 import '../../../core/l10n/l10n.dart';
+import '../../../core/theme/omni_theme_data.dart';
 import '../../../core/tts/read_aloud.dart';
 import '../../../core/tts/speech_service.dart';
 import '../../../core/widgets/fitted_math.dart';
@@ -256,38 +257,54 @@ class _ConceptLessonScreenState extends ConsumerState<ConceptLessonScreen> {
   Widget _keyIdeaCard(BuildContext context) {
     final l10n = context.l10n;
     final theme = Theme.of(context);
+    final omni = context.omni;
+    final p = omni.palette;
     return _LessonCard(
       icon: Icons.lightbulb_outline,
       title: l10n.lessonKeyIdea,
       speech: _keyIdeaSpeech,
+      tone: (p.primaryContainer, p.onPrimaryContainer),
       children: [
         Text(
           _lesson.keyIdea.text.of(_locale),
           key: const Key('lesson_key_idea'),
-          style: theme.textTheme.titleMedium,
+          style: theme.textTheme.bodyLarge,
         ),
-        const SizedBox(height: 16),
+        SizedBox(height: omni.spacing.l),
+        // Analogie en exergue : filet d'accent, pictogramme, ton doux.
         Container(
-          padding: const EdgeInsets.all(12),
+          padding: EdgeInsets.all(omni.spacing.m),
           decoration: BoxDecoration(
-            color: theme.colorScheme.secondaryContainer,
-            borderRadius: BorderRadius.circular(12),
+            color: p.accentContainer,
+            borderRadius: BorderRadius.circular(omni.radiusControl),
+            border: BorderDirectional(
+              start: BorderSide(color: p.accent, width: omni.spacing.xs),
+            ),
           ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text(
-                l10n.lessonAnalogy,
-                style: theme.textTheme.labelLarge?.copyWith(
-                  color: theme.colorScheme.onSecondaryContainer,
-                ),
+              Row(
+                children: [
+                  Icon(Icons.auto_awesome_outlined, color: p.onAccentContainer),
+                  SizedBox(width: omni.spacing.s),
+                  Expanded(
+                    child: Text(
+                      l10n.lessonAnalogy,
+                      style: theme.textTheme.labelLarge?.copyWith(
+                        color: p.onAccentContainer,
+                      ),
+                    ),
+                  ),
+                ],
               ),
-              const SizedBox(height: 4),
+              SizedBox(height: omni.spacing.xs),
               Text(
                 _lesson.keyIdea.analogy.of(_locale),
                 key: const Key('lesson_analogy'),
                 style: theme.textTheme.bodyLarge?.copyWith(
-                  color: theme.colorScheme.onSecondaryContainer,
+                  color: p.onAccentContainer,
+                  fontStyle: FontStyle.italic,
                 ),
               ),
             ],
@@ -301,10 +318,12 @@ class _ConceptLessonScreenState extends ConsumerState<ConceptLessonScreen> {
     final l10n = context.l10n;
     final theme = Theme.of(context);
     final example = _lesson.workedExample;
+    final p = context.palette;
     return _LessonCard(
       icon: Icons.edit_note,
       title: l10n.lessonWorkedExample,
       speech: example.problem.of(_locale),
+      tone: (p.accentContainer, p.onAccentContainer),
       children: [
         Text(
           example.problem.of(_locale),
@@ -316,6 +335,7 @@ class _ConceptLessonScreenState extends ConsumerState<ConceptLessonScreen> {
           _StepTile(
             key: Key('lesson_step_$i'),
             number: i + 1,
+            last: i == _revealed - 1,
             text: step.text.of(_locale),
             tex: step.tex == null ? null : localizeTex(step.tex!, _separator),
           ),
@@ -345,10 +365,12 @@ class _ConceptLessonScreenState extends ConsumerState<ConceptLessonScreen> {
     final theme = Theme.of(context);
     final pitfall = _lesson.pitfall;
     final scheme = theme.colorScheme;
+    final p = context.palette;
     return _LessonCard(
       icon: Icons.warning_amber_rounded,
       title: l10n.lessonPitfall,
       speech: _pitfallSpeech,
+      tone: (p.badgeContainer, p.onBadgeContainer),
       children: [
         _Verdict(
           key: const Key('lesson_pitfall_wrong'),
@@ -371,8 +393,8 @@ class _ConceptLessonScreenState extends ConsumerState<ConceptLessonScreen> {
           tex: pitfall.rightTex == null
               ? null
               : localizeTex(pitfall.rightTex!, _separator),
-          background: scheme.primaryContainer,
-          foreground: scheme.onPrimaryContainer,
+          background: context.palette.successContainer,
+          foreground: context.palette.onSuccessContainer,
         ),
       ],
     );
@@ -384,38 +406,166 @@ class _LessonCard extends StatelessWidget {
     required this.icon,
     required this.title,
     required this.speech,
+    required this.tone,
     required this.children,
   });
 
   final IconData icon;
   final String title;
   final String speech;
+
+  /// Fond et texte du bandeau d'en-tête (un ton par carte).
+  final (Color, Color) tone;
   final List<Widget> children;
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final omni = context.omni;
+    final (bg, fg) = tone;
     return Card(
-      child: Padding(
-        padding: const EdgeInsets.all(16),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            Row(
+      clipBehavior: Clip.antiAlias,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          // Bandeau : pictogramme pédagogique dans une pastille + titre.
+          Container(
+            color: bg,
+            padding: EdgeInsets.symmetric(
+              horizontal: omni.spacing.l,
+              vertical: omni.spacing.s,
+            ),
+            child: Row(
               children: [
-                Icon(icon, color: theme.colorScheme.primary),
-                const SizedBox(width: 8),
+                Container(
+                  padding: EdgeInsets.all(omni.spacing.s),
+                  decoration: BoxDecoration(
+                    color: omni.palette.card,
+                    shape: BoxShape.circle,
+                  ),
+                  child: Icon(icon, color: omni.palette.primary),
+                ),
+                SizedBox(width: omni.spacing.m),
                 Expanded(
                   child: Semantics(
                     header: true,
-                    child: Text(title, style: theme.textTheme.titleLarge),
+                    child: Text(
+                      title,
+                      style: theme.textTheme.titleLarge?.copyWith(color: fg),
+                    ),
                   ),
                 ),
                 SpeakButton(text: speech),
               ],
             ),
-            const SizedBox(height: 12),
-            ...children,
+          ),
+          Padding(
+            padding: EdgeInsets.all(omni.spacing.l),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: children,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// Étape révélée de l'exemple résolu : numéro dans une pastille, reliée à
+/// la suivante par une ligne de progression.
+class _StepTile extends StatelessWidget {
+  const _StepTile({
+    super.key,
+    required this.number,
+    required this.text,
+    this.last = false,
+    this.tex,
+  });
+
+  final int number;
+  final String text;
+  final bool last;
+  final String? tex;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final omni = context.omni;
+    final p = omni.palette;
+    final label = context.l10n.lessonStepLabel(number);
+    final dot = omni.avatarSmall + omni.spacing.xs;
+    return CustomPaint(
+      painter:
+          last ? null : _TimelinePainter(x: dot / 2, top: dot, color: p.accent),
+      child: Padding(
+        padding: EdgeInsets.only(bottom: omni.spacing.l),
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Semantics(
+              label: label,
+              excludeSemantics: true,
+              child: Container(
+                width: dot,
+                height: dot,
+                alignment: Alignment.center,
+                decoration: BoxDecoration(
+                  color: p.accent,
+                  shape: BoxShape.circle,
+                ),
+                child: FittedBox(
+                  child: Padding(
+                    padding: EdgeInsets.all(omni.spacing.xs),
+                    child: Text(
+                      '$number',
+                      style: theme.textTheme.labelLarge?.copyWith(
+                        color: p.onAccent,
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+            ),
+            SizedBox(width: omni.spacing.m),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Row(
+                    children: [
+                      Expanded(
+                        child: Text(
+                          label,
+                          style: theme.textTheme.labelLarge?.copyWith(
+                            color: p.textMuted,
+                          ),
+                        ),
+                      ),
+                      SpeakButton(text: text),
+                    ],
+                  ),
+                  Text(text, style: theme.textTheme.bodyLarge),
+                  if (tex != null) ...[
+                    SizedBox(height: omni.spacing.s),
+                    Container(
+                      width: double.infinity,
+                      padding: EdgeInsets.all(omni.spacing.m),
+                      decoration: BoxDecoration(
+                        color: p.cardHigh,
+                        borderRadius: BorderRadius.circular(omni.radiusControl),
+                      ),
+                      child: Center(
+                        child: fittedMath(
+                          tex!,
+                          textStyle: theme.textTheme.titleLarge,
+                        ),
+                      ),
+                    ),
+                  ],
+                ],
+              ),
+            ),
           ],
         ),
       ),
@@ -423,56 +573,32 @@ class _LessonCard extends StatelessWidget {
   }
 }
 
-class _StepTile extends StatelessWidget {
-  const _StepTile({
-    super.key,
-    required this.number,
-    required this.text,
-    this.tex,
+/// Ligne verticale entre deux pastilles d'étape.
+class _TimelinePainter extends CustomPainter {
+  const _TimelinePainter({
+    required this.x,
+    required this.top,
+    required this.color,
   });
 
-  final int number;
-  final String text;
-  final String? tex;
+  final double x;
+  final double top;
+  final Color color;
 
   @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    return Container(
-      margin: const EdgeInsets.only(bottom: 8),
-      padding: const EdgeInsets.all(12),
-      decoration: BoxDecoration(
-        border: Border.all(color: theme.colorScheme.outlineVariant),
-        borderRadius: BorderRadius.circular(12),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
-            children: [
-              Expanded(
-                child: Text(
-                  context.l10n.lessonStepLabel(number),
-                  style: theme.textTheme.labelLarge,
-                ),
-              ),
-              SpeakButton(text: text),
-            ],
-          ),
-          Text(text, style: theme.textTheme.bodyLarge),
-          if (tex != null) ...[
-            const SizedBox(height: 8),
-            Center(
-              child: fittedMath(
-                tex!,
-                textStyle: theme.textTheme.titleLarge,
-              ),
-            ),
-          ],
-        ],
-      ),
+  void paint(Canvas canvas, Size size) {
+    canvas.drawLine(
+      Offset(x, top),
+      Offset(x, size.height),
+      Paint()
+        ..color = color
+        ..strokeWidth = 2,
     );
   }
+
+  @override
+  bool shouldRepaint(_TimelinePainter old) =>
+      old.x != x || old.top != top || old.color != color;
 }
 
 /// Bloc « à ne pas faire » / « à faire plutôt » du piège.
@@ -500,11 +626,12 @@ class _Verdict extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final style = theme.textTheme.bodyLarge?.copyWith(color: foreground);
+    final omni = context.omni;
     return Container(
-      padding: const EdgeInsets.all(12),
+      padding: EdgeInsets.all(omni.spacing.m),
       decoration: BoxDecoration(
         color: background,
-        borderRadius: BorderRadius.circular(12),
+        borderRadius: BorderRadius.circular(omni.radiusControl),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,

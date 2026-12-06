@@ -7,6 +7,9 @@ import '../../family_club/presentation/family_club_section.dart';
 import '../../../core/database/app_database.dart';
 import '../../../core/l10n/l10n.dart';
 import '../../assessment/data/assessment_repository.dart';
+import '../../assessment/domain/concept_assessment.dart';
+import '../../../core/widgets/mastery_ring.dart';
+import '../../../core/widgets/omni_badge.dart';
 import '../../classroom/data/classroom_repository.dart';
 import '../../classroom/domain/classroom.dart';
 import '../../classroom/presentation/classroom_section.dart';
@@ -137,7 +140,6 @@ class LearnerHomeScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
-    final theme = Theme.of(context);
     final profiles = ref.watch(profilesProvider).valueOrNull ?? const [];
     final matches = profiles.where((p) => p.profileId == profileId);
     final profile = matches.isEmpty ? null : matches.first;
@@ -158,22 +160,10 @@ class LearnerHomeScreen extends ConsumerWidget {
         body: profile == null
             ? const Center(child: CircularProgressIndicator())
             : ListView(
-                padding: const EdgeInsets.all(16),
+                padding: EdgeInsets.all(context.omni.spacing.l),
                 children: [
-                  Center(
-                    child: Text(
-                      Avatars.glyph(profile.avatarId),
-                      style: TextStyle(fontSize: context.omni.avatarLarge),
-                    ),
-                  ),
-                  const SizedBox(height: 8),
-                  Text(
-                    l10n.hello(profile.displayName),
-                    key: const Key('learner_greeting'),
-                    textAlign: TextAlign.center,
-                    style: theme.textTheme.headlineMedium,
-                  ),
-                  const SizedBox(height: 16),
+                  _Header(profile: profile),
+                  SizedBox(height: context.omni.spacing.l),
                   // Club Famille : encouragements reçus (jamais en Éveil).
                   if (FamilyClub.takesPart(profile.role))
                     KudosInbox(profileId: profile.profileId),
@@ -217,13 +207,25 @@ class LearnerHomeScreen extends ConsumerWidget {
   }
 
   /// Éveil : trois activités accompagnées, sans aucune donnée enregistrée.
+  /// Pictogramme d'abord (l'enfant ne lit pas encore), couleur propre à
+  /// chaque activité, libellé en appui pour l'adulte.
   List<Widget> _earlyActions(BuildContext context) {
     final l10n = context.l10n;
     final theme = Theme.of(context);
-    Widget card(EarlyActivityKind kind, IconData icon, String label) => Card(
+    final omni = context.omni;
+    final p = omni.palette;
+    Widget card(
+      EarlyActivityKind kind,
+      IconData icon,
+      String label,
+      Color bg,
+      Color fg,
+    ) =>
+        Card(
+          color: bg,
+          clipBehavior: Clip.antiAlias,
           child: InkWell(
             key: Key('early_${kind.name}'),
-            borderRadius: BorderRadius.circular(12),
             onTap: () => Navigator.of(context).push(
               MaterialPageRoute<void>(
                 builder: (_) =>
@@ -231,13 +233,15 @@ class LearnerHomeScreen extends ConsumerWidget {
               ),
             ),
             child: Padding(
-              padding: const EdgeInsets.all(20),
-              child: Row(
+              padding: EdgeInsets.all(omni.spacing.l),
+              child: Column(
                 children: [
-                  Icon(icon, size: 48),
-                  const SizedBox(width: 16),
-                  Expanded(
-                    child: Text(label, style: theme.textTheme.headlineSmall),
+                  Icon(icon, size: omni.avatarLarge, color: fg),
+                  SizedBox(height: omni.spacing.s),
+                  Text(
+                    label,
+                    textAlign: TextAlign.center,
+                    style: theme.textTheme.headlineSmall?.copyWith(color: fg),
                   ),
                 ],
               ),
@@ -255,10 +259,28 @@ class LearnerHomeScreen extends ConsumerWidget {
         key: const Key('early_with_adult'),
         textAlign: TextAlign.center,
       ),
-      const SizedBox(height: 12),
-      card(EarlyActivityKind.count, Icons.looks_one_outlined, l10n.earlyCount),
-      card(EarlyActivityKind.compare, Icons.balance, l10n.earlyCompare),
-      card(EarlyActivityKind.sort, Icons.category_outlined, l10n.earlySort),
+      SizedBox(height: omni.spacing.m),
+      card(
+        EarlyActivityKind.count,
+        Icons.looks_one_outlined,
+        l10n.earlyCount,
+        p.primaryContainer,
+        p.onPrimaryContainer,
+      ),
+      card(
+        EarlyActivityKind.compare,
+        Icons.balance,
+        l10n.earlyCompare,
+        p.accentContainer,
+        p.onAccentContainer,
+      ),
+      card(
+        EarlyActivityKind.sort,
+        Icons.category_outlined,
+        l10n.earlySort,
+        p.badgeContainer,
+        p.onBadgeContainer,
+      ),
     ];
   }
 
@@ -353,52 +375,52 @@ class LearnerHomeScreen extends ConsumerWidget {
         if (data.assigned.isNotEmpty) ...[
           Card(
             key: const Key('assigned_section'),
-            color: theme.colorScheme.tertiaryContainer,
+            color: context.palette.badgeContainer,
             child: Padding(
-              padding: const EdgeInsets.all(8),
+              padding: EdgeInsets.all(context.omni.spacing.m),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
                   Row(
                     children: [
-                      const Icon(Icons.push_pin),
-                      const SizedBox(width: 8),
+                      Icon(
+                        Icons.push_pin,
+                        color: context.palette.onBadgeContainer,
+                      ),
+                      SizedBox(width: context.omni.spacing.s),
                       Expanded(
                         child: Text(
                           l10n.homeAssigned,
-                          style: theme.textTheme.titleMedium,
+                          style: theme.textTheme.titleMedium?.copyWith(
+                            color: context.palette.onBadgeContainer,
+                          ),
                         ),
                       ),
                     ],
                   ),
+                  SizedBox(height: context.omni.spacing.s),
                   for (final a in data.assigned)
-                    ListTile(
-                      key: Key('assigned_concept_${a.conceptId}'),
-                      title: Text(
-                        a.concept.nameFor(ref.watch(appLocaleProvider)),
-                      ),
-                      subtitle: Text(
-                        l10n.homeMastery(a.concept.masteryPct.round()),
-                      ),
-                      trailing: a.done
-                          ? Icon(
-                              Icons.check_circle,
-                              semanticLabel: l10n.homeAssignedDone,
-                            )
-                          : const Icon(Icons.chevron_right),
+                    _ConceptTile(
+                      tileKey: Key('assigned_concept_${a.conceptId}'),
+                      concept: a.concept,
+                      done: a.done,
+                      compact: true,
                       onTap: () => _startConcept(context, ref, a.concept),
                     ),
                 ],
               ),
             ),
           ),
-          const SizedBox(height: 8),
+          SizedBox(height: context.omni.spacing.l),
         ],
-        Text(l10n.homePath, style: theme.textTheme.titleMedium),
-        const SizedBox(height: 8),
-        for (final concept in data.path)
+        _PathHeader(path: data.path),
+        SizedBox(height: context.omni.spacing.s),
+        for (final (i, concept) in data.path.indexed)
           _ConceptTile(
             concept: concept,
+            current: i == _currentIndex(data.path),
+            assigned:
+                data.assigned.any((a) => a.conceptId == concept.conceptId),
             onTap: () => _startConcept(context, ref, concept),
             // Leçon consultable à tout moment ; « Passer à la pratique »
             // lance ensuite la séance du concept.
@@ -421,18 +443,107 @@ class LearnerHomeScreen extends ConsumerWidget {
       ],
     ];
   }
+
+  /// Repère « Tu en es ici » : premier concept du fil non encore maîtrisé.
+  static int _currentIndex(List<ConceptProgress> path) => path.indexWhere(
+        (c) => c.masteryPct < ConceptAssessment.masteryPassPct,
+      );
 }
 
-/// Étape du fil : nom localisé, maîtrise, prérequis conseillés.
+/// En-tête de l'accueil : avatar, salutation.
+class _Header extends StatelessWidget {
+  const _Header({required this.profile});
+
+  final LearnerProfileRow profile;
+
+  @override
+  Widget build(BuildContext context) {
+    final omni = context.omni;
+    return Column(
+      children: [
+        Container(
+          padding: EdgeInsets.all(omni.spacing.m),
+          decoration: BoxDecoration(
+            color: omni.palette.primaryContainer,
+            shape: BoxShape.circle,
+          ),
+          child: Text(
+            Avatars.glyph(profile.avatarId),
+            style: TextStyle(fontSize: omni.avatarLarge),
+          ),
+        ),
+        SizedBox(height: omni.spacing.s),
+        Text(
+          context.l10n.hello(profile.displayName),
+          key: const Key('learner_greeting'),
+          textAlign: TextAlign.center,
+          style: Theme.of(context).textTheme.headlineSmall,
+        ),
+      ],
+    );
+  }
+}
+
+/// Titre du parcours et résumé « N concepts maîtrisés sur M ».
+class _PathHeader extends StatelessWidget {
+  const _PathHeader({required this.path});
+
+  final List<ConceptProgress> path;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final theme = Theme.of(context);
+    final done = path
+        .where((c) => c.masteryPct >= ConceptAssessment.masteryPassPct)
+        .length;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(l10n.homePath, style: theme.textTheme.titleLarge),
+        Text(
+          l10n.homePathSummary(done, path.length),
+          key: const Key('home_path_summary'),
+          style: theme.textTheme.bodyMedium?.copyWith(
+            color: context.palette.textMuted,
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+/// Étape du fil : anneau de maîtrise, nom localisé, repères (en cours,
+/// devoir, maîtrisé), prérequis conseillés et accès à la leçon.
 class _ConceptTile extends ConsumerWidget {
   const _ConceptTile({
     required this.concept,
     required this.onTap,
+    this.tileKey,
+    this.current = false,
+    this.assigned = false,
+    this.done = false,
+    this.compact = false,
     this.onLesson,
   });
 
+  /// Clé de la zone touchable (défaut : `concept_<id>`).
+  final Key? tileKey;
+
+  /// Devoir terminé (coche lue « Terminé »).
+  final bool done;
+
+  /// Version des devoirs : sans repères ni prérequis.
+  final bool compact;
+
   final ConceptProgress concept;
   final VoidCallback onTap;
+
+  /// Premier concept non maîtrisé du fil (« Tu en es ici »).
+  final bool current;
+
+  /// Attribué par un tuteur.
+  final bool assigned;
 
   /// Ouvre la micro-leçon (null : pas de leçon affichable).
   final VoidCallback? onLesson;
@@ -440,47 +551,132 @@ class _ConceptTile extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
+    final theme = Theme.of(context);
+    final omni = context.omni;
+    final p = omni.palette;
     final locale = ref.watch(appLocaleProvider);
     final mastery = concept.masteryPct.round();
-    final missing = concept.missingPrerequisites;
-    return Card(
-      child: ListTile(
-        key: Key('concept_${concept.conceptId}'),
-        onTap: onTap,
-        title: Text(concept.nameFor(locale)),
-        subtitle: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            const SizedBox(height: 4),
-            LinearProgressIndicator(value: mastery / 100),
-            const SizedBox(height: 4),
-            Text(l10n.homeMastery(mastery)),
-            if (missing.isNotEmpty)
-              Text(
-                l10n.homeRecommendedFirst(
-                  missing
-                      .map(
-                        (c) =>
-                            LearningItem.decodeI18n(
-                                c.nameI18nJson)[locale.code] ??
-                            c.conceptId,
-                      )
-                      .join(', '),
-                ),
-                key: Key('concept_hint_${concept.conceptId}'),
-                style: Theme.of(context).textTheme.bodySmall,
-              ),
-          ],
+    final mastered = concept.masteryPct >= ConceptAssessment.masteryPassPct;
+    final missing =
+        compact ? const <ConceptRow>[] : concept.missingPrerequisites;
+    final badges = [
+      if (done)
+        OmniBadge(
+          label: l10n.homeAssignedDone,
+          icon: Icons.check_circle_outline,
+          tone: BadgeTone.success,
         ),
-        trailing: onLesson == null
-            ? const Icon(Icons.chevron_right)
-            : IconButton(
-                key: Key('concept_lesson_${concept.conceptId}'),
-                tooltip: l10n.lessonOpen,
-                constraints: const BoxConstraints(minWidth: 48, minHeight: 48),
-                icon: const Icon(Icons.menu_book_outlined),
-                onPressed: onLesson,
-              ),
+      if (current)
+        OmniBadge(
+          key: Key('concept_current_${concept.conceptId}'),
+          label: l10n.homeYouAreHere,
+          icon: Icons.place_outlined,
+        ),
+      if (assigned)
+        OmniBadge(
+          label: l10n.homeAssignedBadge,
+          icon: Icons.push_pin_outlined,
+          tone: BadgeTone.highlight,
+        ),
+      if (mastered && !compact)
+        OmniBadge(
+          label: l10n.homeMasteredBadge,
+          icon: Icons.verified_outlined,
+          tone: BadgeTone.success,
+        ),
+    ];
+    // Texte agrandi : l'anneau passe au-dessus du nom, pour que le texte
+    // garde toute la largeur (aucun mot coupé à 360 dp).
+    final stacked = MediaQuery.textScalerOf(context).scale(1) > 1.3;
+    final ring = MasteryRing(
+      percent: concept.masteryPct,
+      semanticLabel: l10n.homeMastery(mastery),
+    );
+    final Widget action = onLesson == null
+        ? Icon(Icons.chevron_right, color: p.textMuted)
+        : IconButton(
+            key: Key('concept_lesson_${concept.conceptId}'),
+            tooltip: l10n.lessonOpen,
+            icon: const Icon(Icons.menu_book_outlined),
+            onPressed: onLesson,
+          );
+    final Widget info = Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          concept.nameFor(locale),
+          style: theme.textTheme.titleMedium,
+        ),
+        if (badges.isNotEmpty) ...[
+          SizedBox(height: omni.spacing.xs),
+          Wrap(
+            spacing: omni.spacing.xs,
+            runSpacing: omni.spacing.xs,
+            children: badges,
+          ),
+        ],
+        SizedBox(height: omni.spacing.xs),
+        Text(
+          l10n.homeMastery(mastery),
+          style: theme.textTheme.bodySmall?.copyWith(
+            color: p.textMuted,
+          ),
+        ),
+        if (missing.isNotEmpty)
+          Text(
+            l10n.homeRecommendedFirst(
+              missing
+                  .map(
+                    (c) =>
+                        LearningItem.decodeI18n(
+                          c.nameI18nJson,
+                        )[locale.code] ??
+                        c.conceptId,
+                  )
+                  .join(', '),
+            ),
+            key: Key('concept_hint_${concept.conceptId}'),
+            style: theme.textTheme.bodySmall?.copyWith(
+              color: p.textMuted,
+            ),
+          ),
+      ],
+    );
+    return Card(
+      // Le concept en cours se détache : contour primaire épais.
+      shape: current
+          ? RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(omni.radiusCard),
+              side: BorderSide(color: p.primary, width: 2),
+            )
+          : null,
+      clipBehavior: Clip.antiAlias,
+      child: InkWell(
+        key: tileKey ?? Key('concept_${concept.conceptId}'),
+        onTap: onTap,
+        child: Padding(
+          padding: EdgeInsets.symmetric(
+            horizontal: omni.spacing.m,
+            vertical: omni.spacing.m,
+          ),
+          child: stacked
+              ? Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Row(children: [ring, const Spacer(), action]),
+                    SizedBox(height: omni.spacing.s),
+                    info,
+                  ],
+                )
+              : Row(
+                  children: [
+                    ring,
+                    SizedBox(width: omni.spacing.m),
+                    Expanded(child: info),
+                    action,
+                  ],
+                ),
+        ),
       ),
     );
   }

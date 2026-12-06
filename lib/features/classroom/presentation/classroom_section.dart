@@ -6,6 +6,8 @@ import '../../../core/l10n/l10n.dart';
 import '../../../core/providers.dart';
 import '../../../core/theme/age_style.dart';
 import '../../../core/theme/omni_theme_data.dart';
+import '../../../core/widgets/mastery_ring.dart';
+import '../../../core/widgets/progress_banner.dart';
 import '../../family_club/domain/family_club.dart';
 import '../../family_club/presentation/family_club_section.dart';
 import '../../onboarding/data/app_settings_repository.dart';
@@ -78,58 +80,41 @@ class ClassroomSection extends ConsumerWidget {
         Text(l10n.classTitle, style: theme.textTheme.titleLarge),
         const SizedBox(height: 8),
         // Objectif collectif : coopératif, jamais de classement.
-        Card(
+        ProgressBanner(
           key: const Key('class_goal'),
-          child: Padding(
-            padding: const EdgeInsets.all(12),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                Text(l10n.classGoalTitle, style: theme.textTheme.titleSmall),
-                const SizedBox(height: 8),
-                LinearProgressIndicator(
-                  value: challenge.fraction,
-                  semanticsLabel: l10n.classGoalTitle,
-                  semanticsValue: l10n.classGoalProgress(
-                      challenge.progress, challenge.goal),
-                ),
-                const SizedBox(height: 4),
-                Row(
-                  children: [
-                    IconButton.outlined(
-                      key: const Key('class_goal_less'),
-                      tooltip: l10n.parentGoalLess,
-                      onPressed: challenge.goal > FamilyClub.minGoal
-                          ? () => setGoal(challenge.goal - FamilyClub.goalStep)
-                          : null,
-                      icon: const Icon(Icons.remove),
-                    ),
-                    Expanded(
-                      child: Text(
-                        challenge.reached
-                            ? l10n.classGoalReached
-                            : l10n.classGoalProgress(
-                                challenge.progress,
-                                challenge.goal,
-                              ),
-                        key: const Key('class_goal_progress'),
-                        textAlign: TextAlign.center,
-                      ),
-                    ),
-                    IconButton.outlined(
-                      key: const Key('class_goal_more'),
-                      tooltip: l10n.parentGoalMore,
-                      onPressed: challenge.goal < FamilyClub.maxGoal
-                          ? () => setGoal(challenge.goal + FamilyClub.goalStep)
-                          : null,
-                      icon: const Icon(Icons.add),
-                    ),
-                  ],
-                ),
-              ],
-            ),
+          title: l10n.classGoalTitle,
+          fraction: challenge.fraction,
+          reached: challenge.reached,
+          semanticsValue:
+              l10n.classGoalProgress(challenge.progress, challenge.goal),
+          statusKey: const Key('class_goal_progress'),
+          status: challenge.reached
+              ? l10n.classGoalReached
+              : l10n.classGoalProgress(challenge.progress, challenge.goal),
+          footer: Row(
+            mainAxisAlignment: MainAxisAlignment.end,
+            children: [
+              IconButton.outlined(
+                key: const Key('class_goal_less'),
+                tooltip: l10n.parentGoalLess,
+                onPressed: challenge.goal > FamilyClub.minGoal
+                    ? () => setGoal(challenge.goal - FamilyClub.goalStep)
+                    : null,
+                icon: const Icon(Icons.remove),
+              ),
+              SizedBox(width: context.omni.spacing.s),
+              IconButton.outlined(
+                key: const Key('class_goal_more'),
+                tooltip: l10n.parentGoalMore,
+                onPressed: challenge.goal < FamilyClub.maxGoal
+                    ? () => setGoal(challenge.goal + FamilyClub.goalStep)
+                    : null,
+                icon: const Icon(Icons.add),
+              ),
+            ],
           ),
         ),
+        SizedBox(height: context.omni.spacing.s),
         Wrap(
           spacing: 8,
           runSpacing: 8,
@@ -376,12 +361,17 @@ class _ApprenticeCard extends ConsumerWidget {
                   Avatars.glyph(profile.avatarId),
                   style: TextStyle(fontSize: context.omni.avatarSmall),
                 ),
-                const SizedBox(width: 8),
+                SizedBox(width: context.omni.spacing.s),
                 Expanded(
                   child: Text(
                     profile.displayName,
                     style: theme.textTheme.titleMedium,
                   ),
+                ),
+                MasteryRing(
+                  percent: summary.globalMasteryPct,
+                  semanticLabel:
+                      l10n.classMastery(summary.globalMasteryPct.round()),
                 ),
               ],
             ),

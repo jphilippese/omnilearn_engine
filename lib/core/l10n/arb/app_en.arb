@@ -1176,5 +1176,19 @@
   },
   "importWrongCode": "Wrong code or damaged file.",
   "importInvalid": "This file is not a readable progress summary.",
-  "importOpen": "Import"
+  "importOpen": "Import",
+  "homeYouAreHere": "You are here",
+  "homeAssignedBadge": "Assigned",
+  "homeMasteredBadge": "Mastered",
+  "homePathSummary": "{done, plural, =1{1 of {total} concepts mastered} other{{done} of {total} concepts mastered}}",
+  "@homePathSummary": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  }
 }

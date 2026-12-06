@@ -1509,4 +1509,24 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get importOpen => 'Import';
+
+  @override
+  String get homeYouAreHere => 'You are here';
+
+  @override
+  String get homeAssignedBadge => 'Assigned';
+
+  @override
+  String get homeMasteredBadge => 'Mastered';
+
+  @override
+  String homePathSummary(int done, int total) {
+    String _temp0 = intl.Intl.pluralLogic(
+      done,
+      locale: localeName,
+      other: '$done of $total concepts mastered',
+      one: '1 of $total concepts mastered',
+    );
+    return '$_temp0';
+  }
 }

@@ -2499,6 +2499,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Import'**
   String get importOpen;
+
+  /// No description provided for @homeYouAreHere.
+  ///
+  /// In en, this message translates to:
+  /// **'You are here'**
+  String get homeYouAreHere;
+
+  /// No description provided for @homeAssignedBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'Assigned'**
+  String get homeAssignedBadge;
+
+  /// No description provided for @homeMasteredBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'Mastered'**
+  String get homeMasteredBadge;
+
+  /// No description provided for @homePathSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'{done, plural, =1{1 of {total} concepts mastered} other{{done} of {total} concepts mastered}}'**
+  String homePathSummary(int done, int total);
 }
 
 class _AppLocalizationsDelegate

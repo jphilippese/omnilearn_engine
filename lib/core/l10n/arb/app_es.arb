@@ -400,5 +400,9 @@
   "importOutdated": "Este resumen de {name} es más antiguo que el ya importado: ignorado.",
   "importWrongCode": "Código incorrecto o archivo dañado.",
   "importInvalid": "Este archivo no es un resumen de progreso legible.",
-  "importOpen": "Importar"
+  "importOpen": "Importar",
+  "homeYouAreHere": "Estás aquí",
+  "homeAssignedBadge": "Tarea",
+  "homeMasteredBadge": "Dominado",
+  "homePathSummary": "{done, plural, =1{1 de {total} conceptos dominado} other{{done} de {total} conceptos dominados}}"
 }
