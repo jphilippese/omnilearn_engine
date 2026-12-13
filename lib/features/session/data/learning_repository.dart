@@ -5,6 +5,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:uuid/uuid.dart';
 
+import '../../../core/content/content_policy.dart';
 import '../../../core/database/app_database.dart';
 import '../../../core/providers.dart';
 import '../domain/fsrs.dart';
@@ -135,9 +136,6 @@ class LearningRepository {
     ItemTemplate.numericResponse,
   ];
 
-  List<ReviewStatus> get _playableStatuses =>
-      allowDraftContent ? ReviewStatus.values : ReviewStatus.servable;
-
   // --- Items -------------------------------------------------------------
 
   Future<LearningItem?> loadItem(String itemId) async {
@@ -164,7 +162,14 @@ class LearningRepository {
                   i.conceptId.equals(conceptId) &
                   i.itemPurpose.isInValues(purposes) &
                   i.template.isInValues(supportedTemplates) &
-                  i.reviewStatus.isInValues(_playableStatuses),
+                  // Release : relu seulement ; chimie relue par un
+                  // enseignant de sciences (TP.4).
+                  i.reviewStatus.isInValues(
+                    ContentPolicy.servableStatuses(
+                      conceptId,
+                      allowDraft: allowDraftContent,
+                    ),
+                  ),
             )
             ..orderBy([(i) => OrderingTerm.asc(i.itemId)]))
           .get();

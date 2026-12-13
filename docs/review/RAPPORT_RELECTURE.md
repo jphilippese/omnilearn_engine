@@ -2884,6 +2884,7 @@ Statuts : brouillon (non relu, jamais servi en release) → vérifié par le fon
 
 - EN : Moles and grams (NaCl) · ES : Moles y gramos (NaCl)
 - Tranche : HIGH_15_18
+- **Chimie (TP.4)** : servie en release seulement une fois relue par un enseignant de sciences (`--level expert`).
 
 ### Micro-leçon · brouillon
 
@@ -2995,6 +2996,7 @@ Statuts : brouillon (non relu, jamais servi en release) → vérifié par le fon
 
 - EN : Molar mass of other compounds (H₂O, CO₂) · ES : Masa molar de otros compuestos (H₂O, CO₂)
 - Tranche : HIGH_15_18
+- **Chimie (TP.4)** : servie en release seulement une fois relue par un enseignant de sciences (`--level expert`).
 
 ### Micro-leçon · brouillon
 
@@ -3086,6 +3088,7 @@ Statuts : brouillon (non relu, jamais servi en release) → vérifié par le fon
 
 - EN : Building and rearranging formulas · ES : Construir y despejar fórmulas
 - Tranche : HIGH_15_18
+- **Chimie (TP.4)** : servie en release seulement une fois relue par un enseignant de sciences (`--level expert`).
 
 ### Micro-leçon · brouillon
 
@@ -3191,6 +3194,7 @@ Statuts : brouillon (non relu, jamais servi en release) → vérifié par le fon
 
 - EN : Molar concentration · ES : Concentración molar
 - Tranche : HIGH_15_18
+- **Chimie (TP.4)** : servie en release seulement une fois relue par un enseignant de sciences (`--level expert`).
 
 ### Micro-leçon · brouillon
 
@@ -3282,6 +3286,7 @@ Statuts : brouillon (non relu, jamais servi en release) → vérifié par le fon
 
 - EN : Balancing chemical equations · ES : Ajustar ecuaciones químicas
 - Tranche : HIGH_15_18
+- **Chimie (TP.4)** : servie en release seulement une fois relue par un enseignant de sciences (`--level expert`).
 
 ### Micro-leçon · brouillon
 
@@ -3393,6 +3398,7 @@ Statuts : brouillon (non relu, jamais servi en release) → vérifié par le fon
 
 - EN : Simple stoichiometry (2 H₂ + O₂ → 2 H₂O) · ES : Estequiometría simple (2 H₂ + O₂ → 2 H₂O)
 - Tranche : HIGH_15_18
+- **Chimie (TP.4)** : servie en release seulement une fois relue par un enseignant de sciences (`--level expert`).
 
 ### Micro-leçon · brouillon
 
@@ -3494,6 +3500,7 @@ Statuts : brouillon (non relu, jamais servi en release) → vérifié par le fon
 
 - EN : Limiting reagent · ES : Reactivo limitante
 - Tranche : HIGH_15_18
+- **Chimie (TP.4)** : servie en release seulement une fois relue par un enseignant de sciences (`--level expert`).
 
 ### Micro-leçon · brouillon
 
@@ -3585,6 +3592,7 @@ Statuts : brouillon (non relu, jamais servi en release) → vérifié par le fon
 
 - EN : Percent yield · ES : Rendimiento de una reacción
 - Tranche : HIGH_15_18
+- **Chimie (TP.4)** : servie en release seulement une fois relue par un enseignant de sciences (`--level expert`).
 
 ### Micro-leçon · brouillon
 
@@ -3681,6 +3689,7 @@ Statuts : brouillon (non relu, jamais servi en release) → vérifié par le fon
 
 - EN : Dilution (C₁V₁ = C₂V₂) · ES : Dilución (C₁V₁ = C₂V₂)
 - Tranche : HIGH_15_18
+- **Chimie (TP.4)** : servie en release seulement une fois relue par un enseignant de sciences (`--level expert`).
 
 ### Micro-leçon · brouillon
 
@@ -3873,6 +3882,7 @@ Statuts : brouillon (non relu, jamais servi en release) → vérifié par le fon
 
 - EN : Ideal gas law (PV = nRT) · ES : Ley de los gases ideales (PV = nRT)
 - Tranche : HIGH_15_18
+- **Chimie (TP.4)** : servie en release seulement une fois relue par un enseignant de sciences (`--level expert`).
 
 ### Micro-leçon · brouillon
 
@@ -4079,6 +4089,7 @@ Statuts : brouillon (non relu, jamais servi en release) → vérifié par le fon
 
 - EN : Balancing combustions and decompositions · ES : Ajustar combustiones y descomposiciones
 - Tranche : HIGH_15_18
+- **Chimie (TP.4)** : servie en release seulement une fois relue par un enseignant de sciences (`--level expert`).
 
 ### Micro-leçon · brouillon
 

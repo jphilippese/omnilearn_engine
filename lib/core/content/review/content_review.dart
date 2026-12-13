@@ -1,5 +1,6 @@
 import 'dart:convert';
 
+import '../content_policy.dart';
 import '../../../features/lesson/domain/concept_lesson.dart';
 import '../../../features/session/domain/learning_item.dart';
 import '../../../features/tutor/domain/tutor_guide.dart';
@@ -113,8 +114,12 @@ abstract final class ContentReview {
         ..writeln('## ${c.sequenceOrder} · `${c.conceptId}` — ${name['fr']}')
         ..writeln()
         ..writeln('- EN : ${name['en']} · ES : ${name['es'] ?? '—'}')
-        ..writeln('- Tranche : ${c.gradeBand}')
-        ..writeln();
+        ..writeln('- Tranche : ${c.gradeBand}');
+      if (ContentPolicy.scienceConceptIds.contains(c.conceptId)) {
+        b.writeln('- **Chimie (TP.4)** : servie en release seulement une '
+            'fois relue par un enseignant de sciences (`--level expert`).');
+      }
+      b.writeln();
       _writeLesson(b, lessons[c.conceptId]);
       for (final row in items.where((i) => i.conceptId == c.conceptId)) {
         final steps = stepsByItem[row.itemId] ?? const [];

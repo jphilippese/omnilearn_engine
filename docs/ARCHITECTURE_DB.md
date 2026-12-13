@@ -149,3 +149,7 @@
 - `schemaVersion = 7` : `onUpgrade` crée la table (depuis 6). Testée depuis une base v6 (`downgradeToV6`).
 - Sauvegardes `.omni` : `content_feedback` fait partie des tables utilisateur ; une sauvegarde antérieure (sans la table) se restaure sans retours.
 - Export : résumé Markdown anonyme (tranche d'âge seulement, ni prénom ni identifiant de profil), non chiffré, écrit dans le dossier des sauvegardes depuis l'espace parent.
+
+## Chimie du lycée gelée en release (Sprint P, TP.4)
+- `ContentPolicy` (`lib/core/content/content_policy.dart`) décide des statuts servis par concept. En release, c'est `founder_checked` ou `expert_reviewed`, sauf pour la chimie (`scienceConceptIds`), qui exige `expert_reviewed` par un enseignant de sciences. En développement, tout est servi.
+- La règle est appliquée à `LearningRepository.playableItems`, ce qui couvre le parcours, les séances, le positionnement et les révisions, ainsi qu'à `LessonRepository`. Aucun changement de schéma.

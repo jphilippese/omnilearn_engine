@@ -1,6 +1,7 @@
 import 'package:drift/drift.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/content/content_policy.dart';
 import '../../../core/database/app_database.dart';
 import '../../../core/providers.dart';
 import '../../session/data/learning_repository.dart';
@@ -19,7 +20,7 @@ class LessonView {
 }
 
 /// Lecture des micro-leçons (T5.2). Comme pour les items, une build
-/// release ne montre que les leçons `signed`.
+/// release ne montre que les leçons relues ([ContentPolicy]).
 class LessonRepository {
   LessonRepository(this._db, {required this.allowDraftContent});
 
@@ -34,7 +35,7 @@ class LessonRepository {
         .getSingleOrNull();
     if (row == null) return null;
     final lesson = ConceptLesson.fromRow(row);
-    if (lesson == null || (!lesson.isChecked && !allowDraftContent)) {
+    if (lesson == null || !_servable(conceptId, lesson.reviewStatus)) {
       return null;
     }
     return LessonView(
@@ -42,6 +43,13 @@ class LessonRepository {
       conceptName: LearningItem.decodeI18n(row.nameI18nJson),
     );
   }
+
+  bool _servable(String conceptId, ReviewStatus status) =>
+      ContentPolicy.isServable(
+        conceptId,
+        status,
+        allowDraft: allowDraftContent,
+      );
 
   /// Seuil de maîtrise sous lequel un concept est « nouveau » (T5.3).
   static const newConceptMasteryPct = 20.0;
@@ -80,7 +88,7 @@ class LessonRepository {
         if (row.keyIdeaI18nJson != null &&
             row.workedExampleI18nJson != null &&
             row.commonPitfallI18nJson != null &&
-            (allowDraftContent || row.lessonReviewStatus.isChecked))
+            _servable(row.conceptId, row.lessonReviewStatus))
           row.conceptId,
     };
   }
