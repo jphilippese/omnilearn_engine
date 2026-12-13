@@ -11,8 +11,8 @@ void main() {
   tearDown(() => db.close());
 
   test(
-      'crée les 16 tables du schéma (V0 + Club Famille + Classe + parcours '
-      'dédiés), sans synchronisation', () async {
+      'crée les 17 tables du schéma (V0 + Club Famille + Classe + parcours '
+      'dédiés + retours du pilote), sans synchronisation', () async {
     final rows = await db
         .customSelect(
           "SELECT name FROM sqlite_master WHERE type = 'table' "
@@ -39,6 +39,7 @@ void main() {
         'class_progress_imports',
         'track_concepts',
         'practice_test_runs',
+        'content_feedback',
       ]),
     );
     expect(names, isNot(contains('sync_outbox')));

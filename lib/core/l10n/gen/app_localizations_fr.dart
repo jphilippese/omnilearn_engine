@@ -1614,4 +1614,40 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get pilotNotice =>
       'Version pilote : contenu vérifié par l\'équipe, relecture par des enseignants en cours. Signalez-nous toute erreur.';
+
+  @override
+  String get feedbackPrompt => 'Ton avis';
+
+  @override
+  String get feedbackUnderstood => 'J\'ai compris';
+
+  @override
+  String get feedbackNotUnderstood => 'Je n\'ai pas compris';
+
+  @override
+  String get feedbackErrorSuspected => 'Je crois qu\'il y a une erreur';
+
+  @override
+  String get feedbackThanks => 'Merci, c\'est noté.';
+
+  @override
+  String get feedbackAddComment => 'Ajouter un commentaire';
+
+  @override
+  String get feedbackCommentHint => 'Facultatif, réservé aux adultes';
+
+  @override
+  String get feedbackSave => 'Enregistrer';
+
+  @override
+  String get feedbackExport => 'Exporter le résumé des retours';
+
+  @override
+  String get feedbackExportInfo =>
+      'Résumé anonyme des boutons « compris / pas compris / erreur », à transmettre à l\'équipe. Aucun prénom.';
+
+  @override
+  String feedbackExportDone(String file) {
+    return 'Résumé enregistré : $file';
+  }
 }

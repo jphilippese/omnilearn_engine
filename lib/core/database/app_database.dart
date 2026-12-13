@@ -26,6 +26,7 @@ part 'app_database.g.dart';
     ReviewStates,
     PracticeTestRuns,
     AttemptEvents,
+    ContentFeedback,
     ActiveSessionSnapshots,
     Kudos,
     AppSettings,
@@ -37,7 +38,7 @@ class AppDatabase extends _$AppDatabase {
   AppDatabase(super.executor);
 
   @override
-  int get schemaVersion => 6;
+  int get schemaVersion => 7;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -83,6 +84,8 @@ class AppDatabase extends _$AppDatabase {
           if (from < 4) await _migrateToV4(m);
           if (from < 5) await _migrateToV5(m, addTrackColumn: from >= 4);
           if (from < 6) await _migrateToV6(m);
+          // v7 (TP.3) : retours du pilote (« J'ai compris »…).
+          if (from < 7) await m.createTable(contentFeedback);
         },
         beforeOpen: (details) async {
           // Réactivées ici après une éventuelle reconstruction de table.

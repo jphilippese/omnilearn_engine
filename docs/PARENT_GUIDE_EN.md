@@ -45,6 +45,8 @@ The first time, a short optional **placement test** suggests a starting point. T
 
 **Progress** (chart icon next to each profile) shows mastery per concept, frequent mistakes and time spent.
 
+**Pilot feedback:** at the end of each exercise and micro-lesson, the child can tap "I understood", "I didn't understand" or "I think there's a mistake". Children never type text; adult and tutor profiles can add a short comment. Early-years profiles are never asked. *Parent area › Backup › Export the feedback summary* creates an **anonymous** `.md` file (no first names) in the backup folder, for you to send to us.
+
 ## 4. Backup and transfer
 - *Parent area › Backup › Export a backup* creates a `.omni` file **encrypted with your PIN**.
 - The file is saved in the folder shown on screen (`Android/data/com.omnilearn.omnilearn_engine/files/backups`). Copy it to a computer by USB cable.

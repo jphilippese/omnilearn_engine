@@ -2655,6 +2655,72 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Pilot version: content checked by the team, teacher review in progress. Please tell us about any mistake.'**
   String get pilotNotice;
+
+  /// No description provided for @feedbackPrompt.
+  ///
+  /// In en, this message translates to:
+  /// **'Your feedback'**
+  String get feedbackPrompt;
+
+  /// No description provided for @feedbackUnderstood.
+  ///
+  /// In en, this message translates to:
+  /// **'I understood'**
+  String get feedbackUnderstood;
+
+  /// No description provided for @feedbackNotUnderstood.
+  ///
+  /// In en, this message translates to:
+  /// **'I didn\'t understand'**
+  String get feedbackNotUnderstood;
+
+  /// No description provided for @feedbackErrorSuspected.
+  ///
+  /// In en, this message translates to:
+  /// **'I think there\'s a mistake'**
+  String get feedbackErrorSuspected;
+
+  /// No description provided for @feedbackThanks.
+  ///
+  /// In en, this message translates to:
+  /// **'Thanks, noted.'**
+  String get feedbackThanks;
+
+  /// No description provided for @feedbackAddComment.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a comment'**
+  String get feedbackAddComment;
+
+  /// No description provided for @feedbackCommentHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Optional, for adults only'**
+  String get feedbackCommentHint;
+
+  /// No description provided for @feedbackSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get feedbackSave;
+
+  /// No description provided for @feedbackExport.
+  ///
+  /// In en, this message translates to:
+  /// **'Export the feedback summary'**
+  String get feedbackExport;
+
+  /// No description provided for @feedbackExportInfo.
+  ///
+  /// In en, this message translates to:
+  /// **'Anonymous summary of the \"I understood / I didn\'t understand / mistake\" buttons, to send to the team. No first names.'**
+  String get feedbackExportInfo;
+
+  /// No description provided for @feedbackExportDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Summary saved: {file}'**
+  String feedbackExportDone(String file);
 }
 
 class _AppLocalizationsDelegate

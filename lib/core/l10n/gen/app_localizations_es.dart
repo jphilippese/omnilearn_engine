@@ -1620,4 +1620,40 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get pilotNotice =>
       'Versión piloto: contenido verificado por el equipo, revisión por docentes en curso. Avísanos de cualquier error.';
+
+  @override
+  String get feedbackPrompt => 'Tu opinión';
+
+  @override
+  String get feedbackUnderstood => 'Entendí';
+
+  @override
+  String get feedbackNotUnderstood => 'No entendí';
+
+  @override
+  String get feedbackErrorSuspected => 'Creo que hay un error';
+
+  @override
+  String get feedbackThanks => 'Gracias, anotado.';
+
+  @override
+  String get feedbackAddComment => 'Añadir un comentario';
+
+  @override
+  String get feedbackCommentHint => 'Opcional, solo para adultos';
+
+  @override
+  String get feedbackSave => 'Guardar';
+
+  @override
+  String get feedbackExport => 'Exportar el resumen de opiniones';
+
+  @override
+  String get feedbackExportInfo =>
+      'Resumen anónimo de los botones «entendí / no entendí / error», para enviar al equipo. Sin nombres.';
+
+  @override
+  String feedbackExportDone(String file) {
+    return 'Resumen guardado: $file';
+  }
 }

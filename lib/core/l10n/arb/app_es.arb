@@ -426,5 +426,16 @@
   "nrFbKnownError": "No del todo: esta respuesta viene de un error frecuente. Revisa tu método.",
   "nrFbWrong": "No del todo. Revisa tu cálculo.",
   "nrNotToScale": "Figura no a escala.",
-  "pilotNotice": "Versión piloto: contenido verificado por el equipo, revisión por docentes en curso. Avísanos de cualquier error."
+  "pilotNotice": "Versión piloto: contenido verificado por el equipo, revisión por docentes en curso. Avísanos de cualquier error.",
+  "feedbackPrompt": "Tu opinión",
+  "feedbackUnderstood": "Entendí",
+  "feedbackNotUnderstood": "No entendí",
+  "feedbackErrorSuspected": "Creo que hay un error",
+  "feedbackThanks": "Gracias, anotado.",
+  "feedbackAddComment": "Añadir un comentario",
+  "feedbackCommentHint": "Opcional, solo para adultos",
+  "feedbackSave": "Guardar",
+  "feedbackExport": "Exportar el resumen de opiniones",
+  "feedbackExportInfo": "Resumen anónimo de los botones «entendí / no entendí / error», para enviar al equipo. Sin nombres.",
+  "feedbackExportDone": "Resumen guardado: {file}"
 }

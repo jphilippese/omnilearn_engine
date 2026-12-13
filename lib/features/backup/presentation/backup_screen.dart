@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:path/path.dart' as p;
 
 import '../../../core/l10n/l10n.dart';
+import '../../feedback/data/feedback_repository.dart';
 import '../../parent/data/parent_settings_repository.dart';
 import '../../parent/presentation/pin_pad.dart';
 import '../data/backup_service.dart';
@@ -79,6 +80,16 @@ class _BackupScreenState extends ConsumerState<BackupScreen> {
           await ref.read(backupServiceProvider).exportToDirectory(dir, pin);
       _toast(l10n.backupExportDone(p.basename(file.path)));
       await _refresh();
+    });
+  }
+
+  Future<void> _exportFeedback() async {
+    final l10n = context.l10n;
+    await _guard(() async {
+      final dir = await ref.read(backupDirectoryProvider.future);
+      final file =
+          await ref.read(feedbackRepositoryProvider).exportSummary(dir);
+      _toast(l10n.feedbackExportDone(p.basename(file.path)));
     });
   }
 
@@ -167,6 +178,20 @@ class _BackupScreenState extends ConsumerState<BackupScreen> {
                   child: Text(l10n.backupRestore),
                 ),
               ),
+          // Retours du pilote (TP.3) : résumé anonyme, en clair, à
+          // transmettre à l'équipe (l'espace parent est déjà protégé).
+          const Divider(height: 32),
+          Text(l10n.feedbackExportInfo),
+          const SizedBox(height: 8),
+          OutlinedButton.icon(
+            key: const Key('export_feedback'),
+            style: const ButtonStyle(
+              minimumSize: WidgetStatePropertyAll(Size(48, 48)),
+            ),
+            onPressed: _busy ? null : _exportFeedback,
+            icon: const Icon(Icons.summarize_outlined),
+            label: Text(l10n.feedbackExport),
+          ),
         ],
       ),
     );

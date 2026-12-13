@@ -19,6 +19,8 @@ import '../../formula_rebuilder/domain/formula_engine.dart';
 import '../../formula_rebuilder/presentation/formula_rebuilder_view.dart';
 import '../../fraction_model/domain/fraction_model_state.dart';
 import '../../fraction_model/presentation/fraction_model_view.dart';
+import '../../feedback/data/feedback_repository.dart';
+import '../../feedback/presentation/feedback_bar.dart';
 import '../../lesson/data/lesson_repository.dart';
 import '../../lesson/presentation/concept_lesson_screen.dart';
 import '../../profiles/data/profile_repository.dart';
@@ -776,6 +778,14 @@ class _LearningSessionScreenState extends ConsumerState<LearningSessionScreen> {
               icon: const Icon(Icons.skip_next),
               label: Text(l10n.assessmentSkip),
             ),
+          ),
+        ],
+        // Retours du pilote (TP.3), en fin d'item ; jamais pour Éveil.
+        if (_itemDone && _profile != null) ...[
+          const SizedBox(height: 16),
+          FeedbackBar(
+            profile: _profile!,
+            target: ItemFeedbackTarget(item.itemId),
           ),
         ],
         if (_itemDone || _warmUpExpired) ...[

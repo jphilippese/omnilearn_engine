@@ -5333,6 +5333,466 @@ class AttemptEventsCompanion extends UpdateCompanion<AttemptEventRow> {
   }
 }
 
+class $ContentFeedbackTable extends ContentFeedback
+    with TableInfo<$ContentFeedbackTable, ContentFeedbackRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $ContentFeedbackTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _feedbackIdMeta =
+      const VerificationMeta('feedbackId');
+  @override
+  late final GeneratedColumn<String> feedbackId = GeneratedColumn<String>(
+      'feedback_id', aliasedName, false,
+      type: DriftSqlType.string, requiredDuringInsert: true);
+  static const VerificationMeta _profileIdMeta =
+      const VerificationMeta('profileId');
+  @override
+  late final GeneratedColumn<String> profileId = GeneratedColumn<String>(
+      'profile_id', aliasedName, false,
+      type: DriftSqlType.string,
+      requiredDuringInsert: true,
+      defaultConstraints: GeneratedColumn.constraintIsAlways(
+          'REFERENCES learner_profiles (profile_id) ON DELETE CASCADE'));
+  static const VerificationMeta _targetKeyMeta =
+      const VerificationMeta('targetKey');
+  @override
+  late final GeneratedColumn<String> targetKey = GeneratedColumn<String>(
+      'target_key', aliasedName, false,
+      type: DriftSqlType.string, requiredDuringInsert: true);
+  static const VerificationMeta _itemIdMeta = const VerificationMeta('itemId');
+  @override
+  late final GeneratedColumn<String> itemId = GeneratedColumn<String>(
+      'item_id', aliasedName, true,
+      type: DriftSqlType.string,
+      requiredDuringInsert: false,
+      defaultConstraints: GeneratedColumn.constraintIsAlways(
+          'REFERENCES items (item_id) ON DELETE CASCADE'));
+  static const VerificationMeta _conceptIdMeta =
+      const VerificationMeta('conceptId');
+  @override
+  late final GeneratedColumn<String> conceptId = GeneratedColumn<String>(
+      'concept_id', aliasedName, true,
+      type: DriftSqlType.string,
+      requiredDuringInsert: false,
+      defaultConstraints: GeneratedColumn.constraintIsAlways(
+          'REFERENCES concepts (concept_id) ON DELETE CASCADE'));
+  @override
+  late final GeneratedColumnWithTypeConverter<FeedbackKind, String> kind =
+      GeneratedColumn<String>('kind', aliasedName, false,
+              check: () => kind.isIn(FeedbackKind.converter.codes),
+              type: DriftSqlType.string,
+              requiredDuringInsert: true)
+          .withConverter<FeedbackKind>($ContentFeedbackTable.$converterkind);
+  static const VerificationMeta _commentMeta =
+      const VerificationMeta('comment');
+  @override
+  late final GeneratedColumn<String> comment = GeneratedColumn<String>(
+      'comment', aliasedName, true,
+      check: () => ComparableExpr(comment.length)
+          .isSmallerOrEqualValue(feedbackCommentMaxLength),
+      type: DriftSqlType.string,
+      requiredDuringInsert: false);
+  static const VerificationMeta _recordedAtMeta =
+      const VerificationMeta('recordedAt');
+  @override
+  late final GeneratedColumn<int> recordedAt = GeneratedColumn<int>(
+      'recorded_at', aliasedName, false,
+      type: DriftSqlType.int, requiredDuringInsert: true);
+  @override
+  List<GeneratedColumn> get $columns => [
+        feedbackId,
+        profileId,
+        targetKey,
+        itemId,
+        conceptId,
+        kind,
+        comment,
+        recordedAt
+      ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'content_feedback';
+  @override
+  VerificationContext validateIntegrity(Insertable<ContentFeedbackRow> instance,
+      {bool isInserting = false}) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('feedback_id')) {
+      context.handle(
+          _feedbackIdMeta,
+          feedbackId.isAcceptableOrUnknown(
+              data['feedback_id']!, _feedbackIdMeta));
+    } else if (isInserting) {
+      context.missing(_feedbackIdMeta);
+    }
+    if (data.containsKey('profile_id')) {
+      context.handle(_profileIdMeta,
+          profileId.isAcceptableOrUnknown(data['profile_id']!, _profileIdMeta));
+    } else if (isInserting) {
+      context.missing(_profileIdMeta);
+    }
+    if (data.containsKey('target_key')) {
+      context.handle(_targetKeyMeta,
+          targetKey.isAcceptableOrUnknown(data['target_key']!, _targetKeyMeta));
+    } else if (isInserting) {
+      context.missing(_targetKeyMeta);
+    }
+    if (data.containsKey('item_id')) {
+      context.handle(_itemIdMeta,
+          itemId.isAcceptableOrUnknown(data['item_id']!, _itemIdMeta));
+    }
+    if (data.containsKey('concept_id')) {
+      context.handle(_conceptIdMeta,
+          conceptId.isAcceptableOrUnknown(data['concept_id']!, _conceptIdMeta));
+    }
+    if (data.containsKey('comment')) {
+      context.handle(_commentMeta,
+          comment.isAcceptableOrUnknown(data['comment']!, _commentMeta));
+    }
+    if (data.containsKey('recorded_at')) {
+      context.handle(
+          _recordedAtMeta,
+          recordedAt.isAcceptableOrUnknown(
+              data['recorded_at']!, _recordedAtMeta));
+    } else if (isInserting) {
+      context.missing(_recordedAtMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {feedbackId};
+  @override
+  List<Set<GeneratedColumn>> get uniqueKeys => [
+        {profileId, targetKey},
+      ];
+  @override
+  ContentFeedbackRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return ContentFeedbackRow(
+      feedbackId: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}feedback_id'])!,
+      profileId: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}profile_id'])!,
+      targetKey: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}target_key'])!,
+      itemId: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}item_id']),
+      conceptId: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}concept_id']),
+      kind: $ContentFeedbackTable.$converterkind.fromSql(attachedDatabase
+          .typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}kind'])!),
+      comment: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}comment']),
+      recordedAt: attachedDatabase.typeMapping
+          .read(DriftSqlType.int, data['${effectivePrefix}recorded_at'])!,
+    );
+  }
+
+  @override
+  $ContentFeedbackTable createAlias(String alias) {
+    return $ContentFeedbackTable(attachedDatabase, alias);
+  }
+
+  static TypeConverter<FeedbackKind, String> $converterkind =
+      FeedbackKind.converter;
+}
+
+class ContentFeedbackRow extends DataClass
+    implements Insertable<ContentFeedbackRow> {
+  final String feedbackId;
+  final String profileId;
+
+  /// `item:<item_id>` ou `lesson:<concept_id>` (unicité par profil).
+  final String targetKey;
+  final String? itemId;
+  final String? conceptId;
+  final FeedbackKind kind;
+  final String? comment;
+  final int recordedAt;
+  const ContentFeedbackRow(
+      {required this.feedbackId,
+      required this.profileId,
+      required this.targetKey,
+      this.itemId,
+      this.conceptId,
+      required this.kind,
+      this.comment,
+      required this.recordedAt});
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['feedback_id'] = Variable<String>(feedbackId);
+    map['profile_id'] = Variable<String>(profileId);
+    map['target_key'] = Variable<String>(targetKey);
+    if (!nullToAbsent || itemId != null) {
+      map['item_id'] = Variable<String>(itemId);
+    }
+    if (!nullToAbsent || conceptId != null) {
+      map['concept_id'] = Variable<String>(conceptId);
+    }
+    {
+      map['kind'] =
+          Variable<String>($ContentFeedbackTable.$converterkind.toSql(kind));
+    }
+    if (!nullToAbsent || comment != null) {
+      map['comment'] = Variable<String>(comment);
+    }
+    map['recorded_at'] = Variable<int>(recordedAt);
+    return map;
+  }
+
+  ContentFeedbackCompanion toCompanion(bool nullToAbsent) {
+    return ContentFeedbackCompanion(
+      feedbackId: Value(feedbackId),
+      profileId: Value(profileId),
+      targetKey: Value(targetKey),
+      itemId:
+          itemId == null && nullToAbsent ? const Value.absent() : Value(itemId),
+      conceptId: conceptId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(conceptId),
+      kind: Value(kind),
+      comment: comment == null && nullToAbsent
+          ? const Value.absent()
+          : Value(comment),
+      recordedAt: Value(recordedAt),
+    );
+  }
+
+  factory ContentFeedbackRow.fromJson(Map<String, dynamic> json,
+      {ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return ContentFeedbackRow(
+      feedbackId: serializer.fromJson<String>(json['feedbackId']),
+      profileId: serializer.fromJson<String>(json['profileId']),
+      targetKey: serializer.fromJson<String>(json['targetKey']),
+      itemId: serializer.fromJson<String?>(json['itemId']),
+      conceptId: serializer.fromJson<String?>(json['conceptId']),
+      kind: serializer.fromJson<FeedbackKind>(json['kind']),
+      comment: serializer.fromJson<String?>(json['comment']),
+      recordedAt: serializer.fromJson<int>(json['recordedAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'feedbackId': serializer.toJson<String>(feedbackId),
+      'profileId': serializer.toJson<String>(profileId),
+      'targetKey': serializer.toJson<String>(targetKey),
+      'itemId': serializer.toJson<String?>(itemId),
+      'conceptId': serializer.toJson<String?>(conceptId),
+      'kind': serializer.toJson<FeedbackKind>(kind),
+      'comment': serializer.toJson<String?>(comment),
+      'recordedAt': serializer.toJson<int>(recordedAt),
+    };
+  }
+
+  ContentFeedbackRow copyWith(
+          {String? feedbackId,
+          String? profileId,
+          String? targetKey,
+          Value<String?> itemId = const Value.absent(),
+          Value<String?> conceptId = const Value.absent(),
+          FeedbackKind? kind,
+          Value<String?> comment = const Value.absent(),
+          int? recordedAt}) =>
+      ContentFeedbackRow(
+        feedbackId: feedbackId ?? this.feedbackId,
+        profileId: profileId ?? this.profileId,
+        targetKey: targetKey ?? this.targetKey,
+        itemId: itemId.present ? itemId.value : this.itemId,
+        conceptId: conceptId.present ? conceptId.value : this.conceptId,
+        kind: kind ?? this.kind,
+        comment: comment.present ? comment.value : this.comment,
+        recordedAt: recordedAt ?? this.recordedAt,
+      );
+  ContentFeedbackRow copyWithCompanion(ContentFeedbackCompanion data) {
+    return ContentFeedbackRow(
+      feedbackId:
+          data.feedbackId.present ? data.feedbackId.value : this.feedbackId,
+      profileId: data.profileId.present ? data.profileId.value : this.profileId,
+      targetKey: data.targetKey.present ? data.targetKey.value : this.targetKey,
+      itemId: data.itemId.present ? data.itemId.value : this.itemId,
+      conceptId: data.conceptId.present ? data.conceptId.value : this.conceptId,
+      kind: data.kind.present ? data.kind.value : this.kind,
+      comment: data.comment.present ? data.comment.value : this.comment,
+      recordedAt:
+          data.recordedAt.present ? data.recordedAt.value : this.recordedAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('ContentFeedbackRow(')
+          ..write('feedbackId: $feedbackId, ')
+          ..write('profileId: $profileId, ')
+          ..write('targetKey: $targetKey, ')
+          ..write('itemId: $itemId, ')
+          ..write('conceptId: $conceptId, ')
+          ..write('kind: $kind, ')
+          ..write('comment: $comment, ')
+          ..write('recordedAt: $recordedAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(feedbackId, profileId, targetKey, itemId,
+      conceptId, kind, comment, recordedAt);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is ContentFeedbackRow &&
+          other.feedbackId == this.feedbackId &&
+          other.profileId == this.profileId &&
+          other.targetKey == this.targetKey &&
+          other.itemId == this.itemId &&
+          other.conceptId == this.conceptId &&
+          other.kind == this.kind &&
+          other.comment == this.comment &&
+          other.recordedAt == this.recordedAt);
+}
+
+class ContentFeedbackCompanion extends UpdateCompanion<ContentFeedbackRow> {
+  final Value<String> feedbackId;
+  final Value<String> profileId;
+  final Value<String> targetKey;
+  final Value<String?> itemId;
+  final Value<String?> conceptId;
+  final Value<FeedbackKind> kind;
+  final Value<String?> comment;
+  final Value<int> recordedAt;
+  final Value<int> rowid;
+  const ContentFeedbackCompanion({
+    this.feedbackId = const Value.absent(),
+    this.profileId = const Value.absent(),
+    this.targetKey = const Value.absent(),
+    this.itemId = const Value.absent(),
+    this.conceptId = const Value.absent(),
+    this.kind = const Value.absent(),
+    this.comment = const Value.absent(),
+    this.recordedAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  ContentFeedbackCompanion.insert({
+    required String feedbackId,
+    required String profileId,
+    required String targetKey,
+    this.itemId = const Value.absent(),
+    this.conceptId = const Value.absent(),
+    required FeedbackKind kind,
+    this.comment = const Value.absent(),
+    required int recordedAt,
+    this.rowid = const Value.absent(),
+  })  : feedbackId = Value(feedbackId),
+        profileId = Value(profileId),
+        targetKey = Value(targetKey),
+        kind = Value(kind),
+        recordedAt = Value(recordedAt);
+  static Insertable<ContentFeedbackRow> custom({
+    Expression<String>? feedbackId,
+    Expression<String>? profileId,
+    Expression<String>? targetKey,
+    Expression<String>? itemId,
+    Expression<String>? conceptId,
+    Expression<String>? kind,
+    Expression<String>? comment,
+    Expression<int>? recordedAt,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (feedbackId != null) 'feedback_id': feedbackId,
+      if (profileId != null) 'profile_id': profileId,
+      if (targetKey != null) 'target_key': targetKey,
+      if (itemId != null) 'item_id': itemId,
+      if (conceptId != null) 'concept_id': conceptId,
+      if (kind != null) 'kind': kind,
+      if (comment != null) 'comment': comment,
+      if (recordedAt != null) 'recorded_at': recordedAt,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  ContentFeedbackCompanion copyWith(
+      {Value<String>? feedbackId,
+      Value<String>? profileId,
+      Value<String>? targetKey,
+      Value<String?>? itemId,
+      Value<String?>? conceptId,
+      Value<FeedbackKind>? kind,
+      Value<String?>? comment,
+      Value<int>? recordedAt,
+      Value<int>? rowid}) {
+    return ContentFeedbackCompanion(
+      feedbackId: feedbackId ?? this.feedbackId,
+      profileId: profileId ?? this.profileId,
+      targetKey: targetKey ?? this.targetKey,
+      itemId: itemId ?? this.itemId,
+      conceptId: conceptId ?? this.conceptId,
+      kind: kind ?? this.kind,
+      comment: comment ?? this.comment,
+      recordedAt: recordedAt ?? this.recordedAt,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (feedbackId.present) {
+      map['feedback_id'] = Variable<String>(feedbackId.value);
+    }
+    if (profileId.present) {
+      map['profile_id'] = Variable<String>(profileId.value);
+    }
+    if (targetKey.present) {
+      map['target_key'] = Variable<String>(targetKey.value);
+    }
+    if (itemId.present) {
+      map['item_id'] = Variable<String>(itemId.value);
+    }
+    if (conceptId.present) {
+      map['concept_id'] = Variable<String>(conceptId.value);
+    }
+    if (kind.present) {
+      map['kind'] = Variable<String>(
+          $ContentFeedbackTable.$converterkind.toSql(kind.value));
+    }
+    if (comment.present) {
+      map['comment'] = Variable<String>(comment.value);
+    }
+    if (recordedAt.present) {
+      map['recorded_at'] = Variable<int>(recordedAt.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('ContentFeedbackCompanion(')
+          ..write('feedbackId: $feedbackId, ')
+          ..write('profileId: $profileId, ')
+          ..write('targetKey: $targetKey, ')
+          ..write('itemId: $itemId, ')
+          ..write('conceptId: $conceptId, ')
+          ..write('kind: $kind, ')
+          ..write('comment: $comment, ')
+          ..write('recordedAt: $recordedAt, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
 class $ActiveSessionSnapshotsTable extends ActiveSessionSnapshots
     with TableInfo<$ActiveSessionSnapshotsTable, ActiveSessionSnapshotRow> {
   @override
@@ -6775,6 +7235,8 @@ abstract class _$AppDatabase extends GeneratedDatabase {
   late final $PracticeTestRunsTable practiceTestRuns =
       $PracticeTestRunsTable(this);
   late final $AttemptEventsTable attemptEvents = $AttemptEventsTable(this);
+  late final $ContentFeedbackTable contentFeedback =
+      $ContentFeedbackTable(this);
   late final $ActiveSessionSnapshotsTable activeSessionSnapshots =
       $ActiveSessionSnapshotsTable(this);
   late final $KudosTable kudos = $KudosTable(this);
@@ -6800,6 +7262,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
         reviewStates,
         practiceTestRuns,
         attemptEvents,
+        contentFeedback,
         activeSessionSnapshots,
         kudos,
         appSettings,
@@ -6890,6 +7353,27 @@ abstract class _$AppDatabase extends GeneratedDatabase {
                 limitUpdateKind: UpdateKind.delete),
             result: [
               TableUpdate('attempt_events', kind: UpdateKind.update),
+            ],
+          ),
+          WritePropagation(
+            on: TableUpdateQuery.onTableName('learner_profiles',
+                limitUpdateKind: UpdateKind.delete),
+            result: [
+              TableUpdate('content_feedback', kind: UpdateKind.delete),
+            ],
+          ),
+          WritePropagation(
+            on: TableUpdateQuery.onTableName('items',
+                limitUpdateKind: UpdateKind.delete),
+            result: [
+              TableUpdate('content_feedback', kind: UpdateKind.delete),
+            ],
+          ),
+          WritePropagation(
+            on: TableUpdateQuery.onTableName('concepts',
+                limitUpdateKind: UpdateKind.delete),
+            result: [
+              TableUpdate('content_feedback', kind: UpdateKind.delete),
             ],
           ),
           WritePropagation(
@@ -7201,6 +7685,24 @@ final class $$LearnerProfilesTableReferences extends BaseReferences<
         manager.$state.copyWith(prefetchedData: cache));
   }
 
+  static MultiTypedResultKey<$ContentFeedbackTable, List<ContentFeedbackRow>>
+      _contentFeedbackRefsTable(_$AppDatabase db) =>
+          MultiTypedResultKey.fromTable(db.contentFeedback,
+              aliasName: $_aliasNameGenerator(
+                  db.learnerProfiles.profileId, db.contentFeedback.profileId));
+
+  $$ContentFeedbackTableProcessedTableManager get contentFeedbackRefs {
+    final manager =
+        $$ContentFeedbackTableTableManager($_db, $_db.contentFeedback).filter(
+            (f) => f.profileId.profileId
+                .sqlEquals($_itemColumn<String>('profile_id')!));
+
+    final cache =
+        $_typedResult.readTableOrNull(_contentFeedbackRefsTable($_db));
+    return ProcessedTableManager(
+        manager.$state.copyWith(prefetchedData: cache));
+  }
+
   static MultiTypedResultKey<$ActiveSessionSnapshotsTable,
       List<ActiveSessionSnapshotRow>> _activeSessionSnapshotsRefsTable(
           _$AppDatabase db) =>
@@ -7368,6 +7870,27 @@ class $$LearnerProfilesTableFilterComposer
             $$AttemptEventsTableFilterComposer(
               $db: $db,
               $table: $db.attemptEvents,
+              $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+              joinBuilder: joinBuilder,
+              $removeJoinBuilderFromRootComposer:
+                  $removeJoinBuilderFromRootComposer,
+            ));
+    return f(composer);
+  }
+
+  Expression<bool> contentFeedbackRefs(
+      Expression<bool> Function($$ContentFeedbackTableFilterComposer f) f) {
+    final $$ContentFeedbackTableFilterComposer composer = $composerBuilder(
+        composer: this,
+        getCurrentColumn: (t) => t.profileId,
+        referencedTable: $db.contentFeedback,
+        getReferencedColumn: (t) => t.profileId,
+        builder: (joinBuilder,
+                {$addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer}) =>
+            $$ContentFeedbackTableFilterComposer(
+              $db: $db,
+              $table: $db.contentFeedback,
               $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
               joinBuilder: joinBuilder,
               $removeJoinBuilderFromRootComposer:
@@ -7611,6 +8134,27 @@ class $$LearnerProfilesTableAnnotationComposer
     return f(composer);
   }
 
+  Expression<T> contentFeedbackRefs<T extends Object>(
+      Expression<T> Function($$ContentFeedbackTableAnnotationComposer a) f) {
+    final $$ContentFeedbackTableAnnotationComposer composer = $composerBuilder(
+        composer: this,
+        getCurrentColumn: (t) => t.profileId,
+        referencedTable: $db.contentFeedback,
+        getReferencedColumn: (t) => t.profileId,
+        builder: (joinBuilder,
+                {$addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer}) =>
+            $$ContentFeedbackTableAnnotationComposer(
+              $db: $db,
+              $table: $db.contentFeedback,
+              $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+              joinBuilder: joinBuilder,
+              $removeJoinBuilderFromRootComposer:
+                  $removeJoinBuilderFromRootComposer,
+            ));
+    return f(composer);
+  }
+
   Expression<T> activeSessionSnapshotsRefs<T extends Object>(
       Expression<T> Function($$ActiveSessionSnapshotsTableAnnotationComposer a)
           f) {
@@ -7673,6 +8217,7 @@ class $$LearnerProfilesTableTableManager extends RootTableManager<
         {bool reviewStatesRefs,
         bool practiceTestRunsRefs,
         bool attemptEventsRefs,
+        bool contentFeedbackRefs,
         bool activeSessionSnapshotsRefs,
         bool classProgressImportsRefs})> {
   $$LearnerProfilesTableTableManager(
@@ -7772,6 +8317,7 @@ class $$LearnerProfilesTableTableManager extends RootTableManager<
               {reviewStatesRefs = false,
               practiceTestRunsRefs = false,
               attemptEventsRefs = false,
+              contentFeedbackRefs = false,
               activeSessionSnapshotsRefs = false,
               classProgressImportsRefs = false}) {
             return PrefetchHooks(
@@ -7780,6 +8326,7 @@ class $$LearnerProfilesTableTableManager extends RootTableManager<
                 if (reviewStatesRefs) db.reviewStates,
                 if (practiceTestRunsRefs) db.practiceTestRuns,
                 if (attemptEventsRefs) db.attemptEvents,
+                if (contentFeedbackRefs) db.contentFeedback,
                 if (activeSessionSnapshotsRefs) db.activeSessionSnapshots,
                 if (classProgressImportsRefs) db.classProgressImports
               ],
@@ -7821,6 +8368,19 @@ class $$LearnerProfilesTableTableManager extends RootTableManager<
                         managerFromTypedResult: (p0) =>
                             $$LearnerProfilesTableReferences(db, table, p0)
                                 .attemptEventsRefs,
+                        referencedItemsForCurrentItem:
+                            (item, referencedItems) => referencedItems
+                                .where((e) => e.profileId == item.profileId),
+                        typedResults: items),
+                  if (contentFeedbackRefs)
+                    await $_getPrefetchedData<LearnerProfileRow,
+                            $LearnerProfilesTable, ContentFeedbackRow>(
+                        currentTable: table,
+                        referencedTable: $$LearnerProfilesTableReferences
+                            ._contentFeedbackRefsTable(db),
+                        managerFromTypedResult: (p0) =>
+                            $$LearnerProfilesTableReferences(db, table, p0)
+                                .contentFeedbackRefs,
                         referencedItemsForCurrentItem:
                             (item, referencedItems) => referencedItems
                                 .where((e) => e.profileId == item.profileId),
@@ -7873,6 +8433,7 @@ typedef $$LearnerProfilesTableProcessedTableManager = ProcessedTableManager<
         {bool reviewStatesRefs,
         bool practiceTestRunsRefs,
         bool attemptEventsRefs,
+        bool contentFeedbackRefs,
         bool activeSessionSnapshotsRefs,
         bool classProgressImportsRefs})>;
 typedef $$ConceptsTableCreateCompanionBuilder = ConceptsCompanion Function({
@@ -7999,6 +8560,24 @@ final class $$ConceptsTableReferences
             .sqlEquals($_itemColumn<String>('concept_id')!));
 
     final cache = $_typedResult.readTableOrNull(_reviewStatesRefsTable($_db));
+    return ProcessedTableManager(
+        manager.$state.copyWith(prefetchedData: cache));
+  }
+
+  static MultiTypedResultKey<$ContentFeedbackTable, List<ContentFeedbackRow>>
+      _contentFeedbackRefsTable(_$AppDatabase db) =>
+          MultiTypedResultKey.fromTable(db.contentFeedback,
+              aliasName: $_aliasNameGenerator(
+                  db.concepts.conceptId, db.contentFeedback.conceptId));
+
+  $$ContentFeedbackTableProcessedTableManager get contentFeedbackRefs {
+    final manager =
+        $$ContentFeedbackTableTableManager($_db, $_db.contentFeedback).filter(
+            (f) => f.conceptId.conceptId
+                .sqlEquals($_itemColumn<String>('concept_id')!));
+
+    final cache =
+        $_typedResult.readTableOrNull(_contentFeedbackRefsTable($_db));
     return ProcessedTableManager(
         manager.$state.copyWith(prefetchedData: cache));
   }
@@ -8165,6 +8744,27 @@ class $$ConceptsTableFilterComposer
             $$ReviewStatesTableFilterComposer(
               $db: $db,
               $table: $db.reviewStates,
+              $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+              joinBuilder: joinBuilder,
+              $removeJoinBuilderFromRootComposer:
+                  $removeJoinBuilderFromRootComposer,
+            ));
+    return f(composer);
+  }
+
+  Expression<bool> contentFeedbackRefs(
+      Expression<bool> Function($$ContentFeedbackTableFilterComposer f) f) {
+    final $$ContentFeedbackTableFilterComposer composer = $composerBuilder(
+        composer: this,
+        getCurrentColumn: (t) => t.conceptId,
+        referencedTable: $db.contentFeedback,
+        getReferencedColumn: (t) => t.conceptId,
+        builder: (joinBuilder,
+                {$addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer}) =>
+            $$ContentFeedbackTableFilterComposer(
+              $db: $db,
+              $table: $db.contentFeedback,
               $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
               joinBuilder: joinBuilder,
               $removeJoinBuilderFromRootComposer:
@@ -8385,6 +8985,27 @@ class $$ConceptsTableAnnotationComposer
             ));
     return f(composer);
   }
+
+  Expression<T> contentFeedbackRefs<T extends Object>(
+      Expression<T> Function($$ContentFeedbackTableAnnotationComposer a) f) {
+    final $$ContentFeedbackTableAnnotationComposer composer = $composerBuilder(
+        composer: this,
+        getCurrentColumn: (t) => t.conceptId,
+        referencedTable: $db.contentFeedback,
+        getReferencedColumn: (t) => t.conceptId,
+        builder: (joinBuilder,
+                {$addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer}) =>
+            $$ContentFeedbackTableAnnotationComposer(
+              $db: $db,
+              $table: $db.contentFeedback,
+              $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+              joinBuilder: joinBuilder,
+              $removeJoinBuilderFromRootComposer:
+                  $removeJoinBuilderFromRootComposer,
+            ));
+    return f(composer);
+  }
 }
 
 class $$ConceptsTableTableManager extends RootTableManager<
@@ -8404,7 +9025,8 @@ class $$ConceptsTableTableManager extends RootTableManager<
         bool prerequisiteLinks,
         bool itemsRefs,
         bool misconceptionsRefs,
-        bool reviewStatesRefs})> {
+        bool reviewStatesRefs,
+        bool contentFeedbackRefs})> {
   $$ConceptsTableTableManager(_$AppDatabase db, $ConceptsTable table)
       : super(TableManagerState(
           db: db,
@@ -8473,7 +9095,8 @@ class $$ConceptsTableTableManager extends RootTableManager<
               prerequisiteLinks = false,
               itemsRefs = false,
               misconceptionsRefs = false,
-              reviewStatesRefs = false}) {
+              reviewStatesRefs = false,
+              contentFeedbackRefs = false}) {
             return PrefetchHooks(
               db: db,
               explicitlyWatchedTables: [
@@ -8482,7 +9105,8 @@ class $$ConceptsTableTableManager extends RootTableManager<
                 if (prerequisiteLinks) db.conceptDependencies,
                 if (itemsRefs) db.items,
                 if (misconceptionsRefs) db.misconceptions,
-                if (reviewStatesRefs) db.reviewStates
+                if (reviewStatesRefs) db.reviewStates,
+                if (contentFeedbackRefs) db.contentFeedback
               ],
               addJoins: null,
               getPrefetchedDataCallback: (items) async {
@@ -8565,6 +9189,19 @@ class $$ConceptsTableTableManager extends RootTableManager<
                         referencedItemsForCurrentItem:
                             (item, referencedItems) => referencedItems
                                 .where((e) => e.conceptId == item.conceptId),
+                        typedResults: items),
+                  if (contentFeedbackRefs)
+                    await $_getPrefetchedData<ConceptRow, $ConceptsTable,
+                            ContentFeedbackRow>(
+                        currentTable: table,
+                        referencedTable: $$ConceptsTableReferences
+                            ._contentFeedbackRefsTable(db),
+                        managerFromTypedResult: (p0) =>
+                            $$ConceptsTableReferences(db, table, p0)
+                                .contentFeedbackRefs,
+                        referencedItemsForCurrentItem:
+                            (item, referencedItems) => referencedItems
+                                .where((e) => e.conceptId == item.conceptId),
                         typedResults: items)
                 ];
               },
@@ -8590,7 +9227,8 @@ typedef $$ConceptsTableProcessedTableManager = ProcessedTableManager<
         bool prerequisiteLinks,
         bool itemsRefs,
         bool misconceptionsRefs,
-        bool reviewStatesRefs})>;
+        bool reviewStatesRefs,
+        bool contentFeedbackRefs})>;
 typedef $$TrackConceptsTableCreateCompanionBuilder = TrackConceptsCompanion
     Function({
   required LearningTrack trackId,
@@ -9234,6 +9872,23 @@ final class $$ItemsTableReferences
         manager.$state.copyWith(prefetchedData: cache));
   }
 
+  static MultiTypedResultKey<$ContentFeedbackTable, List<ContentFeedbackRow>>
+      _contentFeedbackRefsTable(_$AppDatabase db) =>
+          MultiTypedResultKey.fromTable(db.contentFeedback,
+              aliasName: $_aliasNameGenerator(
+                  db.items.itemId, db.contentFeedback.itemId));
+
+  $$ContentFeedbackTableProcessedTableManager get contentFeedbackRefs {
+    final manager =
+        $$ContentFeedbackTableTableManager($_db, $_db.contentFeedback).filter(
+            (f) => f.itemId.itemId.sqlEquals($_itemColumn<String>('item_id')!));
+
+    final cache =
+        $_typedResult.readTableOrNull(_contentFeedbackRefsTable($_db));
+    return ProcessedTableManager(
+        manager.$state.copyWith(prefetchedData: cache));
+  }
+
   static MultiTypedResultKey<$ActiveSessionSnapshotsTable,
       List<ActiveSessionSnapshotRow>> _activeSessionSnapshotsRefsTable(
           _$AppDatabase db) =>
@@ -9358,6 +10013,27 @@ class $$ItemsTableFilterComposer extends Composer<_$AppDatabase, $ItemsTable> {
             $$AttemptEventsTableFilterComposer(
               $db: $db,
               $table: $db.attemptEvents,
+              $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+              joinBuilder: joinBuilder,
+              $removeJoinBuilderFromRootComposer:
+                  $removeJoinBuilderFromRootComposer,
+            ));
+    return f(composer);
+  }
+
+  Expression<bool> contentFeedbackRefs(
+      Expression<bool> Function($$ContentFeedbackTableFilterComposer f) f) {
+    final $$ContentFeedbackTableFilterComposer composer = $composerBuilder(
+        composer: this,
+        getCurrentColumn: (t) => t.itemId,
+        referencedTable: $db.contentFeedback,
+        getReferencedColumn: (t) => t.itemId,
+        builder: (joinBuilder,
+                {$addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer}) =>
+            $$ContentFeedbackTableFilterComposer(
+              $db: $db,
+              $table: $db.contentFeedback,
               $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
               joinBuilder: joinBuilder,
               $removeJoinBuilderFromRootComposer:
@@ -9558,6 +10234,27 @@ class $$ItemsTableAnnotationComposer
     return f(composer);
   }
 
+  Expression<T> contentFeedbackRefs<T extends Object>(
+      Expression<T> Function($$ContentFeedbackTableAnnotationComposer a) f) {
+    final $$ContentFeedbackTableAnnotationComposer composer = $composerBuilder(
+        composer: this,
+        getCurrentColumn: (t) => t.itemId,
+        referencedTable: $db.contentFeedback,
+        getReferencedColumn: (t) => t.itemId,
+        builder: (joinBuilder,
+                {$addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer}) =>
+            $$ContentFeedbackTableAnnotationComposer(
+              $db: $db,
+              $table: $db.contentFeedback,
+              $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+              joinBuilder: joinBuilder,
+              $removeJoinBuilderFromRootComposer:
+                  $removeJoinBuilderFromRootComposer,
+            ));
+    return f(composer);
+  }
+
   Expression<T> activeSessionSnapshotsRefs<T extends Object>(
       Expression<T> Function($$ActiveSessionSnapshotsTableAnnotationComposer a)
           f) {
@@ -9597,6 +10294,7 @@ class $$ItemsTableTableManager extends RootTableManager<
         {bool conceptId,
         bool itemStepsRefs,
         bool attemptEventsRefs,
+        bool contentFeedbackRefs,
         bool activeSessionSnapshotsRefs})> {
   $$ItemsTableTableManager(_$AppDatabase db, $ItemsTable table)
       : super(TableManagerState(
@@ -9672,12 +10370,14 @@ class $$ItemsTableTableManager extends RootTableManager<
               {conceptId = false,
               itemStepsRefs = false,
               attemptEventsRefs = false,
+              contentFeedbackRefs = false,
               activeSessionSnapshotsRefs = false}) {
             return PrefetchHooks(
               db: db,
               explicitlyWatchedTables: [
                 if (itemStepsRefs) db.itemSteps,
                 if (attemptEventsRefs) db.attemptEvents,
+                if (contentFeedbackRefs) db.contentFeedback,
                 if (activeSessionSnapshotsRefs) db.activeSessionSnapshots
               ],
               addJoins: <
@@ -9732,6 +10432,19 @@ class $$ItemsTableTableManager extends RootTableManager<
                             (item, referencedItems) => referencedItems
                                 .where((e) => e.itemId == item.itemId),
                         typedResults: items),
+                  if (contentFeedbackRefs)
+                    await $_getPrefetchedData<ItemRow, $ItemsTable,
+                            ContentFeedbackRow>(
+                        currentTable: table,
+                        referencedTable: $$ItemsTableReferences
+                            ._contentFeedbackRefsTable(db),
+                        managerFromTypedResult: (p0) =>
+                            $$ItemsTableReferences(db, table, p0)
+                                .contentFeedbackRefs,
+                        referencedItemsForCurrentItem:
+                            (item, referencedItems) => referencedItems
+                                .where((e) => e.itemId == item.itemId),
+                        typedResults: items),
                   if (activeSessionSnapshotsRefs)
                     await $_getPrefetchedData<ItemRow, $ItemsTable,
                             ActiveSessionSnapshotRow>(
@@ -9767,6 +10480,7 @@ typedef $$ItemsTableProcessedTableManager = ProcessedTableManager<
         {bool conceptId,
         bool itemStepsRefs,
         bool attemptEventsRefs,
+        bool contentFeedbackRefs,
         bool activeSessionSnapshotsRefs})>;
 typedef $$ItemStepsTableCreateCompanionBuilder = ItemStepsCompanion Function({
   required String itemId,
@@ -11845,6 +12559,486 @@ typedef $$AttemptEventsTableProcessedTableManager = ProcessedTableManager<
     (AttemptEventRow, $$AttemptEventsTableReferences),
     AttemptEventRow,
     PrefetchHooks Function({bool profileId, bool itemId, bool testRunId})>;
+typedef $$ContentFeedbackTableCreateCompanionBuilder = ContentFeedbackCompanion
+    Function({
+  required String feedbackId,
+  required String profileId,
+  required String targetKey,
+  Value<String?> itemId,
+  Value<String?> conceptId,
+  required FeedbackKind kind,
+  Value<String?> comment,
+  required int recordedAt,
+  Value<int> rowid,
+});
+typedef $$ContentFeedbackTableUpdateCompanionBuilder = ContentFeedbackCompanion
+    Function({
+  Value<String> feedbackId,
+  Value<String> profileId,
+  Value<String> targetKey,
+  Value<String?> itemId,
+  Value<String?> conceptId,
+  Value<FeedbackKind> kind,
+  Value<String?> comment,
+  Value<int> recordedAt,
+  Value<int> rowid,
+});
+
+final class $$ContentFeedbackTableReferences extends BaseReferences<
+    _$AppDatabase, $ContentFeedbackTable, ContentFeedbackRow> {
+  $$ContentFeedbackTableReferences(
+      super.$_db, super.$_table, super.$_typedResult);
+
+  static $LearnerProfilesTable _profileIdTable(_$AppDatabase db) =>
+      db.learnerProfiles.createAlias($_aliasNameGenerator(
+          db.contentFeedback.profileId, db.learnerProfiles.profileId));
+
+  $$LearnerProfilesTableProcessedTableManager get profileId {
+    final $_column = $_itemColumn<String>('profile_id')!;
+
+    final manager =
+        $$LearnerProfilesTableTableManager($_db, $_db.learnerProfiles)
+            .filter((f) => f.profileId.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_profileIdTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(
+        manager.$state.copyWith(prefetchedData: [item]));
+  }
+
+  static $ItemsTable _itemIdTable(_$AppDatabase db) => db.items.createAlias(
+      $_aliasNameGenerator(db.contentFeedback.itemId, db.items.itemId));
+
+  $$ItemsTableProcessedTableManager? get itemId {
+    final $_column = $_itemColumn<String>('item_id');
+    if ($_column == null) return null;
+    final manager = $$ItemsTableTableManager($_db, $_db.items)
+        .filter((f) => f.itemId.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_itemIdTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(
+        manager.$state.copyWith(prefetchedData: [item]));
+  }
+
+  static $ConceptsTable _conceptIdTable(_$AppDatabase db) =>
+      db.concepts.createAlias($_aliasNameGenerator(
+          db.contentFeedback.conceptId, db.concepts.conceptId));
+
+  $$ConceptsTableProcessedTableManager? get conceptId {
+    final $_column = $_itemColumn<String>('concept_id');
+    if ($_column == null) return null;
+    final manager = $$ConceptsTableTableManager($_db, $_db.concepts)
+        .filter((f) => f.conceptId.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_conceptIdTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(
+        manager.$state.copyWith(prefetchedData: [item]));
+  }
+}
+
+class $$ContentFeedbackTableFilterComposer
+    extends Composer<_$AppDatabase, $ContentFeedbackTable> {
+  $$ContentFeedbackTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get feedbackId => $composableBuilder(
+      column: $table.feedbackId, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get targetKey => $composableBuilder(
+      column: $table.targetKey, builder: (column) => ColumnFilters(column));
+
+  ColumnWithTypeConverterFilters<FeedbackKind, FeedbackKind, String> get kind =>
+      $composableBuilder(
+          column: $table.kind,
+          builder: (column) => ColumnWithTypeConverterFilters(column));
+
+  ColumnFilters<String> get comment => $composableBuilder(
+      column: $table.comment, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<int> get recordedAt => $composableBuilder(
+      column: $table.recordedAt, builder: (column) => ColumnFilters(column));
+
+  $$LearnerProfilesTableFilterComposer get profileId {
+    final $$LearnerProfilesTableFilterComposer composer = $composerBuilder(
+        composer: this,
+        getCurrentColumn: (t) => t.profileId,
+        referencedTable: $db.learnerProfiles,
+        getReferencedColumn: (t) => t.profileId,
+        builder: (joinBuilder,
+                {$addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer}) =>
+            $$LearnerProfilesTableFilterComposer(
+              $db: $db,
+              $table: $db.learnerProfiles,
+              $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+              joinBuilder: joinBuilder,
+              $removeJoinBuilderFromRootComposer:
+                  $removeJoinBuilderFromRootComposer,
+            ));
+    return composer;
+  }
+
+  $$ItemsTableFilterComposer get itemId {
+    final $$ItemsTableFilterComposer composer = $composerBuilder(
+        composer: this,
+        getCurrentColumn: (t) => t.itemId,
+        referencedTable: $db.items,
+        getReferencedColumn: (t) => t.itemId,
+        builder: (joinBuilder,
+                {$addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer}) =>
+            $$ItemsTableFilterComposer(
+              $db: $db,
+              $table: $db.items,
+              $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+              joinBuilder: joinBuilder,
+              $removeJoinBuilderFromRootComposer:
+                  $removeJoinBuilderFromRootComposer,
+            ));
+    return composer;
+  }
+
+  $$ConceptsTableFilterComposer get conceptId {
+    final $$ConceptsTableFilterComposer composer = $composerBuilder(
+        composer: this,
+        getCurrentColumn: (t) => t.conceptId,
+        referencedTable: $db.concepts,
+        getReferencedColumn: (t) => t.conceptId,
+        builder: (joinBuilder,
+                {$addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer}) =>
+            $$ConceptsTableFilterComposer(
+              $db: $db,
+              $table: $db.concepts,
+              $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+              joinBuilder: joinBuilder,
+              $removeJoinBuilderFromRootComposer:
+                  $removeJoinBuilderFromRootComposer,
+            ));
+    return composer;
+  }
+}
+
+class $$ContentFeedbackTableOrderingComposer
+    extends Composer<_$AppDatabase, $ContentFeedbackTable> {
+  $$ContentFeedbackTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get feedbackId => $composableBuilder(
+      column: $table.feedbackId, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get targetKey => $composableBuilder(
+      column: $table.targetKey, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get kind => $composableBuilder(
+      column: $table.kind, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get comment => $composableBuilder(
+      column: $table.comment, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<int> get recordedAt => $composableBuilder(
+      column: $table.recordedAt, builder: (column) => ColumnOrderings(column));
+
+  $$LearnerProfilesTableOrderingComposer get profileId {
+    final $$LearnerProfilesTableOrderingComposer composer = $composerBuilder(
+        composer: this,
+        getCurrentColumn: (t) => t.profileId,
+        referencedTable: $db.learnerProfiles,
+        getReferencedColumn: (t) => t.profileId,
+        builder: (joinBuilder,
+                {$addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer}) =>
+            $$LearnerProfilesTableOrderingComposer(
+              $db: $db,
+              $table: $db.learnerProfiles,
+              $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+              joinBuilder: joinBuilder,
+              $removeJoinBuilderFromRootComposer:
+                  $removeJoinBuilderFromRootComposer,
+            ));
+    return composer;
+  }
+
+  $$ItemsTableOrderingComposer get itemId {
+    final $$ItemsTableOrderingComposer composer = $composerBuilder(
+        composer: this,
+        getCurrentColumn: (t) => t.itemId,
+        referencedTable: $db.items,
+        getReferencedColumn: (t) => t.itemId,
+        builder: (joinBuilder,
+                {$addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer}) =>
+            $$ItemsTableOrderingComposer(
+              $db: $db,
+              $table: $db.items,
+              $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+              joinBuilder: joinBuilder,
+              $removeJoinBuilderFromRootComposer:
+                  $removeJoinBuilderFromRootComposer,
+            ));
+    return composer;
+  }
+
+  $$ConceptsTableOrderingComposer get conceptId {
+    final $$ConceptsTableOrderingComposer composer = $composerBuilder(
+        composer: this,
+        getCurrentColumn: (t) => t.conceptId,
+        referencedTable: $db.concepts,
+        getReferencedColumn: (t) => t.conceptId,
+        builder: (joinBuilder,
+                {$addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer}) =>
+            $$ConceptsTableOrderingComposer(
+              $db: $db,
+              $table: $db.concepts,
+              $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+              joinBuilder: joinBuilder,
+              $removeJoinBuilderFromRootComposer:
+                  $removeJoinBuilderFromRootComposer,
+            ));
+    return composer;
+  }
+}
+
+class $$ContentFeedbackTableAnnotationComposer
+    extends Composer<_$AppDatabase, $ContentFeedbackTable> {
+  $$ContentFeedbackTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get feedbackId => $composableBuilder(
+      column: $table.feedbackId, builder: (column) => column);
+
+  GeneratedColumn<String> get targetKey =>
+      $composableBuilder(column: $table.targetKey, builder: (column) => column);
+
+  GeneratedColumnWithTypeConverter<FeedbackKind, String> get kind =>
+      $composableBuilder(column: $table.kind, builder: (column) => column);
+
+  GeneratedColumn<String> get comment =>
+      $composableBuilder(column: $table.comment, builder: (column) => column);
+
+  GeneratedColumn<int> get recordedAt => $composableBuilder(
+      column: $table.recordedAt, builder: (column) => column);
+
+  $$LearnerProfilesTableAnnotationComposer get profileId {
+    final $$LearnerProfilesTableAnnotationComposer composer = $composerBuilder(
+        composer: this,
+        getCurrentColumn: (t) => t.profileId,
+        referencedTable: $db.learnerProfiles,
+        getReferencedColumn: (t) => t.profileId,
+        builder: (joinBuilder,
+                {$addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer}) =>
+            $$LearnerProfilesTableAnnotationComposer(
+              $db: $db,
+              $table: $db.learnerProfiles,
+              $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+              joinBuilder: joinBuilder,
+              $removeJoinBuilderFromRootComposer:
+                  $removeJoinBuilderFromRootComposer,
+            ));
+    return composer;
+  }
+
+  $$ItemsTableAnnotationComposer get itemId {
+    final $$ItemsTableAnnotationComposer composer = $composerBuilder(
+        composer: this,
+        getCurrentColumn: (t) => t.itemId,
+        referencedTable: $db.items,
+        getReferencedColumn: (t) => t.itemId,
+        builder: (joinBuilder,
+                {$addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer}) =>
+            $$ItemsTableAnnotationComposer(
+              $db: $db,
+              $table: $db.items,
+              $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+              joinBuilder: joinBuilder,
+              $removeJoinBuilderFromRootComposer:
+                  $removeJoinBuilderFromRootComposer,
+            ));
+    return composer;
+  }
+
+  $$ConceptsTableAnnotationComposer get conceptId {
+    final $$ConceptsTableAnnotationComposer composer = $composerBuilder(
+        composer: this,
+        getCurrentColumn: (t) => t.conceptId,
+        referencedTable: $db.concepts,
+        getReferencedColumn: (t) => t.conceptId,
+        builder: (joinBuilder,
+                {$addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer}) =>
+            $$ConceptsTableAnnotationComposer(
+              $db: $db,
+              $table: $db.concepts,
+              $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+              joinBuilder: joinBuilder,
+              $removeJoinBuilderFromRootComposer:
+                  $removeJoinBuilderFromRootComposer,
+            ));
+    return composer;
+  }
+}
+
+class $$ContentFeedbackTableTableManager extends RootTableManager<
+    _$AppDatabase,
+    $ContentFeedbackTable,
+    ContentFeedbackRow,
+    $$ContentFeedbackTableFilterComposer,
+    $$ContentFeedbackTableOrderingComposer,
+    $$ContentFeedbackTableAnnotationComposer,
+    $$ContentFeedbackTableCreateCompanionBuilder,
+    $$ContentFeedbackTableUpdateCompanionBuilder,
+    (ContentFeedbackRow, $$ContentFeedbackTableReferences),
+    ContentFeedbackRow,
+    PrefetchHooks Function({bool profileId, bool itemId, bool conceptId})> {
+  $$ContentFeedbackTableTableManager(
+      _$AppDatabase db, $ContentFeedbackTable table)
+      : super(TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$ContentFeedbackTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$ContentFeedbackTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$ContentFeedbackTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback: ({
+            Value<String> feedbackId = const Value.absent(),
+            Value<String> profileId = const Value.absent(),
+            Value<String> targetKey = const Value.absent(),
+            Value<String?> itemId = const Value.absent(),
+            Value<String?> conceptId = const Value.absent(),
+            Value<FeedbackKind> kind = const Value.absent(),
+            Value<String?> comment = const Value.absent(),
+            Value<int> recordedAt = const Value.absent(),
+            Value<int> rowid = const Value.absent(),
+          }) =>
+              ContentFeedbackCompanion(
+            feedbackId: feedbackId,
+            profileId: profileId,
+            targetKey: targetKey,
+            itemId: itemId,
+            conceptId: conceptId,
+            kind: kind,
+            comment: comment,
+            recordedAt: recordedAt,
+            rowid: rowid,
+          ),
+          createCompanionCallback: ({
+            required String feedbackId,
+            required String profileId,
+            required String targetKey,
+            Value<String?> itemId = const Value.absent(),
+            Value<String?> conceptId = const Value.absent(),
+            required FeedbackKind kind,
+            Value<String?> comment = const Value.absent(),
+            required int recordedAt,
+            Value<int> rowid = const Value.absent(),
+          }) =>
+              ContentFeedbackCompanion.insert(
+            feedbackId: feedbackId,
+            profileId: profileId,
+            targetKey: targetKey,
+            itemId: itemId,
+            conceptId: conceptId,
+            kind: kind,
+            comment: comment,
+            recordedAt: recordedAt,
+            rowid: rowid,
+          ),
+          withReferenceMapper: (p0) => p0
+              .map((e) => (
+                    e.readTable(table),
+                    $$ContentFeedbackTableReferences(db, table, e)
+                  ))
+              .toList(),
+          prefetchHooksCallback: (
+              {profileId = false, itemId = false, conceptId = false}) {
+            return PrefetchHooks(
+              db: db,
+              explicitlyWatchedTables: [],
+              addJoins: <
+                  T extends TableManagerState<
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic>>(state) {
+                if (profileId) {
+                  state = state.withJoin(
+                    currentTable: table,
+                    currentColumn: table.profileId,
+                    referencedTable:
+                        $$ContentFeedbackTableReferences._profileIdTable(db),
+                    referencedColumn: $$ContentFeedbackTableReferences
+                        ._profileIdTable(db)
+                        .profileId,
+                  ) as T;
+                }
+                if (itemId) {
+                  state = state.withJoin(
+                    currentTable: table,
+                    currentColumn: table.itemId,
+                    referencedTable:
+                        $$ContentFeedbackTableReferences._itemIdTable(db),
+                    referencedColumn: $$ContentFeedbackTableReferences
+                        ._itemIdTable(db)
+                        .itemId,
+                  ) as T;
+                }
+                if (conceptId) {
+                  state = state.withJoin(
+                    currentTable: table,
+                    currentColumn: table.conceptId,
+                    referencedTable:
+                        $$ContentFeedbackTableReferences._conceptIdTable(db),
+                    referencedColumn: $$ContentFeedbackTableReferences
+                        ._conceptIdTable(db)
+                        .conceptId,
+                  ) as T;
+                }
+
+                return state;
+              },
+              getPrefetchedDataCallback: (items) async {
+                return [];
+              },
+            );
+          },
+        ));
+}
+
+typedef $$ContentFeedbackTableProcessedTableManager = ProcessedTableManager<
+    _$AppDatabase,
+    $ContentFeedbackTable,
+    ContentFeedbackRow,
+    $$ContentFeedbackTableFilterComposer,
+    $$ContentFeedbackTableOrderingComposer,
+    $$ContentFeedbackTableAnnotationComposer,
+    $$ContentFeedbackTableCreateCompanionBuilder,
+    $$ContentFeedbackTableUpdateCompanionBuilder,
+    (ContentFeedbackRow, $$ContentFeedbackTableReferences),
+    ContentFeedbackRow,
+    PrefetchHooks Function({bool profileId, bool itemId, bool conceptId})>;
 typedef $$ActiveSessionSnapshotsTableCreateCompanionBuilder
     = ActiveSessionSnapshotsCompanion Function({
   required String profileId,
@@ -13087,6 +14281,8 @@ class $AppDatabaseManager {
       $$PracticeTestRunsTableTableManager(_db, _db.practiceTestRuns);
   $$AttemptEventsTableTableManager get attemptEvents =>
       $$AttemptEventsTableTableManager(_db, _db.attemptEvents);
+  $$ContentFeedbackTableTableManager get contentFeedback =>
+      $$ContentFeedbackTableTableManager(_db, _db.contentFeedback);
   $$ActiveSessionSnapshotsTableTableManager get activeSessionSnapshots =>
       $$ActiveSessionSnapshotsTableTableManager(
           _db, _db.activeSessionSnapshots);

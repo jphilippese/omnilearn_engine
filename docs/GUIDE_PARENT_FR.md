@@ -45,6 +45,8 @@ Dans l'espace parent, **Ajouter un profil** : prénom, avatar, tranche d'âge, l
 
 Le **suivi** (icône graphique à côté de chaque profil) montre la maîtrise par concept, les erreurs fréquentes et le temps passé.
 
+**Retours du pilote :** à la fin de chaque exercice et de chaque micro-leçon, l'enfant peut appuyer sur « J'ai compris », « Je n'ai pas compris » ou « Je crois qu'il y a une erreur ». Aucun texte à taper pour les enfants ; les profils adultes et tuteurs peuvent ajouter un court commentaire. Rien n'est demandé aux profils Éveil. *Espace parent › Sauvegarde › Exporter le résumé des retours* crée un fichier `.md` **anonyme** (sans prénom) dans le dossier des sauvegardes, à nous transmettre.
+
 ## 4. Sauvegarde et transfert
 - *Espace parent › Sauvegarde › Exporter une sauvegarde* crée un fichier `.omni` **chiffré avec votre PIN**.
 - Le fichier se trouve dans le dossier indiqué à l'écran (`Android/data/com.omnilearn.omnilearn_engine/files/backups`). Copiez-le sur un ordinateur par câble USB.

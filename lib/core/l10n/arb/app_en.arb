@@ -1246,5 +1246,23 @@
   "nrFbKnownError": "Not quite: this answer comes from a common mistake. Look at your method again.",
   "nrFbWrong": "Not quite. Check your calculation.",
   "nrNotToScale": "Figure not drawn to scale.",
-  "pilotNotice": "Pilot version: content checked by the team, teacher review in progress. Please tell us about any mistake."
+  "pilotNotice": "Pilot version: content checked by the team, teacher review in progress. Please tell us about any mistake.",
+  "feedbackPrompt": "Your feedback",
+  "feedbackUnderstood": "I understood",
+  "feedbackNotUnderstood": "I didn't understand",
+  "feedbackErrorSuspected": "I think there's a mistake",
+  "feedbackThanks": "Thanks, noted.",
+  "feedbackAddComment": "Add a comment",
+  "feedbackCommentHint": "Optional, for adults only",
+  "feedbackSave": "Save",
+  "feedbackExport": "Export the feedback summary",
+  "feedbackExportInfo": "Anonymous summary of the \"I understood / I didn't understand / mistake\" buttons, to send to the team. No first names.",
+  "feedbackExportDone": "Summary saved: {file}",
+  "@feedbackExportDone": {
+    "placeholders": {
+      "file": {
+        "type": "String"
+      }
+    }
+  }
 }

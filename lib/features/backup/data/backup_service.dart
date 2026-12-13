@@ -38,6 +38,8 @@ class BackupService {
     // Schéma 5 : tests blancs, avant les tentatives qui y renvoient.
     'practice_test_runs',
     'attempt_events',
+    // Schéma 7 : retours du pilote (TP.3).
+    'content_feedback',
     'active_session_snapshots',
   ];
 

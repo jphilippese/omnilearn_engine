@@ -3,6 +3,8 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../feedback/data/feedback_repository.dart';
+import '../../feedback/presentation/feedback_bar.dart';
 import '../../../core/database/app_database.dart';
 import '../../../core/l10n/l10n.dart';
 import '../../../core/theme/omni_theme_data.dart';
@@ -53,6 +55,7 @@ class _ConceptLessonScreenState extends ConsumerState<ConceptLessonScreen> {
   AppLocale _locale = AppLocale.en;
   DecimalSeparator _separator = DecimalSeparator.dot;
   ReadAloudController? _readAloud;
+  LearnerProfileRow? _profile;
 
   int _card = 0;
 
@@ -84,6 +87,7 @@ class _ConceptLessonScreenState extends ConsumerState<ConceptLessonScreen> {
     setState(() {
       _loading = false;
       _view = view;
+      _profile = profile;
       if (profile != null) {
         _locale = effectiveLocale(profile.learningLocale);
         _separator = profile.decimalSeparator;
@@ -192,7 +196,20 @@ class _ConceptLessonScreenState extends ConsumerState<ConceptLessonScreen> {
           child: SingleChildScrollView(
             key: const Key('lesson_scroll'),
             padding: const EdgeInsets.all(16),
-            child: KeyedSubtree(key: Key('lesson_card_$_card'), child: card),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                KeyedSubtree(key: Key('lesson_card_$_card'), child: card),
+                // Retours du pilote (TP.3), sur la dernière carte.
+                if (_card == cardCount - 1 && _profile != null) ...[
+                  const SizedBox(height: 24),
+                  FeedbackBar(
+                    profile: _profile!,
+                    target: LessonFeedbackTarget(widget.conceptId),
+                  ),
+                ],
+              ],
+            ),
           ),
         ),
         _navigation(context),

@@ -364,6 +364,52 @@ class PracticeTestRuns extends Table {
   Set<Column<Object>> get primaryKey => {runId};
 }
 
+/// Longueur maximale du commentaire d'un retour (adultes et tuteurs).
+const feedbackCommentMaxLength = 280;
+
+/// 9 ter. Retours du pilote (TP.3, schéma 7) : un retour par profil et par
+/// contenu (le dernier choix remplace le précédent). Exactement un de
+/// `item_id` (item) ou `concept_id` (micro-leçon). Le commentaire, facultatif,
+/// n'est proposé qu'aux profils adultes et tuteurs.
+@DataClassName('ContentFeedbackRow')
+class ContentFeedback extends Table {
+  @override
+  String get tableName => 'content_feedback';
+
+  TextColumn get feedbackId => text()();
+  TextColumn get profileId => text()
+      .references(LearnerProfiles, #profileId, onDelete: KeyAction.cascade)();
+
+  /// `item:<item_id>` ou `lesson:<concept_id>` (unicité par profil).
+  TextColumn get targetKey => text()();
+  TextColumn get itemId => text()
+      .nullable()
+      .references(Items, #itemId, onDelete: KeyAction.cascade)();
+  TextColumn get conceptId => text()
+      .nullable()
+      .references(Concepts, #conceptId, onDelete: KeyAction.cascade)();
+  TextColumn get kind => text()
+      .map(FeedbackKind.converter)
+      .check(kind.isIn(FeedbackKind.converter.codes))();
+  TextColumn get comment => text()
+      .nullable()
+      .check(comment.length.isSmallerOrEqualValue(feedbackCommentMaxLength))();
+  IntColumn get recordedAt => integer()();
+
+  @override
+  Set<Column<Object>> get primaryKey => {feedbackId};
+
+  @override
+  List<Set<Column<Object>>> get uniqueKeys => [
+        {profileId, targetKey},
+      ];
+
+  @override
+  List<String> get customConstraints => [
+        'CHECK ((item_id IS NULL) <> (concept_id IS NULL))',
+      ];
+}
+
 /// 10. Instantané de session active pour reprise instantanée (< 2 s).
 @DataClassName('ActiveSessionSnapshotRow')
 class ActiveSessionSnapshots extends Table {

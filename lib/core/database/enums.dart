@@ -240,6 +240,21 @@ enum ReviewStatus implements CodedEnum {
   bool get isChecked => this != draft;
 }
 
+/// Retour d'un apprenant sur un item ou une micro-leçon (TP.3, schéma 7) :
+/// trois boutons, aucun texte libre pour les enfants.
+enum FeedbackKind implements CodedEnum {
+  understood('UNDERSTOOD'),
+  notUnderstood('NOT_UNDERSTOOD'),
+  errorSuspected('ERROR_SUSPECTED');
+
+  const FeedbackKind(this.code);
+
+  @override
+  final String code;
+
+  static const converter = CodedEnumConverter(FeedbackKind.values);
+}
+
 /// Encouragement prédéfini du Club Famille (T4.7) : jamais de texte libre,
 /// le libellé vient du catalogue localisé (EN/FR/ES).
 enum KudosMessage implements CodedEnum {

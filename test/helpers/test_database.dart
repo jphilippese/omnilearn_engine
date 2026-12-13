@@ -15,6 +15,17 @@ AppDatabase openTestDatabase() {
   );
 }
 
+/// Ramène une base créée au schéma courant au schéma 6 (sans
+/// `content_feedback`), pour tester la migration v6 → v7 (TP.3).
+Future<void> downgradeToV6(AppDatabase db) async {
+  for (final sql in [
+    'DROP TABLE IF EXISTS content_feedback',
+    'PRAGMA user_version = 6',
+  ]) {
+    await db.customStatement(sql);
+  }
+}
+
 /// Recrée [tables] (nom → `CREATE TABLE`) avec un DDL ancien, données
 /// copiées colonne par colonne (clés étrangères suspendues).
 Future<void> _rebuildWith(AppDatabase db, Map<String, String> tables) async {
@@ -41,6 +52,7 @@ Future<void> _rebuildWith(AppDatabase db, Map<String, String> tables) async {
 /// (`items` et `concepts` avec le statut `signed`), pour tester la
 /// migration v5 → v6 (TP.1).
 Future<void> downgradeToV5(AppDatabase db) async {
+  await downgradeToV6(db);
   await db.customStatement('PRAGMA foreign_keys = OFF');
   await _rebuildWith(db, schemaV5Tables);
   for (final sql in [...schemaV5Indexes, 'PRAGMA user_version = 5']) {
@@ -55,6 +67,7 @@ Future<void> downgradeToV5(AppDatabase db) async {
 Future<void> downgradeToV4(AppDatabase db) async {
   await db.customStatement('PRAGMA foreign_keys = OFF');
   for (final sql in [
+    'DROP TABLE IF EXISTS content_feedback',
     'DROP TABLE IF EXISTS track_concepts',
     'DROP TABLE IF EXISTS practice_test_runs',
   ]) {

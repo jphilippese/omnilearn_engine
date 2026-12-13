@@ -165,7 +165,7 @@ void main() {
       db = openFile(file);
       addTearDown(db.close);
       final version = await db.customSelect('PRAGMA user_version').getSingle();
-      expect(version.data.values.single, 6);
+      expect(version.data.values.single, db.schemaVersion);
       expect(
         (await db.select(db.items).getSingle()).reviewStatus,
         ReviewStatus.draft,

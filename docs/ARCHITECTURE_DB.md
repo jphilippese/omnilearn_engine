@@ -142,3 +142,10 @@
 - `schemaVersion = 6`. La migration `onUpgrade` (depuis 5) reconstruit `items` et `concepts` (nouvelles contraintes `CHECK`) ; `signed` y devient `draft`. Le contenu est réimporté depuis les assets au démarrage. Testée depuis une vraie base v5 (`downgradeToV5`, DDL figé dans `test/helpers/schema_v5.dart`). Les sauvegardes `.omni` ne contiennent pas de contenu : aucun changement.
 - Seed : `items[].reviewer`, `concepts[].lesson.reviewer` et `glossary.terms[].translations.<lang>.{status, reviewer}` ; un statut relu exige un relecteur, et inversement (`SeedBundle`). La source d'un item ne porte plus de trace de relecture.
 - Décision du 13 déc. 2026 : tout le contenu signé le 6 déc. est revenu en `draft`. Philippe le repasse lui-même en `founder_checked` (`tool/review_content.dart sign|sign-lesson|sign-glossary --level founder --reviewer … --date … (--all | …)`). `--level expert` exige `--consent`. Claude Code ne lance jamais ces commandes (`CLAUDE.md`).
+
+## Retours du pilote et schéma v7 (Sprint P, TP.3)
+- `content_feedback` : `feedback_id` (PK), `profile_id` (FK cascade), `target_key` (`item:<id>` ou `lesson:<concept_id>`, unique par profil : le dernier choix remplace le précédent), `item_id` / `concept_id` (FK cascade, exactement un des deux, `CHECK`), `kind` (`UNDERSTOOD` | `NOT_UNDERSTOOD` | `ERROR_SUSPECTED`), `comment` (≤ 280 caractères, adultes et tuteurs seulement, contrôlé par `FeedbackRepository`), `recorded_at`.
+- Jamais pour un profil Éveil (rôle `EARLY` ou tranche 3–5 ans).
+- `schemaVersion = 7` : `onUpgrade` crée la table (depuis 6). Testée depuis une base v6 (`downgradeToV6`).
+- Sauvegardes `.omni` : `content_feedback` fait partie des tables utilisateur ; une sauvegarde antérieure (sans la table) se restaure sans retours.
+- Export : résumé Markdown anonyme (tranche d'âge seulement, ni prénom ni identifiant de profil), non chiffré, écrit dans le dossier des sauvegardes depuis l'espace parent.

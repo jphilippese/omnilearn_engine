@@ -425,5 +425,16 @@
   "nrFbKnownError": "Pas tout à fait : cette réponse vient d'une erreur fréquente. Reprends ta méthode.",
   "nrFbWrong": "Pas tout à fait. Vérifie ton calcul.",
   "nrNotToScale": "Figure non à l'échelle.",
-  "pilotNotice": "Version pilote : contenu vérifié par l'équipe, relecture par des enseignants en cours. Signalez-nous toute erreur."
+  "pilotNotice": "Version pilote : contenu vérifié par l'équipe, relecture par des enseignants en cours. Signalez-nous toute erreur.",
+  "feedbackPrompt": "Ton avis",
+  "feedbackUnderstood": "J'ai compris",
+  "feedbackNotUnderstood": "Je n'ai pas compris",
+  "feedbackErrorSuspected": "Je crois qu'il y a une erreur",
+  "feedbackThanks": "Merci, c'est noté.",
+  "feedbackAddComment": "Ajouter un commentaire",
+  "feedbackCommentHint": "Facultatif, réservé aux adultes",
+  "feedbackSave": "Enregistrer",
+  "feedbackExport": "Exporter le résumé des retours",
+  "feedbackExportInfo": "Résumé anonyme des boutons « compris / pas compris / erreur », à transmettre à l'équipe. Aucun prénom.",
+  "feedbackExportDone": "Résumé enregistré : {file}"
 }
