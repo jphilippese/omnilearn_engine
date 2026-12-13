@@ -78,6 +78,16 @@ void main() {
     await tester.pumpAndSettle();
   }
 
+  /// Le hachage du PIN (PBKDF2 réel, hors du fil d'images) peut finir
+  /// après `pumpAndSettle` sur un appareil lent : on attend l'écran suivant.
+  Future<void> pumpUntilFound(WidgetTester tester, Finder finder) async {
+    final deadline = DateTime.now().add(const Duration(seconds: 20));
+    while (finder.evaluate().isEmpty && DateTime.now().isBefore(deadline)) {
+      await tester.pump(const Duration(milliseconds: 100));
+    }
+    await tester.pumpAndSettle();
+  }
+
   final profileTile = find.byWidgetPredicate(
     (w) =>
         w.key is ValueKey<String> &&
@@ -98,6 +108,7 @@ void main() {
     await tapKey(tester, 'mode_family');
     await enterPin(tester);
     await enterPin(tester);
+    await pumpUntilFound(tester, find.byKey(const Key('add_profile')));
     expect(find.byKey(const Key('add_profile')), findsOneWidget);
     final settings = await db.select(db.parentSettings).getSingle();
     expect(settings.pinHash, isNot(contains(pin)));

@@ -206,7 +206,11 @@
 - [ ] **TP.5 — Relecture humaine des concepts du pilote (Philippe, puis un enseignant) :** fiche de relecture par concept générée depuis `docs/review/RAPPORT_RELECTURE.md` ; signature lancée par Philippe uniquement. Tâche humaine : Claude Code prépare les fiches, il ne signe rien.
   - ✅ Part de Claude Code faite : `dart run tool/review_content.dart sheets` génère `docs/review/fiches/` (45 fiches + `README.md` d'index avec le statut de chaque concept). Chaque fiche contient le contenu du rapport, les cases à cocher de l'étape 1 (Philippe) et de l'étape 2 (enseignant, nom et accord), et les commandes `sign` / `sign-lesson` à lancer par Philippe. La chimie y est signalée comme exigeant un enseignant de sciences. Aucune signature lancée.
   - ⏳ Reste (tâche humaine) : Philippe relit et signe en `founder_checked`, puis un enseignant relit. Le ticket se coche quand les concepts du pilote sont relus.
-- [ ] **TP.6 — Contrôle final du pilote :** `./scripts/check_release_size.sh` (< 35 Mo, zéro réseau, statuts affichés), `integration_test/pilot_flow_test.dart` vert ; rappel dans le guide parent : installation par APK sur Android uniquement.
+- [x] **TP.6 — Contrôle final du pilote :** `./scripts/check_release_size.sh` (< 35 Mo, zéro réseau, statuts affichés), `integration_test/pilot_flow_test.dart` vert ; rappel dans le guide parent : installation par APK sur Android uniquement.
+  - ✅ `./scripts/check_release_size.sh` (13 déc. 2026, clé du pilote) : arm64 25,19 Mo, armeabi-v7a 21,58 Mo, x86_64 26,80 Mo ; aucune permission réseau ; signés `CN=OmniLearn Pilote`. Les statuts s'affichent via la nouvelle commande `tool/review_content.dart status` (comptes par statut, contenu servi en release, règle chimie). Aujourd'hui : 240 items et 45 leçons en brouillon, donc **0 item servi en release** (avertissement affiché).
+  - ✅ `integration_test/pilot_flow_test.dart` vert sur émulateur Android (API 37), deux passages. Une attente explicite a été ajoutée après la création du PIN : le hachage PBKDF2 réel pouvait finir après `pumpAndSettle` (échec intermittent observé une fois).
+  - ✅ Rappel « APK sur Android uniquement » (ni Play Store, ni App Store, ni iPhone/iPad) en tête de la section Installation des guides FR et EN.
+  - **Bloquant pour distribuer le pilote :** la relecture et la signature de Philippe (TP.5). Sans elles, l'APK release ne propose aucune activité.
 
 ## Sprint A : Module ASVAB / AFCT — Maths de l'AFQT
 

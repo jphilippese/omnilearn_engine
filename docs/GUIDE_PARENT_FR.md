@@ -7,6 +7,9 @@ OmniLearn fonctionne **entièrement sur l'appareil** : pas de compte, pas d'Inte
 > Concrètement : chaque exercice, micro-leçon et définition du glossaire montré par l'application a été relu par l'équipe. La relecture par des enseignants est en cours ; tant qu'elle n'est pas faite, l'application ne présente jamais un contenu comme validé par des enseignants. Si vous ou votre enfant repérez une erreur, dites-le-nous.
 
 ## 1. Installer l'application (par fichier)
+
+> **Rappel :** le pilote s'installe **uniquement par fichier APK, sur Android**. L'application n'est ni sur le Play Store ni sur l'App Store, et n'existe pas pour iPhone ou iPad. N'installez qu'un fichier remis par l'organisateur du pilote.
+
 1. Récupérez le fichier `app-arm64-v8a-release.apk` (téléphones récents) auprès de l'organisateur du pilote, par câble USB ou carte mémoire. Pour un ancien téléphone 32 bits, utilisez `app-armeabi-v7a-release.apk`.
 2. Sur le téléphone, ouvrez le fichier. Android demande d'**autoriser l'installation depuis cette source** (le gestionnaire de fichiers) : acceptez pour cette fois seulement.
 3. Installez, puis désactivez à nouveau l'autorisation dans *Paramètres › Applications › Accès spécial › Installer des applis inconnues*.

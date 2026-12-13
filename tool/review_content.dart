@@ -3,6 +3,7 @@
 //
 //   dart run tool/review_content.dart validate
 //   dart run tool/review_content.dart report [--concept ID] [--out FICHIER]
+//   dart run tool/review_content.dart status   (statuts et contenu servi en release)
 //   dart run tool/review_content.dart sheets [--out DOSSIER]   (fiches par concept, TP.5 ; ne signe rien)
 //   dart run tool/review_content.dart sign --level founder|expert
 //       --reviewer "NOM" --date AAAA-MM-JJ [--consent]
@@ -22,6 +23,8 @@
 // sign, sign-glossary et sign-lesson (jamais Claude Code, voir CLAUDE.md).
 import 'dart:io';
 
+import 'package:omnilearn_engine/core/content/content_policy.dart';
+import 'package:omnilearn_engine/core/content/glossary.dart';
 import 'package:omnilearn_engine/core/content/review/content_review.dart';
 import 'package:omnilearn_engine/core/content/seed/seed_bundle.dart';
 import 'package:omnilearn_engine/core/database/enums.dart';
@@ -88,7 +91,7 @@ SeedBundle validate(String curriculum, String glossary) {
 void main(List<String> args) {
   if (args.isEmpty) {
     stdout.writeln(
-      'Commandes : validate | report | sheets | sign | sign-glossary | '
+      'Commandes : validate | status | report | sheets | sign | sign-glossary | '
       'sign-lesson '
       '(voir l\'en-tête de tool/review_content.dart)',
     );
@@ -116,6 +119,40 @@ void main(List<String> args) {
           ..writeAsStringSync(text);
         stdout.writeln('Rapport écrit : $out');
       }
+    case 'status':
+      // Statuts de relecture et ce qu'un APK release servira (TP.6).
+      // Code de sortie 2 si la release ne servirait aucun item.
+      int served(String conceptId, ReviewStatus status) =>
+          ContentPolicy.isServable(conceptId, status, allowDraft: false)
+              ? 1
+              : 0;
+      int countItems(ReviewStatus s) =>
+          seed.items.where((i) => i.reviewStatus == s).length;
+      int countLessons(ReviewStatus s) =>
+          seed.lessons.where((l) => l.reviewStatus == s).length;
+      final items = seed.items
+          .map((i) => served(i.conceptId, i.reviewStatus))
+          .fold(0, (a, b) => a + b);
+      final lessons = seed.lessons
+          .map((l) => served(l.conceptId, l.reviewStatus))
+          .fold(0, (a, b) => a + b);
+      final glossaryEnFr = seed.glossary.where((g) {
+        final t = GlossaryTranslations.decode(g.translationsJson);
+        return t.entries[AppLocale.en]!.isReviewed ||
+            t.entries[AppLocale.fr]!.isReviewed;
+      }).length;
+      String line(int Function(ReviewStatus) c) =>
+          'brouillon ${c(ReviewStatus.draft)} · fondateur '
+          '${c(ReviewStatus.founderChecked)} · enseignant '
+          '${c(ReviewStatus.expertReviewed)}';
+      stdout
+        ..writeln('Items ${seed.items.length} : ${line(countItems)}')
+        ..writeln('Micro-leçons ${seed.lessons.length} : '
+            '${line(countLessons)}')
+        ..writeln('Servis en release : $items item(s), $lessons '
+            'micro-leçon(s), $glossaryEnFr terme(s) du glossaire relu(s) '
+            '(chimie : enseignant de sciences requis, TP.4)');
+      if (items == 0) exit(2);
     case 'sheets':
       // Fiches de relecture par concept (TP.5) : ne signent rien.
       final dir = Directory(opts['out'] ?? 'docs/review/fiches')

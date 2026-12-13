@@ -62,20 +62,14 @@ for apk in build/app/outputs/flutter-apk/app-*-release.apk; do
     echo "OK    $(basename "$apk") : $(grep -m1 'certificate DN' <<<"$certs" | sed 's/.*DN: //')"
   fi
 done
-# Contenu : en release, seuls les items signés sont servis.
-# Une leçon signée porte aussi `reviewStatus: signed` et, elle seule, une clé
-# `reviewer` (T5.1) : on la décompte des items.
-signed_all=$(grep -c '"reviewStatus": "signed"' assets/seed/curriculum_v1.json || true)
-lessons_signed=$(grep -c '"reviewer": "' assets/seed/curriculum_v1.json || true)
-signed=$((signed_all - lessons_signed))
-if (( lessons_signed == 0 )); then
-  echo "AVERTISSEMENT : aucune micro-leçon signée — l'APK release n'affichera aucune leçon (dart run tool/review_content.dart sign-lesson)."
+# Contenu (TP.1, TP.4) : statuts de relecture et ce que l'APK servira.
+# Seuls `founder_checked` et `expert_reviewed` sont servis en release ; la
+# chimie exige `expert_reviewed`. La signature est lancée par Philippe
+# uniquement (tool/review_content.dart sign …), jamais par ce script.
+echo "--- Statuts du contenu"
+if dart run tool/review_content.dart status; then
+  echo "OK    contenu servi en release"
 else
-  echo "OK    contenu : $lessons_signed micro-leçon(s) signée(s)"
-fi
-if (( signed == 0 )); then
-  echo "AVERTISSEMENT : aucun item signé — l'APK release ne proposera aucune activité (voir docs/RELEASE.md)."
-else
-  echo "OK    contenu : $signed item(s) signé(s)"
+  echo "AVERTISSEMENT : aucun item relu — l'APK release ne proposera aucune activité (voir docs/review/fiches/README.md)."
 fi
 exit $status
