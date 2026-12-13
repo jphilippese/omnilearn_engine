@@ -437,5 +437,7 @@
   "feedbackSave": "Guardar",
   "feedbackExport": "Exportar el resumen de opiniones",
   "feedbackExportInfo": "Resumen anónimo de los botones «entendí / no entendí / error», para enviar al equipo. Sin nombres.",
-  "feedbackExportDone": "Resumen guardado: {file}"
+  "feedbackExportDone": "Resumen guardado: {file}",
+  "fxTopShort": "Arriba",
+  "fxBottomShort": "Abajo"
 }

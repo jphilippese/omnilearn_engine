@@ -99,4 +99,46 @@ void main() {
     await pumpView(tester, rebuildMoles, allowHints: false);
     expect(find.byKey(const Key('fx_hint')), findsNothing);
   });
+
+  testWidgets('TP.7 : cartes de même largeur, flèches alignées et nommées',
+      (tester) async {
+    final semantics = tester.ensureSemantics();
+    await pumpView(tester, rebuildMoles);
+    final tiles = find.byWidgetPredicate(
+      (w) =>
+          w.key is ValueKey<String> &&
+          (w.key! as ValueKey<String>).value.startsWith('fx_tile_'),
+    );
+    final rects = [
+      for (final e in tiles.evaluate()) tester.getRect(find.byWidget(e.widget))
+    ];
+    expect(rects.length, greaterThanOrEqualTo(2));
+    expect(rects.map((r) => r.width.round()).toSet(), hasLength(1));
+    // Flèches à la même distance du bord droit de chaque carte.
+    for (final prefix in ['fx_top_', 'fx_bottom_']) {
+      final gaps = <int>{};
+      for (final e in tiles.evaluate()) {
+        final symbol = (e.widget.key! as ValueKey<String>)
+            .value
+            .substring('fx_tile_'.length);
+        final arrow = tester.getRect(find.byKey(Key('$prefix$symbol')));
+        final tile = tester.getRect(find.byWidget(e.widget));
+        gaps.add((tile.right - arrow.right).round());
+        expect(arrow.height, greaterThanOrEqualTo(48));
+      }
+      expect(gaps, hasLength(1), reason: prefix);
+    }
+    // Libellés visibles, phrase complète en infobulle et pour le lecteur.
+    expect(find.text('En haut'), findsWidgets);
+    expect(find.text('En bas'), findsWidgets);
+    expect(find.bySemanticsLabel('Mettre m en haut'), findsOneWidget);
+    expect(find.bySemanticsLabel('Mettre m en bas'), findsOneWidget);
+    expect(
+      find.byWidgetPredicate(
+        (w) => w is Tooltip && w.message == 'Mettre m en haut',
+      ),
+      findsOneWidget,
+    );
+    semantics.dispose();
+  });
 }

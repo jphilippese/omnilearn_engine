@@ -436,5 +436,7 @@
   "feedbackSave": "Enregistrer",
   "feedbackExport": "Exporter le résumé des retours",
   "feedbackExportInfo": "Résumé anonyme des boutons « compris / pas compris / erreur », à transmettre à l'équipe. Aucun prénom.",
-  "feedbackExportDone": "Résumé enregistré : {file}"
+  "feedbackExportDone": "Résumé enregistré : {file}",
+  "fxTopShort": "En haut",
+  "fxBottomShort": "En bas"
 }

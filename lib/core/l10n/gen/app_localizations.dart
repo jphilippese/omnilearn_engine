@@ -2721,6 +2721,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Summary saved: {file}'**
   String feedbackExportDone(String file);
+
+  /// No description provided for @fxTopShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Top'**
+  String get fxTopShort;
+
+  /// No description provided for @fxBottomShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Bottom'**
+  String get fxBottomShort;
 }
 
 class _AppLocalizationsDelegate

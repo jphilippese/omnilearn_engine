@@ -121,25 +121,41 @@ class _FormulaRebuilderViewState extends State<FormulaRebuilderView> {
         if (!state.done) ...[
           const SizedBox(height: 8),
           Text(l10n.fxTiles, style: theme.textTheme.labelLarge),
-          Wrap(
-            spacing: 8,
-            runSpacing: 8,
-            children: [
-              for (final v in task.tiles)
-                if (!state.isPlaced(v.symbol))
-                  _Tile(
-                    variable: v,
-                    languageCode: code,
-                    onTop: () => _update(
-                      (s) =>
-                          FormulaEngine.add(task, s, v.symbol, FormulaSide.top),
-                    ),
-                    onBottom: () => _update(
-                      (s) => FormulaEngine.add(
-                          task, s, v.symbol, FormulaSide.bottom),
-                    ),
-                  ),
-            ],
+          // Cartes de même largeur (colonnes égales), flèches alignées à
+          // droite de chaque carte (TP.7).
+          LayoutBuilder(
+            builder: (context, constraints) {
+              const gap = 8.0;
+              final columns =
+                  ((constraints.maxWidth + gap) / (_Tile.minWidth + gap))
+                      .floor()
+                      .clamp(1, 3);
+              final width =
+                  (constraints.maxWidth - gap * (columns - 1)) / columns;
+              return Wrap(
+                spacing: gap,
+                runSpacing: gap,
+                children: [
+                  for (final v in task.tiles)
+                    if (!state.isPlaced(v.symbol))
+                      SizedBox(
+                        width: width,
+                        child: _Tile(
+                          variable: v,
+                          languageCode: code,
+                          onTop: () => _update(
+                            (s) => FormulaEngine.add(
+                                task, s, v.symbol, FormulaSide.top),
+                          ),
+                          onBottom: () => _update(
+                            (s) => FormulaEngine.add(
+                                task, s, v.symbol, FormulaSide.bottom),
+                          ),
+                        ),
+                      ),
+                ],
+              );
+            },
           ),
           const SizedBox(height: 12),
           Wrap(
@@ -352,47 +368,122 @@ class _Tile extends StatelessWidget {
   final VoidCallback onTop;
   final VoidCallback onBottom;
 
+  /// Largeur minimale d'une carte avant de passer à moins de colonnes.
+  static const minWidth = 220.0;
+
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final theme = Theme.of(context);
     final unit = variable.unit;
+    final name = Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Text(variable.symbol, style: theme.textTheme.titleLarge),
+        Text(
+          unit == null
+              ? variable.nameFor(languageCode)
+              : '${variable.nameFor(languageCode)} ($unit)',
+          style: theme.textTheme.bodySmall,
+        ),
+      ],
+    );
+    final arrows = [
+      _ArrowButton(
+        key: Key('fx_top_${variable.symbol}'),
+        icon: Icons.arrow_upward,
+        label: l10n.fxTopShort,
+        description: l10n.fxAddTop(variable.symbol),
+        onPressed: onTop,
+      ),
+      _ArrowButton(
+        key: Key('fx_bottom_${variable.symbol}'),
+        icon: Icons.arrow_downward,
+        label: l10n.fxBottomShort,
+        description: l10n.fxAddBottom(variable.symbol),
+        onPressed: onBottom,
+      ),
+    ];
+    // Texte agrandi : les flèches passent sous le nom, toujours alignées
+    // au bord droit de la carte.
+    final stacked = MediaQuery.textScalerOf(context).scale(1) > 1.3;
     return Card(
       key: Key('fx_tile_${variable.symbol}'),
+      margin: EdgeInsets.zero,
       child: Padding(
         padding: const EdgeInsets.fromLTRB(12, 4, 4, 4),
-        child: Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            // Le nom passe à la ligne plutôt que de déborder (texte agrandi).
-            Flexible(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                mainAxisSize: MainAxisSize.min,
+        child: stacked
+            ? Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  Text(variable.symbol, style: theme.textTheme.titleLarge),
+                  name,
+                  Row(
+                    children: [
+                      for (final arrow in arrows) Expanded(child: arrow),
+                    ],
+                  ),
+                ],
+              )
+            : Row(
+                children: [
+                  // Le nom passe à la ligne plutôt que de déborder.
+                  Expanded(child: name),
+                  ...arrows,
+                ],
+              ),
+      ),
+    );
+  }
+}
+
+/// Flèche avec libellé visible (« En haut ») ; l'infobulle et le lecteur
+/// d'écran donnent la phrase complète (« Mettre ρ en haut »). TP.7.
+class _ArrowButton extends StatelessWidget {
+  const _ArrowButton({
+    super.key,
+    required this.icon,
+    required this.label,
+    required this.description,
+    required this.onPressed,
+  });
+
+  final IconData icon;
+  final String label;
+  final String description;
+  final VoidCallback onPressed;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return Tooltip(
+      message: description,
+      excludeFromSemantics: true,
+      child: Semantics(
+        button: true,
+        label: description,
+        excludeSemantics: true,
+        child: InkWell(
+          onTap: onPressed,
+          borderRadius: BorderRadius.circular(8),
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(minWidth: 56, minHeight: 56),
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 4),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Icon(icon, color: theme.colorScheme.primary),
                   Text(
-                    unit == null
-                        ? variable.nameFor(languageCode)
-                        : '${variable.nameFor(languageCode)} ($unit)',
-                    style: theme.textTheme.bodySmall,
+                    label,
+                    style: theme.textTheme.labelSmall,
+                    textAlign: TextAlign.center,
                   ),
                 ],
               ),
             ),
-            IconButton(
-              key: Key('fx_top_${variable.symbol}'),
-              tooltip: l10n.fxAddTop(variable.symbol),
-              icon: const Icon(Icons.arrow_upward),
-              onPressed: onTop,
-            ),
-            IconButton(
-              key: Key('fx_bottom_${variable.symbol}'),
-              tooltip: l10n.fxAddBottom(variable.symbol),
-              icon: const Icon(Icons.arrow_downward),
-              onPressed: onBottom,
-            ),
-          ],
+          ),
         ),
       ),
     );

@@ -1643,4 +1643,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String feedbackExportDone(String file) {
     return 'Summary saved: $file';
   }
+
+  @override
+  String get fxTopShort => 'Top';
+
+  @override
+  String get fxBottomShort => 'Bottom';
 }
