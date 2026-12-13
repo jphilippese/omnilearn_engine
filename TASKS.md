@@ -204,6 +204,8 @@
   - ✅ Test dédié `test/features/pilot/science_gating_test.dart` : liste conforme au seed ; aucun concept servi ne dépend d'un concept de chimie ; SAT et maths du lycée restent servis ; une relecture `expert_reviewed` rouvre le concept.
   - ✅ Rapport de relecture : chaque concept de chimie porte la mention « Chimie (TP.4) : relecture par un enseignant de sciences ».
 - [ ] **TP.5 — Relecture humaine des concepts du pilote (Philippe, puis un enseignant) :** fiche de relecture par concept générée depuis `docs/review/RAPPORT_RELECTURE.md` ; signature lancée par Philippe uniquement. Tâche humaine : Claude Code prépare les fiches, il ne signe rien.
+  - ✅ Part de Claude Code faite : `dart run tool/review_content.dart sheets` génère `docs/review/fiches/` (45 fiches + `README.md` d'index avec le statut de chaque concept). Chaque fiche contient le contenu du rapport, les cases à cocher de l'étape 1 (Philippe) et de l'étape 2 (enseignant, nom et accord), et les commandes `sign` / `sign-lesson` à lancer par Philippe. La chimie y est signalée comme exigeant un enseignant de sciences. Aucune signature lancée.
+  - ⏳ Reste (tâche humaine) : Philippe relit et signe en `founder_checked`, puis un enseignant relit. Le ticket se coche quand les concepts du pilote sont relus.
 - [ ] **TP.6 — Contrôle final du pilote :** `./scripts/check_release_size.sh` (< 35 Mo, zéro réseau, statuts affichés), `integration_test/pilot_flow_test.dart` vert ; rappel dans le guide parent : installation par APK sur Android uniquement.
 
 ## Sprint A : Module ASVAB / AFCT — Maths de l'AFQT

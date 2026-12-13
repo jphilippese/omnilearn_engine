@@ -3,6 +3,7 @@
 //
 //   dart run tool/review_content.dart validate
 //   dart run tool/review_content.dart report [--concept ID] [--out FICHIER]
+//   dart run tool/review_content.dart sheets [--out DOSSIER]   (fiches par concept, TP.5 ; ne signe rien)
 //   dart run tool/review_content.dart sign --level founder|expert
 //       --reviewer "NOM" --date AAAA-MM-JJ [--consent]
 //       (--items ID,ID | --concept ID,ID | --all)
@@ -87,7 +88,8 @@ SeedBundle validate(String curriculum, String glossary) {
 void main(List<String> args) {
   if (args.isEmpty) {
     stdout.writeln(
-      'Commandes : validate | report | sign | sign-glossary | sign-lesson '
+      'Commandes : validate | report | sheets | sign | sign-glossary | '
+      'sign-lesson '
       '(voir l\'en-tête de tool/review_content.dart)',
     );
     exit(64);
@@ -114,6 +116,19 @@ void main(List<String> args) {
           ..writeAsStringSync(text);
         stdout.writeln('Rapport écrit : $out');
       }
+    case 'sheets':
+      // Fiches de relecture par concept (TP.5) : ne signent rien.
+      final dir = Directory(opts['out'] ?? 'docs/review/fiches')
+        ..createSync(recursive: true);
+      for (final old in dir.listSync().whereType<File>()) {
+        if (old.path.endsWith('.md')) old.deleteSync();
+      }
+      final sheets = ContentReview.sheets(seed);
+      for (final MapEntry(key: name, value: text) in sheets.entries) {
+        File('${dir.path}/$name').writeAsStringSync(text);
+      }
+      stdout.writeln('Fiches écrites : ${sheets.length - 1} concepts '
+          '+ index dans ${dir.path}');
     case 'sign':
       final result = attempt(
         () => ContentReview.signItems(

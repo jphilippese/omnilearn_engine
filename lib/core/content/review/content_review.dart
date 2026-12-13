@@ -174,6 +174,129 @@ abstract final class ContentReview {
     return b.toString();
   }
 
+  /// Fiches de relecture par concept (TP.5), tirées du même rapport :
+  /// nom de fichier → contenu Markdown, plus un `README.md` d'index.
+  /// Une fiche ne signe rien : elle donne les cases à cocher et les
+  /// commandes que Philippe lance lui-même après relecture.
+  static Map<String, String> sheets(SeedBundle seed) {
+    final concepts = [...seed.concepts]
+      ..sort((a, b) => a.sequenceOrder.compareTo(b.sequenceOrder));
+    final lessons = {for (final l in seed.lessons) l.conceptId: l};
+    final files = <String, String>{};
+    final index = StringBuffer()
+      ..writeln('# Fiches de relecture par concept (TP.5)')
+      ..writeln()
+      ..writeln('Générées par `dart run tool/review_content.dart sheets` '
+          'depuis le contenu du rapport `docs/review/RAPPORT_RELECTURE.md`. '
+          'Une fiche par concept : relecture par Philippe '
+          '(`founder_checked`), puis par un enseignant (`expert_reviewed`, '
+          'avec son nom et son accord). **Les fiches ne signent rien** : '
+          'seul Philippe lance les commandes de signature, après relecture.')
+      ..writeln()
+      ..writeln('| Fiche | Tranche | Items (brouillon / fondateur / '
+          'enseignant) | Micro-leçon | Relecture exigée en release |')
+      ..writeln('|---|---|---|---|---|');
+    for (final c in concepts) {
+      final id = c.conceptId;
+      final name = LearningItem.decodeI18n(c.nameI18nJson)['fr'];
+      final file = '${c.sequenceOrder.toString().padLeft(2, '0')}_$id.md';
+      final items = seed.items.where((i) => i.conceptId == id).toList();
+      int count(ReviewStatus s) =>
+          items.where((i) => i.reviewStatus == s).length;
+      final lesson = lessons[id];
+      final science = ContentPolicy.scienceConceptIds.contains(id);
+      final lessonLabel = lesson == null
+          ? 'absente'
+          : statusLabel(lesson.reviewStatus, lesson.reviewer);
+      index.writeln('| [`$id`]($file) — $name | ${c.gradeBand} | '
+          '${count(ReviewStatus.draft)} / '
+          '${count(ReviewStatus.founderChecked)} / '
+          '${count(ReviewStatus.expertReviewed)} | $lessonLabel | '
+          '${science ? 'enseignant de sciences (TP.4)' : 'fondateur'} |');
+
+      final report = ContentReview.report(seed, conceptId: id);
+      final body = report.substring(report.indexOf('\n## ') + 1);
+      String commands(String level, {bool consent = false}) {
+        final who = level == 'founder' ? '"Philippe Segoulin"' : '"Nom Prénom"';
+        final tail = consent ? ' --consent' : '';
+        return [
+          '```sh',
+          'dart run tool/review_content.dart sign --level $level '
+              '--reviewer $who --date AAAA-MM-JJ --concept $id$tail',
+          if (lesson != null)
+            'dart run tool/review_content.dart sign-lesson --level $level '
+                '--reviewer $who --date AAAA-MM-JJ --concept $id$tail',
+          '```',
+        ].join('\n');
+      }
+
+      files[file] = (StringBuffer()
+            ..writeln('# Fiche de relecture — ${c.sequenceOrder} · `$id` — '
+                '$name')
+            ..writeln()
+            ..writeln('> Fiche préparée automatiquement (TP.5). Elle ne '
+                'signe rien : la signature est lancée par Philippe '
+                'uniquement, après relecture.')
+            ..writeln()
+            ..writeln('- Items : ${items.length} (${_counts(count)})')
+            ..writeln('- Micro-leçon : $lessonLabel')
+            ..writeln(science
+                ? '- **Chimie (TP.4)** : servie en release seulement après '
+                    'la relecture d\'un enseignant de sciences (étape 2). '
+                    'L\'étape 1 seule ne suffit pas.'
+                : '- Servi en release dès l\'étape 1.')
+            ..writeln()
+            ..writeln('## Étape 1 — Relecture par Philippe '
+                '(`founder_checked`)')
+            ..writeln()
+            ..writeln('- [ ] Consignes relues en EN et en FR (ES si présent)')
+            ..writeln('- [ ] Réponses attendues recalculées à la main')
+            ..writeln('- [ ] Erreurs types plausibles et bien rattachées')
+            ..writeln('- [ ] Micro-leçon : idée clé, exemple résolu, piège')
+            ..writeln('- [ ] Niveau adapté à la tranche ${c.gradeBand}')
+            ..writeln('- Corrections à faire : ')
+            ..writeln('- Relu par : ____________ le : ____________')
+            ..writeln()
+            ..writeln('Puis, par Philippe uniquement :')
+            ..writeln()
+            ..writeln(commands('founder'))
+            ..writeln()
+            ..writeln('## Étape 2 — Relecture par un enseignant '
+                '(`expert_reviewed`)')
+            ..writeln()
+            ..writeln('- Nom : ____________ · Matière : ____________')
+            ..writeln('- [ ] Accepte que son nom apparaisse comme '
+                'relecteur (obligatoire : `--consent`)')
+            ..writeln('- [ ] Contenu exact et conforme au programme')
+            ..writeln('- [ ] Vocabulaire et notations d\'usage en classe')
+            ..writeln('- [ ] Erreurs types réalistes')
+            ..writeln('- Remarques : ')
+            ..writeln('- Date : ____________')
+            ..writeln()
+            ..writeln('Puis, par Philippe uniquement, avec l\'accord '
+                'écrit de l\'enseignant :')
+            ..writeln()
+            ..writeln(commands('expert', consent: true))
+            ..writeln()
+            ..writeln('## Contenu à relire')
+            ..writeln()
+            // Titres du rapport abaissés d'un niveau sous « Contenu ».
+            ..write(
+              body.replaceAllMapped(
+                RegExp(r'^(#+) ', multiLine: true),
+                (m) => '#${m[1]} ',
+              ),
+            ))
+          .toString();
+    }
+    index
+      ..writeln()
+      ..writeln('Glossaire : relu à part avec `sign-glossary --lang en|fr|es` '
+          '(voir le rapport complet).');
+    files['README.md'] = index.toString();
+    return files;
+  }
+
   /// Libellé d'un statut dans le rapport : `brouillon`, `vérifié par le
   /// fondateur — Nom (date)`, `relu par un enseignant — Nom, …`.
   static String statusLabel(ReviewStatus status, String? reviewer) {

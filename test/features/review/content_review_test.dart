@@ -231,6 +231,36 @@ void main() {
     });
   });
 
+  group('fiches de relecture (TP.5)', () {
+    test('une fiche par concept + index, sans rien signer', () {
+      final seed = parse(ContentReview.decode(curriculumText));
+      final sheets = ContentReview.sheets(seed);
+      expect(sheets.keys, contains('README.md'));
+      expect(sheets.length, seed.concepts.length + 1);
+      final sheet = sheets['86_stoichiometry.md']!;
+      expect(sheet, startsWith('# Fiche de relecture — 86 · `stoichiometry`'));
+      expect(sheet, contains('Elle ne signe rien'));
+      expect(sheet, contains('**Chimie (TP.4)**'));
+      expect(
+        sheet,
+        contains('sign --level founder --reviewer "Philippe Segoulin" '
+            '--date AAAA-MM-JJ --concept stoichiometry'),
+      );
+      expect(sheet, contains('--concept stoichiometry --consent'));
+      // Le contenu du rapport, titres abaissés d'un niveau.
+      expect(sheet, contains('\n### 86 · `stoichiometry`'));
+      expect(sheet, contains('\n#### Micro-leçon · brouillon'));
+      expect(sheets['90_sat_rates.md'], contains('Servi en release dès'));
+      expect(sheets['README.md'],
+          contains('[`stoichiometry`](86_stoichiometry.md)'));
+      // Générer les fiches ne modifie pas le contenu.
+      expect(
+        ContentReview.encode(ContentReview.decode(curriculumText)),
+        curriculumText,
+      );
+    });
+  });
+
   group('production', () {
     test('un build release ne sert que founder_checked et expert_reviewed',
         () async {
