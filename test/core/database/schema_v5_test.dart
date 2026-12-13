@@ -70,7 +70,7 @@ void main() {
       db = openFile(file);
       addTearDown(db.close);
       final version = await db.customSelect('PRAGMA user_version').getSingle();
-      expect(version.data.values.single, 5);
+      expect(version.data.values.single, db.schemaVersion);
       final lea = await db.select(db.learnerProfiles).getSingle();
       expect(lea.learningTrack, LearningTrack.core);
       expect((await db.select(db.concepts).getSingle()).exclusiveTrack, isNull);
@@ -133,6 +133,59 @@ void main() {
       addTearDown(db.close);
       expect(await db.select(db.trackConcepts).get(), isEmpty);
       expect(await db.select(db.practiceTestRuns).get(), isEmpty);
+    });
+  });
+
+  group('Migration v5 → v6 (TP.1)', () {
+    test('signed → draft, données conservées, nouveaux statuts admis',
+        () async {
+      final dir = await Directory.systemTemp.createTemp('omni_mig6_');
+      addTearDown(() => dir.delete(recursive: true));
+      final file = File('${dir.path}/v5.db');
+
+      var db = openFile(file);
+      await insertConceptWithLesson(db, 'c_eq', 1);
+      await insertStepSolverItem(db, 'eq_1', 'c_eq');
+      await insertProfile(db, id: 'lea', name: 'Léa');
+      await insertAttempt(db, 'e1');
+      await downgradeToV5(db);
+      // Schéma 5 : `signed` existe, `founder_checked` est refusé.
+      await db.customStatement("UPDATE items SET review_status = 'signed'");
+      await db.customStatement(
+        "UPDATE concepts SET lesson_review_status = 'signed'",
+      );
+      await expectLater(
+        db.customStatement(
+          "UPDATE items SET review_status = 'founder_checked'",
+        ),
+        throwsA(anything),
+      );
+      await db.close();
+
+      db = openFile(file);
+      addTearDown(db.close);
+      final version = await db.customSelect('PRAGMA user_version').getSingle();
+      expect(version.data.values.single, 6);
+      expect(
+        (await db.select(db.items).getSingle()).reviewStatus,
+        ReviewStatus.draft,
+      );
+      expect(
+        (await db.select(db.concepts).getSingle()).lessonReviewStatus,
+        ReviewStatus.draft,
+      );
+      expect(await db.select(db.itemSteps).get(), hasLength(2));
+      expect(await db.select(db.attemptEvents).get(), hasLength(1));
+      await db.customStatement(
+        "UPDATE items SET review_status = 'expert_reviewed'",
+      );
+      await expectLater(
+        db.customStatement("UPDATE items SET review_status = 'signed'"),
+        throwsA(anything),
+      );
+      // Clés étrangères de nouveau actives.
+      await db.customStatement('DELETE FROM concepts');
+      expect(await db.select(db.attemptEvents).get(), isEmpty);
     });
   });
 

@@ -961,10 +961,13 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get reviewPreviewNotice =>
-      'Version de développement uniquement : chaque item, signé ou non, peut être joué ici. Rien n\'est enregistré.';
+      'Version de développement uniquement : chaque item, relu ou non, peut être joué ici. Rien n\'est enregistré.';
 
   @override
-  String get reviewSigned => 'signé';
+  String get reviewFounderChecked => 'vérifié par le fondateur';
+
+  @override
+  String get reviewExpertReviewed => 'relu par un enseignant';
 
   @override
   String get reviewDraft => 'brouillon';

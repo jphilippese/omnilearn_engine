@@ -744,7 +744,11 @@ class _LearningSessionScreenState extends ConsumerState<LearningSessionScreen> {
             runSpacing: 4,
             children: [
               for (final term in _glossary)
-                _GlossaryChip(term: term, locale: locale),
+                _GlossaryChip(
+                  term: term,
+                  locale: locale,
+                  allowDraft: _repo.allowDraftContent,
+                ),
             ],
           ),
         ],
@@ -803,15 +807,24 @@ class _LearningSessionScreenState extends ConsumerState<LearningSessionScreen> {
 /// Terme du glossaire lié à l'item : sa définition s'ouvre dans la langue
 /// de l'apprenant (repli anglais tant que l'espagnol n'est pas relu).
 class _GlossaryChip extends StatelessWidget {
-  const _GlossaryChip({required this.term, required this.locale});
+  const _GlossaryChip({
+    required this.term,
+    required this.locale,
+    required this.allowDraft,
+  });
 
   final GlossaryTermRow term;
   final AppLocale locale;
 
+  /// Développement : traductions non relues servies (TP.1).
+  final bool allowDraft;
+
   @override
   Widget build(BuildContext context) {
-    final entry =
-        GlossaryTranslations.decode(term.translationsJson).forLocale(locale);
+    final entry = GlossaryTranslations.decode(term.translationsJson)
+        .forLocale(locale, allowDraft: allowDraft);
+    // Release : un terme dont aucune traduction n'est relue n'est pas montré.
+    if (entry == null) return const SizedBox.shrink();
     final reader = ReadAloud.maybeOf(context);
     return ActionChip(
       key: Key('glossary_${term.termId}'),

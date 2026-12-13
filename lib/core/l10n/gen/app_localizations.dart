@@ -1615,14 +1615,20 @@ abstract class AppLocalizations {
   /// No description provided for @reviewPreviewNotice.
   ///
   /// In en, this message translates to:
-  /// **'Development build only: every item can be played here, signed or not. Nothing is recorded.'**
+  /// **'Development build only: every item can be played here, reviewed or not. Nothing is recorded.'**
   String get reviewPreviewNotice;
 
-  /// No description provided for @reviewSigned.
+  /// No description provided for @reviewFounderChecked.
   ///
   /// In en, this message translates to:
-  /// **'signed'**
-  String get reviewSigned;
+  /// **'checked by the founder'**
+  String get reviewFounderChecked;
+
+  /// No description provided for @reviewExpertReviewed.
+  ///
+  /// In en, this message translates to:
+  /// **'reviewed by a teacher'**
+  String get reviewExpertReviewed;
 
   /// No description provided for @reviewDraft.
   ///

@@ -29,9 +29,13 @@ void main() {
     );
     for (final lesson in seed.lessons) {
       final id = lesson.conceptId;
-      // Signées le 6 déc. 2026 ; le décodage refuse une leçon signée sans
-      // relecteur.
-      expect(lesson.reviewStatus, ReviewStatus.signed, reason: id);
+      // Revenues en draft le 13 déc. 2026 (TP.1) : seul Philippe les
+      // repasse en founder_checked ; un statut relu exige un relecteur.
+      expect(
+        lesson.reviewStatus == ReviewStatus.draft || lesson.reviewer != null,
+        isTrue,
+        reason: id,
+      );
       expect(lesson.workedExample.steps.length, inInclusiveRange(3, 4),
           reason: id);
       expect(lesson.formulas, isNotEmpty, reason: '$id : formules rendues');

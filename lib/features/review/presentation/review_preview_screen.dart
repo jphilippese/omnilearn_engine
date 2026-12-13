@@ -81,14 +81,18 @@ class _StatusChip extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final signed = status == ReviewStatus.signed;
+    final checked = status.isChecked;
     return Chip(
       avatar: Icon(
-        signed ? Icons.verified : Icons.edit_note,
+        checked ? Icons.verified : Icons.edit_note,
         size: 18,
-        color: signed ? context.palette.success : null,
+        color: checked ? context.palette.success : null,
       ),
-      label: Text(signed ? l10n.reviewSigned : l10n.reviewDraft),
+      label: Text(switch (status) {
+        ReviewStatus.draft => l10n.reviewDraft,
+        ReviewStatus.founderChecked => l10n.reviewFounderChecked,
+        ReviewStatus.expertReviewed => l10n.reviewExpertReviewed,
+      }),
     );
   }
 }

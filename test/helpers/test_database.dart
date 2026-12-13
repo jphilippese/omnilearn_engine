@@ -3,6 +3,7 @@ import 'package:drift/native.dart';
 import 'package:omnilearn_engine/core/database/app_database.dart';
 
 import 'schema_v4.dart';
+import 'schema_v5.dart';
 
 /// Base en mémoire (non chiffrée) pour les tests de logique de schéma.
 AppDatabase openTestDatabase() {
@@ -14,19 +15,11 @@ AppDatabase openTestDatabase() {
   );
 }
 
-/// Ramène une base créée au schéma courant à la forme exacte du schéma 4
-/// (DDL de `schema_v4.dart`), données conservées, pour tester la migration
-/// v4 → v5 (TA.1a).
-Future<void> downgradeToV4(AppDatabase db) async {
-  await db.customStatement('PRAGMA foreign_keys = OFF');
-  for (final sql in [
-    'DROP TABLE IF EXISTS track_concepts',
-    'DROP TABLE IF EXISTS practice_test_runs',
-  ]) {
-    await db.customStatement(sql);
-  }
-  for (final MapEntry(key: table, value: create) in schemaV4Tables.entries) {
-    final old = '${table}__v4';
+/// Recrée [tables] (nom → `CREATE TABLE`) avec un DDL ancien, données
+/// copiées colonne par colonne (clés étrangères suspendues).
+Future<void> _rebuildWith(AppDatabase db, Map<String, String> tables) async {
+  for (final MapEntry(key: table, value: create) in tables.entries) {
+    final old = '${table}__old';
     await db.customStatement(
       create.replaceFirst('CREATE TABLE "$table"', 'CREATE TABLE "$old"'),
     );
@@ -42,6 +35,32 @@ Future<void> downgradeToV4(AppDatabase db) async {
       await db.customStatement(sql);
     }
   }
+}
+
+/// Ramène une base créée au schéma courant à la forme exacte du schéma 5
+/// (`items` et `concepts` avec le statut `signed`), pour tester la
+/// migration v5 → v6 (TP.1).
+Future<void> downgradeToV5(AppDatabase db) async {
+  await db.customStatement('PRAGMA foreign_keys = OFF');
+  await _rebuildWith(db, schemaV5Tables);
+  for (final sql in [...schemaV5Indexes, 'PRAGMA user_version = 5']) {
+    await db.customStatement(sql);
+  }
+  await db.customStatement('PRAGMA foreign_keys = ON');
+}
+
+/// Ramène une base créée au schéma courant à la forme exacte du schéma 4
+/// (DDL de `schema_v4.dart`), données conservées, pour tester la migration
+/// v4 → v5 (TA.1a).
+Future<void> downgradeToV4(AppDatabase db) async {
+  await db.customStatement('PRAGMA foreign_keys = OFF');
+  for (final sql in [
+    'DROP TABLE IF EXISTS track_concepts',
+    'DROP TABLE IF EXISTS practice_test_runs',
+  ]) {
+    await db.customStatement(sql);
+  }
+  await _rebuildWith(db, schemaV4Tables);
   for (final sql in [...schemaV4Indexes, 'PRAGMA user_version = 4']) {
     await db.customStatement(sql);
   }

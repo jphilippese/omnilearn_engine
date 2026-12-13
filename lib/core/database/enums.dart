@@ -213,9 +213,18 @@ enum LicenseType implements CodedEnum {
   static const converter = CodedEnumConverter(LicenseType.values);
 }
 
+/// Statut de relecture d'un contenu (items, micro-leçons, glossaire ;
+/// schéma 6, TP.1). Seul un humain fait passer un contenu de `draft` à un
+/// statut relu, avec son nom et la date (`tool/review_content.dart`).
 enum ReviewStatus implements CodedEnum {
+  /// Non relu : servi uniquement en développement.
   draft('draft'),
-  signed('signed');
+
+  /// Relu par le fondateur (Philippe).
+  founderChecked('founder_checked'),
+
+  /// Relu par un enseignant, avec son nom et son accord.
+  expertReviewed('expert_reviewed');
 
   const ReviewStatus(this.code);
 
@@ -223,6 +232,12 @@ enum ReviewStatus implements CodedEnum {
   final String code;
 
   static const converter = CodedEnumConverter(ReviewStatus.values);
+
+  /// Statuts servis en release.
+  static const servable = [founderChecked, expertReviewed];
+
+  /// Contenu relu par un humain (fondateur ou enseignant).
+  bool get isChecked => this != draft;
 }
 
 /// Encouragement prédéfini du Club Famille (T4.7) : jamais de texte libre,

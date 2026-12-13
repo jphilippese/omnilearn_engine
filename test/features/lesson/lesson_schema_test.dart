@@ -95,17 +95,26 @@ void main() {
         () => parse(withLesson(sampleLessonJson(status: 'approved'))),
         rejectedWith('concepts[0]'),
       );
+      // `signed` n'existe plus depuis le schéma 6 (TP.1).
       expect(
         () => parse(withLesson(sampleLessonJson(status: 'signed'))),
-        rejectedWith('leçon signée sans relecteur'),
+        rejectedWith('concepts[0]'),
       );
       expect(
-        parse(withLesson(sampleLessonJson(status: 'signed', reviewer: 'Ana')))
-            .lessons
-            .first
-            .isSigned,
-        isTrue,
+        () => parse(withLesson(sampleLessonJson(status: 'founder_checked'))),
+        rejectedWith('un statut relu exige un relecteur'),
       );
+      expect(
+        () => parse(withLesson(sampleLessonJson(reviewer: 'Ana'))),
+        rejectedWith('un statut relu exige un relecteur'),
+      );
+      final checked = parse(
+        withLesson(
+          sampleLessonJson(status: 'expert_reviewed', reviewer: 'Ana'),
+        ),
+      ).lessons.first;
+      expect(checked.isChecked, isTrue);
+      expect(checked.reviewStatus, ReviewStatus.expertReviewed);
     });
 
     test('TeX : séparateur décimal du profil', () {
@@ -138,6 +147,7 @@ void main() {
       final curriculum = withLesson(sampleLessonJson());
       final result = ContentReview.signLessons(
         curriculum,
+        level: ReviewStatus.founderChecked,
         reviewer: ' Ana ',
         date: DateTime(2026, 12, 6),
         conceptIds: {'frac_represent'},
@@ -145,7 +155,7 @@ void main() {
       expect(result.signed, ['frac_represent']);
       final seed = parse(result.document);
       final lesson = seed.lessons.single;
-      expect(lesson.isSigned, isTrue);
+      expect(lesson.reviewStatus, ReviewStatus.founderChecked);
       final concept = (result.document['concepts']! as List).first as Map;
       expect((concept['lesson'] as Map)['reviewer'], 'Ana (2026-12-06)');
       // L'original n'est pas modifié.
@@ -156,19 +166,47 @@ void main() {
 
       final again = ContentReview.signLessons(
         result.document,
+        level: ReviewStatus.founderChecked,
         reviewer: 'Ana',
         date: DateTime(2026, 12, 7),
       );
       expect(again.signed, isEmpty);
       expect(again.alreadySigned, ['frac_represent']);
 
+      // Relecture enseignant : accord exigé, puis niveau supérieur.
+      expect(
+        () => ContentReview.signLessons(
+          result.document,
+          level: ReviewStatus.expertReviewed,
+          reviewer: 'M. Diallo',
+          date: DateTime(2026, 12, 8),
+        ),
+        throwsFormatException,
+      );
+      final expert = ContentReview.signLessons(
+        result.document,
+        level: ReviewStatus.expertReviewed,
+        reviewer: 'M. Diallo',
+        date: DateTime(2026, 12, 8),
+        consent: true,
+      );
+      expect(expert.signed, ['frac_represent']);
+      expect(
+        parse(expert.document).lessons.single.reviewer,
+        'M. Diallo, enseignant (2026-12-08, accord donné)',
+      );
+
       expect(
         () => ContentReview.signLessons(curriculum,
-            reviewer: 'Ana', date: DateTime(2026), conceptIds: {'nope'}),
+            level: ReviewStatus.founderChecked,
+            reviewer: 'Ana',
+            date: DateTime(2026),
+            conceptIds: {'nope'}),
         throwsFormatException,
       );
       expect(
         () => ContentReview.signLessons(withLesson(null),
+            level: ReviewStatus.founderChecked,
             reviewer: 'Ana',
             date: DateTime(2026),
             conceptIds: {'frac_represent'}),
@@ -177,7 +215,14 @@ void main() {
       );
       expect(
         () => ContentReview.signLessons(curriculum,
-            reviewer: ' ', date: DateTime(2026)),
+            level: ReviewStatus.founderChecked,
+            reviewer: ' ',
+            date: DateTime(2026)),
+        throwsFormatException,
+      );
+      expect(
+        () => ContentReview.signLessons(curriculum,
+            level: ReviewStatus.draft, reviewer: 'Ana', date: DateTime(2026)),
         throwsFormatException,
       );
     });

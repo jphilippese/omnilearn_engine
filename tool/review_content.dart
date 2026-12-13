@@ -1,17 +1,24 @@
-// Circuit de relecture et de signature du contenu (T4.3).
+// Circuit de relecture et de signature du contenu (T4.3, trois statuts
+// depuis TP.1 : draft → founder_checked → expert_reviewed).
 //
 //   dart run tool/review_content.dart validate
 //   dart run tool/review_content.dart report [--concept ID] [--out FICHIER]
-//   dart run tool/review_content.dart sign --reviewer "NOM"
-//       (--items ID,ID | --concept ID,ID) [--date AAAA-MM-JJ]
-//   dart run tool/review_content.dart sign-glossary --reviewer "NOM"
-//       --lang en|fr|es (--terms ID,ID | --all) [--date AAAA-MM-JJ]
-//   dart run tool/review_content.dart sign-lesson --reviewer "NOM"
-//       (--concept ID,ID | --all) [--date AAAA-MM-JJ]
+//   dart run tool/review_content.dart sign --level founder|expert
+//       --reviewer "NOM" --date AAAA-MM-JJ [--consent]
+//       (--items ID,ID | --concept ID,ID | --all)
+//   dart run tool/review_content.dart sign-glossary --level founder|expert
+//       --reviewer "NOM" --date AAAA-MM-JJ [--consent]
+//       --lang en|fr|es (--terms ID,ID | --all)
+//   dart run tool/review_content.dart sign-lesson --level founder|expert
+//       --reviewer "NOM" --date AAAA-MM-JJ [--consent] (--concept ID,ID | --all)
 //
-// Le seed est validé (SeedBundle) avant et après chaque signature ; rien
-// n'est écrit si la validation échoue. La signature reste un acte humain :
-// l'outil n'approuve jamais rien de lui-même.
+// `--level founder` : relu par Philippe. `--level expert` : relu par un
+// enseignant ; `--consent` atteste qu'il accepte que son nom soit affiché.
+// Relecteur et date sont obligatoires. Le seed est validé (SeedBundle) avant
+// et après chaque signature ; rien n'est écrit si la validation échoue.
+//
+// La signature reste un acte humain : seul Philippe lance les commandes
+// sign, sign-glossary et sign-lesson (jamais Claude Code, voir CLAUDE.md).
 import 'dart:io';
 
 import 'package:omnilearn_engine/core/content/review/content_review.dart';
@@ -32,7 +39,7 @@ Map<String, String> options(List<String> args) {
     final a = args[i];
     if (!a.startsWith('--')) fail('argument inattendu : $a');
     final key = a.substring(2);
-    if (key == 'all') {
+    if (key == 'all' || key == 'consent') {
       result[key] = 'true';
     } else if (i + 1 < args.length) {
       result[key] = args[++i];
@@ -49,9 +56,24 @@ Set<String> ids(String? raw) => {
     };
 
 DateTime date(String? raw) {
-  if (raw == null) return DateTime.now();
+  if (raw == null) fail('--date AAAA-MM-JJ requise');
   final parsed = DateTime.tryParse(raw);
   return parsed ?? fail('date invalide : $raw (AAAA-MM-JJ)');
+}
+
+ReviewStatus level(String? raw) => switch (raw) {
+      'founder' => ReviewStatus.founderChecked,
+      'expert' => ReviewStatus.expertReviewed,
+      _ => fail('--level founder|expert requis'),
+    };
+
+/// Applique une signature ; une erreur de saisie s'affiche sans pile.
+SigningResult attempt(SigningResult Function() sign) {
+  try {
+    return sign();
+  } on FormatException catch (e) {
+    fail(e.message);
+  }
 }
 
 SeedBundle validate(String curriculum, String glossary) {
@@ -93,38 +115,47 @@ void main(List<String> args) {
         stdout.writeln('Rapport écrit : $out');
       }
     case 'sign':
-      final result = ContentReview.signItems(
-        ContentReview.decode(curriculum),
-        reviewer: opts['reviewer'] ?? '',
-        date: date(opts['date']),
-        itemIds: ids(opts['items']),
-        conceptIds: ids(opts['concept']),
+      final result = attempt(
+        () => ContentReview.signItems(
+          ContentReview.decode(curriculum),
+          level: level(opts['level']),
+          reviewer: opts['reviewer'] ?? '',
+          date: date(opts['date']),
+          consent: opts['consent'] == 'true',
+          itemIds: ids(opts['items']),
+          conceptIds: ids(opts['concept']),
+          all: opts['all'] == 'true',
+        ),
       );
       final updated = ContentReview.encode(result.document);
       validate(updated, glossary);
       File(curriculumPath).writeAsStringSync(updated);
-      stdout.writeln('Items signés (${result.signed.length}) : '
+      stdout.writeln('Items relus (${result.signed.length}) : '
           '${result.signed.join(', ')}');
       if (result.alreadySigned.isNotEmpty) {
-        stdout.writeln('Déjà signés : ${result.alreadySigned.join(', ')}');
+        stdout.writeln('Déjà à ce niveau : ${result.alreadySigned.join(', ')}');
       }
     case 'sign-lesson':
       final all = opts['all'] == 'true';
       final concepts = ids(opts['concept']);
       if (!all && concepts.isEmpty) fail('--concept ID,ID ou --all requis');
-      final result = ContentReview.signLessons(
-        ContentReview.decode(curriculum),
-        reviewer: opts['reviewer'] ?? '',
-        date: date(opts['date']),
-        conceptIds: all ? null : concepts,
+      final result = attempt(
+        () => ContentReview.signLessons(
+          ContentReview.decode(curriculum),
+          level: level(opts['level']),
+          reviewer: opts['reviewer'] ?? '',
+          date: date(opts['date']),
+          consent: opts['consent'] == 'true',
+          conceptIds: all ? null : concepts,
+        ),
       );
       final updated = ContentReview.encode(result.document);
       validate(updated, glossary);
       File(curriculumPath).writeAsStringSync(updated);
-      stdout.writeln('Leçons signées (${result.signed.length}) : '
+      stdout.writeln('Leçons relues (${result.signed.length}) : '
           '${result.signed.join(', ')}');
       if (result.alreadySigned.isNotEmpty) {
-        stdout.writeln('Déjà signées : ${result.alreadySigned.join(', ')}');
+        stdout.writeln('Déjà à ce niveau : ${result.alreadySigned.join(', ')}');
       }
     case 'sign-glossary':
       final lang =
@@ -133,12 +164,16 @@ void main(List<String> args) {
       final all = opts['all'] == 'true';
       final terms = ids(opts['terms']);
       if (!all && terms.isEmpty) fail('--terms ID,ID ou --all requis');
-      final result = ContentReview.signGlossary(
-        ContentReview.decode(glossary),
-        reviewer: opts['reviewer'] ?? '',
-        date: date(opts['date']),
-        locale: lang,
-        termIds: all ? null : terms,
+      final result = attempt(
+        () => ContentReview.signGlossary(
+          ContentReview.decode(glossary),
+          level: level(opts['level']),
+          reviewer: opts['reviewer'] ?? '',
+          date: date(opts['date']),
+          consent: opts['consent'] == 'true',
+          locale: lang,
+          termIds: all ? null : terms,
+        ),
       );
       final updated = ContentReview.encode(result.document);
       validate(curriculum, updated);

@@ -7,6 +7,7 @@ class GlossaryEntry {
   const GlossaryEntry({
     required this.title,
     required this.definition,
+    this.status = ReviewStatus.draft,
     this.reviewer,
   });
 
@@ -14,30 +15,50 @@ class GlossaryEntry {
     final title = json['title'];
     final def = json['def'];
     final reviewer = json['reviewer'];
+    final status = json['status'] ?? ReviewStatus.draft.code;
     if (title is! String || title.trim().isEmpty) {
       throw const FormatException('glossaire : "title" manquant');
     }
     if (def is! String || def.trim().isEmpty) {
       throw const FormatException('glossaire : "def" manquant');
     }
-    return GlossaryEntry(
+    if (status is! String) {
+      throw const FormatException('glossaire : "status" invalide');
+    }
+    final entry = GlossaryEntry(
       title: title,
       definition: def,
-      reviewer: reviewer is String ? reviewer : null,
+      status: ReviewStatus.values.firstWhere(
+        (s) => s.code == status,
+        orElse: () =>
+            throw FormatException('glossaire : statut inconnu "$status"'),
+      ),
+      reviewer:
+          reviewer is String && reviewer.trim().isNotEmpty ? reviewer : null,
     );
+    if (entry.status.isChecked != (entry.reviewer != null)) {
+      throw const FormatException(
+        'glossaire : un statut relu exige un relecteur, et inversement',
+      );
+    }
+    return entry;
   }
 
   final String title;
   final String definition;
 
-  /// Relecteur ayant validé la traduction (null = non relue).
+  /// Statut de relecture de cette traduction (schéma 6, TP.1).
+  final ReviewStatus status;
+
+  /// Relecteur et date (`"Nom (AAAA-MM-JJ)"`) ; null tant que `draft`.
   final String? reviewer;
 
-  bool get isReviewed => reviewer != null && reviewer!.isNotEmpty;
+  bool get isReviewed => status.isChecked;
 
   Map<String, Object?> toJson() => {
         'title': title,
         'def': definition,
+        'status': status.code,
         'reviewer': reviewer,
       };
 }
@@ -77,14 +98,17 @@ class GlossaryTranslations {
 
   final Map<AppLocale, GlossaryEntry> entries;
 
-  /// Entrée pour [locale] ; repli sur l'anglais si absente ou non relue (es).
-  GlossaryEntry forLocale(AppLocale locale) {
+  /// Entrée pour [locale], avec repli sur l'anglais si elle est absente ou
+  /// non relue (l'espagnol n'est jamais servi non relu). Sans
+  /// [allowDraft] (release), seules les traductions relues sont servies :
+  /// null si ni [locale] ni l'anglais ne le sont.
+  GlossaryEntry? forLocale(AppLocale locale, {bool allowDraft = false}) {
+    bool servable(GlossaryEntry? e, AppLocale l) =>
+        e != null && (e.isReviewed || (allowDraft && l != AppLocale.es));
     final entry = entries[locale];
-    if (entry == null) return entries[AppLocale.en]!;
-    if (locale == AppLocale.es && !entry.isReviewed) {
-      return entries[AppLocale.en]!;
-    }
-    return entry;
+    if (servable(entry, locale)) return entry;
+    final en = entries[AppLocale.en];
+    return servable(en, AppLocale.en) ? en : null;
   }
 
   String encode() => jsonEncode({

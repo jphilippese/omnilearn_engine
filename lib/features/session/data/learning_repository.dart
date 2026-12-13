@@ -135,9 +135,8 @@ class LearningRepository {
     ItemTemplate.numericResponse,
   ];
 
-  List<ReviewStatus> get _playableStatuses => allowDraftContent
-      ? const [ReviewStatus.signed, ReviewStatus.draft]
-      : const [ReviewStatus.signed];
+  List<ReviewStatus> get _playableStatuses =>
+      allowDraftContent ? ReviewStatus.values : ReviewStatus.servable;
 
   // --- Items -------------------------------------------------------------
 

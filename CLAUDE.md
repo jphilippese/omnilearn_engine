@@ -25,6 +25,9 @@ Tu agis en tant qu'ingénieur logiciel senior Flutter/Dart, architecte bases de 
    - **Phase 1 (Must) :** Anglais (`en`) et Français (`fr`) complets (UI, exercices, glossaire `glossary_terms`, format décimal localisé `3.14` vs `3,14`, TTS système).
    - **Phase 1 (Should) :** Espagnol (`es`) prêt structurellement dans `glossary_terms` et les modèles JSON, activé dès confirmation du relecteur hispanophone.
    - **Licences :** Bloquer strictement tout item tagué `CC_BY_SA`, `CC_BY_NC_SA` ou `CC_BY_NC`. Autoriser uniquement `INTERNAL_ORIGINAL`, `PUBLIC_DOMAIN` (vérifié) et `CC_BY_4_0` (règle de `TASKS.md`, 13 déc. 2026).
+4. **Relecture & Signature du Contenu (TP.1) :**
+   - Trois statuts : `draft` (non relu, jamais servi en release) → `founder_checked` (relu par Philippe) → `expert_reviewed` (relu par un enseignant, avec son nom et son accord). Ne jamais présenter un contenu comme validé par des enseignants s'il ne l'est pas.
+   - **Claude Code ne lance JAMAIS les commandes de signature** (`sign`, `sign-lesson`, `sign-glossary` de `tool/review_content.dart`), ni ne modifie un statut vers `founder_checked` ou `expert_reviewed` par un autre moyen. Seul Philippe signe, après avoir lu le rapport de relecture. Claude Code prépare le contenu en `draft` et les fiches de relecture.
 
 ## 3. Protocole d'Exécution & Autocorrection (Boucle Fermée)
 Pour chaque ticket de `TASKS.md` :

@@ -16,16 +16,17 @@ import '../../helpers/app_harness.dart';
 import '../../helpers/screen_harness.dart';
 import '../../helpers/test_database.dart';
 
-/// Seed tel que livré (signé pour le pilote depuis le commit 2035ab6).
+/// Seed tel que livré (revenu en draft le 13 déc. 2026, TP.1).
 final seedCurriculumText = File(SeedAssets.curriculum).readAsStringSync();
 
-/// Même seed remis en brouillon : les tests de signature partent d'un
-/// contenu non relu, indépendamment de l'état des assets.
+/// Même seed en brouillon : les tests de signature partent d'un contenu non
+/// relu, indépendamment des relectures déjà faites par Philippe.
 final curriculumText = () {
   final json = ContentReview.decode(seedCurriculumText);
   for (final item in (json['items']! as List).cast<Map<String, Object?>>()) {
-    item['reviewStatus'] = ReviewStatus.draft.code;
-    item['source'] = '${item['source']}'.split(' · relu par ').first;
+    item
+      ..['reviewStatus'] = ReviewStatus.draft.code
+      ..remove('reviewer');
   }
   return ContentReview.encode(json);
 }();
@@ -75,8 +76,9 @@ void main() {
       final one = ContentReview.report(seed, conceptId: 'formula_rearrange');
       expect(
           one,
-          contains('Concepts : 1 · items : 6 (signés : 0, '
-              'brouillons : 6)'));
+          contains('Concepts : 1 · items : 6 (brouillons : 6, vérifiés par '
+              'le fondateur : 0, relus par un enseignant : 0)'));
+      expect(one, contains('· brouillon'));
       expect(one, isNot(contains('equation_balancing')));
       expect(() => ContentReview.report(seed, conceptId: 'nope'),
           throwsFormatException);
@@ -87,7 +89,8 @@ void main() {
       final original = ContentReview.decode(curriculumText);
       final result = ContentReview.signItems(
         original,
-        reviewer: '  Marie Dupont ',
+        level: ReviewStatus.founderChecked,
+        reviewer: '  Philippe Segoulin ',
         date: day,
         itemIds: {'eq_one_step_001'},
         conceptIds: {'equation_balancing'},
@@ -95,76 +98,156 @@ void main() {
       expect(result.signed, hasLength(7));
       expect(result.signed, contains('eq_one_step_001'));
       final seed = parse(result.document);
-      final signed = seed.items
-          .where((i) => i.reviewStatus == ReviewStatus.signed)
+      final checked = seed.items
+          .where((i) => i.reviewStatus == ReviewStatus.founderChecked)
           .toList();
-      expect(signed.map((i) => i.itemId).toSet(), result.signed.toSet());
+      expect(checked.map((i) => i.itemId).toSet(), result.signed.toSet());
       expect(
-        signed.first.sourceReference,
-        endsWith(' · relu par Marie Dupont le 2026-12-06'),
+        seed.itemReviewers['eq_one_step_001'],
+        'Philippe Segoulin (2026-12-06)',
+      );
+      // La source reste celle du contenu (aucune trace ajoutée).
+      expect(checked.first.sourceReference, isNot(contains('relu')));
+      final report = ContentReview.report(seed, conceptId: 'eq_one_step');
+      expect(
+        report,
+        contains('vérifié par le fondateur — Philippe Segoulin (2026-12-06)'),
       );
       // L'original n'est pas modifié ; une 2ᵉ signature ne double rien.
       expect(ContentReview.encode(original), curriculumText);
       final again = ContentReview.signItems(
         result.document,
+        level: ReviewStatus.founderChecked,
         reviewer: 'Autre',
         date: day,
         itemIds: {'eq_one_step_001'},
       );
       expect(again.signed, isEmpty);
       expect(again.alreadySigned, ['eq_one_step_001']);
+
+      // Un enseignant relit ensuite, avec son accord ; jamais de retour
+      // en arrière.
+      final expert = ContentReview.signItems(
+        result.document,
+        level: ReviewStatus.expertReviewed,
+        reviewer: 'Mme Ndiaye',
+        date: DateTime(2026, 12, 20),
+        consent: true,
+        itemIds: {'eq_one_step_001'},
+      );
+      expect(expert.signed, ['eq_one_step_001']);
+      final downgrade = ContentReview.signItems(
+        expert.document,
+        level: ReviewStatus.founderChecked,
+        reviewer: 'Philippe Segoulin',
+        date: day,
+        itemIds: {'eq_one_step_001'},
+      );
+      expect(downgrade.alreadySigned, ['eq_one_step_001']);
+      expect(
+        parse(downgrade.document).itemReviewers['eq_one_step_001'],
+        'Mme Ndiaye, enseignant (2026-12-20, accord donné)',
+      );
+
+      // Confirmation en bloc (--all).
+      final all = ContentReview.signItems(
+        original,
+        level: ReviewStatus.founderChecked,
+        reviewer: 'Philippe Segoulin',
+        date: day,
+        all: true,
+      );
+      expect(all.signed, hasLength(seed.items.length));
     });
 
     test('refus : relecteur absent, rien de désigné, identifiant inconnu', () {
       final doc = ContentReview.decode(curriculumText);
+      const founder = ReviewStatus.founderChecked;
       expect(
         () => ContentReview.signItems(doc,
-            reviewer: ' ', date: day, itemIds: {'eq_one_step_001'}),
+            level: founder,
+            reviewer: ' ',
+            date: day,
+            itemIds: {'eq_one_step_001'}),
         throwsFormatException,
       );
       expect(
-        () => ContentReview.signItems(doc, reviewer: 'Marie', date: day),
+        () => ContentReview.signItems(doc,
+            level: founder, reviewer: 'Marie', date: day),
         throwsFormatException,
       );
       expect(
         () => ContentReview.signItems(doc,
-            reviewer: 'Marie', date: day, itemIds: {'inconnu'}),
+            level: founder, reviewer: 'Marie', date: day, itemIds: {'inconnu'}),
+        throwsFormatException,
+      );
+      // Enseignant sans accord, ou niveau draft : refusés.
+      expect(
+        () => ContentReview.signItems(doc,
+            level: ReviewStatus.expertReviewed,
+            reviewer: 'Marie',
+            date: day,
+            itemIds: {'eq_one_step_001'}),
+        throwsFormatException,
+      );
+      expect(
+        () => ContentReview.signItems(doc,
+            level: ReviewStatus.draft,
+            reviewer: 'Marie',
+            date: day,
+            itemIds: {'eq_one_step_001'}),
         throwsFormatException,
       );
     });
 
     test('glossaire : l\'espagnol n\'est servi qu\'une fois relu', () {
-      GlossaryEntry es(SeedBundle seed) => GlossaryTranslations.decode(
+      GlossaryEntry? es(SeedBundle seed) => GlossaryTranslations.decode(
             seed.glossary
                 .firstWhere((g) => g.termId == 'fraction')
                 .translationsJson,
-          ).forLocale(AppLocale.es);
+          ).forLocale(AppLocale.es, allowDraft: true);
 
       final before = parse(ContentReview.decode(curriculumText));
-      expect(es(before).title, 'Fraction', reason: 'repli anglais');
+      expect(es(before)!.title, 'Fraction', reason: 'repli anglais');
 
       final result = ContentReview.signGlossary(
         ContentReview.decode(glossaryText),
+        level: ReviewStatus.expertReviewed,
         reviewer: 'Lucía García',
         date: day,
+        consent: true,
         locale: AppLocale.es,
         termIds: {'fraction'},
       );
       expect(result.signed, ['fraction']);
       final after =
           parse(ContentReview.decode(curriculumText), result.document);
-      expect(es(after).title, 'Fracción');
-      expect(es(after).reviewer, 'Lucía García (2026-12-06)');
+      expect(es(after)!.title, 'Fracción');
+      expect(es(after)!.status, ReviewStatus.expertReviewed);
+      expect(
+        es(after)!.reviewer,
+        'Lucía García, enseignant (2026-12-06, accord donné)',
+      );
     });
   });
 
   group('production', () {
-    test('un build release ne sert que les items signés', () async {
-      final signed = ContentReview.signItems(
+    test('un build release ne sert que founder_checked et expert_reviewed',
+        () async {
+      final founder = ContentReview.signItems(
         ContentReview.decode(curriculumText),
-        reviewer: 'Marie',
+        level: ReviewStatus.founderChecked,
+        reviewer: 'Philippe',
         date: day,
         conceptIds: {'eq_one_step'},
+      );
+      final signed = ContentReview.signItems(
+        founder.document,
+        level: ReviewStatus.expertReviewed,
+        reviewer: 'Marie',
+        date: day,
+        consent: true,
+        itemIds: {'eq_one_step_001'},
       );
       final db = openTestDatabase();
       addTearDown(db.close);
@@ -183,8 +266,9 @@ void main() {
       expect(await debug.playableItems('eq_two_step'), isNotEmpty);
       expect(
         (await release.playableItems('eq_one_step'))
-            .every((i) => i.reviewStatus == ReviewStatus.signed),
-        isTrue,
+            .map((i) => i.reviewStatus)
+            .toSet(),
+        {ReviewStatus.founderChecked, ReviewStatus.expertReviewed},
       );
     });
   });

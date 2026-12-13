@@ -38,12 +38,20 @@ void main() {
     expect(await repo.loadItem('absent'), isNull);
   });
 
-  test('production : seuls les items signés sont jouables', () async {
+  test('production : seuls les items relus sont jouables', () async {
     final prod = LearningRepository(db, () => now, allowDraftContent: false);
     expect(await prod.playableItems('c_eq'), isEmpty);
-    await (db.update(db.items)..where((i) => i.itemId.equals('eq_002')))
-        .write(const ItemsCompanion(reviewStatus: Value(ReviewStatus.signed)));
+    await (db.update(db.items)..where((i) => i.itemId.equals('eq_002'))).write(
+      const ItemsCompanion(reviewStatus: Value(ReviewStatus.founderChecked)),
+    );
     expect((await prod.playableItems('c_eq')).map((i) => i.itemId), ['eq_002']);
+    await (db.update(db.items)..where((i) => i.itemId.equals('eq_001'))).write(
+      const ItemsCompanion(reviewStatus: Value(ReviewStatus.expertReviewed)),
+    );
+    expect(
+      (await prod.playableItems('c_eq')).map((i) => i.itemId),
+      unorderedEquals(['eq_001', 'eq_002']),
+    );
   });
 
   group('reprise instantanée (active_session_snapshots)', () {

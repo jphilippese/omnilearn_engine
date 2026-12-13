@@ -172,23 +172,39 @@ void main() {
       for (final g in seed.glossary) {
         final t = GlossaryTranslations.decode(g.translationsJson);
         expect(t.entries.keys, containsAll(AppLocale.values));
-        // Espagnol non relu : repli anglais.
+        // Espagnol non relu : repli anglais (développement).
         expect(
-            t.forLocale(AppLocale.es).title, t.forLocale(AppLocale.en).title);
+          t.forLocale(AppLocale.es, allowDraft: true)!.title,
+          t.forLocale(AppLocale.en, allowDraft: true)!.title,
+        );
       }
     });
 
-    test('licences autorisées uniquement, signatures tracées', () {
+    test('licences autorisées uniquement, relecteurs tracés', () {
       expect(
         seed.items.map((i) => i.licenseType).toSet(),
         {LicenseType.internalOriginal},
       );
-      // Un item signé garde la trace de son relecteur (T4.3).
+      // Un item relu garde la trace de son relecteur (TP.1).
       for (final item in seed.items) {
-        if (item.reviewStatus == ReviewStatus.signed) {
-          expect(item.sourceReference, contains(' · relu par '),
-              reason: item.itemId);
-        }
+        expect(
+          seed.itemReviewers.containsKey(item.itemId),
+          item.reviewStatus.isChecked,
+          reason: item.itemId,
+        );
+      }
+    });
+
+    test('TP.1 : seul un humain fait passer le contenu en relu', () {
+      // Décision du 13 déc. 2026 : tout le contenu signé est revenu en draft
+      // ; Philippe le repasse lui-même en founder_checked.
+      for (final item in seed.items) {
+        expect(
+          item.reviewStatus == ReviewStatus.draft ||
+              seed.itemReviewers[item.itemId]!.isNotEmpty,
+          isTrue,
+          reason: item.itemId,
+        );
       }
     });
   });

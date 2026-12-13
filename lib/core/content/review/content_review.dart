@@ -64,8 +64,8 @@ abstract final class ContentReview {
       for (final i in seed.items)
         if (concepts.any((c) => c.conceptId == i.conceptId)) i,
     ];
-    final signed =
-        items.where((i) => i.reviewStatus == ReviewStatus.signed).length;
+    int count(ReviewStatus status) =>
+        items.where((i) => i.reviewStatus == status).length;
     final glossaryReviewed = {
       for (final locale in AppLocale.values)
         locale: seed.glossary
@@ -82,26 +82,29 @@ abstract final class ContentReview {
     final lessons = {for (final l in seed.lessons) l.conceptId: l};
     final lessonCount =
         concepts.where((c) => lessons.containsKey(c.conceptId)).length;
-    final lessonSigned =
-        concepts.where((c) => lessons[c.conceptId]?.isSigned ?? false).length;
+    int lessonCountOf(ReviewStatus status) => concepts
+        .where((c) => lessons[c.conceptId]?.reviewStatus == status)
+        .length;
 
     final b = StringBuffer()
       ..writeln('# Rapport de relecture du contenu OmniLearn')
       ..writeln()
       ..writeln('- Version du seed : ${seed.version}')
       ..writeln('- Concepts : ${concepts.length} · items : ${items.length} '
-          '(signés : $signed, brouillons : ${items.length - signed})')
+          '(${_counts(count)})')
       ..writeln('- Glossaire : ${seed.glossary.length} termes, relus '
           'EN ${glossaryReviewed[AppLocale.en]} · '
           'FR ${glossaryReviewed[AppLocale.fr]} · '
           'ES ${glossaryReviewed[AppLocale.es]}')
       ..writeln('- Micro-leçons : $lessonCount / ${concepts.length} '
-          '(signées : $lessonSigned, brouillons : '
-          '${lessonCount - lessonSigned})')
+          '(${_counts(lessonCountOf)})')
       ..writeln()
-      ..writeln('Pour chaque item, vérifier la consigne dans chaque langue, '
-          'la réponse attendue et les erreurs types, puis cocher. Signer '
-          'ensuite avec `dart run tool/review_content.dart sign`.')
+      ..writeln('Statuts : brouillon (non relu, jamais servi en release) → '
+          'vérifié par le fondateur → relu par un enseignant (nom et accord). '
+          'Pour chaque item, vérifier la consigne dans chaque langue, la '
+          'réponse attendue et les erreurs types, puis cocher. La signature '
+          'est lancée par Philippe uniquement : '
+          '`dart run tool/review_content.dart sign --level founder …`.')
       ..writeln();
 
     for (final c in concepts) {
@@ -116,8 +119,10 @@ abstract final class ContentReview {
       for (final row in items.where((i) => i.conceptId == c.conceptId)) {
         final steps = stepsByItem[row.itemId] ?? const [];
         final item = LearningItem.fromRows(row, steps);
-        final status =
-            row.reviewStatus == ReviewStatus.signed ? 'signé' : 'brouillon';
+        final status = statusLabel(
+          row.reviewStatus,
+          seed.itemReviewers[row.itemId],
+        );
         b
           ..writeln('### `${row.itemId}` · ${row.itemPurpose.code} · '
               '${row.template.code} · $status')
@@ -164,6 +169,23 @@ abstract final class ContentReview {
     return b.toString();
   }
 
+  /// Libellé d'un statut dans le rapport : `brouillon`, `vérifié par le
+  /// fondateur — Nom (date)`, `relu par un enseignant — Nom, …`.
+  static String statusLabel(ReviewStatus status, String? reviewer) {
+    final who = reviewer == null ? '' : ' — $reviewer';
+    return switch (status) {
+      ReviewStatus.draft => 'brouillon',
+      ReviewStatus.founderChecked => 'vérifié par le fondateur$who',
+      ReviewStatus.expertReviewed => 'relu par un enseignant$who',
+    };
+  }
+
+  static String _counts(int Function(ReviewStatus) count) => [
+        'brouillons : ${count(ReviewStatus.draft)}',
+        'vérifiés par le fondateur : ${count(ReviewStatus.founderChecked)}',
+        'relus par un enseignant : ${count(ReviewStatus.expertReviewed)}',
+      ].join(', ');
+
   static void _writeLesson(StringBuffer b, ConceptLesson? lesson) {
     if (lesson == null) {
       b
@@ -171,7 +193,7 @@ abstract final class ContentReview {
         ..writeln();
       return;
     }
-    final status = lesson.isSigned ? 'signée' : 'brouillon';
+    final status = statusLabel(lesson.reviewStatus, lesson.reviewer);
     void texts(String label, LessonText text) {
       b.writeln('- $label');
       for (final locale in AppLocale.values) {
@@ -207,16 +229,53 @@ abstract final class ContentReview {
 
   // --- Signature ---------------------------------------------------------
 
-  /// Signe les micro-leçons des concepts [conceptIds] (toutes si `null`) :
-  /// `lesson.reviewStatus = signed` et `lesson.reviewer = "Nom (date)"`.
-  /// Les leçons déjà signées sont laissées telles quelles.
-  static SigningResult signLessons(
-    Map<String, Object?> curriculum, {
-    required String reviewer,
-    required DateTime date,
-    Set<String>? conceptIds,
+  /// Libellé du relecteur enregistré dans le contenu : `"Nom (AAAA-MM-JJ)"`,
+  /// ou `"Nom, enseignant (AAAA-MM-JJ, accord donné)"` pour un enseignant.
+  static String reviewerLabel(
+    ReviewStatus level,
+    String reviewer,
+    DateTime date, {
+    bool consent = false,
   }) {
     final name = _checkedReviewer(reviewer);
+    switch (level) {
+      case ReviewStatus.draft:
+        throw const FormatException('Niveau de relecture requis');
+      case ReviewStatus.founderChecked:
+        return '$name (${_day(date)})';
+      case ReviewStatus.expertReviewed:
+        if (!consent) {
+          throw const FormatException(
+            'Relecture enseignant : accord de l\'enseignant requis '
+            '(--consent), son nom sera affiché',
+          );
+        }
+        return '$name, enseignant (${_day(date)}, accord donné)';
+    }
+  }
+
+  /// `true` si un contenu au statut [current] peut monter au niveau [level]
+  /// (on ne redescend jamais : un contenu relu par un enseignant le reste).
+  static bool _raises(Object? current, ReviewStatus level) {
+    final status =
+        ReviewStatus.values.where((s) => s.code == current).firstOrNull ??
+            ReviewStatus.draft;
+    return status.index < level.index;
+  }
+
+  /// Fait passer au niveau [level] les micro-leçons des concepts
+  /// [conceptIds] (toutes si `null`) : `lesson.reviewStatus` et
+  /// `lesson.reviewer`. Les leçons déjà à ce niveau ou au-dessus sont
+  /// laissées telles quelles.
+  static SigningResult signLessons(
+    Map<String, Object?> curriculum, {
+    required ReviewStatus level,
+    required String reviewer,
+    required DateTime date,
+    bool consent = false,
+    Set<String>? conceptIds,
+  }) {
+    final label = reviewerLabel(level, reviewer, date, consent: consent);
     if (conceptIds != null && conceptIds.isEmpty) {
       throw const FormatException('Aucun concept désigné (--concept ou --all)');
     }
@@ -240,31 +299,36 @@ abstract final class ContentReview {
       if (conceptIds != null && !conceptIds.contains(id)) continue;
       final lesson = concept['lesson'];
       if (lesson is! Map<String, Object?>) continue;
-      if (lesson['reviewStatus'] == ReviewStatus.signed.code) {
+      if (!_raises(lesson['reviewStatus'], level)) {
         already.add(id);
         continue;
       }
       lesson
-        ..['reviewStatus'] = ReviewStatus.signed.code
-        ..['reviewer'] = '$name (${_day(date)})';
+        ..['reviewStatus'] = level.code
+        ..['reviewer'] = label;
       signed.add(id);
     }
     return SigningResult(copy, signed: signed, alreadySigned: already);
   }
 
-  /// Signe les items [itemIds] et tous ceux des concepts [conceptIds] :
-  /// `reviewStatus = signed`, et la source garde la trace du relecteur et
-  /// de la date. Les items déjà signés sont laissés tels quels.
+  /// Fait passer au niveau [level] les items [itemIds], ceux des concepts
+  /// [conceptIds], ou tous si [all] : `reviewStatus` et `reviewer`. Les
+  /// items déjà à ce niveau ou au-dessus sont laissés tels quels.
   static SigningResult signItems(
     Map<String, Object?> curriculum, {
+    required ReviewStatus level,
     required String reviewer,
     required DateTime date,
+    bool consent = false,
     Set<String> itemIds = const {},
     Set<String> conceptIds = const {},
+    bool all = false,
   }) {
-    final name = _checkedReviewer(reviewer);
-    if (itemIds.isEmpty && conceptIds.isEmpty) {
-      throw const FormatException('Aucun item désigné (--items ou --concept)');
+    final label = reviewerLabel(level, reviewer, date, consent: consent);
+    if (!all && itemIds.isEmpty && conceptIds.isEmpty) {
+      throw const FormatException(
+        'Aucun item désigné (--items, --concept ou --all)',
+      );
     }
     final copy = decode(jsonEncode(curriculum));
     final items = (copy['items'] as List).cast<Map<String, Object?>>();
@@ -282,32 +346,36 @@ abstract final class ContentReview {
     final signed = <String>[];
     final already = <String>[];
     for (final item in items) {
-      if (!itemIds.contains(item['id']) &&
+      if (!all &&
+          !itemIds.contains(item['id']) &&
           !conceptIds.contains(item['concept'])) {
         continue;
       }
-      if (item['reviewStatus'] == ReviewStatus.signed.code) {
+      if (!_raises(item['reviewStatus'], level)) {
         already.add('${item['id']}');
         continue;
       }
-      item['reviewStatus'] = ReviewStatus.signed.code;
-      item['source'] = '${item['source']} · relu par $name le ${_day(date)}';
+      item
+        ..['reviewStatus'] = level.code
+        ..['reviewer'] = label;
       signed.add('${item['id']}');
     }
     return SigningResult(copy, signed: signed, alreadySigned: already);
   }
 
-  /// Marque la traduction [locale] des termes [termIds] (tous si `null`)
-  /// comme relue : `reviewer = "Nom (AAAA-MM-JJ)"`. L'espagnol n'est servi
-  /// qu'une fois relu ; sinon l'application se replie sur l'anglais.
+  /// Fait passer au niveau [level] la traduction [locale] des termes
+  /// [termIds] (tous si `null`). L'espagnol n'est servi qu'une fois relu ;
+  /// en release, aucune traduction `draft` n'est servie.
   static SigningResult signGlossary(
     Map<String, Object?> glossary, {
+    required ReviewStatus level,
     required String reviewer,
     required DateTime date,
     required AppLocale locale,
+    bool consent = false,
     Set<String>? termIds,
   }) {
-    final name = _checkedReviewer(reviewer);
+    final label = reviewerLabel(level, reviewer, date, consent: consent);
     final copy = decode(jsonEncode(glossary));
     final terms = (copy['terms'] as List).cast<Map<String, Object?>>();
     final known = {for (final t in terms) t['id']};
@@ -329,12 +397,13 @@ abstract final class ContentReview {
           'Terme ${term['id']} : pas de traduction "${locale.code}"',
         );
       }
-      final current = entry['reviewer'];
-      if (current is String && current.isNotEmpty) {
+      if (!_raises(entry['status'], level)) {
         already.add('${term['id']}');
         continue;
       }
-      entry['reviewer'] = '$name (${_day(date)})';
+      entry
+        ..['status'] = level.code
+        ..['reviewer'] = label;
       signed.add('${term['id']}');
     }
     return SigningResult(copy, signed: signed, alreadySigned: already);

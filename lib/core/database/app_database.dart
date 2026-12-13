@@ -37,7 +37,7 @@ class AppDatabase extends _$AppDatabase {
   AppDatabase(super.executor);
 
   @override
-  int get schemaVersion => 5;
+  int get schemaVersion => 6;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -82,6 +82,7 @@ class AppDatabase extends _$AppDatabase {
           // objectif de classe, résumés `.omniprogress` importés.
           if (from < 4) await _migrateToV4(m);
           if (from < 5) await _migrateToV5(m, addTrackColumn: from >= 4);
+          if (from < 6) await _migrateToV6(m);
         },
         beforeOpen: (details) async {
           // Réactivées ici après une éventuelle reconstruction de table.
@@ -143,6 +144,40 @@ class AppDatabase extends _$AppDatabase {
     final broken = await customSelect('PRAGMA foreign_key_check').get();
     if (broken.isNotEmpty) {
       throw StateError('Migration v5 : clés étrangères invalides ($broken)');
+    }
+  }
+
+  /// v6 (Sprint P, TP.1) : trois statuts de relecture. `signed` disparaît ;
+  /// tout contenu signé revient en `draft` (décision du 13 déc. 2026 : seul
+  /// Philippe le repasse en `founder_checked`). Le contenu est de toute
+  /// façon réimporté depuis les assets au démarrage suivant.
+  Future<void> _migrateToV6(Migrator m) async {
+    await customStatement('PRAGMA foreign_keys = OFF');
+    await m.alterTable(
+      TableMigration(
+        items,
+        columnTransformer: {
+          items.reviewStatus: const CustomExpression<String>(
+            "CASE review_status WHEN 'signed' THEN 'draft' "
+            'ELSE review_status END',
+          ),
+        },
+      ),
+    );
+    await m.alterTable(
+      TableMigration(
+        concepts,
+        columnTransformer: {
+          concepts.lessonReviewStatus: const CustomExpression<String>(
+            "CASE lesson_review_status WHEN 'signed' THEN 'draft' "
+            'ELSE lesson_review_status END',
+          ),
+        },
+      ),
+    );
+    final broken = await customSelect('PRAGMA foreign_key_check').get();
+    if (broken.isNotEmpty) {
+      throw StateError('Migration v6 : clés étrangères invalides ($broken)');
     }
   }
 }

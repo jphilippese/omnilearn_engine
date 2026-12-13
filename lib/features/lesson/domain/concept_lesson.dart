@@ -158,6 +158,7 @@ class ConceptLesson {
     required this.workedExample,
     required this.pitfall,
     required this.reviewStatus,
+    this.reviewer,
   });
 
   /// Décode le bloc `lesson` d'un concept du seed.
@@ -182,9 +183,12 @@ class ConceptLesson {
           WorkedExample.fromJson(map['workedExample'], '$path.workedExample'),
       pitfall: CommonPitfall.fromJson(map['commonPitfall'], '$path.pitfall'),
       reviewStatus: ReviewStatus.converter.fromSql(status),
+      reviewer: reviewer as String?,
     );
-    if (lesson.reviewStatus == ReviewStatus.signed && reviewer == null) {
-      throw FormatException('$path : leçon signée sans relecteur');
+    if (lesson.reviewStatus.isChecked != (reviewer != null)) {
+      throw FormatException(
+        '$path : un statut relu exige un relecteur, et inversement',
+      );
     }
     return lesson;
   }
@@ -218,7 +222,11 @@ class ConceptLesson {
   final CommonPitfall pitfall;
   final ReviewStatus reviewStatus;
 
-  bool get isSigned => reviewStatus == ReviewStatus.signed;
+  /// Relecteur et date, lus du seed (absent des colonnes de `concepts`).
+  final String? reviewer;
+
+  /// Relue par un humain : seule une leçon relue est servie en release.
+  bool get isChecked => reviewStatus.isChecked;
 
   /// Tous les textes de la leçon (pour les contrôles de couverture).
   Iterable<LessonText> get texts sync* {

@@ -90,7 +90,9 @@ void main() {
       expect(await release.shouldAutoOpen('p1', 'c_eq'), isFalse);
       await (db.update(db.concepts)..where((c) => c.conceptId.equals('c_eq')))
           .write(
-        const ConceptsCompanion(lessonReviewStatus: Value(ReviewStatus.signed)),
+        const ConceptsCompanion(
+          lessonReviewStatus: Value(ReviewStatus.founderChecked),
+        ),
       );
       expect(await release.shouldAutoOpen('p1', 'c_eq'), isTrue);
     });

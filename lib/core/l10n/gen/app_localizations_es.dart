@@ -966,10 +966,13 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get reviewPreviewNotice =>
-      'Solo en la versión de desarrollo: aquí se puede jugar cualquier ítem, firmado o no. No se guarda nada.';
+      'Solo en la versión de desarrollo: aquí se puede jugar cualquier ítem, revisado o no. No se guarda nada.';
 
   @override
-  String get reviewSigned => 'firmado';
+  String get reviewFounderChecked => 'verificado por el fundador';
+
+  @override
+  String get reviewExpertReviewed => 'revisado por un docente';
 
   @override
   String get reviewDraft => 'borrador';

@@ -754,8 +754,9 @@
     }
   },
   "reviewPreview": "Reviewer preview",
-  "reviewPreviewNotice": "Development build only: every item can be played here, signed or not. Nothing is recorded.",
-  "reviewSigned": "signed",
+  "reviewPreviewNotice": "Development build only: every item can be played here, reviewed or not. Nothing is recorded.",
+  "reviewFounderChecked": "checked by the founder",
+  "reviewExpertReviewed": "reviewed by a teacher",
   "reviewDraft": "draft",
   "reviewExpected": "Expected answer: {answer}",
   "@reviewExpected": {

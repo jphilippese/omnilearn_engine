@@ -34,7 +34,7 @@ class LessonRepository {
         .getSingleOrNull();
     if (row == null) return null;
     final lesson = ConceptLesson.fromRow(row);
-    if (lesson == null || (!lesson.isSigned && !allowDraftContent)) {
+    if (lesson == null || (!lesson.isChecked && !allowDraftContent)) {
       return null;
     }
     return LessonView(
@@ -80,8 +80,7 @@ class LessonRepository {
         if (row.keyIdeaI18nJson != null &&
             row.workedExampleI18nJson != null &&
             row.commonPitfallI18nJson != null &&
-            (allowDraftContent ||
-                row.lessonReviewStatus == ReviewStatus.signed))
+            (allowDraftContent || row.lessonReviewStatus.isChecked))
           row.conceptId,
     };
   }

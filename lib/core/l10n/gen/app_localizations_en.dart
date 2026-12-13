@@ -955,10 +955,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get reviewPreviewNotice =>
-      'Development build only: every item can be played here, signed or not. Nothing is recorded.';
+      'Development build only: every item can be played here, reviewed or not. Nothing is recorded.';
 
   @override
-  String get reviewSigned => 'signed';
+  String get reviewFounderChecked => 'checked by the founder';
+
+  @override
+  String get reviewExpertReviewed => 'reviewed by a teacher';
 
   @override
   String get reviewDraft => 'draft';

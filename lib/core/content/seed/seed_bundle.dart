@@ -43,6 +43,7 @@ class SeedBundle {
     required this.misconceptions,
     required this.glossary,
     required this.items,
+    required this.itemReviewers,
     required this.steps,
   });
 
@@ -255,6 +256,7 @@ class SeedBundle {
 
     // --- Items et étapes --------------------------------------------------
     final items = <ItemRow>[];
+    final itemReviewers = <String, String>{};
     final steps = <ItemStepRow>[];
     final itemIds = <String>{};
     for (final (i, raw) in _list(curriculum['items'], 'items').indexed) {
@@ -296,6 +298,17 @@ class SeedBundle {
           reviewStatus: ReviewStatus.converter
               .fromSql(_string(it['reviewStatus'], '$path.reviewStatus')),
         );
+        // Statut relu ⇔ relecteur et date enregistrés (TP.1).
+        final reviewer = it['reviewer'];
+        final hasReviewer = reviewer is String && reviewer.trim().isNotEmpty;
+        if (reviewer != null && !hasReviewer) {
+          throw const FormatException('"reviewer" : texte requis');
+        }
+        if (row.reviewStatus.isChecked != hasReviewer) {
+          throw const FormatException(
+            'un statut relu exige "reviewer", et inversement',
+          );
+        }
         final itemSteps = <ItemStepRow>[];
         for (final (s, rawStep) in _list(it['steps'], '$path.steps').indexed) {
           final st = _object(rawStep, '$path.steps[$s]');
@@ -324,6 +337,7 @@ class SeedBundle {
         _checkAnswer(item, _object(it['answer'], '$path.answer'));
         _checkTemplateRules(item, misconceptionIds);
         items.add(row);
+        if (hasReviewer) itemReviewers[id] = reviewer;
         steps.addAll(itemSteps);
       } on BlockedLicenseException catch (e) {
         errors.add('$path : licence ${e.licenseCode} refusée (${e.reason})');
@@ -345,6 +359,7 @@ class SeedBundle {
       misconceptions: misconceptions,
       glossary: glossary,
       items: items,
+      itemReviewers: itemReviewers,
       steps: steps,
     );
   }
@@ -361,6 +376,9 @@ class SeedBundle {
   final List<MisconceptionRow> misconceptions;
   final List<GlossaryTermRow> glossary;
   final List<ItemRow> items;
+
+  /// Relecteur et date des items relus (`items[].reviewer` du seed).
+  final Map<String, String> itemReviewers;
   final List<ItemStepRow> steps;
 
   /// La réponse déclarée doit être celle que calcule le moteur.
