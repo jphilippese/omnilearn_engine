@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/widgets/pilot_notice.dart';
 import '../../../core/theme/omni_theme_data.dart';
 import '../../family_club/data/family_club_repository.dart';
 import '../../family_club/domain/family_club.dart';
@@ -159,6 +160,7 @@ class ParentDashboardScreen extends ConsumerWidget {
         body: ListView(
           padding: const EdgeInsets.fromLTRB(16, 16, 16, 96),
           children: [
+            const PilotNotice(),
             if (!hasPin)
               Card(
                 key: const Key('pin_protect_card'),

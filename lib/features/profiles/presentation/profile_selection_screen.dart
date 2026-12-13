@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/widgets/pilot_notice.dart';
 import '../../../core/theme/omni_theme_data.dart';
 import '../../../core/database/app_database.dart';
 import '../../../core/l10n/l10n.dart';
@@ -153,6 +154,14 @@ class ProfileSelectionScreen extends ConsumerWidget {
                   padding: EdgeInsets.fromLTRB(16, 0, 16, 16),
                   sliver: SliverToBoxAdapter(child: FamilyClubSection()),
                 ),
+              // Mention bêta du pilote (TP.2), en pied d'écran.
+              const SliverFillRemaining(
+                hasScrollBody: false,
+                child: Align(
+                  alignment: Alignment.bottomCenter,
+                  child: PilotNotice(),
+                ),
+              ),
             ],
           ),
         ),

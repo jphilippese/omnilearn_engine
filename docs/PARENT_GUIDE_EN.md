@@ -2,6 +2,10 @@
 
 OmniLearn runs **entirely on the device**: no account, no Internet, no data sent anywhere. The app does not even have permission to use the network.
 
+> **Pilot version:** content checked by the team, teacher review in progress. Please tell us about any mistake.
+>
+> In practice: every exercise, micro-lesson and glossary definition shown by the app has been read by the team. Review by teachers is in progress; until it is done, the app never presents content as approved by teachers. If you or your child spot a mistake, please let us know.
+
 ## 1. Installing the app (from a file)
 1. Get `app-arm64-v8a-release.apk` (recent phones) from the pilot organizer by USB cable or memory card. For an older 32-bit phone, use `app-armeabi-v7a-release.apk`.
 2. Open the file on the phone. Android asks you to **allow installs from this source** (the file manager): allow it this once.

@@ -1603,4 +1603,8 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get nrNotToScale => 'Figure not drawn to scale.';
+
+  @override
+  String get pilotNotice =>
+      'Pilot version: content checked by the team, teacher review in progress. Please tell us about any mistake.';
 }

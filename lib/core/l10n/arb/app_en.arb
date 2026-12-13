@@ -1245,5 +1245,6 @@
   "nrFbIncomplete": "Complete your answer first.",
   "nrFbKnownError": "Not quite: this answer comes from a common mistake. Look at your method again.",
   "nrFbWrong": "Not quite. Check your calculation.",
-  "nrNotToScale": "Figure not drawn to scale."
+  "nrNotToScale": "Figure not drawn to scale.",
+  "pilotNotice": "Pilot version: content checked by the team, teacher review in progress. Please tell us about any mistake."
 }

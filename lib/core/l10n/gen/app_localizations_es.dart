@@ -1616,4 +1616,8 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get nrNotToScale => 'Figura no a escala.';
+
+  @override
+  String get pilotNotice =>
+      'Versión piloto: contenido verificado por el equipo, revisión por docentes en curso. Avísanos de cualquier error.';
 }

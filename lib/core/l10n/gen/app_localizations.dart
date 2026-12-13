@@ -2649,6 +2649,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Figure not drawn to scale.'**
   String get nrNotToScale;
+
+  /// No description provided for @pilotNotice.
+  ///
+  /// In en, this message translates to:
+  /// **'Pilot version: content checked by the team, teacher review in progress. Please tell us about any mistake.'**
+  String get pilotNotice;
 }
 
 class _AppLocalizationsDelegate

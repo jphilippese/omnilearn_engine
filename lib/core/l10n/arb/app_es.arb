@@ -425,5 +425,6 @@
   "nrFbIncomplete": "Completa primero tu respuesta.",
   "nrFbKnownError": "No del todo: esta respuesta viene de un error frecuente. Revisa tu método.",
   "nrFbWrong": "No del todo. Revisa tu cálculo.",
-  "nrNotToScale": "Figura no a escala."
+  "nrNotToScale": "Figura no a escala.",
+  "pilotNotice": "Versión piloto: contenido verificado por el equipo, revisión por docentes en curso. Avísanos de cualquier error."
 }
