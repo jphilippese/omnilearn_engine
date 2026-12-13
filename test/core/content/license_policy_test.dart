@@ -16,18 +16,14 @@ void main() {
       expect(LicensePolicy.parse('cc-by-4-0'), LicenseType.ccBy40);
     });
 
-    test('CC_BY_NC est autorisée mais marquée pour filtrage futur', () {
-      final license = LicensePolicy.parse('CC_BY_NC');
-      expect(license.isNonCommercialOnly, isTrue);
-      expect(LicenseType.ccBy40.isNonCommercialOnly, isFalse);
-    });
-
-    test('bloque strictement CC_BY_SA et CC_BY_NC_SA', () {
+    test('bloque strictement CC_BY_SA, CC_BY_NC_SA et CC_BY_NC', () {
       for (final code in [
         'CC_BY_SA',
         'cc-by-sa',
         'CC_BY_NC_SA',
         ' CC-BY-NC-SA ',
+        'CC_BY_NC',
+        'cc-by-nc',
       ]) {
         expect(
           () => LicensePolicy.parse(code),

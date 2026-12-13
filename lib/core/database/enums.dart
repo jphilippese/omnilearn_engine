@@ -155,7 +155,9 @@ enum LicenseType implements CodedEnum {
   publicDomain('PUBLIC_DOMAIN'),
   ccBy40('CC_BY_4_0'),
 
-  /// Autorisée en V0 non lucrative, marquée pour filtrage futur.
+  /// Refusée à l'import depuis le 13 déc. 2026 (`LicensePolicy`) ; la valeur
+  /// reste lisible tant que la contrainte `CHECK` de `items` l'accepte
+  /// (resserrée par la migration v5).
   ccByNc('CC_BY_NC');
 
   const LicenseType(this.code);

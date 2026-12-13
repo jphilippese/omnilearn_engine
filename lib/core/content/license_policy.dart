@@ -13,8 +13,9 @@ class BlockedLicenseException implements Exception {
 
 /// Politique de licences d'OmniLearn V0.
 abstract final class LicensePolicy {
-  /// Licences « share-alike » strictement bloquées.
-  static const blockedCodes = {'CC_BY_SA', 'CC_BY_NC_SA'};
+  /// Licences strictement bloquées : « share-alike » et, depuis le 13 déc.
+  /// 2026, « non commercial » (règle de licence de `TASKS.md`).
+  static const blockedCodes = {'CC_BY_SA', 'CC_BY_NC_SA', 'CC_BY_NC'};
 
   /// Convertit un code de licence en [LicenseType] autorisé, ou lève
   /// [BlockedLicenseException] (licence bloquée ou inconnue).
@@ -23,7 +24,9 @@ abstract final class LicensePolicy {
     if (blockedCodes.contains(normalized)) {
       throw BlockedLicenseException(
         normalized,
-        'licence share-alike interdite dans OmniLearn V0',
+        normalized == 'CC_BY_NC'
+            ? 'licence non commerciale refusée dans OmniLearn'
+            : 'licence share-alike interdite dans OmniLearn',
       );
     }
     for (final license in LicenseType.values) {

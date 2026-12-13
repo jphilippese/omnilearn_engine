@@ -24,7 +24,7 @@ Tu agis en tant qu'ingénieur logiciel senior Flutter/Dart, architecte bases de 
 3. **Gestion des Langues & Licences (FR-12, Section 8) :**
    - **Phase 1 (Must) :** Anglais (`en`) et Français (`fr`) complets (UI, exercices, glossaire `glossary_terms`, format décimal localisé `3.14` vs `3,14`, TTS système).
    - **Phase 1 (Should) :** Espagnol (`es`) prêt structurellement dans `glossary_terms` et les modèles JSON, activé dès confirmation du relecteur hispanophone.
-   - **Licences :** Bloquer strictement tout item tagué `CC_BY_SA` ou `CC_BY_NC_SA`. Autoriser `INTERNAL_ORIGINAL`, `PUBLIC_DOMAIN`, `CC_BY_4_0` et `CC_BY_NC` (marqué pour filtrage futur).
+   - **Licences :** Bloquer strictement tout item tagué `CC_BY_SA`, `CC_BY_NC_SA` ou `CC_BY_NC`. Autoriser uniquement `INTERNAL_ORIGINAL`, `PUBLIC_DOMAIN` (vérifié) et `CC_BY_4_0` (règle de `TASKS.md`, 13 déc. 2026).
 
 ## 3. Protocole d'Exécution & Autocorrection (Boucle Fermée)
 Pour chaque ticket de `TASKS.md` :
