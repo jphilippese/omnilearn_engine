@@ -2,6 +2,8 @@ import 'package:drift/drift.dart';
 import 'package:drift/native.dart';
 import 'package:omnilearn_engine/core/database/app_database.dart';
 
+import 'schema_v4.dart';
+
 /// Base en mémoire (non chiffrée) pour les tests de logique de schéma.
 AppDatabase openTestDatabase() {
   driftRuntimeOptions.dontWarnAboutMultipleDatabases = true;
@@ -10,6 +12,40 @@ AppDatabase openTestDatabase() {
       setup: (db) => db.execute('PRAGMA foreign_keys = ON'),
     ),
   );
+}
+
+/// Ramène une base créée au schéma courant à la forme exacte du schéma 4
+/// (DDL de `schema_v4.dart`), données conservées, pour tester la migration
+/// v4 → v5 (TA.1a).
+Future<void> downgradeToV4(AppDatabase db) async {
+  await db.customStatement('PRAGMA foreign_keys = OFF');
+  for (final sql in [
+    'DROP TABLE IF EXISTS track_concepts',
+    'DROP TABLE IF EXISTS practice_test_runs',
+  ]) {
+    await db.customStatement(sql);
+  }
+  for (final MapEntry(key: table, value: create) in schemaV4Tables.entries) {
+    final old = '${table}__v4';
+    await db.customStatement(
+      create.replaceFirst('CREATE TABLE "$table"', 'CREATE TABLE "$old"'),
+    );
+    final columns = [
+      for (final r in await db.customSelect('PRAGMA table_info($old)').get())
+        r.read<String>('name'),
+    ].join(', ');
+    for (final sql in [
+      'INSERT INTO $old ($columns) SELECT $columns FROM $table',
+      'DROP TABLE $table',
+      'ALTER TABLE $old RENAME TO $table',
+    ]) {
+      await db.customStatement(sql);
+    }
+  }
+  for (final sql in [...schemaV4Indexes, 'PRAGMA user_version = 4']) {
+    await db.customStatement(sql);
+  }
+  await db.customStatement('PRAGMA foreign_keys = ON');
 }
 
 /// Colonnes de `learner_profiles` au schéma 3.
@@ -21,6 +57,7 @@ const _v3ProfileColumns = 'profile_id, display_name, avatar_id, age_band, '
 /// (sans `app_settings`, `class_progress_imports`, tranche `ADULT` ni
 /// colonnes de classe), pour tester les migrations (T6.1).
 Future<void> downgradeToV3(AppDatabase db) async {
+  await downgradeToV4(db);
   for (final sql in [
     'PRAGMA foreign_keys = OFF',
     'DROP TABLE class_progress_imports',

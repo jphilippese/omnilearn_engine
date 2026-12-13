@@ -9,6 +9,7 @@ import 'package:omnilearn_engine/features/dimensional_analysis/presentation/da_b
 import 'package:omnilearn_engine/features/dynamic_balancer/presentation/balancer_view.dart';
 import 'package:omnilearn_engine/features/formula_rebuilder/presentation/formula_rebuilder_view.dart';
 import 'package:omnilearn_engine/features/fraction_model/presentation/fraction_model_view.dart';
+import 'package:omnilearn_engine/features/numeric_response/presentation/numeric_response_view.dart';
 import 'package:omnilearn_engine/features/session/domain/learning_item.dart';
 import 'package:omnilearn_engine/features/step_solver/presentation/step_solver_view.dart';
 
@@ -31,6 +32,12 @@ Widget view(LearningItem item) => switch (item.task) {
         FormulaRebuilderView(task: task, onAttempt: (_) {}),
       BalanceItemTask(:final task) =>
         BalancerView(task: task, onAttempt: (_) {}),
+      NumericItemTask(:final task) => NumericResponseView(
+          task: task,
+          separator: DecimalSeparator.comma,
+          choices: item.purpose == ItemPurpose.mockTest,
+          onAttempt: (_) {},
+        ),
     };
 
 void main() {

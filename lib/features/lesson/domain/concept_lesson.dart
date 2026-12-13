@@ -2,13 +2,15 @@ import 'dart:convert';
 
 import '../../../core/database/app_database.dart';
 
-/// Texte localisé d'une micro-leçon : `en` et `fr` obligatoires (Must),
-/// `es` optionnel (repli sur l'anglais).
+/// Texte localisé d'une micro-leçon : `en` obligatoire, `fr` exigé par
+/// `SeedBundle` pour tout concept du fil principal (Must), `es` optionnel
+/// (repli sur l'anglais). Seuls les concepts réservés au parcours ASVAB
+/// (anglais) peuvent n'avoir que `en`.
 class LessonText {
   LessonText(Map<String, String> values) : values = Map.unmodifiable(values);
 
-  /// Décode `{"en": "...", "fr": "...", "es"?: "..."}` ; lève
-  /// [FormatException] si une langue est inconnue ou si `en` / `fr` manque.
+  /// Décode `{"en": "...", "fr"?: "...", "es"?: "..."}` ; lève
+  /// [FormatException] si une langue est inconnue ou si `en` manque.
   factory LessonText.fromJson(Object? raw, String path) {
     if (raw is! Map) throw FormatException('$path : objet {en, fr} attendu');
     final out = <String, String>{};
@@ -21,10 +23,8 @@ class LessonText {
       }
       out[key as String] = value;
     }
-    for (final code in const ['en', 'fr']) {
-      if (!out.containsKey(code)) {
-        throw FormatException('$path : traduction "$code" manquante');
-      }
+    if (!out.containsKey('en')) {
+      throw FormatException('$path : traduction "en" manquante');
     }
     return LessonText(out);
   }

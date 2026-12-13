@@ -34,8 +34,14 @@ abstract final class MisconceptionIds {
   /// Équation équilibrée avec des coefficients non réduits (4, 2, 4).
   static const notLowestTerms = 'MC_NOT_LOWEST_TERMS';
 
-  /// Tous les identifiants connus du moteur (contrôle du seed).
-  static const all = {
+  /// Inéquation multipliée ou divisée par un négatif sans inverser le sens
+  /// (`-2x < 6 → x < -3`). Sprint A ; déclarée dans le contenu avec les
+  /// items d'inéquations (TA.1b).
+  static const inequalityNoFlip = 'MC_INEQUALITY_NO_FLIP';
+
+  /// Erreurs types du fil principal : toutes déclarées dans le seed du
+  /// pilote, avec indices et question tuteur.
+  static const core = {
     addNumeratorsAndDenominators,
     inverseOperation,
     oneSideOnly,
@@ -47,4 +53,9 @@ abstract final class MisconceptionIds {
     changeSubscript,
     notLowestTerms,
   };
+
+  /// Tous les identifiants connus des moteurs (contrôle du seed). Les
+  /// erreurs types du contenu `NUMERIC_RESPONSE` (distracteurs) s'y ajoutent
+  /// avec le contenu ASVAB (TA.1b).
+  static const all = {...core, inequalityNoFlip};
 }

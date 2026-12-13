@@ -1190,5 +1190,59 @@
         "type": "int"
       }
     }
-  }
+  },
+  "ssRelationPrompt": "Choose the sign:",
+  "ssRelLess": "less than",
+  "ssRelLessOrEqual": "less than or equal to",
+  "ssRelGreater": "greater than",
+  "ssRelGreaterOrEqual": "greater than or equal to",
+  "ssFbNoFlip": "You multiplied or divided by a negative number: the inequality sign must flip.",
+  "ssFbWrongRelation": "The number is right. Check the inequality sign.",
+  "nrYourAnswer": "Your answer",
+  "nrCoefficientSlot": "Number in front",
+  "nrRadicandSlot": "Number under the root",
+  "nrChoose": "Choose one answer.",
+  "nrChoiceSemantics": "Answer {letter}: {value}",
+  "@nrChoiceSemantics": {
+    "placeholders": {
+      "letter": {
+        "type": "String"
+      },
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "nrPiSpoken": "{coefficient} times pi",
+  "@nrPiSpoken": {
+    "placeholders": {
+      "coefficient": {
+        "type": "String"
+      }
+    }
+  },
+  "nrSqrtSpoken": "{coefficient} times the square root of {radicand}",
+  "@nrSqrtSpoken": {
+    "placeholders": {
+      "coefficient": {
+        "type": "String"
+      },
+      "radicand": {
+        "type": "String"
+      }
+    }
+  },
+  "nrFbStepCompleted": "Right! On to the next question.",
+  "nrFbSolved": "Correct: {answer}.",
+  "@nrFbSolved": {
+    "placeholders": {
+      "answer": {
+        "type": "String"
+      }
+    }
+  },
+  "nrFbIncomplete": "Complete your answer first.",
+  "nrFbKnownError": "Not quite: this answer comes from a common mistake. Look at your method again.",
+  "nrFbWrong": "Not quite. Check your calculation.",
+  "nrNotToScale": "Figure not drawn to scale."
 }

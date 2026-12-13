@@ -145,9 +145,13 @@ abstract final class ContentReview {
         for (final id in ids) {
           final description = misconceptions[id] == null
               ? id
-              : LearningItem.decodeI18n(
-                  misconceptions[id]!.descriptionI18nJson,
-                )['fr'];
+              : () {
+                  final d = LearningItem.decodeI18n(
+                    misconceptions[id]!.descriptionI18nJson,
+                    requireFrench: false,
+                  );
+                  return d['fr'] ?? d['en'];
+                }();
           b.writeln('- Erreur type `$id` : $description');
         }
         b

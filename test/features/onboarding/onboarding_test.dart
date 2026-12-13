@@ -322,8 +322,9 @@ void main() {
       await db.customStatement(
           "DELETE FROM learner_profiles WHERE profile_id = 'lea'");
       expect(await db.select(db.attemptEvents).get(), isEmpty);
+      // La migration enchaîne jusqu'au schéma courant (v5 depuis TA.1a).
       final version = await db.customSelect('PRAGMA user_version').getSingle();
-      expect(version.data.values.single, 4);
+      expect(version.data.values.single, db.schemaVersion);
     });
 
     test('migration d\'une base vide : premier lancement conservé', () async {

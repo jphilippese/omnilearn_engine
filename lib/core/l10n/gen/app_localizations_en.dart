@@ -1529,4 +1529,75 @@ class AppLocalizationsEn extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get ssRelationPrompt => 'Choose the sign:';
+
+  @override
+  String get ssRelLess => 'less than';
+
+  @override
+  String get ssRelLessOrEqual => 'less than or equal to';
+
+  @override
+  String get ssRelGreater => 'greater than';
+
+  @override
+  String get ssRelGreaterOrEqual => 'greater than or equal to';
+
+  @override
+  String get ssFbNoFlip =>
+      'You multiplied or divided by a negative number: the inequality sign must flip.';
+
+  @override
+  String get ssFbWrongRelation =>
+      'The number is right. Check the inequality sign.';
+
+  @override
+  String get nrYourAnswer => 'Your answer';
+
+  @override
+  String get nrCoefficientSlot => 'Number in front';
+
+  @override
+  String get nrRadicandSlot => 'Number under the root';
+
+  @override
+  String get nrChoose => 'Choose one answer.';
+
+  @override
+  String nrChoiceSemantics(String letter, String value) {
+    return 'Answer $letter: $value';
+  }
+
+  @override
+  String nrPiSpoken(String coefficient) {
+    return '$coefficient times pi';
+  }
+
+  @override
+  String nrSqrtSpoken(String coefficient, String radicand) {
+    return '$coefficient times the square root of $radicand';
+  }
+
+  @override
+  String get nrFbStepCompleted => 'Right! On to the next question.';
+
+  @override
+  String nrFbSolved(String answer) {
+    return 'Correct: $answer.';
+  }
+
+  @override
+  String get nrFbIncomplete => 'Complete your answer first.';
+
+  @override
+  String get nrFbKnownError =>
+      'Not quite: this answer comes from a common mistake. Look at your method again.';
+
+  @override
+  String get nrFbWrong => 'Not quite. Check your calculation.';
+
+  @override
+  String get nrNotToScale => 'Figure not drawn to scale.';
 }

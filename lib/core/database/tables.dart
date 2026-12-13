@@ -77,6 +77,13 @@ class LearnerProfiles extends Table {
   IntColumn get weeklyClassGoal =>
       integer().nullable().check(weeklyClassGoal.isBetweenValues(1, 500))();
 
+  /// Parcours suivi (schéma 5) : `CORE` = fil du pilote. Les sauvegardes
+  /// `.omni` v1–v4 n'ont pas cette colonne et restaurent `CORE`.
+  TextColumn get learningTrack => text()
+      .map(LearningTrack.converter)
+      .withDefault(const Constant('CORE'))
+      .check(learningTrack.isIn(LearningTrack.converter.codes))();
+
   @override
   Set<Column<Object>> get primaryKey => {profileId};
 
@@ -117,8 +124,40 @@ class Concepts extends Table {
       .withDefault(const Constant('draft'))
       .check(lessonReviewStatus.isIn(ReviewStatus.converter.codes))();
 
+  /// Parcours auquel le concept est réservé (schéma 5) ; null = concept du
+  /// fil principal. Un concept réservé n'apparaît jamais dans le parcours,
+  /// le positionnement ni les tests du fil principal.
+  TextColumn get exclusiveTrack => text()
+      .map(const NullAwareTypeConverter.wrap(LearningTrack.converter))
+      .nullable()
+      .check(exclusiveTrack.isIn(LearningTrack.dedicatedCodes))();
+
   @override
   Set<Column<Object>> get primaryKey => {conceptId};
+}
+
+/// 3 bis. Concepts d'un parcours dédié, dans l'ordre du parcours (schéma 5).
+/// Un parcours réutilise des concepts du fil et ajoute ses concepts réservés.
+@DataClassName('TrackConceptRow')
+class TrackConcepts extends Table {
+  @override
+  String get tableName => 'track_concepts';
+
+  TextColumn get trackId => text()
+      .map(LearningTrack.converter)
+      .check(trackId.isIn(LearningTrack.dedicatedCodes))();
+  TextColumn get conceptId =>
+      text().references(Concepts, #conceptId, onDelete: KeyAction.cascade)();
+  IntColumn get sequenceOrder =>
+      integer().check(sequenceOrder.isBiggerOrEqualValue(0))();
+
+  @override
+  Set<Column<Object>> get primaryKey => {trackId, conceptId};
+
+  @override
+  List<Set<Column<Object>>> get uniqueKeys => [
+        {trackId, sequenceOrder},
+      ];
 }
 
 /// 4. Graphe de prérequis entre concepts.
@@ -163,8 +202,8 @@ class Items extends Table {
   TextColumn get paramsJson => text().withDefault(const Constant('{}'))();
   TextColumn get answerJson => text()();
 
-  /// Seules les licences compatibles sont acceptées : `CC_BY_SA` et
-  /// `CC_BY_NC_SA` sont rejetées par cette contrainte.
+  /// Seules les licences compatibles sont acceptées : `CC_BY_SA`,
+  /// `CC_BY_NC_SA` et `CC_BY_NC` sont rejetées par cette contrainte.
   TextColumn get licenseType => text()
       .map(LicenseType.converter)
       .check(licenseType.isIn(LicenseType.converter.codes))();
@@ -287,8 +326,42 @@ class AttemptEvents extends Table {
       boolean().withDefault(const Constant(false))();
   IntColumn get recordedAt => integer()();
 
+  /// Test blanc auquel appartient la tentative (schéma 5) ; null hors test.
+  TextColumn get testRunId => text().nullable().references(
+        PracticeTestRuns,
+        #runId,
+        onDelete: KeyAction.setNull,
+      )();
+
   @override
   Set<Column<Object>> get primaryKey => {eventId};
+}
+
+/// 9 bis. Tests blancs (schéma 5, Sprint A). Le résultat n'est jamais
+/// stocké : il est recalculé à partir des `attempt_events` du test.
+@DataClassName('PracticeTestRunRow')
+class PracticeTestRuns extends Table {
+  @override
+  String get tableName => 'practice_test_runs';
+
+  TextColumn get runId => text()();
+  TextColumn get profileId => text()
+      .references(LearnerProfiles, #profileId, onDelete: KeyAction.cascade)();
+  TextColumn get subtest => text()
+      .map(PracticeSubtest.converter)
+      .check(subtest.isIn(PracticeSubtest.converter.codes))();
+
+  /// Limite de temps du test chronométré ; null = mode sans chronomètre.
+  IntColumn get timeLimitMs =>
+      integer().nullable().check(timeLimitMs.isBiggerThanValue(0))();
+
+  /// Ordre des questions tirées : `["item_id", …]`.
+  TextColumn get itemIdsJson => text()();
+  IntColumn get startedAt => integer()();
+  IntColumn get finishedAt => integer().nullable()();
+
+  @override
+  Set<Column<Object>> get primaryKey => {runId};
 }
 
 /// 10. Instantané de session active pour reprise instantanée (< 2 s).

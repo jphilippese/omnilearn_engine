@@ -132,6 +132,8 @@ class _StepSolverViewState extends State<StepSolverView> {
               task: task,
               state: state,
               separator: widget.separator,
+              onRelation: (r) =>
+                  _edit(StepSolverEngine.selectRelation(state, r)),
             ),
           const SizedBox(height: 8),
           MathKeypad(
@@ -190,6 +192,7 @@ class _StepSolverViewState extends State<StepSolverView> {
           _FeedbackBanner(
             feedback: feedback,
             variable: variable,
+            relation: task.solutionRelation.symbol,
             solution: NumberFormatting.plain(
               task.solution,
               widget.separator,
@@ -341,11 +344,13 @@ class _ResultBuilder extends StatelessWidget {
     required this.task,
     required this.state,
     required this.separator,
+    required this.onRelation,
   });
 
   final StepSolverTask task;
   final StepSolverState state;
   final DecimalSeparator separator;
+  final ValueChanged<EquationRelation> onRelation;
 
   @override
   Widget build(BuildContext context) {
@@ -367,13 +372,50 @@ class _ResultBuilder extends StatelessWidget {
         _Slot(
           key: const Key('ss_result_block'),
           tex: '${next.lhsTex(separator, preferDecimal: task.preferDecimal)}'
-              ' = ${NumberFormatting.entryTex(state.result, separator)}',
+              ' ${(state.relation ?? EquationRelation.equal).tex} '
+              '${NumberFormatting.entryTex(state.result, separator)}',
           semantics: state.result.display(separator),
         ),
+        if (task.isInequality) ...[
+          const SizedBox(height: 8),
+          Text(l10n.ssRelationPrompt, key: const Key('ss_relation_prompt')),
+          const SizedBox(height: 4),
+          Wrap(
+            alignment: WrapAlignment.center,
+            spacing: 8,
+            runSpacing: 8,
+            children: [
+              for (final r in EquationRelation.inequalities)
+                ChoiceChip(
+                  key: Key('ss_relation_${r.name}'),
+                  materialTapTargetSize: MaterialTapTargetSize.padded,
+                  labelPadding: const EdgeInsets.symmetric(horizontal: 12),
+                  label: Semantics(
+                    label: _relationName(l10n, r),
+                    excludeSemantics: true,
+                    child: Text(
+                      r.symbol,
+                      style: Theme.of(context).textTheme.titleLarge,
+                    ),
+                  ),
+                  selected: state.relation == r,
+                  onSelected: (_) => onRelation(r),
+                ),
+            ],
+          ),
+        ],
       ],
     );
   }
 }
+
+String _relationName(AppLocalizations l10n, EquationRelation r) => switch (r) {
+      EquationRelation.equal => '=',
+      EquationRelation.less => l10n.ssRelLess,
+      EquationRelation.lessOrEqual => l10n.ssRelLessOrEqual,
+      EquationRelation.greater => l10n.ssRelGreater,
+      EquationRelation.greaterOrEqual => l10n.ssRelGreaterOrEqual,
+    };
 
 class _Slot extends StatelessWidget {
   const _Slot({super.key, required this.tex, required this.semantics});
@@ -495,11 +537,13 @@ class _FeedbackBanner extends StatelessWidget {
   const _FeedbackBanner({
     required this.feedback,
     required this.variable,
+    required this.relation,
     required this.solution,
   });
 
   final StepFeedback feedback;
   final String variable;
+  final String relation;
   final String solution;
 
   @override
@@ -509,7 +553,7 @@ class _FeedbackBanner extends StatelessWidget {
     final message = switch (feedback) {
       StepFeedback.operationAccepted => l10n.ssFbOperationAccepted,
       StepFeedback.stepCompleted => l10n.ssFbStepCompleted,
-      StepFeedback.solved => l10n.ssFbSolved('$variable = $solution'),
+      StepFeedback.solved => l10n.ssFbSolved('$variable $relation $solution'),
       StepFeedback.incomplete => l10n.ssFbIncomplete,
       StepFeedback.inverseOperation => l10n.ssFbInverse,
       StepFeedback.wrongOperand => l10n.ssFbWrongOperand,
@@ -517,6 +561,8 @@ class _FeedbackBanner extends StatelessWidget {
       StepFeedback.zeroOperand => l10n.ssFbZero,
       StepFeedback.oneSideOnly => l10n.ssFbOneSide,
       StepFeedback.divideAsSubtract => l10n.ssFbDivideAsSubtract(variable),
+      StepFeedback.inequalityNotFlipped => l10n.ssFbNoFlip,
+      StepFeedback.wrongRelation => l10n.ssFbWrongRelation,
       StepFeedback.wrongResult => l10n.ssFbWrongResult,
     };
     final ok = feedback.isCorrect;

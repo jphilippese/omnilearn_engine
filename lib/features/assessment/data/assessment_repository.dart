@@ -130,7 +130,9 @@ class AssessmentRepository {
         .map((b) => b.code)
         .toList();
     final concepts = await (_db.select(_db.concepts)
-          ..where((c) => c.gradeBand.isIn(bands))
+          // Fil principal uniquement : les concepts réservés à un parcours
+          // dédié (ASVAB…) n'entrent jamais dans le positionnement.
+          ..where((c) => c.gradeBand.isIn(bands) & c.exclusiveTrack.isNull())
           ..orderBy([(c) => OrderingTerm.asc(c.sequenceOrder)]))
         .get();
     final ids = <String>[];

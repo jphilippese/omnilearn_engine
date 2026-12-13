@@ -2523,6 +2523,126 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{done, plural, =1{1 of {total} concepts mastered} other{{done} of {total} concepts mastered}}'**
   String homePathSummary(int done, int total);
+
+  /// No description provided for @ssRelationPrompt.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose the sign:'**
+  String get ssRelationPrompt;
+
+  /// No description provided for @ssRelLess.
+  ///
+  /// In en, this message translates to:
+  /// **'less than'**
+  String get ssRelLess;
+
+  /// No description provided for @ssRelLessOrEqual.
+  ///
+  /// In en, this message translates to:
+  /// **'less than or equal to'**
+  String get ssRelLessOrEqual;
+
+  /// No description provided for @ssRelGreater.
+  ///
+  /// In en, this message translates to:
+  /// **'greater than'**
+  String get ssRelGreater;
+
+  /// No description provided for @ssRelGreaterOrEqual.
+  ///
+  /// In en, this message translates to:
+  /// **'greater than or equal to'**
+  String get ssRelGreaterOrEqual;
+
+  /// No description provided for @ssFbNoFlip.
+  ///
+  /// In en, this message translates to:
+  /// **'You multiplied or divided by a negative number: the inequality sign must flip.'**
+  String get ssFbNoFlip;
+
+  /// No description provided for @ssFbWrongRelation.
+  ///
+  /// In en, this message translates to:
+  /// **'The number is right. Check the inequality sign.'**
+  String get ssFbWrongRelation;
+
+  /// No description provided for @nrYourAnswer.
+  ///
+  /// In en, this message translates to:
+  /// **'Your answer'**
+  String get nrYourAnswer;
+
+  /// No description provided for @nrCoefficientSlot.
+  ///
+  /// In en, this message translates to:
+  /// **'Number in front'**
+  String get nrCoefficientSlot;
+
+  /// No description provided for @nrRadicandSlot.
+  ///
+  /// In en, this message translates to:
+  /// **'Number under the root'**
+  String get nrRadicandSlot;
+
+  /// No description provided for @nrChoose.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose one answer.'**
+  String get nrChoose;
+
+  /// No description provided for @nrChoiceSemantics.
+  ///
+  /// In en, this message translates to:
+  /// **'Answer {letter}: {value}'**
+  String nrChoiceSemantics(String letter, String value);
+
+  /// No description provided for @nrPiSpoken.
+  ///
+  /// In en, this message translates to:
+  /// **'{coefficient} times pi'**
+  String nrPiSpoken(String coefficient);
+
+  /// No description provided for @nrSqrtSpoken.
+  ///
+  /// In en, this message translates to:
+  /// **'{coefficient} times the square root of {radicand}'**
+  String nrSqrtSpoken(String coefficient, String radicand);
+
+  /// No description provided for @nrFbStepCompleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Right! On to the next question.'**
+  String get nrFbStepCompleted;
+
+  /// No description provided for @nrFbSolved.
+  ///
+  /// In en, this message translates to:
+  /// **'Correct: {answer}.'**
+  String nrFbSolved(String answer);
+
+  /// No description provided for @nrFbIncomplete.
+  ///
+  /// In en, this message translates to:
+  /// **'Complete your answer first.'**
+  String get nrFbIncomplete;
+
+  /// No description provided for @nrFbKnownError.
+  ///
+  /// In en, this message translates to:
+  /// **'Not quite: this answer comes from a common mistake. Look at your method again.'**
+  String get nrFbKnownError;
+
+  /// No description provided for @nrFbWrong.
+  ///
+  /// In en, this message translates to:
+  /// **'Not quite. Check your calculation.'**
+  String get nrFbWrong;
+
+  /// No description provided for @nrNotToScale.
+  ///
+  /// In en, this message translates to:
+  /// **'Figure not drawn to scale.'**
+  String get nrNotToScale;
 }
 
 class _AppLocalizationsDelegate

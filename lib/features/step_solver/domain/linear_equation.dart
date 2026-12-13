@@ -30,6 +30,41 @@ enum StepOperator {
   bool get isAdditive => this == add || this == subtract;
 }
 
+/// Relation entre les deux membres (Sprint A : inéquations).
+enum EquationRelation {
+  equal('=', '=', '='),
+  less('<', '<', '<'),
+  lessOrEqual('<=', r'\le', '≤'),
+  greater('>', '>', '>'),
+  greaterOrEqual('>=', r'\ge', '≥');
+
+  const EquationRelation(this.code, this.tex, this.symbol);
+
+  /// Code JSON (`params_json.relation`, réponse, état).
+  final String code;
+  final String tex;
+  final String symbol;
+
+  static EquationRelation fromCode(Object? code) => values.firstWhere(
+        (r) => r.code == code,
+        orElse: () => throw FormatException('Relation inconnue : $code'),
+      );
+
+  bool get isInequality => this != equal;
+
+  /// Sens inversé (multiplication ou division par un négatif).
+  EquationRelation get flipped => switch (this) {
+        equal => equal,
+        less => greater,
+        lessOrEqual => greaterOrEqual,
+        greater => less,
+        greaterOrEqual => lessOrEqual,
+      };
+
+  /// Relations proposées à l'apprenant pour une inéquation.
+  static const inequalities = [less, lessOrEqual, greater, greaterOrEqual];
+}
+
 /// Bloc d'opération assemblé : un opérateur et un opérande exact.
 class StepOperation {
   const StepOperation(this.operator, this.operand);
@@ -59,6 +94,10 @@ class StepOperation {
   /// Vrai si l'opération rend l'équation équivalente (pas `× 0`, `÷ 0`).
   bool get preservesEquivalence => operator.isAdditive || !operand.isZero;
 
+  /// Vrai si l'opération inverse le sens d'une inéquation (`×` ou `÷` par
+  /// un nombre négatif).
+  bool get flipsInequality => !operator.isAdditive && operand.isNegative;
+
   Map<String, Object?> toJson() =>
       {'op': operator.code, 'operand': operand.toCanonical()};
 
@@ -84,7 +123,8 @@ class StepOperation {
   String toString() => '${operator.code} $operand';
 }
 
-/// Équation du premier degré `a·x + b = c` à coefficients rationnels exacts.
+/// Équation du premier degré `a·x + b = c` à coefficients rationnels exacts,
+/// ou inéquation `a·x + b < c` (`≤`, `>`, `≥` ; Sprint A).
 ///
 /// Couvre les équations à une inconnue et les proportions du fil
 /// (`x/4 = 6/8` ⇔ `a = 1/4, b = 0, c = 3/4`).
@@ -94,6 +134,7 @@ class LinearEquation {
     required this.b,
     required this.c,
     this.variable = 'x',
+    this.relation = EquationRelation.equal,
   }) {
     if (a.isZero) throw const FormatException('Coefficient de x nul');
     if (!RegExp(r'^[a-zA-Z]$').hasMatch(variable)) {
@@ -105,8 +146,9 @@ class LinearEquation {
   final Rational b;
   final Rational c;
   final String variable;
+  final EquationRelation relation;
 
-  /// `x = c` : l'inconnue est isolée.
+  /// `x = c` (ou `x < c`…) : l'inconnue est isolée.
   bool get isSolved => a == Rational.one && b.isZero;
 
   /// Solution exacte.
@@ -122,12 +164,14 @@ class LinearEquation {
           b: op.applyTo(b),
           c: op.applyTo(c),
           variable: variable,
+          relation: relation,
         ),
       StepOperator.multiply || StepOperator.divide => LinearEquation(
           a: op.applyTo(a),
           b: op.applyTo(b),
           c: op.applyTo(c),
           variable: variable,
+          relation: op.flipsInequality ? relation.flipped : relation,
         ),
     };
   }
@@ -154,7 +198,7 @@ class LinearEquation {
       NumberFormatting.tex(c, separator, preferDecimal: preferDecimal);
 
   String toTex(DecimalSeparator separator, {bool preferDecimal = false}) =>
-      '${lhsTex(separator, preferDecimal: preferDecimal)} = '
+      '${lhsTex(separator, preferDecimal: preferDecimal)} ${relation.tex} '
       '${rhsTex(separator, preferDecimal: preferDecimal)}';
 
   @override
@@ -163,11 +207,12 @@ class LinearEquation {
       other.a == a &&
       other.b == b &&
       other.c == c &&
-      other.variable == variable;
+      other.variable == variable &&
+      other.relation == relation;
 
   @override
-  int get hashCode => Object.hash(a, b, c, variable);
+  int get hashCode => Object.hash(a, b, c, variable, relation);
 
   @override
-  String toString() => '$a·$variable + $b = $c';
+  String toString() => '$a·$variable + $b ${relation.code} $c';
 }

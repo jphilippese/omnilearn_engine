@@ -35,6 +35,8 @@ class BackupService {
     'kudos',
     'class_progress_imports',
     'review_states',
+    // Schéma 5 : tests blancs, avant les tentatives qui y renvoient.
+    'practice_test_runs',
     'attempt_events',
     'active_session_snapshots',
   ];

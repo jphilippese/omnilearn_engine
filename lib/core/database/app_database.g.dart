@@ -450,6 +450,16 @@ class $LearnerProfilesTable extends LearnerProfiles
       type: DriftSqlType.int,
       requiredDuringInsert: false);
   @override
+  late final GeneratedColumnWithTypeConverter<LearningTrack, String>
+      learningTrack = GeneratedColumn<String>(
+              'learning_track', aliasedName, false,
+              check: () => learningTrack.isIn(LearningTrack.converter.codes),
+              type: DriftSqlType.string,
+              requiredDuringInsert: false,
+              defaultValue: const Constant('CORE'))
+          .withConverter<LearningTrack>(
+              $LearnerProfilesTable.$converterlearningTrack);
+  @override
   List<GeneratedColumn> get $columns => [
         profileId,
         displayName,
@@ -465,7 +475,8 @@ class $LearnerProfilesTable extends LearnerProfiles
         tutoredProfileIdsJson,
         createdAt,
         assignedConceptIdsJson,
-        weeklyClassGoal
+        weeklyClassGoal,
+        learningTrack
       ];
   @override
   String get aliasedName => _alias ?? actualTableName;
@@ -588,6 +599,9 @@ class $LearnerProfilesTable extends LearnerProfiles
           data['${effectivePrefix}assigned_concept_ids_json'])!,
       weeklyClassGoal: attachedDatabase.typeMapping
           .read(DriftSqlType.int, data['${effectivePrefix}weekly_class_goal']),
+      learningTrack: $LearnerProfilesTable.$converterlearningTrack.fromSql(
+          attachedDatabase.typeMapping.read(
+              DriftSqlType.string, data['${effectivePrefix}learning_track'])!),
     );
   }
 
@@ -603,6 +617,8 @@ class $LearnerProfilesTable extends LearnerProfiles
       AppLocale.converter;
   static TypeConverter<DecimalSeparator, String> $converterdecimalSeparator =
       DecimalSeparator.converter;
+  static TypeConverter<LearningTrack, String> $converterlearningTrack =
+      LearningTrack.converter;
 }
 
 class LearnerProfileRow extends DataClass
@@ -628,6 +644,10 @@ class LearnerProfileRow extends DataClass
   /// Objectif de classe hebdomadaire d'un profil tuteur (activités réussies
   /// par ses apprentis) ; null = objectif par défaut (schéma 4).
   final int? weeklyClassGoal;
+
+  /// Parcours suivi (schéma 5) : `CORE` = fil du pilote. Les sauvegardes
+  /// `.omni` v1–v4 n'ont pas cette colonne et restaurent `CORE`.
+  final LearningTrack learningTrack;
   const LearnerProfileRow(
       {required this.profileId,
       required this.displayName,
@@ -643,7 +663,8 @@ class LearnerProfileRow extends DataClass
       required this.tutoredProfileIdsJson,
       required this.createdAt,
       required this.assignedConceptIdsJson,
-      this.weeklyClassGoal});
+      this.weeklyClassGoal,
+      required this.learningTrack});
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
     final map = <String, Expression>{};
@@ -679,6 +700,10 @@ class LearnerProfileRow extends DataClass
     if (!nullToAbsent || weeklyClassGoal != null) {
       map['weekly_class_goal'] = Variable<int>(weeklyClassGoal);
     }
+    {
+      map['learning_track'] = Variable<String>(
+          $LearnerProfilesTable.$converterlearningTrack.toSql(learningTrack));
+    }
     return map;
   }
 
@@ -703,6 +728,7 @@ class LearnerProfileRow extends DataClass
       weeklyClassGoal: weeklyClassGoal == null && nullToAbsent
           ? const Value.absent()
           : Value(weeklyClassGoal),
+      learningTrack: Value(learningTrack),
     );
   }
 
@@ -728,6 +754,7 @@ class LearnerProfileRow extends DataClass
       assignedConceptIdsJson:
           serializer.fromJson<String>(json['assignedConceptIdsJson']),
       weeklyClassGoal: serializer.fromJson<int?>(json['weeklyClassGoal']),
+      learningTrack: serializer.fromJson<LearningTrack>(json['learningTrack']),
     );
   }
   @override
@@ -750,6 +777,7 @@ class LearnerProfileRow extends DataClass
       'assignedConceptIdsJson':
           serializer.toJson<String>(assignedConceptIdsJson),
       'weeklyClassGoal': serializer.toJson<int?>(weeklyClassGoal),
+      'learningTrack': serializer.toJson<LearningTrack>(learningTrack),
     };
   }
 
@@ -768,7 +796,8 @@ class LearnerProfileRow extends DataClass
           String? tutoredProfileIdsJson,
           int? createdAt,
           String? assignedConceptIdsJson,
-          Value<int?> weeklyClassGoal = const Value.absent()}) =>
+          Value<int?> weeklyClassGoal = const Value.absent(),
+          LearningTrack? learningTrack}) =>
       LearnerProfileRow(
         profileId: profileId ?? this.profileId,
         displayName: displayName ?? this.displayName,
@@ -789,6 +818,7 @@ class LearnerProfileRow extends DataClass
         weeklyClassGoal: weeklyClassGoal.present
             ? weeklyClassGoal.value
             : this.weeklyClassGoal,
+        learningTrack: learningTrack ?? this.learningTrack,
       );
   LearnerProfileRow copyWithCompanion(LearnerProfilesCompanion data) {
     return LearnerProfileRow(
@@ -823,6 +853,9 @@ class LearnerProfileRow extends DataClass
       weeklyClassGoal: data.weeklyClassGoal.present
           ? data.weeklyClassGoal.value
           : this.weeklyClassGoal,
+      learningTrack: data.learningTrack.present
+          ? data.learningTrack.value
+          : this.learningTrack,
     );
   }
 
@@ -843,7 +876,8 @@ class LearnerProfileRow extends DataClass
           ..write('tutoredProfileIdsJson: $tutoredProfileIdsJson, ')
           ..write('createdAt: $createdAt, ')
           ..write('assignedConceptIdsJson: $assignedConceptIdsJson, ')
-          ..write('weeklyClassGoal: $weeklyClassGoal')
+          ..write('weeklyClassGoal: $weeklyClassGoal, ')
+          ..write('learningTrack: $learningTrack')
           ..write(')'))
         .toString();
   }
@@ -864,7 +898,8 @@ class LearnerProfileRow extends DataClass
       tutoredProfileIdsJson,
       createdAt,
       assignedConceptIdsJson,
-      weeklyClassGoal);
+      weeklyClassGoal,
+      learningTrack);
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
@@ -883,7 +918,8 @@ class LearnerProfileRow extends DataClass
           other.tutoredProfileIdsJson == this.tutoredProfileIdsJson &&
           other.createdAt == this.createdAt &&
           other.assignedConceptIdsJson == this.assignedConceptIdsJson &&
-          other.weeklyClassGoal == this.weeklyClassGoal);
+          other.weeklyClassGoal == this.weeklyClassGoal &&
+          other.learningTrack == this.learningTrack);
 }
 
 class LearnerProfilesCompanion extends UpdateCompanion<LearnerProfileRow> {
@@ -902,6 +938,7 @@ class LearnerProfilesCompanion extends UpdateCompanion<LearnerProfileRow> {
   final Value<int> createdAt;
   final Value<String> assignedConceptIdsJson;
   final Value<int?> weeklyClassGoal;
+  final Value<LearningTrack> learningTrack;
   final Value<int> rowid;
   const LearnerProfilesCompanion({
     this.profileId = const Value.absent(),
@@ -919,6 +956,7 @@ class LearnerProfilesCompanion extends UpdateCompanion<LearnerProfileRow> {
     this.createdAt = const Value.absent(),
     this.assignedConceptIdsJson = const Value.absent(),
     this.weeklyClassGoal = const Value.absent(),
+    this.learningTrack = const Value.absent(),
     this.rowid = const Value.absent(),
   });
   LearnerProfilesCompanion.insert({
@@ -937,6 +975,7 @@ class LearnerProfilesCompanion extends UpdateCompanion<LearnerProfileRow> {
     required int createdAt,
     this.assignedConceptIdsJson = const Value.absent(),
     this.weeklyClassGoal = const Value.absent(),
+    this.learningTrack = const Value.absent(),
     this.rowid = const Value.absent(),
   })  : profileId = Value(profileId),
         displayName = Value(displayName),
@@ -962,6 +1001,7 @@ class LearnerProfilesCompanion extends UpdateCompanion<LearnerProfileRow> {
     Expression<int>? createdAt,
     Expression<String>? assignedConceptIdsJson,
     Expression<int>? weeklyClassGoal,
+    Expression<String>? learningTrack,
     Expression<int>? rowid,
   }) {
     return RawValuesInsertable({
@@ -982,6 +1022,7 @@ class LearnerProfilesCompanion extends UpdateCompanion<LearnerProfileRow> {
       if (assignedConceptIdsJson != null)
         'assigned_concept_ids_json': assignedConceptIdsJson,
       if (weeklyClassGoal != null) 'weekly_class_goal': weeklyClassGoal,
+      if (learningTrack != null) 'learning_track': learningTrack,
       if (rowid != null) 'rowid': rowid,
     });
   }
@@ -1002,6 +1043,7 @@ class LearnerProfilesCompanion extends UpdateCompanion<LearnerProfileRow> {
       Value<int>? createdAt,
       Value<String>? assignedConceptIdsJson,
       Value<int?>? weeklyClassGoal,
+      Value<LearningTrack>? learningTrack,
       Value<int>? rowid}) {
     return LearnerProfilesCompanion(
       profileId: profileId ?? this.profileId,
@@ -1021,6 +1063,7 @@ class LearnerProfilesCompanion extends UpdateCompanion<LearnerProfileRow> {
       assignedConceptIdsJson:
           assignedConceptIdsJson ?? this.assignedConceptIdsJson,
       weeklyClassGoal: weeklyClassGoal ?? this.weeklyClassGoal,
+      learningTrack: learningTrack ?? this.learningTrack,
       rowid: rowid ?? this.rowid,
     );
   }
@@ -1081,6 +1124,11 @@ class LearnerProfilesCompanion extends UpdateCompanion<LearnerProfileRow> {
     if (weeklyClassGoal.present) {
       map['weekly_class_goal'] = Variable<int>(weeklyClassGoal.value);
     }
+    if (learningTrack.present) {
+      map['learning_track'] = Variable<String>($LearnerProfilesTable
+          .$converterlearningTrack
+          .toSql(learningTrack.value));
+    }
     if (rowid.present) {
       map['rowid'] = Variable<int>(rowid.value);
     }
@@ -1105,6 +1153,7 @@ class LearnerProfilesCompanion extends UpdateCompanion<LearnerProfileRow> {
           ..write('createdAt: $createdAt, ')
           ..write('assignedConceptIdsJson: $assignedConceptIdsJson, ')
           ..write('weeklyClassGoal: $weeklyClassGoal, ')
+          ..write('learningTrack: $learningTrack, ')
           ..write('rowid: $rowid')
           ..write(')'))
         .toString();
@@ -1171,6 +1220,15 @@ class $ConceptsTable extends Concepts
           defaultValue: const Constant('draft'))
       .withConverter<ReviewStatus>($ConceptsTable.$converterlessonReviewStatus);
   @override
+  late final GeneratedColumnWithTypeConverter<LearningTrack?, String>
+      exclusiveTrack = GeneratedColumn<String>(
+              'exclusive_track', aliasedName, true,
+              check: () => exclusiveTrack.isIn(LearningTrack.dedicatedCodes),
+              type: DriftSqlType.string,
+              requiredDuringInsert: false)
+          .withConverter<LearningTrack?>(
+              $ConceptsTable.$converterexclusiveTrack);
+  @override
   List<GeneratedColumn> get $columns => [
         conceptId,
         sequenceOrder,
@@ -1179,7 +1237,8 @@ class $ConceptsTable extends Concepts
         keyIdeaI18nJson,
         workedExampleI18nJson,
         commonPitfallI18nJson,
-        lessonReviewStatus
+        lessonReviewStatus,
+        exclusiveTrack
       ];
   @override
   String get aliasedName => _alias ?? actualTableName;
@@ -1265,6 +1324,9 @@ class $ConceptsTable extends Concepts
       lessonReviewStatus: $ConceptsTable.$converterlessonReviewStatus.fromSql(
           attachedDatabase.typeMapping.read(DriftSqlType.string,
               data['${effectivePrefix}lesson_review_status'])!),
+      exclusiveTrack: $ConceptsTable.$converterexclusiveTrack.fromSql(
+          attachedDatabase.typeMapping.read(
+              DriftSqlType.string, data['${effectivePrefix}exclusive_track'])),
     );
   }
 
@@ -1275,6 +1337,8 @@ class $ConceptsTable extends Concepts
 
   static TypeConverter<ReviewStatus, String> $converterlessonReviewStatus =
       ReviewStatus.converter;
+  static TypeConverter<LearningTrack?, String?> $converterexclusiveTrack =
+      const NullAwareTypeConverter.wrap(LearningTrack.converter);
 }
 
 class ConceptRow extends DataClass implements Insertable<ConceptRow> {
@@ -1295,6 +1359,11 @@ class ConceptRow extends DataClass implements Insertable<ConceptRow> {
   /// Relecture de la leçon, indépendante de celle des items : en release,
   /// seule une leçon `signed` est montrée.
   final ReviewStatus lessonReviewStatus;
+
+  /// Parcours auquel le concept est réservé (schéma 5) ; null = concept du
+  /// fil principal. Un concept réservé n'apparaît jamais dans le parcours,
+  /// le positionnement ni les tests du fil principal.
+  final LearningTrack? exclusiveTrack;
   const ConceptRow(
       {required this.conceptId,
       required this.sequenceOrder,
@@ -1303,7 +1372,8 @@ class ConceptRow extends DataClass implements Insertable<ConceptRow> {
       this.keyIdeaI18nJson,
       this.workedExampleI18nJson,
       this.commonPitfallI18nJson,
-      required this.lessonReviewStatus});
+      required this.lessonReviewStatus,
+      this.exclusiveTrack});
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
     final map = <String, Expression>{};
@@ -1325,6 +1395,10 @@ class ConceptRow extends DataClass implements Insertable<ConceptRow> {
           .$converterlessonReviewStatus
           .toSql(lessonReviewStatus));
     }
+    if (!nullToAbsent || exclusiveTrack != null) {
+      map['exclusive_track'] = Variable<String>(
+          $ConceptsTable.$converterexclusiveTrack.toSql(exclusiveTrack));
+    }
     return map;
   }
 
@@ -1344,6 +1418,9 @@ class ConceptRow extends DataClass implements Insertable<ConceptRow> {
           ? const Value.absent()
           : Value(commonPitfallI18nJson),
       lessonReviewStatus: Value(lessonReviewStatus),
+      exclusiveTrack: exclusiveTrack == null && nullToAbsent
+          ? const Value.absent()
+          : Value(exclusiveTrack),
     );
   }
 
@@ -1362,6 +1439,8 @@ class ConceptRow extends DataClass implements Insertable<ConceptRow> {
           serializer.fromJson<String?>(json['commonPitfallI18nJson']),
       lessonReviewStatus:
           serializer.fromJson<ReviewStatus>(json['lessonReviewStatus']),
+      exclusiveTrack:
+          serializer.fromJson<LearningTrack?>(json['exclusiveTrack']),
     );
   }
   @override
@@ -1378,6 +1457,7 @@ class ConceptRow extends DataClass implements Insertable<ConceptRow> {
       'commonPitfallI18nJson':
           serializer.toJson<String?>(commonPitfallI18nJson),
       'lessonReviewStatus': serializer.toJson<ReviewStatus>(lessonReviewStatus),
+      'exclusiveTrack': serializer.toJson<LearningTrack?>(exclusiveTrack),
     };
   }
 
@@ -1389,7 +1469,8 @@ class ConceptRow extends DataClass implements Insertable<ConceptRow> {
           Value<String?> keyIdeaI18nJson = const Value.absent(),
           Value<String?> workedExampleI18nJson = const Value.absent(),
           Value<String?> commonPitfallI18nJson = const Value.absent(),
-          ReviewStatus? lessonReviewStatus}) =>
+          ReviewStatus? lessonReviewStatus,
+          Value<LearningTrack?> exclusiveTrack = const Value.absent()}) =>
       ConceptRow(
         conceptId: conceptId ?? this.conceptId,
         sequenceOrder: sequenceOrder ?? this.sequenceOrder,
@@ -1405,6 +1486,8 @@ class ConceptRow extends DataClass implements Insertable<ConceptRow> {
             ? commonPitfallI18nJson.value
             : this.commonPitfallI18nJson,
         lessonReviewStatus: lessonReviewStatus ?? this.lessonReviewStatus,
+        exclusiveTrack:
+            exclusiveTrack.present ? exclusiveTrack.value : this.exclusiveTrack,
       );
   ConceptRow copyWithCompanion(ConceptsCompanion data) {
     return ConceptRow(
@@ -1428,6 +1511,9 @@ class ConceptRow extends DataClass implements Insertable<ConceptRow> {
       lessonReviewStatus: data.lessonReviewStatus.present
           ? data.lessonReviewStatus.value
           : this.lessonReviewStatus,
+      exclusiveTrack: data.exclusiveTrack.present
+          ? data.exclusiveTrack.value
+          : this.exclusiveTrack,
     );
   }
 
@@ -1441,7 +1527,8 @@ class ConceptRow extends DataClass implements Insertable<ConceptRow> {
           ..write('keyIdeaI18nJson: $keyIdeaI18nJson, ')
           ..write('workedExampleI18nJson: $workedExampleI18nJson, ')
           ..write('commonPitfallI18nJson: $commonPitfallI18nJson, ')
-          ..write('lessonReviewStatus: $lessonReviewStatus')
+          ..write('lessonReviewStatus: $lessonReviewStatus, ')
+          ..write('exclusiveTrack: $exclusiveTrack')
           ..write(')'))
         .toString();
   }
@@ -1455,7 +1542,8 @@ class ConceptRow extends DataClass implements Insertable<ConceptRow> {
       keyIdeaI18nJson,
       workedExampleI18nJson,
       commonPitfallI18nJson,
-      lessonReviewStatus);
+      lessonReviewStatus,
+      exclusiveTrack);
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
@@ -1467,7 +1555,8 @@ class ConceptRow extends DataClass implements Insertable<ConceptRow> {
           other.keyIdeaI18nJson == this.keyIdeaI18nJson &&
           other.workedExampleI18nJson == this.workedExampleI18nJson &&
           other.commonPitfallI18nJson == this.commonPitfallI18nJson &&
-          other.lessonReviewStatus == this.lessonReviewStatus);
+          other.lessonReviewStatus == this.lessonReviewStatus &&
+          other.exclusiveTrack == this.exclusiveTrack);
 }
 
 class ConceptsCompanion extends UpdateCompanion<ConceptRow> {
@@ -1479,6 +1568,7 @@ class ConceptsCompanion extends UpdateCompanion<ConceptRow> {
   final Value<String?> workedExampleI18nJson;
   final Value<String?> commonPitfallI18nJson;
   final Value<ReviewStatus> lessonReviewStatus;
+  final Value<LearningTrack?> exclusiveTrack;
   final Value<int> rowid;
   const ConceptsCompanion({
     this.conceptId = const Value.absent(),
@@ -1489,6 +1579,7 @@ class ConceptsCompanion extends UpdateCompanion<ConceptRow> {
     this.workedExampleI18nJson = const Value.absent(),
     this.commonPitfallI18nJson = const Value.absent(),
     this.lessonReviewStatus = const Value.absent(),
+    this.exclusiveTrack = const Value.absent(),
     this.rowid = const Value.absent(),
   });
   ConceptsCompanion.insert({
@@ -1500,6 +1591,7 @@ class ConceptsCompanion extends UpdateCompanion<ConceptRow> {
     this.workedExampleI18nJson = const Value.absent(),
     this.commonPitfallI18nJson = const Value.absent(),
     this.lessonReviewStatus = const Value.absent(),
+    this.exclusiveTrack = const Value.absent(),
     this.rowid = const Value.absent(),
   })  : conceptId = Value(conceptId),
         sequenceOrder = Value(sequenceOrder),
@@ -1514,6 +1606,7 @@ class ConceptsCompanion extends UpdateCompanion<ConceptRow> {
     Expression<String>? workedExampleI18nJson,
     Expression<String>? commonPitfallI18nJson,
     Expression<String>? lessonReviewStatus,
+    Expression<String>? exclusiveTrack,
     Expression<int>? rowid,
   }) {
     return RawValuesInsertable({
@@ -1528,6 +1621,7 @@ class ConceptsCompanion extends UpdateCompanion<ConceptRow> {
         'common_pitfall_i18n_json': commonPitfallI18nJson,
       if (lessonReviewStatus != null)
         'lesson_review_status': lessonReviewStatus,
+      if (exclusiveTrack != null) 'exclusive_track': exclusiveTrack,
       if (rowid != null) 'rowid': rowid,
     });
   }
@@ -1541,6 +1635,7 @@ class ConceptsCompanion extends UpdateCompanion<ConceptRow> {
       Value<String?>? workedExampleI18nJson,
       Value<String?>? commonPitfallI18nJson,
       Value<ReviewStatus>? lessonReviewStatus,
+      Value<LearningTrack?>? exclusiveTrack,
       Value<int>? rowid}) {
     return ConceptsCompanion(
       conceptId: conceptId ?? this.conceptId,
@@ -1553,6 +1648,7 @@ class ConceptsCompanion extends UpdateCompanion<ConceptRow> {
       commonPitfallI18nJson:
           commonPitfallI18nJson ?? this.commonPitfallI18nJson,
       lessonReviewStatus: lessonReviewStatus ?? this.lessonReviewStatus,
+      exclusiveTrack: exclusiveTrack ?? this.exclusiveTrack,
       rowid: rowid ?? this.rowid,
     );
   }
@@ -1588,6 +1684,10 @@ class ConceptsCompanion extends UpdateCompanion<ConceptRow> {
           .$converterlessonReviewStatus
           .toSql(lessonReviewStatus.value));
     }
+    if (exclusiveTrack.present) {
+      map['exclusive_track'] = Variable<String>(
+          $ConceptsTable.$converterexclusiveTrack.toSql(exclusiveTrack.value));
+    }
     if (rowid.present) {
       map['rowid'] = Variable<int>(rowid.value);
     }
@@ -1605,6 +1705,257 @@ class ConceptsCompanion extends UpdateCompanion<ConceptRow> {
           ..write('workedExampleI18nJson: $workedExampleI18nJson, ')
           ..write('commonPitfallI18nJson: $commonPitfallI18nJson, ')
           ..write('lessonReviewStatus: $lessonReviewStatus, ')
+          ..write('exclusiveTrack: $exclusiveTrack, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $TrackConceptsTable extends TrackConcepts
+    with TableInfo<$TrackConceptsTable, TrackConceptRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $TrackConceptsTable(this.attachedDatabase, [this._alias]);
+  @override
+  late final GeneratedColumnWithTypeConverter<LearningTrack, String> trackId =
+      GeneratedColumn<String>('track_id', aliasedName, false,
+              check: () => trackId.isIn(LearningTrack.dedicatedCodes),
+              type: DriftSqlType.string,
+              requiredDuringInsert: true)
+          .withConverter<LearningTrack>($TrackConceptsTable.$convertertrackId);
+  static const VerificationMeta _conceptIdMeta =
+      const VerificationMeta('conceptId');
+  @override
+  late final GeneratedColumn<String> conceptId = GeneratedColumn<String>(
+      'concept_id', aliasedName, false,
+      type: DriftSqlType.string,
+      requiredDuringInsert: true,
+      defaultConstraints: GeneratedColumn.constraintIsAlways(
+          'REFERENCES concepts (concept_id) ON DELETE CASCADE'));
+  static const VerificationMeta _sequenceOrderMeta =
+      const VerificationMeta('sequenceOrder');
+  @override
+  late final GeneratedColumn<int> sequenceOrder = GeneratedColumn<int>(
+      'sequence_order', aliasedName, false,
+      check: () => ComparableExpr(sequenceOrder).isBiggerOrEqualValue(0),
+      type: DriftSqlType.int,
+      requiredDuringInsert: true);
+  @override
+  List<GeneratedColumn> get $columns => [trackId, conceptId, sequenceOrder];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'track_concepts';
+  @override
+  VerificationContext validateIntegrity(Insertable<TrackConceptRow> instance,
+      {bool isInserting = false}) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('concept_id')) {
+      context.handle(_conceptIdMeta,
+          conceptId.isAcceptableOrUnknown(data['concept_id']!, _conceptIdMeta));
+    } else if (isInserting) {
+      context.missing(_conceptIdMeta);
+    }
+    if (data.containsKey('sequence_order')) {
+      context.handle(
+          _sequenceOrderMeta,
+          sequenceOrder.isAcceptableOrUnknown(
+              data['sequence_order']!, _sequenceOrderMeta));
+    } else if (isInserting) {
+      context.missing(_sequenceOrderMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {trackId, conceptId};
+  @override
+  List<Set<GeneratedColumn>> get uniqueKeys => [
+        {trackId, sequenceOrder},
+      ];
+  @override
+  TrackConceptRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return TrackConceptRow(
+      trackId: $TrackConceptsTable.$convertertrackId.fromSql(attachedDatabase
+          .typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}track_id'])!),
+      conceptId: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}concept_id'])!,
+      sequenceOrder: attachedDatabase.typeMapping
+          .read(DriftSqlType.int, data['${effectivePrefix}sequence_order'])!,
+    );
+  }
+
+  @override
+  $TrackConceptsTable createAlias(String alias) {
+    return $TrackConceptsTable(attachedDatabase, alias);
+  }
+
+  static TypeConverter<LearningTrack, String> $convertertrackId =
+      LearningTrack.converter;
+}
+
+class TrackConceptRow extends DataClass implements Insertable<TrackConceptRow> {
+  final LearningTrack trackId;
+  final String conceptId;
+  final int sequenceOrder;
+  const TrackConceptRow(
+      {required this.trackId,
+      required this.conceptId,
+      required this.sequenceOrder});
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    {
+      map['track_id'] = Variable<String>(
+          $TrackConceptsTable.$convertertrackId.toSql(trackId));
+    }
+    map['concept_id'] = Variable<String>(conceptId);
+    map['sequence_order'] = Variable<int>(sequenceOrder);
+    return map;
+  }
+
+  TrackConceptsCompanion toCompanion(bool nullToAbsent) {
+    return TrackConceptsCompanion(
+      trackId: Value(trackId),
+      conceptId: Value(conceptId),
+      sequenceOrder: Value(sequenceOrder),
+    );
+  }
+
+  factory TrackConceptRow.fromJson(Map<String, dynamic> json,
+      {ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return TrackConceptRow(
+      trackId: serializer.fromJson<LearningTrack>(json['trackId']),
+      conceptId: serializer.fromJson<String>(json['conceptId']),
+      sequenceOrder: serializer.fromJson<int>(json['sequenceOrder']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'trackId': serializer.toJson<LearningTrack>(trackId),
+      'conceptId': serializer.toJson<String>(conceptId),
+      'sequenceOrder': serializer.toJson<int>(sequenceOrder),
+    };
+  }
+
+  TrackConceptRow copyWith(
+          {LearningTrack? trackId, String? conceptId, int? sequenceOrder}) =>
+      TrackConceptRow(
+        trackId: trackId ?? this.trackId,
+        conceptId: conceptId ?? this.conceptId,
+        sequenceOrder: sequenceOrder ?? this.sequenceOrder,
+      );
+  TrackConceptRow copyWithCompanion(TrackConceptsCompanion data) {
+    return TrackConceptRow(
+      trackId: data.trackId.present ? data.trackId.value : this.trackId,
+      conceptId: data.conceptId.present ? data.conceptId.value : this.conceptId,
+      sequenceOrder: data.sequenceOrder.present
+          ? data.sequenceOrder.value
+          : this.sequenceOrder,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('TrackConceptRow(')
+          ..write('trackId: $trackId, ')
+          ..write('conceptId: $conceptId, ')
+          ..write('sequenceOrder: $sequenceOrder')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(trackId, conceptId, sequenceOrder);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is TrackConceptRow &&
+          other.trackId == this.trackId &&
+          other.conceptId == this.conceptId &&
+          other.sequenceOrder == this.sequenceOrder);
+}
+
+class TrackConceptsCompanion extends UpdateCompanion<TrackConceptRow> {
+  final Value<LearningTrack> trackId;
+  final Value<String> conceptId;
+  final Value<int> sequenceOrder;
+  final Value<int> rowid;
+  const TrackConceptsCompanion({
+    this.trackId = const Value.absent(),
+    this.conceptId = const Value.absent(),
+    this.sequenceOrder = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  TrackConceptsCompanion.insert({
+    required LearningTrack trackId,
+    required String conceptId,
+    required int sequenceOrder,
+    this.rowid = const Value.absent(),
+  })  : trackId = Value(trackId),
+        conceptId = Value(conceptId),
+        sequenceOrder = Value(sequenceOrder);
+  static Insertable<TrackConceptRow> custom({
+    Expression<String>? trackId,
+    Expression<String>? conceptId,
+    Expression<int>? sequenceOrder,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (trackId != null) 'track_id': trackId,
+      if (conceptId != null) 'concept_id': conceptId,
+      if (sequenceOrder != null) 'sequence_order': sequenceOrder,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  TrackConceptsCompanion copyWith(
+      {Value<LearningTrack>? trackId,
+      Value<String>? conceptId,
+      Value<int>? sequenceOrder,
+      Value<int>? rowid}) {
+    return TrackConceptsCompanion(
+      trackId: trackId ?? this.trackId,
+      conceptId: conceptId ?? this.conceptId,
+      sequenceOrder: sequenceOrder ?? this.sequenceOrder,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (trackId.present) {
+      map['track_id'] = Variable<String>(
+          $TrackConceptsTable.$convertertrackId.toSql(trackId.value));
+    }
+    if (conceptId.present) {
+      map['concept_id'] = Variable<String>(conceptId.value);
+    }
+    if (sequenceOrder.present) {
+      map['sequence_order'] = Variable<int>(sequenceOrder.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('TrackConceptsCompanion(')
+          ..write('trackId: $trackId, ')
+          ..write('conceptId: $conceptId, ')
+          ..write('sequenceOrder: $sequenceOrder, ')
           ..write('rowid: $rowid')
           ..write(')'))
         .toString();
@@ -2045,8 +2396,8 @@ class ItemRow extends DataClass implements Insertable<ItemRow> {
   final String paramsJson;
   final String answerJson;
 
-  /// Seules les licences compatibles sont acceptées : `CC_BY_SA` et
-  /// `CC_BY_NC_SA` sont rejetées par cette contrainte.
+  /// Seules les licences compatibles sont acceptées : `CC_BY_SA`,
+  /// `CC_BY_NC_SA` et `CC_BY_NC` sont rejetées par cette contrainte.
   final LicenseType licenseType;
   final String sourceReference;
   final ReviewStatus reviewStatus;
@@ -3959,6 +4310,423 @@ class ReviewStatesCompanion extends UpdateCompanion<ReviewStateRow> {
   }
 }
 
+class $PracticeTestRunsTable extends PracticeTestRuns
+    with TableInfo<$PracticeTestRunsTable, PracticeTestRunRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $PracticeTestRunsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _runIdMeta = const VerificationMeta('runId');
+  @override
+  late final GeneratedColumn<String> runId = GeneratedColumn<String>(
+      'run_id', aliasedName, false,
+      type: DriftSqlType.string, requiredDuringInsert: true);
+  static const VerificationMeta _profileIdMeta =
+      const VerificationMeta('profileId');
+  @override
+  late final GeneratedColumn<String> profileId = GeneratedColumn<String>(
+      'profile_id', aliasedName, false,
+      type: DriftSqlType.string,
+      requiredDuringInsert: true,
+      defaultConstraints: GeneratedColumn.constraintIsAlways(
+          'REFERENCES learner_profiles (profile_id) ON DELETE CASCADE'));
+  @override
+  late final GeneratedColumnWithTypeConverter<PracticeSubtest, String> subtest =
+      GeneratedColumn<String>('subtest', aliasedName, false,
+              check: () => subtest.isIn(PracticeSubtest.converter.codes),
+              type: DriftSqlType.string,
+              requiredDuringInsert: true)
+          .withConverter<PracticeSubtest>(
+              $PracticeTestRunsTable.$convertersubtest);
+  static const VerificationMeta _timeLimitMsMeta =
+      const VerificationMeta('timeLimitMs');
+  @override
+  late final GeneratedColumn<int> timeLimitMs = GeneratedColumn<int>(
+      'time_limit_ms', aliasedName, true,
+      check: () => ComparableExpr(timeLimitMs).isBiggerThanValue(0),
+      type: DriftSqlType.int,
+      requiredDuringInsert: false);
+  static const VerificationMeta _itemIdsJsonMeta =
+      const VerificationMeta('itemIdsJson');
+  @override
+  late final GeneratedColumn<String> itemIdsJson = GeneratedColumn<String>(
+      'item_ids_json', aliasedName, false,
+      type: DriftSqlType.string, requiredDuringInsert: true);
+  static const VerificationMeta _startedAtMeta =
+      const VerificationMeta('startedAt');
+  @override
+  late final GeneratedColumn<int> startedAt = GeneratedColumn<int>(
+      'started_at', aliasedName, false,
+      type: DriftSqlType.int, requiredDuringInsert: true);
+  static const VerificationMeta _finishedAtMeta =
+      const VerificationMeta('finishedAt');
+  @override
+  late final GeneratedColumn<int> finishedAt = GeneratedColumn<int>(
+      'finished_at', aliasedName, true,
+      type: DriftSqlType.int, requiredDuringInsert: false);
+  @override
+  List<GeneratedColumn> get $columns => [
+        runId,
+        profileId,
+        subtest,
+        timeLimitMs,
+        itemIdsJson,
+        startedAt,
+        finishedAt
+      ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'practice_test_runs';
+  @override
+  VerificationContext validateIntegrity(Insertable<PracticeTestRunRow> instance,
+      {bool isInserting = false}) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('run_id')) {
+      context.handle(
+          _runIdMeta, runId.isAcceptableOrUnknown(data['run_id']!, _runIdMeta));
+    } else if (isInserting) {
+      context.missing(_runIdMeta);
+    }
+    if (data.containsKey('profile_id')) {
+      context.handle(_profileIdMeta,
+          profileId.isAcceptableOrUnknown(data['profile_id']!, _profileIdMeta));
+    } else if (isInserting) {
+      context.missing(_profileIdMeta);
+    }
+    if (data.containsKey('time_limit_ms')) {
+      context.handle(
+          _timeLimitMsMeta,
+          timeLimitMs.isAcceptableOrUnknown(
+              data['time_limit_ms']!, _timeLimitMsMeta));
+    }
+    if (data.containsKey('item_ids_json')) {
+      context.handle(
+          _itemIdsJsonMeta,
+          itemIdsJson.isAcceptableOrUnknown(
+              data['item_ids_json']!, _itemIdsJsonMeta));
+    } else if (isInserting) {
+      context.missing(_itemIdsJsonMeta);
+    }
+    if (data.containsKey('started_at')) {
+      context.handle(_startedAtMeta,
+          startedAt.isAcceptableOrUnknown(data['started_at']!, _startedAtMeta));
+    } else if (isInserting) {
+      context.missing(_startedAtMeta);
+    }
+    if (data.containsKey('finished_at')) {
+      context.handle(
+          _finishedAtMeta,
+          finishedAt.isAcceptableOrUnknown(
+              data['finished_at']!, _finishedAtMeta));
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {runId};
+  @override
+  PracticeTestRunRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return PracticeTestRunRow(
+      runId: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}run_id'])!,
+      profileId: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}profile_id'])!,
+      subtest: $PracticeTestRunsTable.$convertersubtest.fromSql(attachedDatabase
+          .typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}subtest'])!),
+      timeLimitMs: attachedDatabase.typeMapping
+          .read(DriftSqlType.int, data['${effectivePrefix}time_limit_ms']),
+      itemIdsJson: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}item_ids_json'])!,
+      startedAt: attachedDatabase.typeMapping
+          .read(DriftSqlType.int, data['${effectivePrefix}started_at'])!,
+      finishedAt: attachedDatabase.typeMapping
+          .read(DriftSqlType.int, data['${effectivePrefix}finished_at']),
+    );
+  }
+
+  @override
+  $PracticeTestRunsTable createAlias(String alias) {
+    return $PracticeTestRunsTable(attachedDatabase, alias);
+  }
+
+  static TypeConverter<PracticeSubtest, String> $convertersubtest =
+      PracticeSubtest.converter;
+}
+
+class PracticeTestRunRow extends DataClass
+    implements Insertable<PracticeTestRunRow> {
+  final String runId;
+  final String profileId;
+  final PracticeSubtest subtest;
+
+  /// Limite de temps du test chronométré ; null = mode sans chronomètre.
+  final int? timeLimitMs;
+
+  /// Ordre des questions tirées : `["item_id", …]`.
+  final String itemIdsJson;
+  final int startedAt;
+  final int? finishedAt;
+  const PracticeTestRunRow(
+      {required this.runId,
+      required this.profileId,
+      required this.subtest,
+      this.timeLimitMs,
+      required this.itemIdsJson,
+      required this.startedAt,
+      this.finishedAt});
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['run_id'] = Variable<String>(runId);
+    map['profile_id'] = Variable<String>(profileId);
+    {
+      map['subtest'] = Variable<String>(
+          $PracticeTestRunsTable.$convertersubtest.toSql(subtest));
+    }
+    if (!nullToAbsent || timeLimitMs != null) {
+      map['time_limit_ms'] = Variable<int>(timeLimitMs);
+    }
+    map['item_ids_json'] = Variable<String>(itemIdsJson);
+    map['started_at'] = Variable<int>(startedAt);
+    if (!nullToAbsent || finishedAt != null) {
+      map['finished_at'] = Variable<int>(finishedAt);
+    }
+    return map;
+  }
+
+  PracticeTestRunsCompanion toCompanion(bool nullToAbsent) {
+    return PracticeTestRunsCompanion(
+      runId: Value(runId),
+      profileId: Value(profileId),
+      subtest: Value(subtest),
+      timeLimitMs: timeLimitMs == null && nullToAbsent
+          ? const Value.absent()
+          : Value(timeLimitMs),
+      itemIdsJson: Value(itemIdsJson),
+      startedAt: Value(startedAt),
+      finishedAt: finishedAt == null && nullToAbsent
+          ? const Value.absent()
+          : Value(finishedAt),
+    );
+  }
+
+  factory PracticeTestRunRow.fromJson(Map<String, dynamic> json,
+      {ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return PracticeTestRunRow(
+      runId: serializer.fromJson<String>(json['runId']),
+      profileId: serializer.fromJson<String>(json['profileId']),
+      subtest: serializer.fromJson<PracticeSubtest>(json['subtest']),
+      timeLimitMs: serializer.fromJson<int?>(json['timeLimitMs']),
+      itemIdsJson: serializer.fromJson<String>(json['itemIdsJson']),
+      startedAt: serializer.fromJson<int>(json['startedAt']),
+      finishedAt: serializer.fromJson<int?>(json['finishedAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'runId': serializer.toJson<String>(runId),
+      'profileId': serializer.toJson<String>(profileId),
+      'subtest': serializer.toJson<PracticeSubtest>(subtest),
+      'timeLimitMs': serializer.toJson<int?>(timeLimitMs),
+      'itemIdsJson': serializer.toJson<String>(itemIdsJson),
+      'startedAt': serializer.toJson<int>(startedAt),
+      'finishedAt': serializer.toJson<int?>(finishedAt),
+    };
+  }
+
+  PracticeTestRunRow copyWith(
+          {String? runId,
+          String? profileId,
+          PracticeSubtest? subtest,
+          Value<int?> timeLimitMs = const Value.absent(),
+          String? itemIdsJson,
+          int? startedAt,
+          Value<int?> finishedAt = const Value.absent()}) =>
+      PracticeTestRunRow(
+        runId: runId ?? this.runId,
+        profileId: profileId ?? this.profileId,
+        subtest: subtest ?? this.subtest,
+        timeLimitMs: timeLimitMs.present ? timeLimitMs.value : this.timeLimitMs,
+        itemIdsJson: itemIdsJson ?? this.itemIdsJson,
+        startedAt: startedAt ?? this.startedAt,
+        finishedAt: finishedAt.present ? finishedAt.value : this.finishedAt,
+      );
+  PracticeTestRunRow copyWithCompanion(PracticeTestRunsCompanion data) {
+    return PracticeTestRunRow(
+      runId: data.runId.present ? data.runId.value : this.runId,
+      profileId: data.profileId.present ? data.profileId.value : this.profileId,
+      subtest: data.subtest.present ? data.subtest.value : this.subtest,
+      timeLimitMs:
+          data.timeLimitMs.present ? data.timeLimitMs.value : this.timeLimitMs,
+      itemIdsJson:
+          data.itemIdsJson.present ? data.itemIdsJson.value : this.itemIdsJson,
+      startedAt: data.startedAt.present ? data.startedAt.value : this.startedAt,
+      finishedAt:
+          data.finishedAt.present ? data.finishedAt.value : this.finishedAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('PracticeTestRunRow(')
+          ..write('runId: $runId, ')
+          ..write('profileId: $profileId, ')
+          ..write('subtest: $subtest, ')
+          ..write('timeLimitMs: $timeLimitMs, ')
+          ..write('itemIdsJson: $itemIdsJson, ')
+          ..write('startedAt: $startedAt, ')
+          ..write('finishedAt: $finishedAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(runId, profileId, subtest, timeLimitMs,
+      itemIdsJson, startedAt, finishedAt);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is PracticeTestRunRow &&
+          other.runId == this.runId &&
+          other.profileId == this.profileId &&
+          other.subtest == this.subtest &&
+          other.timeLimitMs == this.timeLimitMs &&
+          other.itemIdsJson == this.itemIdsJson &&
+          other.startedAt == this.startedAt &&
+          other.finishedAt == this.finishedAt);
+}
+
+class PracticeTestRunsCompanion extends UpdateCompanion<PracticeTestRunRow> {
+  final Value<String> runId;
+  final Value<String> profileId;
+  final Value<PracticeSubtest> subtest;
+  final Value<int?> timeLimitMs;
+  final Value<String> itemIdsJson;
+  final Value<int> startedAt;
+  final Value<int?> finishedAt;
+  final Value<int> rowid;
+  const PracticeTestRunsCompanion({
+    this.runId = const Value.absent(),
+    this.profileId = const Value.absent(),
+    this.subtest = const Value.absent(),
+    this.timeLimitMs = const Value.absent(),
+    this.itemIdsJson = const Value.absent(),
+    this.startedAt = const Value.absent(),
+    this.finishedAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  PracticeTestRunsCompanion.insert({
+    required String runId,
+    required String profileId,
+    required PracticeSubtest subtest,
+    this.timeLimitMs = const Value.absent(),
+    required String itemIdsJson,
+    required int startedAt,
+    this.finishedAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  })  : runId = Value(runId),
+        profileId = Value(profileId),
+        subtest = Value(subtest),
+        itemIdsJson = Value(itemIdsJson),
+        startedAt = Value(startedAt);
+  static Insertable<PracticeTestRunRow> custom({
+    Expression<String>? runId,
+    Expression<String>? profileId,
+    Expression<String>? subtest,
+    Expression<int>? timeLimitMs,
+    Expression<String>? itemIdsJson,
+    Expression<int>? startedAt,
+    Expression<int>? finishedAt,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (runId != null) 'run_id': runId,
+      if (profileId != null) 'profile_id': profileId,
+      if (subtest != null) 'subtest': subtest,
+      if (timeLimitMs != null) 'time_limit_ms': timeLimitMs,
+      if (itemIdsJson != null) 'item_ids_json': itemIdsJson,
+      if (startedAt != null) 'started_at': startedAt,
+      if (finishedAt != null) 'finished_at': finishedAt,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  PracticeTestRunsCompanion copyWith(
+      {Value<String>? runId,
+      Value<String>? profileId,
+      Value<PracticeSubtest>? subtest,
+      Value<int?>? timeLimitMs,
+      Value<String>? itemIdsJson,
+      Value<int>? startedAt,
+      Value<int?>? finishedAt,
+      Value<int>? rowid}) {
+    return PracticeTestRunsCompanion(
+      runId: runId ?? this.runId,
+      profileId: profileId ?? this.profileId,
+      subtest: subtest ?? this.subtest,
+      timeLimitMs: timeLimitMs ?? this.timeLimitMs,
+      itemIdsJson: itemIdsJson ?? this.itemIdsJson,
+      startedAt: startedAt ?? this.startedAt,
+      finishedAt: finishedAt ?? this.finishedAt,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (runId.present) {
+      map['run_id'] = Variable<String>(runId.value);
+    }
+    if (profileId.present) {
+      map['profile_id'] = Variable<String>(profileId.value);
+    }
+    if (subtest.present) {
+      map['subtest'] = Variable<String>(
+          $PracticeTestRunsTable.$convertersubtest.toSql(subtest.value));
+    }
+    if (timeLimitMs.present) {
+      map['time_limit_ms'] = Variable<int>(timeLimitMs.value);
+    }
+    if (itemIdsJson.present) {
+      map['item_ids_json'] = Variable<String>(itemIdsJson.value);
+    }
+    if (startedAt.present) {
+      map['started_at'] = Variable<int>(startedAt.value);
+    }
+    if (finishedAt.present) {
+      map['finished_at'] = Variable<int>(finishedAt.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('PracticeTestRunsCompanion(')
+          ..write('runId: $runId, ')
+          ..write('profileId: $profileId, ')
+          ..write('subtest: $subtest, ')
+          ..write('timeLimitMs: $timeLimitMs, ')
+          ..write('itemIdsJson: $itemIdsJson, ')
+          ..write('startedAt: $startedAt, ')
+          ..write('finishedAt: $finishedAt, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
 class $AttemptEventsTable extends AttemptEvents
     with TableInfo<$AttemptEventsTable, AttemptEventRow> {
   @override
@@ -4038,6 +4806,15 @@ class $AttemptEventsTable extends AttemptEvents
   late final GeneratedColumn<int> recordedAt = GeneratedColumn<int>(
       'recorded_at', aliasedName, false,
       type: DriftSqlType.int, requiredDuringInsert: true);
+  static const VerificationMeta _testRunIdMeta =
+      const VerificationMeta('testRunId');
+  @override
+  late final GeneratedColumn<String> testRunId = GeneratedColumn<String>(
+      'test_run_id', aliasedName, true,
+      type: DriftSqlType.string,
+      requiredDuringInsert: false,
+      defaultConstraints: GeneratedColumn.constraintIsAlways(
+          'REFERENCES practice_test_runs (run_id) ON DELETE SET NULL'));
   @override
   List<GeneratedColumn> get $columns => [
         eventId,
@@ -4049,7 +4826,8 @@ class $AttemptEventsTable extends AttemptEvents
         detectedMisconceptionId,
         durationMs,
         isTutoredSession,
-        recordedAt
+        recordedAt,
+        testRunId
       ];
   @override
   String get aliasedName => _alias ?? actualTableName;
@@ -4128,6 +4906,12 @@ class $AttemptEventsTable extends AttemptEvents
     } else if (isInserting) {
       context.missing(_recordedAtMeta);
     }
+    if (data.containsKey('test_run_id')) {
+      context.handle(
+          _testRunIdMeta,
+          testRunId.isAcceptableOrUnknown(
+              data['test_run_id']!, _testRunIdMeta));
+    }
     return context;
   }
 
@@ -4159,6 +4943,8 @@ class $AttemptEventsTable extends AttemptEvents
           DriftSqlType.bool, data['${effectivePrefix}is_tutored_session'])!,
       recordedAt: attachedDatabase.typeMapping
           .read(DriftSqlType.int, data['${effectivePrefix}recorded_at'])!,
+      testRunId: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}test_run_id']),
     );
   }
 
@@ -4179,6 +4965,9 @@ class AttemptEventRow extends DataClass implements Insertable<AttemptEventRow> {
   final int durationMs;
   final bool isTutoredSession;
   final int recordedAt;
+
+  /// Test blanc auquel appartient la tentative (schéma 5) ; null hors test.
+  final String? testRunId;
   const AttemptEventRow(
       {required this.eventId,
       required this.profileId,
@@ -4189,7 +4978,8 @@ class AttemptEventRow extends DataClass implements Insertable<AttemptEventRow> {
       this.detectedMisconceptionId,
       required this.durationMs,
       required this.isTutoredSession,
-      required this.recordedAt});
+      required this.recordedAt,
+      this.testRunId});
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
     final map = <String, Expression>{};
@@ -4206,6 +4996,9 @@ class AttemptEventRow extends DataClass implements Insertable<AttemptEventRow> {
     map['duration_ms'] = Variable<int>(durationMs);
     map['is_tutored_session'] = Variable<bool>(isTutoredSession);
     map['recorded_at'] = Variable<int>(recordedAt);
+    if (!nullToAbsent || testRunId != null) {
+      map['test_run_id'] = Variable<String>(testRunId);
+    }
     return map;
   }
 
@@ -4223,6 +5016,9 @@ class AttemptEventRow extends DataClass implements Insertable<AttemptEventRow> {
       durationMs: Value(durationMs),
       isTutoredSession: Value(isTutoredSession),
       recordedAt: Value(recordedAt),
+      testRunId: testRunId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(testRunId),
     );
   }
 
@@ -4242,6 +5038,7 @@ class AttemptEventRow extends DataClass implements Insertable<AttemptEventRow> {
       durationMs: serializer.fromJson<int>(json['durationMs']),
       isTutoredSession: serializer.fromJson<bool>(json['isTutoredSession']),
       recordedAt: serializer.fromJson<int>(json['recordedAt']),
+      testRunId: serializer.fromJson<String?>(json['testRunId']),
     );
   }
   @override
@@ -4259,6 +5056,7 @@ class AttemptEventRow extends DataClass implements Insertable<AttemptEventRow> {
       'durationMs': serializer.toJson<int>(durationMs),
       'isTutoredSession': serializer.toJson<bool>(isTutoredSession),
       'recordedAt': serializer.toJson<int>(recordedAt),
+      'testRunId': serializer.toJson<String?>(testRunId),
     };
   }
 
@@ -4272,7 +5070,8 @@ class AttemptEventRow extends DataClass implements Insertable<AttemptEventRow> {
           Value<String?> detectedMisconceptionId = const Value.absent(),
           int? durationMs,
           bool? isTutoredSession,
-          int? recordedAt}) =>
+          int? recordedAt,
+          Value<String?> testRunId = const Value.absent()}) =>
       AttemptEventRow(
         eventId: eventId ?? this.eventId,
         profileId: profileId ?? this.profileId,
@@ -4286,6 +5085,7 @@ class AttemptEventRow extends DataClass implements Insertable<AttemptEventRow> {
         durationMs: durationMs ?? this.durationMs,
         isTutoredSession: isTutoredSession ?? this.isTutoredSession,
         recordedAt: recordedAt ?? this.recordedAt,
+        testRunId: testRunId.present ? testRunId.value : this.testRunId,
       );
   AttemptEventRow copyWithCompanion(AttemptEventsCompanion data) {
     return AttemptEventRow(
@@ -4307,6 +5107,7 @@ class AttemptEventRow extends DataClass implements Insertable<AttemptEventRow> {
           : this.isTutoredSession,
       recordedAt:
           data.recordedAt.present ? data.recordedAt.value : this.recordedAt,
+      testRunId: data.testRunId.present ? data.testRunId.value : this.testRunId,
     );
   }
 
@@ -4322,7 +5123,8 @@ class AttemptEventRow extends DataClass implements Insertable<AttemptEventRow> {
           ..write('detectedMisconceptionId: $detectedMisconceptionId, ')
           ..write('durationMs: $durationMs, ')
           ..write('isTutoredSession: $isTutoredSession, ')
-          ..write('recordedAt: $recordedAt')
+          ..write('recordedAt: $recordedAt, ')
+          ..write('testRunId: $testRunId')
           ..write(')'))
         .toString();
   }
@@ -4338,7 +5140,8 @@ class AttemptEventRow extends DataClass implements Insertable<AttemptEventRow> {
       detectedMisconceptionId,
       durationMs,
       isTutoredSession,
-      recordedAt);
+      recordedAt,
+      testRunId);
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
@@ -4352,7 +5155,8 @@ class AttemptEventRow extends DataClass implements Insertable<AttemptEventRow> {
           other.detectedMisconceptionId == this.detectedMisconceptionId &&
           other.durationMs == this.durationMs &&
           other.isTutoredSession == this.isTutoredSession &&
-          other.recordedAt == this.recordedAt);
+          other.recordedAt == this.recordedAt &&
+          other.testRunId == this.testRunId);
 }
 
 class AttemptEventsCompanion extends UpdateCompanion<AttemptEventRow> {
@@ -4366,6 +5170,7 @@ class AttemptEventsCompanion extends UpdateCompanion<AttemptEventRow> {
   final Value<int> durationMs;
   final Value<bool> isTutoredSession;
   final Value<int> recordedAt;
+  final Value<String?> testRunId;
   final Value<int> rowid;
   const AttemptEventsCompanion({
     this.eventId = const Value.absent(),
@@ -4378,6 +5183,7 @@ class AttemptEventsCompanion extends UpdateCompanion<AttemptEventRow> {
     this.durationMs = const Value.absent(),
     this.isTutoredSession = const Value.absent(),
     this.recordedAt = const Value.absent(),
+    this.testRunId = const Value.absent(),
     this.rowid = const Value.absent(),
   });
   AttemptEventsCompanion.insert({
@@ -4391,6 +5197,7 @@ class AttemptEventsCompanion extends UpdateCompanion<AttemptEventRow> {
     required int durationMs,
     this.isTutoredSession = const Value.absent(),
     required int recordedAt,
+    this.testRunId = const Value.absent(),
     this.rowid = const Value.absent(),
   })  : eventId = Value(eventId),
         profileId = Value(profileId),
@@ -4411,6 +5218,7 @@ class AttemptEventsCompanion extends UpdateCompanion<AttemptEventRow> {
     Expression<int>? durationMs,
     Expression<bool>? isTutoredSession,
     Expression<int>? recordedAt,
+    Expression<String>? testRunId,
     Expression<int>? rowid,
   }) {
     return RawValuesInsertable({
@@ -4426,6 +5234,7 @@ class AttemptEventsCompanion extends UpdateCompanion<AttemptEventRow> {
       if (durationMs != null) 'duration_ms': durationMs,
       if (isTutoredSession != null) 'is_tutored_session': isTutoredSession,
       if (recordedAt != null) 'recorded_at': recordedAt,
+      if (testRunId != null) 'test_run_id': testRunId,
       if (rowid != null) 'rowid': rowid,
     });
   }
@@ -4441,6 +5250,7 @@ class AttemptEventsCompanion extends UpdateCompanion<AttemptEventRow> {
       Value<int>? durationMs,
       Value<bool>? isTutoredSession,
       Value<int>? recordedAt,
+      Value<String?>? testRunId,
       Value<int>? rowid}) {
     return AttemptEventsCompanion(
       eventId: eventId ?? this.eventId,
@@ -4454,6 +5264,7 @@ class AttemptEventsCompanion extends UpdateCompanion<AttemptEventRow> {
       durationMs: durationMs ?? this.durationMs,
       isTutoredSession: isTutoredSession ?? this.isTutoredSession,
       recordedAt: recordedAt ?? this.recordedAt,
+      testRunId: testRunId ?? this.testRunId,
       rowid: rowid ?? this.rowid,
     );
   }
@@ -4493,6 +5304,9 @@ class AttemptEventsCompanion extends UpdateCompanion<AttemptEventRow> {
     if (recordedAt.present) {
       map['recorded_at'] = Variable<int>(recordedAt.value);
     }
+    if (testRunId.present) {
+      map['test_run_id'] = Variable<String>(testRunId.value);
+    }
     if (rowid.present) {
       map['rowid'] = Variable<int>(rowid.value);
     }
@@ -4512,6 +5326,7 @@ class AttemptEventsCompanion extends UpdateCompanion<AttemptEventRow> {
           ..write('durationMs: $durationMs, ')
           ..write('isTutoredSession: $isTutoredSession, ')
           ..write('recordedAt: $recordedAt, ')
+          ..write('testRunId: $testRunId, ')
           ..write('rowid: $rowid')
           ..write(')'))
         .toString();
@@ -5949,6 +6764,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
   late final $LearnerProfilesTable learnerProfiles =
       $LearnerProfilesTable(this);
   late final $ConceptsTable concepts = $ConceptsTable(this);
+  late final $TrackConceptsTable trackConcepts = $TrackConceptsTable(this);
   late final $ConceptDependenciesTable conceptDependencies =
       $ConceptDependenciesTable(this);
   late final $ItemsTable items = $ItemsTable(this);
@@ -5956,6 +6772,8 @@ abstract class _$AppDatabase extends GeneratedDatabase {
   late final $MisconceptionsTable misconceptions = $MisconceptionsTable(this);
   late final $GlossaryTermsTable glossaryTerms = $GlossaryTermsTable(this);
   late final $ReviewStatesTable reviewStates = $ReviewStatesTable(this);
+  late final $PracticeTestRunsTable practiceTestRuns =
+      $PracticeTestRunsTable(this);
   late final $AttemptEventsTable attemptEvents = $AttemptEventsTable(this);
   late final $ActiveSessionSnapshotsTable activeSessionSnapshots =
       $ActiveSessionSnapshotsTable(this);
@@ -5973,12 +6791,14 @@ abstract class _$AppDatabase extends GeneratedDatabase {
         parentSettings,
         learnerProfiles,
         concepts,
+        trackConcepts,
         conceptDependencies,
         items,
         itemSteps,
         misconceptions,
         glossaryTerms,
         reviewStates,
+        practiceTestRuns,
         attemptEvents,
         activeSessionSnapshots,
         kudos,
@@ -5988,6 +6808,13 @@ abstract class _$AppDatabase extends GeneratedDatabase {
   @override
   StreamQueryUpdateRules get streamUpdateRules => const StreamQueryUpdateRules(
         [
+          WritePropagation(
+            on: TableUpdateQuery.onTableName('concepts',
+                limitUpdateKind: UpdateKind.delete),
+            result: [
+              TableUpdate('track_concepts', kind: UpdateKind.delete),
+            ],
+          ),
           WritePropagation(
             on: TableUpdateQuery.onTableName('concepts',
                 limitUpdateKind: UpdateKind.delete),
@@ -6041,6 +6868,13 @@ abstract class _$AppDatabase extends GeneratedDatabase {
             on: TableUpdateQuery.onTableName('learner_profiles',
                 limitUpdateKind: UpdateKind.delete),
             result: [
+              TableUpdate('practice_test_runs', kind: UpdateKind.delete),
+            ],
+          ),
+          WritePropagation(
+            on: TableUpdateQuery.onTableName('learner_profiles',
+                limitUpdateKind: UpdateKind.delete),
+            result: [
               TableUpdate('attempt_events', kind: UpdateKind.delete),
             ],
           ),
@@ -6049,6 +6883,13 @@ abstract class _$AppDatabase extends GeneratedDatabase {
                 limitUpdateKind: UpdateKind.delete),
             result: [
               TableUpdate('attempt_events', kind: UpdateKind.delete),
+            ],
+          ),
+          WritePropagation(
+            on: TableUpdateQuery.onTableName('practice_test_runs',
+                limitUpdateKind: UpdateKind.delete),
+            result: [
+              TableUpdate('attempt_events', kind: UpdateKind.update),
             ],
           ),
           WritePropagation(
@@ -6281,6 +7122,7 @@ typedef $$LearnerProfilesTableCreateCompanionBuilder = LearnerProfilesCompanion
   required int createdAt,
   Value<String> assignedConceptIdsJson,
   Value<int?> weeklyClassGoal,
+  Value<LearningTrack> learningTrack,
   Value<int> rowid,
 });
 typedef $$LearnerProfilesTableUpdateCompanionBuilder = LearnerProfilesCompanion
@@ -6300,6 +7142,7 @@ typedef $$LearnerProfilesTableUpdateCompanionBuilder = LearnerProfilesCompanion
   Value<int> createdAt,
   Value<String> assignedConceptIdsJson,
   Value<int?> weeklyClassGoal,
+  Value<LearningTrack> learningTrack,
   Value<int> rowid,
 });
 
@@ -6320,6 +7163,24 @@ final class $$LearnerProfilesTableReferences extends BaseReferences<
             .sqlEquals($_itemColumn<String>('profile_id')!));
 
     final cache = $_typedResult.readTableOrNull(_reviewStatesRefsTable($_db));
+    return ProcessedTableManager(
+        manager.$state.copyWith(prefetchedData: cache));
+  }
+
+  static MultiTypedResultKey<$PracticeTestRunsTable, List<PracticeTestRunRow>>
+      _practiceTestRunsRefsTable(_$AppDatabase db) =>
+          MultiTypedResultKey.fromTable(db.practiceTestRuns,
+              aliasName: $_aliasNameGenerator(
+                  db.learnerProfiles.profileId, db.practiceTestRuns.profileId));
+
+  $$PracticeTestRunsTableProcessedTableManager get practiceTestRunsRefs {
+    final manager =
+        $$PracticeTestRunsTableTableManager($_db, $_db.practiceTestRuns).filter(
+            (f) => f.profileId.profileId
+                .sqlEquals($_itemColumn<String>('profile_id')!));
+
+    final cache =
+        $_typedResult.readTableOrNull(_practiceTestRunsRefsTable($_db));
     return ProcessedTableManager(
         manager.$state.copyWith(prefetchedData: cache));
   }
@@ -6447,6 +7308,11 @@ class $$LearnerProfilesTableFilterComposer
       column: $table.weeklyClassGoal,
       builder: (column) => ColumnFilters(column));
 
+  ColumnWithTypeConverterFilters<LearningTrack, LearningTrack, String>
+      get learningTrack => $composableBuilder(
+          column: $table.learningTrack,
+          builder: (column) => ColumnWithTypeConverterFilters(column));
+
   Expression<bool> reviewStatesRefs(
       Expression<bool> Function($$ReviewStatesTableFilterComposer f) f) {
     final $$ReviewStatesTableFilterComposer composer = $composerBuilder(
@@ -6460,6 +7326,27 @@ class $$LearnerProfilesTableFilterComposer
             $$ReviewStatesTableFilterComposer(
               $db: $db,
               $table: $db.reviewStates,
+              $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+              joinBuilder: joinBuilder,
+              $removeJoinBuilderFromRootComposer:
+                  $removeJoinBuilderFromRootComposer,
+            ));
+    return f(composer);
+  }
+
+  Expression<bool> practiceTestRunsRefs(
+      Expression<bool> Function($$PracticeTestRunsTableFilterComposer f) f) {
+    final $$PracticeTestRunsTableFilterComposer composer = $composerBuilder(
+        composer: this,
+        getCurrentColumn: (t) => t.profileId,
+        referencedTable: $db.practiceTestRuns,
+        getReferencedColumn: (t) => t.profileId,
+        builder: (joinBuilder,
+                {$addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer}) =>
+            $$PracticeTestRunsTableFilterComposer(
+              $db: $db,
+              $table: $db.practiceTestRuns,
               $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
               joinBuilder: joinBuilder,
               $removeJoinBuilderFromRootComposer:
@@ -6595,6 +7482,10 @@ class $$LearnerProfilesTableOrderingComposer
   ColumnOrderings<int> get weeklyClassGoal => $composableBuilder(
       column: $table.weeklyClassGoal,
       builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get learningTrack => $composableBuilder(
+      column: $table.learningTrack,
+      builder: (column) => ColumnOrderings(column));
 }
 
 class $$LearnerProfilesTableAnnotationComposer
@@ -6653,6 +7544,10 @@ class $$LearnerProfilesTableAnnotationComposer
   GeneratedColumn<int> get weeklyClassGoal => $composableBuilder(
       column: $table.weeklyClassGoal, builder: (column) => column);
 
+  GeneratedColumnWithTypeConverter<LearningTrack, String> get learningTrack =>
+      $composableBuilder(
+          column: $table.learningTrack, builder: (column) => column);
+
   Expression<T> reviewStatesRefs<T extends Object>(
       Expression<T> Function($$ReviewStatesTableAnnotationComposer a) f) {
     final $$ReviewStatesTableAnnotationComposer composer = $composerBuilder(
@@ -6666,6 +7561,27 @@ class $$LearnerProfilesTableAnnotationComposer
             $$ReviewStatesTableAnnotationComposer(
               $db: $db,
               $table: $db.reviewStates,
+              $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+              joinBuilder: joinBuilder,
+              $removeJoinBuilderFromRootComposer:
+                  $removeJoinBuilderFromRootComposer,
+            ));
+    return f(composer);
+  }
+
+  Expression<T> practiceTestRunsRefs<T extends Object>(
+      Expression<T> Function($$PracticeTestRunsTableAnnotationComposer a) f) {
+    final $$PracticeTestRunsTableAnnotationComposer composer = $composerBuilder(
+        composer: this,
+        getCurrentColumn: (t) => t.profileId,
+        referencedTable: $db.practiceTestRuns,
+        getReferencedColumn: (t) => t.profileId,
+        builder: (joinBuilder,
+                {$addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer}) =>
+            $$PracticeTestRunsTableAnnotationComposer(
+              $db: $db,
+              $table: $db.practiceTestRuns,
               $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
               joinBuilder: joinBuilder,
               $removeJoinBuilderFromRootComposer:
@@ -6755,6 +7671,7 @@ class $$LearnerProfilesTableTableManager extends RootTableManager<
     LearnerProfileRow,
     PrefetchHooks Function(
         {bool reviewStatesRefs,
+        bool practiceTestRunsRefs,
         bool attemptEventsRefs,
         bool activeSessionSnapshotsRefs,
         bool classProgressImportsRefs})> {
@@ -6785,6 +7702,7 @@ class $$LearnerProfilesTableTableManager extends RootTableManager<
             Value<int> createdAt = const Value.absent(),
             Value<String> assignedConceptIdsJson = const Value.absent(),
             Value<int?> weeklyClassGoal = const Value.absent(),
+            Value<LearningTrack> learningTrack = const Value.absent(),
             Value<int> rowid = const Value.absent(),
           }) =>
               LearnerProfilesCompanion(
@@ -6803,6 +7721,7 @@ class $$LearnerProfilesTableTableManager extends RootTableManager<
             createdAt: createdAt,
             assignedConceptIdsJson: assignedConceptIdsJson,
             weeklyClassGoal: weeklyClassGoal,
+            learningTrack: learningTrack,
             rowid: rowid,
           ),
           createCompanionCallback: ({
@@ -6821,6 +7740,7 @@ class $$LearnerProfilesTableTableManager extends RootTableManager<
             required int createdAt,
             Value<String> assignedConceptIdsJson = const Value.absent(),
             Value<int?> weeklyClassGoal = const Value.absent(),
+            Value<LearningTrack> learningTrack = const Value.absent(),
             Value<int> rowid = const Value.absent(),
           }) =>
               LearnerProfilesCompanion.insert(
@@ -6839,6 +7759,7 @@ class $$LearnerProfilesTableTableManager extends RootTableManager<
             createdAt: createdAt,
             assignedConceptIdsJson: assignedConceptIdsJson,
             weeklyClassGoal: weeklyClassGoal,
+            learningTrack: learningTrack,
             rowid: rowid,
           ),
           withReferenceMapper: (p0) => p0
@@ -6849,6 +7770,7 @@ class $$LearnerProfilesTableTableManager extends RootTableManager<
               .toList(),
           prefetchHooksCallback: (
               {reviewStatesRefs = false,
+              practiceTestRunsRefs = false,
               attemptEventsRefs = false,
               activeSessionSnapshotsRefs = false,
               classProgressImportsRefs = false}) {
@@ -6856,6 +7778,7 @@ class $$LearnerProfilesTableTableManager extends RootTableManager<
               db: db,
               explicitlyWatchedTables: [
                 if (reviewStatesRefs) db.reviewStates,
+                if (practiceTestRunsRefs) db.practiceTestRuns,
                 if (attemptEventsRefs) db.attemptEvents,
                 if (activeSessionSnapshotsRefs) db.activeSessionSnapshots,
                 if (classProgressImportsRefs) db.classProgressImports
@@ -6872,6 +7795,19 @@ class $$LearnerProfilesTableTableManager extends RootTableManager<
                         managerFromTypedResult: (p0) =>
                             $$LearnerProfilesTableReferences(db, table, p0)
                                 .reviewStatesRefs,
+                        referencedItemsForCurrentItem:
+                            (item, referencedItems) => referencedItems
+                                .where((e) => e.profileId == item.profileId),
+                        typedResults: items),
+                  if (practiceTestRunsRefs)
+                    await $_getPrefetchedData<LearnerProfileRow,
+                            $LearnerProfilesTable, PracticeTestRunRow>(
+                        currentTable: table,
+                        referencedTable: $$LearnerProfilesTableReferences
+                            ._practiceTestRunsRefsTable(db),
+                        managerFromTypedResult: (p0) =>
+                            $$LearnerProfilesTableReferences(db, table, p0)
+                                .practiceTestRunsRefs,
                         referencedItemsForCurrentItem:
                             (item, referencedItems) => referencedItems
                                 .where((e) => e.profileId == item.profileId),
@@ -6935,6 +7871,7 @@ typedef $$LearnerProfilesTableProcessedTableManager = ProcessedTableManager<
     LearnerProfileRow,
     PrefetchHooks Function(
         {bool reviewStatesRefs,
+        bool practiceTestRunsRefs,
         bool attemptEventsRefs,
         bool activeSessionSnapshotsRefs,
         bool classProgressImportsRefs})>;
@@ -6947,6 +7884,7 @@ typedef $$ConceptsTableCreateCompanionBuilder = ConceptsCompanion Function({
   Value<String?> workedExampleI18nJson,
   Value<String?> commonPitfallI18nJson,
   Value<ReviewStatus> lessonReviewStatus,
+  Value<LearningTrack?> exclusiveTrack,
   Value<int> rowid,
 });
 typedef $$ConceptsTableUpdateCompanionBuilder = ConceptsCompanion Function({
@@ -6958,12 +7896,29 @@ typedef $$ConceptsTableUpdateCompanionBuilder = ConceptsCompanion Function({
   Value<String?> workedExampleI18nJson,
   Value<String?> commonPitfallI18nJson,
   Value<ReviewStatus> lessonReviewStatus,
+  Value<LearningTrack?> exclusiveTrack,
   Value<int> rowid,
 });
 
 final class $$ConceptsTableReferences
     extends BaseReferences<_$AppDatabase, $ConceptsTable, ConceptRow> {
   $$ConceptsTableReferences(super.$_db, super.$_table, super.$_typedResult);
+
+  static MultiTypedResultKey<$TrackConceptsTable, List<TrackConceptRow>>
+      _trackConceptsRefsTable(_$AppDatabase db) =>
+          MultiTypedResultKey.fromTable(db.trackConcepts,
+              aliasName: $_aliasNameGenerator(
+                  db.concepts.conceptId, db.trackConcepts.conceptId));
+
+  $$TrackConceptsTableProcessedTableManager get trackConceptsRefs {
+    final manager = $$TrackConceptsTableTableManager($_db, $_db.trackConcepts)
+        .filter((f) => f.conceptId.conceptId
+            .sqlEquals($_itemColumn<String>('concept_id')!));
+
+    final cache = $_typedResult.readTableOrNull(_trackConceptsRefsTable($_db));
+    return ProcessedTableManager(
+        manager.$state.copyWith(prefetchedData: cache));
+  }
 
   static MultiTypedResultKey<$ConceptDependenciesTable,
       List<ConceptDependencyRow>> _dependentLinksTable(
@@ -7086,6 +8041,32 @@ class $$ConceptsTableFilterComposer
       get lessonReviewStatus => $composableBuilder(
           column: $table.lessonReviewStatus,
           builder: (column) => ColumnWithTypeConverterFilters(column));
+
+  ColumnWithTypeConverterFilters<LearningTrack?, LearningTrack, String>
+      get exclusiveTrack => $composableBuilder(
+          column: $table.exclusiveTrack,
+          builder: (column) => ColumnWithTypeConverterFilters(column));
+
+  Expression<bool> trackConceptsRefs(
+      Expression<bool> Function($$TrackConceptsTableFilterComposer f) f) {
+    final $$TrackConceptsTableFilterComposer composer = $composerBuilder(
+        composer: this,
+        getCurrentColumn: (t) => t.conceptId,
+        referencedTable: $db.trackConcepts,
+        getReferencedColumn: (t) => t.conceptId,
+        builder: (joinBuilder,
+                {$addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer}) =>
+            $$TrackConceptsTableFilterComposer(
+              $db: $db,
+              $table: $db.trackConcepts,
+              $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+              joinBuilder: joinBuilder,
+              $removeJoinBuilderFromRootComposer:
+                  $removeJoinBuilderFromRootComposer,
+            ));
+    return f(composer);
+  }
 
   Expression<bool> dependentLinks(
       Expression<bool> Function($$ConceptDependenciesTableFilterComposer f) f) {
@@ -7231,6 +8212,10 @@ class $$ConceptsTableOrderingComposer
   ColumnOrderings<String> get lessonReviewStatus => $composableBuilder(
       column: $table.lessonReviewStatus,
       builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get exclusiveTrack => $composableBuilder(
+      column: $table.exclusiveTrack,
+      builder: (column) => ColumnOrderings(column));
 }
 
 class $$ConceptsTableAnnotationComposer
@@ -7266,6 +8251,31 @@ class $$ConceptsTableAnnotationComposer
   GeneratedColumnWithTypeConverter<ReviewStatus, String>
       get lessonReviewStatus => $composableBuilder(
           column: $table.lessonReviewStatus, builder: (column) => column);
+
+  GeneratedColumnWithTypeConverter<LearningTrack?, String> get exclusiveTrack =>
+      $composableBuilder(
+          column: $table.exclusiveTrack, builder: (column) => column);
+
+  Expression<T> trackConceptsRefs<T extends Object>(
+      Expression<T> Function($$TrackConceptsTableAnnotationComposer a) f) {
+    final $$TrackConceptsTableAnnotationComposer composer = $composerBuilder(
+        composer: this,
+        getCurrentColumn: (t) => t.conceptId,
+        referencedTable: $db.trackConcepts,
+        getReferencedColumn: (t) => t.conceptId,
+        builder: (joinBuilder,
+                {$addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer}) =>
+            $$TrackConceptsTableAnnotationComposer(
+              $db: $db,
+              $table: $db.trackConcepts,
+              $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+              joinBuilder: joinBuilder,
+              $removeJoinBuilderFromRootComposer:
+                  $removeJoinBuilderFromRootComposer,
+            ));
+    return f(composer);
+  }
 
   Expression<T> dependentLinks<T extends Object>(
       Expression<T> Function($$ConceptDependenciesTableAnnotationComposer a)
@@ -7389,7 +8399,8 @@ class $$ConceptsTableTableManager extends RootTableManager<
     (ConceptRow, $$ConceptsTableReferences),
     ConceptRow,
     PrefetchHooks Function(
-        {bool dependentLinks,
+        {bool trackConceptsRefs,
+        bool dependentLinks,
         bool prerequisiteLinks,
         bool itemsRefs,
         bool misconceptionsRefs,
@@ -7413,6 +8424,7 @@ class $$ConceptsTableTableManager extends RootTableManager<
             Value<String?> workedExampleI18nJson = const Value.absent(),
             Value<String?> commonPitfallI18nJson = const Value.absent(),
             Value<ReviewStatus> lessonReviewStatus = const Value.absent(),
+            Value<LearningTrack?> exclusiveTrack = const Value.absent(),
             Value<int> rowid = const Value.absent(),
           }) =>
               ConceptsCompanion(
@@ -7424,6 +8436,7 @@ class $$ConceptsTableTableManager extends RootTableManager<
             workedExampleI18nJson: workedExampleI18nJson,
             commonPitfallI18nJson: commonPitfallI18nJson,
             lessonReviewStatus: lessonReviewStatus,
+            exclusiveTrack: exclusiveTrack,
             rowid: rowid,
           ),
           createCompanionCallback: ({
@@ -7435,6 +8448,7 @@ class $$ConceptsTableTableManager extends RootTableManager<
             Value<String?> workedExampleI18nJson = const Value.absent(),
             Value<String?> commonPitfallI18nJson = const Value.absent(),
             Value<ReviewStatus> lessonReviewStatus = const Value.absent(),
+            Value<LearningTrack?> exclusiveTrack = const Value.absent(),
             Value<int> rowid = const Value.absent(),
           }) =>
               ConceptsCompanion.insert(
@@ -7446,6 +8460,7 @@ class $$ConceptsTableTableManager extends RootTableManager<
             workedExampleI18nJson: workedExampleI18nJson,
             commonPitfallI18nJson: commonPitfallI18nJson,
             lessonReviewStatus: lessonReviewStatus,
+            exclusiveTrack: exclusiveTrack,
             rowid: rowid,
           ),
           withReferenceMapper: (p0) => p0
@@ -7453,7 +8468,8 @@ class $$ConceptsTableTableManager extends RootTableManager<
                   (e.readTable(table), $$ConceptsTableReferences(db, table, e)))
               .toList(),
           prefetchHooksCallback: (
-              {dependentLinks = false,
+              {trackConceptsRefs = false,
+              dependentLinks = false,
               prerequisiteLinks = false,
               itemsRefs = false,
               misconceptionsRefs = false,
@@ -7461,6 +8477,7 @@ class $$ConceptsTableTableManager extends RootTableManager<
             return PrefetchHooks(
               db: db,
               explicitlyWatchedTables: [
+                if (trackConceptsRefs) db.trackConcepts,
                 if (dependentLinks) db.conceptDependencies,
                 if (prerequisiteLinks) db.conceptDependencies,
                 if (itemsRefs) db.items,
@@ -7470,6 +8487,19 @@ class $$ConceptsTableTableManager extends RootTableManager<
               addJoins: null,
               getPrefetchedDataCallback: (items) async {
                 return [
+                  if (trackConceptsRefs)
+                    await $_getPrefetchedData<ConceptRow, $ConceptsTable,
+                            TrackConceptRow>(
+                        currentTable: table,
+                        referencedTable: $$ConceptsTableReferences
+                            ._trackConceptsRefsTable(db),
+                        managerFromTypedResult: (p0) =>
+                            $$ConceptsTableReferences(db, table, p0)
+                                .trackConceptsRefs,
+                        referencedItemsForCurrentItem:
+                            (item, referencedItems) => referencedItems
+                                .where((e) => e.conceptId == item.conceptId),
+                        typedResults: items),
                   if (dependentLinks)
                     await $_getPrefetchedData<ConceptRow, $ConceptsTable,
                             ConceptDependencyRow>(
@@ -7555,11 +8585,262 @@ typedef $$ConceptsTableProcessedTableManager = ProcessedTableManager<
     (ConceptRow, $$ConceptsTableReferences),
     ConceptRow,
     PrefetchHooks Function(
-        {bool dependentLinks,
+        {bool trackConceptsRefs,
+        bool dependentLinks,
         bool prerequisiteLinks,
         bool itemsRefs,
         bool misconceptionsRefs,
         bool reviewStatesRefs})>;
+typedef $$TrackConceptsTableCreateCompanionBuilder = TrackConceptsCompanion
+    Function({
+  required LearningTrack trackId,
+  required String conceptId,
+  required int sequenceOrder,
+  Value<int> rowid,
+});
+typedef $$TrackConceptsTableUpdateCompanionBuilder = TrackConceptsCompanion
+    Function({
+  Value<LearningTrack> trackId,
+  Value<String> conceptId,
+  Value<int> sequenceOrder,
+  Value<int> rowid,
+});
+
+final class $$TrackConceptsTableReferences extends BaseReferences<_$AppDatabase,
+    $TrackConceptsTable, TrackConceptRow> {
+  $$TrackConceptsTableReferences(
+      super.$_db, super.$_table, super.$_typedResult);
+
+  static $ConceptsTable _conceptIdTable(_$AppDatabase db) =>
+      db.concepts.createAlias($_aliasNameGenerator(
+          db.trackConcepts.conceptId, db.concepts.conceptId));
+
+  $$ConceptsTableProcessedTableManager get conceptId {
+    final $_column = $_itemColumn<String>('concept_id')!;
+
+    final manager = $$ConceptsTableTableManager($_db, $_db.concepts)
+        .filter((f) => f.conceptId.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_conceptIdTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(
+        manager.$state.copyWith(prefetchedData: [item]));
+  }
+}
+
+class $$TrackConceptsTableFilterComposer
+    extends Composer<_$AppDatabase, $TrackConceptsTable> {
+  $$TrackConceptsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnWithTypeConverterFilters<LearningTrack, LearningTrack, String>
+      get trackId => $composableBuilder(
+          column: $table.trackId,
+          builder: (column) => ColumnWithTypeConverterFilters(column));
+
+  ColumnFilters<int> get sequenceOrder => $composableBuilder(
+      column: $table.sequenceOrder, builder: (column) => ColumnFilters(column));
+
+  $$ConceptsTableFilterComposer get conceptId {
+    final $$ConceptsTableFilterComposer composer = $composerBuilder(
+        composer: this,
+        getCurrentColumn: (t) => t.conceptId,
+        referencedTable: $db.concepts,
+        getReferencedColumn: (t) => t.conceptId,
+        builder: (joinBuilder,
+                {$addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer}) =>
+            $$ConceptsTableFilterComposer(
+              $db: $db,
+              $table: $db.concepts,
+              $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+              joinBuilder: joinBuilder,
+              $removeJoinBuilderFromRootComposer:
+                  $removeJoinBuilderFromRootComposer,
+            ));
+    return composer;
+  }
+}
+
+class $$TrackConceptsTableOrderingComposer
+    extends Composer<_$AppDatabase, $TrackConceptsTable> {
+  $$TrackConceptsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get trackId => $composableBuilder(
+      column: $table.trackId, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<int> get sequenceOrder => $composableBuilder(
+      column: $table.sequenceOrder,
+      builder: (column) => ColumnOrderings(column));
+
+  $$ConceptsTableOrderingComposer get conceptId {
+    final $$ConceptsTableOrderingComposer composer = $composerBuilder(
+        composer: this,
+        getCurrentColumn: (t) => t.conceptId,
+        referencedTable: $db.concepts,
+        getReferencedColumn: (t) => t.conceptId,
+        builder: (joinBuilder,
+                {$addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer}) =>
+            $$ConceptsTableOrderingComposer(
+              $db: $db,
+              $table: $db.concepts,
+              $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+              joinBuilder: joinBuilder,
+              $removeJoinBuilderFromRootComposer:
+                  $removeJoinBuilderFromRootComposer,
+            ));
+    return composer;
+  }
+}
+
+class $$TrackConceptsTableAnnotationComposer
+    extends Composer<_$AppDatabase, $TrackConceptsTable> {
+  $$TrackConceptsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumnWithTypeConverter<LearningTrack, String> get trackId =>
+      $composableBuilder(column: $table.trackId, builder: (column) => column);
+
+  GeneratedColumn<int> get sequenceOrder => $composableBuilder(
+      column: $table.sequenceOrder, builder: (column) => column);
+
+  $$ConceptsTableAnnotationComposer get conceptId {
+    final $$ConceptsTableAnnotationComposer composer = $composerBuilder(
+        composer: this,
+        getCurrentColumn: (t) => t.conceptId,
+        referencedTable: $db.concepts,
+        getReferencedColumn: (t) => t.conceptId,
+        builder: (joinBuilder,
+                {$addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer}) =>
+            $$ConceptsTableAnnotationComposer(
+              $db: $db,
+              $table: $db.concepts,
+              $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+              joinBuilder: joinBuilder,
+              $removeJoinBuilderFromRootComposer:
+                  $removeJoinBuilderFromRootComposer,
+            ));
+    return composer;
+  }
+}
+
+class $$TrackConceptsTableTableManager extends RootTableManager<
+    _$AppDatabase,
+    $TrackConceptsTable,
+    TrackConceptRow,
+    $$TrackConceptsTableFilterComposer,
+    $$TrackConceptsTableOrderingComposer,
+    $$TrackConceptsTableAnnotationComposer,
+    $$TrackConceptsTableCreateCompanionBuilder,
+    $$TrackConceptsTableUpdateCompanionBuilder,
+    (TrackConceptRow, $$TrackConceptsTableReferences),
+    TrackConceptRow,
+    PrefetchHooks Function({bool conceptId})> {
+  $$TrackConceptsTableTableManager(_$AppDatabase db, $TrackConceptsTable table)
+      : super(TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$TrackConceptsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$TrackConceptsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$TrackConceptsTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback: ({
+            Value<LearningTrack> trackId = const Value.absent(),
+            Value<String> conceptId = const Value.absent(),
+            Value<int> sequenceOrder = const Value.absent(),
+            Value<int> rowid = const Value.absent(),
+          }) =>
+              TrackConceptsCompanion(
+            trackId: trackId,
+            conceptId: conceptId,
+            sequenceOrder: sequenceOrder,
+            rowid: rowid,
+          ),
+          createCompanionCallback: ({
+            required LearningTrack trackId,
+            required String conceptId,
+            required int sequenceOrder,
+            Value<int> rowid = const Value.absent(),
+          }) =>
+              TrackConceptsCompanion.insert(
+            trackId: trackId,
+            conceptId: conceptId,
+            sequenceOrder: sequenceOrder,
+            rowid: rowid,
+          ),
+          withReferenceMapper: (p0) => p0
+              .map((e) => (
+                    e.readTable(table),
+                    $$TrackConceptsTableReferences(db, table, e)
+                  ))
+              .toList(),
+          prefetchHooksCallback: ({conceptId = false}) {
+            return PrefetchHooks(
+              db: db,
+              explicitlyWatchedTables: [],
+              addJoins: <
+                  T extends TableManagerState<
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic>>(state) {
+                if (conceptId) {
+                  state = state.withJoin(
+                    currentTable: table,
+                    currentColumn: table.conceptId,
+                    referencedTable:
+                        $$TrackConceptsTableReferences._conceptIdTable(db),
+                    referencedColumn: $$TrackConceptsTableReferences
+                        ._conceptIdTable(db)
+                        .conceptId,
+                  ) as T;
+                }
+
+                return state;
+              },
+              getPrefetchedDataCallback: (items) async {
+                return [];
+              },
+            );
+          },
+        ));
+}
+
+typedef $$TrackConceptsTableProcessedTableManager = ProcessedTableManager<
+    _$AppDatabase,
+    $TrackConceptsTable,
+    TrackConceptRow,
+    $$TrackConceptsTableFilterComposer,
+    $$TrackConceptsTableOrderingComposer,
+    $$TrackConceptsTableAnnotationComposer,
+    $$TrackConceptsTableCreateCompanionBuilder,
+    $$TrackConceptsTableUpdateCompanionBuilder,
+    (TrackConceptRow, $$TrackConceptsTableReferences),
+    TrackConceptRow,
+    PrefetchHooks Function({bool conceptId})>;
 typedef $$ConceptDependenciesTableCreateCompanionBuilder
     = ConceptDependenciesCompanion Function({
   required String conceptId,
@@ -9650,6 +10931,392 @@ typedef $$ReviewStatesTableProcessedTableManager = ProcessedTableManager<
     (ReviewStateRow, $$ReviewStatesTableReferences),
     ReviewStateRow,
     PrefetchHooks Function({bool profileId, bool conceptId})>;
+typedef $$PracticeTestRunsTableCreateCompanionBuilder
+    = PracticeTestRunsCompanion Function({
+  required String runId,
+  required String profileId,
+  required PracticeSubtest subtest,
+  Value<int?> timeLimitMs,
+  required String itemIdsJson,
+  required int startedAt,
+  Value<int?> finishedAt,
+  Value<int> rowid,
+});
+typedef $$PracticeTestRunsTableUpdateCompanionBuilder
+    = PracticeTestRunsCompanion Function({
+  Value<String> runId,
+  Value<String> profileId,
+  Value<PracticeSubtest> subtest,
+  Value<int?> timeLimitMs,
+  Value<String> itemIdsJson,
+  Value<int> startedAt,
+  Value<int?> finishedAt,
+  Value<int> rowid,
+});
+
+final class $$PracticeTestRunsTableReferences extends BaseReferences<
+    _$AppDatabase, $PracticeTestRunsTable, PracticeTestRunRow> {
+  $$PracticeTestRunsTableReferences(
+      super.$_db, super.$_table, super.$_typedResult);
+
+  static $LearnerProfilesTable _profileIdTable(_$AppDatabase db) =>
+      db.learnerProfiles.createAlias($_aliasNameGenerator(
+          db.practiceTestRuns.profileId, db.learnerProfiles.profileId));
+
+  $$LearnerProfilesTableProcessedTableManager get profileId {
+    final $_column = $_itemColumn<String>('profile_id')!;
+
+    final manager =
+        $$LearnerProfilesTableTableManager($_db, $_db.learnerProfiles)
+            .filter((f) => f.profileId.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_profileIdTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(
+        manager.$state.copyWith(prefetchedData: [item]));
+  }
+
+  static MultiTypedResultKey<$AttemptEventsTable, List<AttemptEventRow>>
+      _attemptEventsRefsTable(_$AppDatabase db) =>
+          MultiTypedResultKey.fromTable(db.attemptEvents,
+              aliasName: $_aliasNameGenerator(
+                  db.practiceTestRuns.runId, db.attemptEvents.testRunId));
+
+  $$AttemptEventsTableProcessedTableManager get attemptEventsRefs {
+    final manager = $$AttemptEventsTableTableManager($_db, $_db.attemptEvents)
+        .filter((f) =>
+            f.testRunId.runId.sqlEquals($_itemColumn<String>('run_id')!));
+
+    final cache = $_typedResult.readTableOrNull(_attemptEventsRefsTable($_db));
+    return ProcessedTableManager(
+        manager.$state.copyWith(prefetchedData: cache));
+  }
+}
+
+class $$PracticeTestRunsTableFilterComposer
+    extends Composer<_$AppDatabase, $PracticeTestRunsTable> {
+  $$PracticeTestRunsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get runId => $composableBuilder(
+      column: $table.runId, builder: (column) => ColumnFilters(column));
+
+  ColumnWithTypeConverterFilters<PracticeSubtest, PracticeSubtest, String>
+      get subtest => $composableBuilder(
+          column: $table.subtest,
+          builder: (column) => ColumnWithTypeConverterFilters(column));
+
+  ColumnFilters<int> get timeLimitMs => $composableBuilder(
+      column: $table.timeLimitMs, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get itemIdsJson => $composableBuilder(
+      column: $table.itemIdsJson, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<int> get startedAt => $composableBuilder(
+      column: $table.startedAt, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<int> get finishedAt => $composableBuilder(
+      column: $table.finishedAt, builder: (column) => ColumnFilters(column));
+
+  $$LearnerProfilesTableFilterComposer get profileId {
+    final $$LearnerProfilesTableFilterComposer composer = $composerBuilder(
+        composer: this,
+        getCurrentColumn: (t) => t.profileId,
+        referencedTable: $db.learnerProfiles,
+        getReferencedColumn: (t) => t.profileId,
+        builder: (joinBuilder,
+                {$addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer}) =>
+            $$LearnerProfilesTableFilterComposer(
+              $db: $db,
+              $table: $db.learnerProfiles,
+              $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+              joinBuilder: joinBuilder,
+              $removeJoinBuilderFromRootComposer:
+                  $removeJoinBuilderFromRootComposer,
+            ));
+    return composer;
+  }
+
+  Expression<bool> attemptEventsRefs(
+      Expression<bool> Function($$AttemptEventsTableFilterComposer f) f) {
+    final $$AttemptEventsTableFilterComposer composer = $composerBuilder(
+        composer: this,
+        getCurrentColumn: (t) => t.runId,
+        referencedTable: $db.attemptEvents,
+        getReferencedColumn: (t) => t.testRunId,
+        builder: (joinBuilder,
+                {$addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer}) =>
+            $$AttemptEventsTableFilterComposer(
+              $db: $db,
+              $table: $db.attemptEvents,
+              $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+              joinBuilder: joinBuilder,
+              $removeJoinBuilderFromRootComposer:
+                  $removeJoinBuilderFromRootComposer,
+            ));
+    return f(composer);
+  }
+}
+
+class $$PracticeTestRunsTableOrderingComposer
+    extends Composer<_$AppDatabase, $PracticeTestRunsTable> {
+  $$PracticeTestRunsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get runId => $composableBuilder(
+      column: $table.runId, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get subtest => $composableBuilder(
+      column: $table.subtest, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<int> get timeLimitMs => $composableBuilder(
+      column: $table.timeLimitMs, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get itemIdsJson => $composableBuilder(
+      column: $table.itemIdsJson, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<int> get startedAt => $composableBuilder(
+      column: $table.startedAt, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<int> get finishedAt => $composableBuilder(
+      column: $table.finishedAt, builder: (column) => ColumnOrderings(column));
+
+  $$LearnerProfilesTableOrderingComposer get profileId {
+    final $$LearnerProfilesTableOrderingComposer composer = $composerBuilder(
+        composer: this,
+        getCurrentColumn: (t) => t.profileId,
+        referencedTable: $db.learnerProfiles,
+        getReferencedColumn: (t) => t.profileId,
+        builder: (joinBuilder,
+                {$addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer}) =>
+            $$LearnerProfilesTableOrderingComposer(
+              $db: $db,
+              $table: $db.learnerProfiles,
+              $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+              joinBuilder: joinBuilder,
+              $removeJoinBuilderFromRootComposer:
+                  $removeJoinBuilderFromRootComposer,
+            ));
+    return composer;
+  }
+}
+
+class $$PracticeTestRunsTableAnnotationComposer
+    extends Composer<_$AppDatabase, $PracticeTestRunsTable> {
+  $$PracticeTestRunsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get runId =>
+      $composableBuilder(column: $table.runId, builder: (column) => column);
+
+  GeneratedColumnWithTypeConverter<PracticeSubtest, String> get subtest =>
+      $composableBuilder(column: $table.subtest, builder: (column) => column);
+
+  GeneratedColumn<int> get timeLimitMs => $composableBuilder(
+      column: $table.timeLimitMs, builder: (column) => column);
+
+  GeneratedColumn<String> get itemIdsJson => $composableBuilder(
+      column: $table.itemIdsJson, builder: (column) => column);
+
+  GeneratedColumn<int> get startedAt =>
+      $composableBuilder(column: $table.startedAt, builder: (column) => column);
+
+  GeneratedColumn<int> get finishedAt => $composableBuilder(
+      column: $table.finishedAt, builder: (column) => column);
+
+  $$LearnerProfilesTableAnnotationComposer get profileId {
+    final $$LearnerProfilesTableAnnotationComposer composer = $composerBuilder(
+        composer: this,
+        getCurrentColumn: (t) => t.profileId,
+        referencedTable: $db.learnerProfiles,
+        getReferencedColumn: (t) => t.profileId,
+        builder: (joinBuilder,
+                {$addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer}) =>
+            $$LearnerProfilesTableAnnotationComposer(
+              $db: $db,
+              $table: $db.learnerProfiles,
+              $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+              joinBuilder: joinBuilder,
+              $removeJoinBuilderFromRootComposer:
+                  $removeJoinBuilderFromRootComposer,
+            ));
+    return composer;
+  }
+
+  Expression<T> attemptEventsRefs<T extends Object>(
+      Expression<T> Function($$AttemptEventsTableAnnotationComposer a) f) {
+    final $$AttemptEventsTableAnnotationComposer composer = $composerBuilder(
+        composer: this,
+        getCurrentColumn: (t) => t.runId,
+        referencedTable: $db.attemptEvents,
+        getReferencedColumn: (t) => t.testRunId,
+        builder: (joinBuilder,
+                {$addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer}) =>
+            $$AttemptEventsTableAnnotationComposer(
+              $db: $db,
+              $table: $db.attemptEvents,
+              $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+              joinBuilder: joinBuilder,
+              $removeJoinBuilderFromRootComposer:
+                  $removeJoinBuilderFromRootComposer,
+            ));
+    return f(composer);
+  }
+}
+
+class $$PracticeTestRunsTableTableManager extends RootTableManager<
+    _$AppDatabase,
+    $PracticeTestRunsTable,
+    PracticeTestRunRow,
+    $$PracticeTestRunsTableFilterComposer,
+    $$PracticeTestRunsTableOrderingComposer,
+    $$PracticeTestRunsTableAnnotationComposer,
+    $$PracticeTestRunsTableCreateCompanionBuilder,
+    $$PracticeTestRunsTableUpdateCompanionBuilder,
+    (PracticeTestRunRow, $$PracticeTestRunsTableReferences),
+    PracticeTestRunRow,
+    PrefetchHooks Function({bool profileId, bool attemptEventsRefs})> {
+  $$PracticeTestRunsTableTableManager(
+      _$AppDatabase db, $PracticeTestRunsTable table)
+      : super(TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$PracticeTestRunsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$PracticeTestRunsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$PracticeTestRunsTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback: ({
+            Value<String> runId = const Value.absent(),
+            Value<String> profileId = const Value.absent(),
+            Value<PracticeSubtest> subtest = const Value.absent(),
+            Value<int?> timeLimitMs = const Value.absent(),
+            Value<String> itemIdsJson = const Value.absent(),
+            Value<int> startedAt = const Value.absent(),
+            Value<int?> finishedAt = const Value.absent(),
+            Value<int> rowid = const Value.absent(),
+          }) =>
+              PracticeTestRunsCompanion(
+            runId: runId,
+            profileId: profileId,
+            subtest: subtest,
+            timeLimitMs: timeLimitMs,
+            itemIdsJson: itemIdsJson,
+            startedAt: startedAt,
+            finishedAt: finishedAt,
+            rowid: rowid,
+          ),
+          createCompanionCallback: ({
+            required String runId,
+            required String profileId,
+            required PracticeSubtest subtest,
+            Value<int?> timeLimitMs = const Value.absent(),
+            required String itemIdsJson,
+            required int startedAt,
+            Value<int?> finishedAt = const Value.absent(),
+            Value<int> rowid = const Value.absent(),
+          }) =>
+              PracticeTestRunsCompanion.insert(
+            runId: runId,
+            profileId: profileId,
+            subtest: subtest,
+            timeLimitMs: timeLimitMs,
+            itemIdsJson: itemIdsJson,
+            startedAt: startedAt,
+            finishedAt: finishedAt,
+            rowid: rowid,
+          ),
+          withReferenceMapper: (p0) => p0
+              .map((e) => (
+                    e.readTable(table),
+                    $$PracticeTestRunsTableReferences(db, table, e)
+                  ))
+              .toList(),
+          prefetchHooksCallback: (
+              {profileId = false, attemptEventsRefs = false}) {
+            return PrefetchHooks(
+              db: db,
+              explicitlyWatchedTables: [
+                if (attemptEventsRefs) db.attemptEvents
+              ],
+              addJoins: <
+                  T extends TableManagerState<
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic>>(state) {
+                if (profileId) {
+                  state = state.withJoin(
+                    currentTable: table,
+                    currentColumn: table.profileId,
+                    referencedTable:
+                        $$PracticeTestRunsTableReferences._profileIdTable(db),
+                    referencedColumn: $$PracticeTestRunsTableReferences
+                        ._profileIdTable(db)
+                        .profileId,
+                  ) as T;
+                }
+
+                return state;
+              },
+              getPrefetchedDataCallback: (items) async {
+                return [
+                  if (attemptEventsRefs)
+                    await $_getPrefetchedData<PracticeTestRunRow,
+                            $PracticeTestRunsTable, AttemptEventRow>(
+                        currentTable: table,
+                        referencedTable: $$PracticeTestRunsTableReferences
+                            ._attemptEventsRefsTable(db),
+                        managerFromTypedResult: (p0) =>
+                            $$PracticeTestRunsTableReferences(db, table, p0)
+                                .attemptEventsRefs,
+                        referencedItemsForCurrentItem:
+                            (item, referencedItems) => referencedItems
+                                .where((e) => e.testRunId == item.runId),
+                        typedResults: items)
+                ];
+              },
+            );
+          },
+        ));
+}
+
+typedef $$PracticeTestRunsTableProcessedTableManager = ProcessedTableManager<
+    _$AppDatabase,
+    $PracticeTestRunsTable,
+    PracticeTestRunRow,
+    $$PracticeTestRunsTableFilterComposer,
+    $$PracticeTestRunsTableOrderingComposer,
+    $$PracticeTestRunsTableAnnotationComposer,
+    $$PracticeTestRunsTableCreateCompanionBuilder,
+    $$PracticeTestRunsTableUpdateCompanionBuilder,
+    (PracticeTestRunRow, $$PracticeTestRunsTableReferences),
+    PracticeTestRunRow,
+    PrefetchHooks Function({bool profileId, bool attemptEventsRefs})>;
 typedef $$AttemptEventsTableCreateCompanionBuilder = AttemptEventsCompanion
     Function({
   required String eventId,
@@ -9662,6 +11329,7 @@ typedef $$AttemptEventsTableCreateCompanionBuilder = AttemptEventsCompanion
   required int durationMs,
   Value<bool> isTutoredSession,
   required int recordedAt,
+  Value<String?> testRunId,
   Value<int> rowid,
 });
 typedef $$AttemptEventsTableUpdateCompanionBuilder = AttemptEventsCompanion
@@ -9676,6 +11344,7 @@ typedef $$AttemptEventsTableUpdateCompanionBuilder = AttemptEventsCompanion
   Value<int> durationMs,
   Value<bool> isTutoredSession,
   Value<int> recordedAt,
+  Value<String?> testRunId,
   Value<int> rowid,
 });
 
@@ -9709,6 +11378,22 @@ final class $$AttemptEventsTableReferences extends BaseReferences<_$AppDatabase,
     final manager = $$ItemsTableTableManager($_db, $_db.items)
         .filter((f) => f.itemId.sqlEquals($_column));
     final item = $_typedResult.readTableOrNull(_itemIdTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(
+        manager.$state.copyWith(prefetchedData: [item]));
+  }
+
+  static $PracticeTestRunsTable _testRunIdTable(_$AppDatabase db) =>
+      db.practiceTestRuns.createAlias($_aliasNameGenerator(
+          db.attemptEvents.testRunId, db.practiceTestRuns.runId));
+
+  $$PracticeTestRunsTableProcessedTableManager? get testRunId {
+    final $_column = $_itemColumn<String>('test_run_id');
+    if ($_column == null) return null;
+    final manager =
+        $$PracticeTestRunsTableTableManager($_db, $_db.practiceTestRuns)
+            .filter((f) => f.runId.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_testRunIdTable($_db));
     if (item == null) return manager;
     return ProcessedTableManager(
         manager.$state.copyWith(prefetchedData: [item]));
@@ -9783,6 +11468,26 @@ class $$AttemptEventsTableFilterComposer
             $$ItemsTableFilterComposer(
               $db: $db,
               $table: $db.items,
+              $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+              joinBuilder: joinBuilder,
+              $removeJoinBuilderFromRootComposer:
+                  $removeJoinBuilderFromRootComposer,
+            ));
+    return composer;
+  }
+
+  $$PracticeTestRunsTableFilterComposer get testRunId {
+    final $$PracticeTestRunsTableFilterComposer composer = $composerBuilder(
+        composer: this,
+        getCurrentColumn: (t) => t.testRunId,
+        referencedTable: $db.practiceTestRuns,
+        getReferencedColumn: (t) => t.runId,
+        builder: (joinBuilder,
+                {$addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer}) =>
+            $$PracticeTestRunsTableFilterComposer(
+              $db: $db,
+              $table: $db.practiceTestRuns,
               $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
               joinBuilder: joinBuilder,
               $removeJoinBuilderFromRootComposer:
@@ -9867,6 +11572,26 @@ class $$AttemptEventsTableOrderingComposer
             ));
     return composer;
   }
+
+  $$PracticeTestRunsTableOrderingComposer get testRunId {
+    final $$PracticeTestRunsTableOrderingComposer composer = $composerBuilder(
+        composer: this,
+        getCurrentColumn: (t) => t.testRunId,
+        referencedTable: $db.practiceTestRuns,
+        getReferencedColumn: (t) => t.runId,
+        builder: (joinBuilder,
+                {$addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer}) =>
+            $$PracticeTestRunsTableOrderingComposer(
+              $db: $db,
+              $table: $db.practiceTestRuns,
+              $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+              joinBuilder: joinBuilder,
+              $removeJoinBuilderFromRootComposer:
+                  $removeJoinBuilderFromRootComposer,
+            ));
+    return composer;
+  }
 }
 
 class $$AttemptEventsTableAnnotationComposer
@@ -9941,6 +11666,26 @@ class $$AttemptEventsTableAnnotationComposer
             ));
     return composer;
   }
+
+  $$PracticeTestRunsTableAnnotationComposer get testRunId {
+    final $$PracticeTestRunsTableAnnotationComposer composer = $composerBuilder(
+        composer: this,
+        getCurrentColumn: (t) => t.testRunId,
+        referencedTable: $db.practiceTestRuns,
+        getReferencedColumn: (t) => t.runId,
+        builder: (joinBuilder,
+                {$addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer}) =>
+            $$PracticeTestRunsTableAnnotationComposer(
+              $db: $db,
+              $table: $db.practiceTestRuns,
+              $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+              joinBuilder: joinBuilder,
+              $removeJoinBuilderFromRootComposer:
+                  $removeJoinBuilderFromRootComposer,
+            ));
+    return composer;
+  }
 }
 
 class $$AttemptEventsTableTableManager extends RootTableManager<
@@ -9954,7 +11699,7 @@ class $$AttemptEventsTableTableManager extends RootTableManager<
     $$AttemptEventsTableUpdateCompanionBuilder,
     (AttemptEventRow, $$AttemptEventsTableReferences),
     AttemptEventRow,
-    PrefetchHooks Function({bool profileId, bool itemId})> {
+    PrefetchHooks Function({bool profileId, bool itemId, bool testRunId})> {
   $$AttemptEventsTableTableManager(_$AppDatabase db, $AttemptEventsTable table)
       : super(TableManagerState(
           db: db,
@@ -9976,6 +11721,7 @@ class $$AttemptEventsTableTableManager extends RootTableManager<
             Value<int> durationMs = const Value.absent(),
             Value<bool> isTutoredSession = const Value.absent(),
             Value<int> recordedAt = const Value.absent(),
+            Value<String?> testRunId = const Value.absent(),
             Value<int> rowid = const Value.absent(),
           }) =>
               AttemptEventsCompanion(
@@ -9989,6 +11735,7 @@ class $$AttemptEventsTableTableManager extends RootTableManager<
             durationMs: durationMs,
             isTutoredSession: isTutoredSession,
             recordedAt: recordedAt,
+            testRunId: testRunId,
             rowid: rowid,
           ),
           createCompanionCallback: ({
@@ -10002,6 +11749,7 @@ class $$AttemptEventsTableTableManager extends RootTableManager<
             required int durationMs,
             Value<bool> isTutoredSession = const Value.absent(),
             required int recordedAt,
+            Value<String?> testRunId = const Value.absent(),
             Value<int> rowid = const Value.absent(),
           }) =>
               AttemptEventsCompanion.insert(
@@ -10015,6 +11763,7 @@ class $$AttemptEventsTableTableManager extends RootTableManager<
             durationMs: durationMs,
             isTutoredSession: isTutoredSession,
             recordedAt: recordedAt,
+            testRunId: testRunId,
             rowid: rowid,
           ),
           withReferenceMapper: (p0) => p0
@@ -10023,7 +11772,8 @@ class $$AttemptEventsTableTableManager extends RootTableManager<
                     $$AttemptEventsTableReferences(db, table, e)
                   ))
               .toList(),
-          prefetchHooksCallback: ({profileId = false, itemId = false}) {
+          prefetchHooksCallback: (
+              {profileId = false, itemId = false, testRunId = false}) {
             return PrefetchHooks(
               db: db,
               explicitlyWatchedTables: [],
@@ -10061,6 +11811,17 @@ class $$AttemptEventsTableTableManager extends RootTableManager<
                         $$AttemptEventsTableReferences._itemIdTable(db).itemId,
                   ) as T;
                 }
+                if (testRunId) {
+                  state = state.withJoin(
+                    currentTable: table,
+                    currentColumn: table.testRunId,
+                    referencedTable:
+                        $$AttemptEventsTableReferences._testRunIdTable(db),
+                    referencedColumn: $$AttemptEventsTableReferences
+                        ._testRunIdTable(db)
+                        .runId,
+                  ) as T;
+                }
 
                 return state;
               },
@@ -10083,7 +11844,7 @@ typedef $$AttemptEventsTableProcessedTableManager = ProcessedTableManager<
     $$AttemptEventsTableUpdateCompanionBuilder,
     (AttemptEventRow, $$AttemptEventsTableReferences),
     AttemptEventRow,
-    PrefetchHooks Function({bool profileId, bool itemId})>;
+    PrefetchHooks Function({bool profileId, bool itemId, bool testRunId})>;
 typedef $$ActiveSessionSnapshotsTableCreateCompanionBuilder
     = ActiveSessionSnapshotsCompanion Function({
   required String profileId,
@@ -11308,6 +13069,8 @@ class $AppDatabaseManager {
       $$LearnerProfilesTableTableManager(_db, _db.learnerProfiles);
   $$ConceptsTableTableManager get concepts =>
       $$ConceptsTableTableManager(_db, _db.concepts);
+  $$TrackConceptsTableTableManager get trackConcepts =>
+      $$TrackConceptsTableTableManager(_db, _db.trackConcepts);
   $$ConceptDependenciesTableTableManager get conceptDependencies =>
       $$ConceptDependenciesTableTableManager(_db, _db.conceptDependencies);
   $$ItemsTableTableManager get items =>
@@ -11320,6 +13083,8 @@ class $AppDatabaseManager {
       $$GlossaryTermsTableTableManager(_db, _db.glossaryTerms);
   $$ReviewStatesTableTableManager get reviewStates =>
       $$ReviewStatesTableTableManager(_db, _db.reviewStates);
+  $$PracticeTestRunsTableTableManager get practiceTestRuns =>
+      $$PracticeTestRunsTableTableManager(_db, _db.practiceTestRuns);
   $$AttemptEventsTableTableManager get attemptEvents =>
       $$AttemptEventsTableTableManager(_db, _db.attemptEvents);
   $$ActiveSessionSnapshotsTableTableManager get activeSessionSnapshots =>

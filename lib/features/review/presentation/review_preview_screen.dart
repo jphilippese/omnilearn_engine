@@ -6,6 +6,7 @@ import '../../../core/database/app_database.dart';
 import '../../../core/l10n/l10n.dart';
 import '../../dimensional_analysis/presentation/da_builder_view.dart';
 import '../../dynamic_balancer/presentation/balancer_view.dart';
+import '../../numeric_response/presentation/numeric_response_view.dart';
 import '../../formula_rebuilder/presentation/formula_rebuilder_view.dart';
 import '../../fraction_model/presentation/fraction_model_view.dart';
 import '../../session/app_session.dart';
@@ -158,6 +159,14 @@ class _ItemPreviewScreenState extends ConsumerState<ItemPreviewScreen> {
           key: key,
           task: task,
           allowHints: !item.purpose.isAssessment,
+          onAttempt: (a) => _attempt(a.isCorrect),
+        ),
+      NumericItemTask(:final task) => NumericResponseView(
+          key: key,
+          task: task,
+          separator: separator,
+          allowHints: !item.purpose.isAssessment,
+          choices: item.purpose == ItemPurpose.mockTest || task.forceChoices,
           onAttempt: (a) => _attempt(a.isCorrect),
         ),
     };

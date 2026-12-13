@@ -84,7 +84,8 @@ class StepSolverStep {
 /// Consigne d'un item `STEP_SOLVER` (FR-4, FR-5).
 ///
 /// `params_json` : `{"variable":"x","a":"3","b":"5","c":"20",
-/// "display":"fraction"|"decimal"}` ; les étapes viennent de `item_steps`.
+/// "display":"fraction"|"decimal", "relation":"="|"<"|"<="|">"|">="}` ;
+/// les étapes viennent de `item_steps`.
 class StepSolverTask {
   StepSolverTask({
     required this.initial,
@@ -137,6 +138,7 @@ class StepSolverTask {
         b: coef('b', fallback: '0'),
         c: coef('c'),
         variable: json['variable'] as String? ?? 'x',
+        relation: EquationRelation.fromCode(json['relation'] ?? '='),
       ),
       steps: steps,
       preferDecimal: display == 'decimal',
@@ -153,4 +155,9 @@ class StepSolverTask {
   late final List<LinearEquation> equations;
 
   Rational get solution => equations.last.c;
+
+  /// Relation de la solution (`x > 3`) ; `=` pour une équation.
+  EquationRelation get solutionRelation => equations.last.relation;
+
+  bool get isInequality => initial.relation.isInequality;
 }

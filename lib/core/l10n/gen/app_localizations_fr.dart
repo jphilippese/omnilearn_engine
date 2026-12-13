@@ -1536,4 +1536,75 @@ class AppLocalizationsFr extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get ssRelationPrompt => 'Choisis le signe :';
+
+  @override
+  String get ssRelLess => 'inférieur à';
+
+  @override
+  String get ssRelLessOrEqual => 'inférieur ou égal à';
+
+  @override
+  String get ssRelGreater => 'supérieur à';
+
+  @override
+  String get ssRelGreaterOrEqual => 'supérieur ou égal à';
+
+  @override
+  String get ssFbNoFlip =>
+      'Tu as multiplié ou divisé par un nombre négatif : le sens de l\'inégalité doit changer.';
+
+  @override
+  String get ssFbWrongRelation =>
+      'Le nombre est juste. Vérifie le sens de l\'inégalité.';
+
+  @override
+  String get nrYourAnswer => 'Ta réponse';
+
+  @override
+  String get nrCoefficientSlot => 'Nombre devant';
+
+  @override
+  String get nrRadicandSlot => 'Nombre sous la racine';
+
+  @override
+  String get nrChoose => 'Choisis une réponse.';
+
+  @override
+  String nrChoiceSemantics(String letter, String value) {
+    return 'Réponse $letter : $value';
+  }
+
+  @override
+  String nrPiSpoken(String coefficient) {
+    return '$coefficient fois pi';
+  }
+
+  @override
+  String nrSqrtSpoken(String coefficient, String radicand) {
+    return '$coefficient fois racine carrée de $radicand';
+  }
+
+  @override
+  String get nrFbStepCompleted => 'Juste ! Question suivante.';
+
+  @override
+  String nrFbSolved(String answer) {
+    return 'Exact : $answer.';
+  }
+
+  @override
+  String get nrFbIncomplete => 'Complète d\'abord ta réponse.';
+
+  @override
+  String get nrFbKnownError =>
+      'Pas tout à fait : cette réponse vient d\'une erreur fréquente. Reprends ta méthode.';
+
+  @override
+  String get nrFbWrong => 'Pas tout à fait. Vérifie ton calcul.';
+
+  @override
+  String get nrNotToScale => 'Figure non à l\'échelle.';
 }

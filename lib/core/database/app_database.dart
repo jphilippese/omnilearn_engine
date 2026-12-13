@@ -17,12 +17,14 @@ part 'app_database.g.dart';
     ParentSettings,
     LearnerProfiles,
     Concepts,
+    TrackConcepts,
     ConceptDependencies,
     Items,
     ItemSteps,
     Misconceptions,
     GlossaryTerms,
     ReviewStates,
+    PracticeTestRuns,
     AttemptEvents,
     ActiveSessionSnapshots,
     Kudos,
@@ -35,7 +37,7 @@ class AppDatabase extends _$AppDatabase {
   AppDatabase(super.executor);
 
   @override
-  int get schemaVersion => 4;
+  int get schemaVersion => 5;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -54,6 +56,9 @@ class AppDatabase extends _$AppDatabase {
           );
           await customStatement(
             'CREATE INDEX idx_kudos_to ON kudos (to_profile_id, seen_at)',
+          );
+          await customStatement(
+            'CREATE INDEX idx_attempts_test_run ON attempt_events (test_run_id)',
           );
         },
         // v2 (T4.7) : Club Famille — table `kudos`, objectif hebdomadaire.
@@ -76,6 +81,7 @@ class AppDatabase extends _$AppDatabase {
           // v4 (Sprint 6) : modes d'utilisation, tranche `ADULT`, devoirs et
           // objectif de classe, résumés `.omniprogress` importés.
           if (from < 4) await _migrateToV4(m);
+          if (from < 5) await _migrateToV5(m, addTrackColumn: from >= 4);
         },
         beforeOpen: (details) async {
           // Réactivées ici après une éventuelle reconstruction de table.
@@ -95,6 +101,9 @@ class AppDatabase extends _$AppDatabase {
         newColumns: [
           learnerProfiles.assignedConceptIdsJson,
           learnerProfiles.weeklyClassGoal,
+          // Reconstruction avec la définition courante : les colonnes
+          // ajoutées depuis (schéma 5) naissent ici avec leur défaut.
+          learnerProfiles.learningTrack,
         ],
       ),
     );
@@ -110,6 +119,30 @@ class AppDatabase extends _$AppDatabase {
     final broken = await customSelect('PRAGMA foreign_key_check').get();
     if (broken.isNotEmpty) {
       throw StateError('Migration v4 : clés étrangères invalides ($broken)');
+    }
+  }
+
+  /// v5 (Sprint A, TA.1a) : parcours dédiés (ASVAB, AFCT), tests blancs,
+  /// gabarit `NUMERIC_RESPONSE`, but `MOCK_TEST`, licence `CC_BY_NC` retirée.
+  /// Les contraintes `CHECK` de `items` changent : la table est reconstruite
+  /// (copie intégrale), clés étrangères suspendues comme en v4. Le contenu
+  /// pédagogique est de toute façon réimporté au démarrage suivant.
+  Future<void> _migrateToV5(Migrator m, {required bool addTrackColumn}) async {
+    await customStatement('PRAGMA foreign_keys = OFF');
+    await m.alterTable(TableMigration(items));
+    if (addTrackColumn) {
+      await m.addColumn(learnerProfiles, learnerProfiles.learningTrack);
+    }
+    await m.addColumn(concepts, concepts.exclusiveTrack);
+    await m.createTable(trackConcepts);
+    await m.createTable(practiceTestRuns);
+    await m.addColumn(attemptEvents, attemptEvents.testRunId);
+    await customStatement(
+      'CREATE INDEX idx_attempts_test_run ON attempt_events (test_run_id)',
+    );
+    final broken = await customSelect('PRAGMA foreign_key_check').get();
+    if (broken.isNotEmpty) {
+      throw StateError('Migration v5 : clés étrangères invalides ($broken)');
     }
   }
 }

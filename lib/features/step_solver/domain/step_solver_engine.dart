@@ -52,6 +52,12 @@ enum StepFeedback {
   /// `3x = 15 → x = 12` : coefficient soustrait au lieu de diviser.
   divideAsSubtract,
 
+  /// Inéquation : × ou ÷ par un négatif sans inverser le sens.
+  inequalityNotFlipped,
+
+  /// Inéquation : sens choisi incorrect (autre cas).
+  wrongRelation,
+
   /// Erreur de calcul non classée.
   wrongResult;
 
@@ -94,11 +100,13 @@ class StepSolverState {
     this.result = NumberEntry.empty,
     this.hintLevel = 0,
     this.lastFeedback,
+    this.relation,
   });
 
   factory StepSolverState.fromJson(Map<String, Object?> json) {
     final op = json['operator'];
     final feedback = json['feedback'];
+    final relation = json['relation'];
     return StepSolverState(
       stepIndex: json['stepIndex'] as int? ?? 0,
       phase: StepPhase.fromCode(json['phase'] as String? ?? 'operation'),
@@ -109,6 +117,7 @@ class StepSolverState {
       lastFeedback: feedback is String
           ? StepFeedback.values.where((f) => f.name == feedback).firstOrNull
           : null,
+      relation: relation is String ? EquationRelation.fromCode(relation) : null,
     );
   }
 
@@ -122,6 +131,10 @@ class StepSolverState {
   final int hintLevel;
   final StepFeedback? lastFeedback;
 
+  /// Sens choisi pour le membre transformé d'une inéquation (phase
+  /// résultat) ; pré-rempli avec le sens actuel.
+  final EquationRelation? relation;
+
   bool get isDone => phase == StepPhase.done;
 
   Map<String, Object?> toJson() => {
@@ -132,6 +145,7 @@ class StepSolverState {
         'result': result.toCanonical(),
         'hintLevel': hintLevel,
         'feedback': lastFeedback?.name,
+        if (relation != null) 'relation': relation!.code,
       };
 
   StepSolverState copyWith({
@@ -144,6 +158,7 @@ class StepSolverState {
     int? hintLevel,
     StepFeedback? lastFeedback,
     bool clearFeedback = false,
+    EquationRelation? relation,
   }) =>
       StepSolverState(
         stepIndex: stepIndex ?? this.stepIndex,
@@ -154,6 +169,7 @@ class StepSolverState {
         result: result ?? this.result,
         hintLevel: hintLevel ?? this.hintLevel,
         lastFeedback: clearFeedback ? null : lastFeedback ?? this.lastFeedback,
+        relation: relation ?? this.relation,
       );
 }
 
@@ -191,6 +207,13 @@ abstract final class StepSolverEngine {
   static StepSolverState editResult(StepSolverState s, NumberEntry entry) =>
       s.copyWith(result: entry, clearFeedback: true);
 
+  /// Choisit le sens du membre transformé (inéquations, phase résultat).
+  static StepSolverState selectRelation(
+    StepSolverState s,
+    EquationRelation relation,
+  ) =>
+      s.copyWith(relation: relation, clearFeedback: true);
+
   /// Dévoile le niveau d'indice suivant (1 → 2 → 3).
   static StepSolverState revealHint(StepSolverState state) => state.copyWith(
         hintLevel: (state.hintLevel + 1).clamp(0, StepSolverState.maxHintLevel),
@@ -227,6 +250,9 @@ abstract final class StepSolverEngine {
             result: NumberEntry.empty,
             hintLevel: 0,
             lastFeedback: feedback,
+            // Le sens est recopié tel quel : à l'apprenant de l'inverser
+            // quand il le faut.
+            relation: currentEquation(task, state).relation,
           )
         : state.copyWith(lastFeedback: feedback);
     return (
@@ -281,6 +307,7 @@ abstract final class StepSolverEngine {
     final submitted = <String, Object?>{
       'phase': StepPhase.result.code,
       'value': state.result.toCanonical(),
+      if (task.isInequality) 'relation': state.relation?.code,
     };
 
     final (feedback, misconception) = value == null
@@ -321,9 +348,23 @@ abstract final class StepSolverEngine {
     Rational value,
   ) {
     final op = task.steps[state.stepIndex].operation;
-    final before = currentEquation(task, state).c;
+    final current = currentEquation(task, state);
+    final before = current.c;
     final expected = op.applyTo(before);
     if (value == expected) {
+      if (task.isInequality) {
+        final wanted = nextEquation(task, state).relation;
+        final chosen = state.relation;
+        if (chosen == null) return (StepFeedback.incomplete, null);
+        if (chosen != wanted) {
+          return op.flipsInequality && chosen == current.relation
+              ? (
+                  StepFeedback.inequalityNotFlipped,
+                  MisconceptionIds.inequalityNoFlip,
+                )
+              : (StepFeedback.wrongRelation, null);
+        }
+      }
       final last = state.stepIndex == task.steps.length - 1;
       return (last ? StepFeedback.solved : StepFeedback.stepCompleted, null);
     }

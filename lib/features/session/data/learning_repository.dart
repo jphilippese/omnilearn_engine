@@ -132,6 +132,7 @@ class LearningRepository {
     ItemTemplate.dimensionalAnalysisBuilder,
     ItemTemplate.formulaRebuilder,
     ItemTemplate.dynamicBalancer,
+    ItemTemplate.numericResponse,
   ];
 
   List<ReviewStatus> get _playableStatuses => allowDraftContent
@@ -387,7 +388,11 @@ class LearningRepository {
         .map((b) => b.code)
         .toList();
     final concepts = await (_db.select(_db.concepts)
-          ..where((c) => c.gradeBand.isIn(visibleBands))
+          // Fil principal uniquement (concepts réservés à un parcours dédié
+          // exclus : le parcours du pilote ne change pas, Sprint A).
+          ..where(
+            (c) => c.gradeBand.isIn(visibleBands) & c.exclusiveTrack.isNull(),
+          )
           ..orderBy([(c) => OrderingTerm.asc(c.sequenceOrder)]))
         .get();
     final states = {

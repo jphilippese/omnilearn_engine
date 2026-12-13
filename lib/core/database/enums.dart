@@ -115,7 +115,11 @@ enum ItemTemplate implements CodedEnum {
   stepSolver('STEP_SOLVER'),
   dimensionalAnalysisBuilder('DIMENSIONAL_ANALYSIS_BUILDER'),
   formulaRebuilder('FORMULA_REBUILDER'),
-  dynamicBalancer('DYNAMIC_BALANCER');
+  dynamicBalancer('DYNAMIC_BALANCER'),
+
+  /// Réponse numérique exacte (clavier structuré ou 4 choix A–D en test
+  /// blanc), figure dessinée par le code (schéma 5, Sprint A).
+  numericResponse('NUMERIC_RESPONSE');
 
   const ItemTemplate(this.code);
 
@@ -130,7 +134,11 @@ enum ItemPurpose implements CodedEnum {
   preTest('PRE_TEST'),
   practice('PRACTICE'),
   postTest('POST_TEST'),
-  jPlus7('J_PLUS_7');
+  jPlus7('J_PLUS_7'),
+
+  /// Question de test blanc (schéma 5, Sprint A) : jamais proposée en
+  /// pratique, sans indice, sans effet sur les maîtrises.
+  mockTest('MOCK_TEST');
 
   const ItemPurpose(this.code);
 
@@ -147,18 +155,55 @@ enum ItemPurpose implements CodedEnum {
   bool get updatesMemory => this == practice || this == jPlus7;
 }
 
-/// Licences autorisées (Section 8). `CC_BY_SA` et `CC_BY_NC_SA` sont
-/// volontairement absentes : elles sont rejetées à l'ingestion et par la
-/// contrainte `CHECK` de la table `items`.
+/// Parcours d'apprentissage d'un profil (schéma 5, Sprint A). `CORE` est le
+/// fil proportionnel du pilote ; les autres parcours n'existent que dans un
+/// build compilé avec `OMNI_ENABLE_ASVAB`.
+enum LearningTrack implements CodedEnum {
+  core('CORE'),
+
+  /// ASVAB Maths : Arithmetic Reasoning + Mathematics Knowledge (anglais).
+  asvab('ASVAB'),
+
+  /// AFCT, score GT : Arithmetic Reasoning ciblé (TA.3).
+  afct('AFCT');
+
+  const LearningTrack(this.code);
+
+  @override
+  final String code;
+
+  static const converter = CodedEnumConverter(LearningTrack.values);
+
+  /// Parcours définis par `track_concepts` (tous sauf le fil principal).
+  static List<LearningTrack> get dedicated => [
+        for (final t in values)
+          if (t != core) t
+      ];
+
+  /// Codes des parcours dédiés, pour les contraintes `CHECK`.
+  static List<String> get dedicatedCodes => [for (final t in dedicated) t.code];
+}
+
+/// Sous-test d'un test blanc (schéma 5, Sprint A).
+enum PracticeSubtest implements CodedEnum {
+  arithmeticReasoning('AR'),
+  mathematicsKnowledge('MK');
+
+  const PracticeSubtest(this.code);
+
+  @override
+  final String code;
+
+  static const converter = CodedEnumConverter(PracticeSubtest.values);
+}
+
+/// Licences autorisées (Section 8). `CC_BY_SA`, `CC_BY_NC_SA` et, depuis le
+/// schéma 5, `CC_BY_NC` sont volontairement absentes : elles sont rejetées à
+/// l'ingestion et par la contrainte `CHECK` de la table `items`.
 enum LicenseType implements CodedEnum {
   internalOriginal('INTERNAL_ORIGINAL'),
   publicDomain('PUBLIC_DOMAIN'),
-  ccBy40('CC_BY_4_0'),
-
-  /// Refusée à l'import depuis le 13 déc. 2026 (`LicensePolicy`) ; la valeur
-  /// reste lisible tant que la contrainte `CHECK` de `items` l'accepte
-  /// (resserrée par la migration v5).
-  ccByNc('CC_BY_NC');
+  ccBy40('CC_BY_4_0');
 
   const LicenseType(this.code);
 
@@ -166,8 +211,6 @@ enum LicenseType implements CodedEnum {
   final String code;
 
   static const converter = CodedEnumConverter(LicenseType.values);
-
-  bool get isNonCommercialOnly => this == LicenseType.ccByNc;
 }
 
 enum ReviewStatus implements CodedEnum {

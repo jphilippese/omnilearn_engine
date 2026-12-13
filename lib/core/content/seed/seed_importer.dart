@@ -38,6 +38,10 @@ class SeedImporter {
             );
           }
         });
+        // Parcours dédiés : remplacés en bloc à chaque import.
+        await _db.delete(_db.trackConcepts).go();
+        await _db
+            .batch((b) => b.insertAll(_db.trackConcepts, seed.trackConcepts));
         // Les étapes d'un item sont remplacées en bloc (leur nombre peut
         // changer d'une version du contenu à l'autre).
         final ids = {for (final i in seed.items) i.itemId};

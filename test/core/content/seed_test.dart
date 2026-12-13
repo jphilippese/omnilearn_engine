@@ -151,10 +151,11 @@ void main() {
         ),
         hasLength(3),
       );
-      // Toutes les erreurs types du moteur ont indices et question tuteur.
+      // Toutes les erreurs types du fil principal ont indices et question
+      // tuteur ; celles du Sprint A arrivent avec leur contenu (TA.1b).
       expect(
         seed.misconceptions.map((m) => m.misconceptionId).toSet(),
-        MisconceptionIds.all,
+        MisconceptionIds.core,
       );
     });
 

@@ -29,6 +29,7 @@ class TutorExpectation {
           answer: '${item.answer['fraction'] ?? '?'}',
         ),
       StepSolverItemTask(:final task) => () {
+          final relation = task.solutionRelation.symbol;
           final steps = task.steps;
           final index = stepIndex.clamp(0, steps.length - 1);
           final step = steps[index];
@@ -37,7 +38,7 @@ class TutorExpectation {
           final op = step.operation.display(separator, preferDecimal: decimal);
           final value = item.answer['value'];
           return TutorExpectation(
-            answer: '${task.initial.variable} = '
+            answer: '${task.initial.variable} $relation '
                 '${value is String ? _plain(value, separator, decimal) : '?'}',
             currentStep: result == null
                 ? op
@@ -54,6 +55,15 @@ class TutorExpectation {
         ),
       BalanceItemTask(:final task) => TutorExpectation(
           answer: task.plain(task.solution),
+        ),
+      NumericItemTask(:final task) => TutorExpectation(
+          answer: localized(task.answer.toString()),
+          currentStep: task.parts.length > 1
+              ? localized(
+                  task.parts[stepIndex.clamp(0, task.parts.length - 1)].expected
+                      .toString(),
+                )
+              : null,
         ),
       DimensionalAnalysisItemTask(:final task) => TutorExpectation(
           answer: [
