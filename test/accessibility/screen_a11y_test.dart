@@ -9,6 +9,7 @@ import 'package:omnilearn_engine/core/database/app_database.dart';
 import 'package:omnilearn_engine/features/classroom/presentation/assign_concepts_screen.dart';
 import 'package:omnilearn_engine/features/early/domain/early_activity.dart';
 import 'package:omnilearn_engine/features/early/presentation/early_activity_screen.dart';
+import 'package:omnilearn_engine/features/mock_test/presentation/mock_test_hub_screen.dart';
 import 'package:omnilearn_engine/features/onboarding/presentation/onboarding_screen.dart';
 import 'package:omnilearn_engine/features/onboarding/presentation/quick_profile_setup_screen.dart';
 import 'package:omnilearn_engine/features/parent/presentation/parent_dashboard_screen.dart';
@@ -88,6 +89,8 @@ void main() {
     'Éveil : trier': (_) async => const EarlyActivityScreen(
         profileId: 'early', kind: EarlyActivityKind.sort),
     'espace parent': (_) async => const ParentDashboardScreen(),
+    'tests blancs (ASVAB, TA.2)': (_) async =>
+        const MockTestHubScreen(profileId: 'p1'),
     'progression': (t) async => ProgressScreen(profile: await profile(t, 'p1')),
     'séance (équation)': (_) async => LearningSessionScreen(
           profileId: 'p1',

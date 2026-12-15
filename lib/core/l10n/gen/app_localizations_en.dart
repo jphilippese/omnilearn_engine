@@ -1665,4 +1665,126 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get trackDedicatedInfo =>
       'In English. Practice only: this is not an official ASVAB or AFCT product, and scores are practice estimates.';
+
+  @override
+  String get mockTests => 'Practice tests';
+
+  @override
+  String get mockTestsIntro =>
+      'Original questions in the style of the ASVAB math subtests. Not real ASVAB questions.';
+
+  @override
+  String get mockDisclaimer =>
+      'This is a practice estimate, not an official ASVAB or AFQT score.';
+
+  @override
+  String get mockSubtestAr => 'Arithmetic Reasoning (AR)';
+
+  @override
+  String get mockSubtestMk => 'Mathematics Knowledge (MK)';
+
+  @override
+  String mockSubtestInfo(int count, int minutes) {
+    return '$count questions · $minutes min when timed';
+  }
+
+  @override
+  String mockForm(String form) {
+    return 'Form $form';
+  }
+
+  @override
+  String get mockStartTimed => 'Timed';
+
+  @override
+  String get mockStartPractice => 'Practice (untimed)';
+
+  @override
+  String mockLastScore(int correct, int total) {
+    return 'Last result: $correct/$total';
+  }
+
+  @override
+  String get mockNoForms => 'No practice test is available yet.';
+
+  @override
+  String mockQuestion(int index, int total) {
+    return 'Question $index of $total';
+  }
+
+  @override
+  String mockTimeLeft(String time) {
+    return 'Time left: $time';
+  }
+
+  @override
+  String get mockAnswer => 'Answer';
+
+  @override
+  String get mockNext => 'Next question';
+
+  @override
+  String get mockSeeResults => 'See results';
+
+  @override
+  String get mockCorrect => 'Correct.';
+
+  @override
+  String get mockIncorrect => 'Not quite. The correct answer is:';
+
+  @override
+  String get mockTimeUp => 'Time is up. Unanswered questions count as missed.';
+
+  @override
+  String get mockLeaveTitle => 'Leave the test?';
+
+  @override
+  String get mockLeaveBody => 'This test will not be scored.';
+
+  @override
+  String get mockLeave => 'Leave';
+
+  @override
+  String get mockStay => 'Keep going';
+
+  @override
+  String get mockResults => 'Results';
+
+  @override
+  String mockScore(int correct, int total, int percent) {
+    return 'Practice score: $correct/$total ($percent%)';
+  }
+
+  @override
+  String mockUnanswered(int count) {
+    return 'Unanswered: $count';
+  }
+
+  @override
+  String mockTimeUsed(String time) {
+    return 'Time used: $time';
+  }
+
+  @override
+  String get mockFrequentErrors => 'Frequent mistakes';
+
+  @override
+  String get mockConceptsToReview => 'Concepts to review in your path';
+
+  @override
+  String get mockNoMistakes => 'No mistakes. Well done!';
+
+  @override
+  String mockErrorCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count times',
+      one: '1 time',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get mockBack => 'Back to practice tests';
 }

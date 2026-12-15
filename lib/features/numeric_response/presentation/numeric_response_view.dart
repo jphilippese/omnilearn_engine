@@ -26,6 +26,8 @@ class NumericResponseView extends StatefulWidget {
     this.onStateChanged,
     this.allowHints = true,
     this.choices = false,
+    this.showFeedback = true,
+    this.submitLabel,
   });
 
   final NumericTask task;
@@ -39,6 +41,13 @@ class NumericResponseView extends StatefulWidget {
 
   /// Mode 4 choix A–D (test blanc, ou item `"choices": true`).
   final bool choices;
+
+  /// `false` en test blanc (TA.2) : l'écran du test juge et corrige lui-même ;
+  /// seule une réponse incomplète reste signalée ici.
+  final bool showFeedback;
+
+  /// Libellé du bouton de validation (« Vérifier » par défaut).
+  final String? submitLabel;
 
   @override
   State<NumericResponseView> createState() => _NumericResponseViewState();
@@ -245,7 +254,7 @@ class _NumericResponseViewState extends State<NumericResponseView> {
                 key: const Key('nr_check'),
                 style: FilledButton.styleFrom(minimumSize: const Size(48, 48)),
                 onPressed: _submit,
-                child: Text(l10n.ssCheck),
+                child: Text(widget.submitLabel ?? l10n.ssCheck),
               ),
             ],
           ),
@@ -254,7 +263,9 @@ class _NumericResponseViewState extends State<NumericResponseView> {
           const SizedBox(height: 8),
           _HintPanel(hints: hints, level: state.hintLevel),
         ],
-        if (state.lastFeedback case final feedback?) ...[
+        if (state.lastFeedback case final feedback?
+            when widget.showFeedback ||
+                feedback == NumericFeedback.incomplete) ...[
           const SizedBox(height: 12),
           _FeedbackBanner(
             feedback: feedback,

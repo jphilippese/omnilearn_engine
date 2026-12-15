@@ -1672,4 +1672,127 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get trackDedicatedInfo =>
       'En anglais. Entraînement uniquement : ce n\'est pas un produit officiel de l\'ASVAB ou de l\'AFCT, et les scores sont des estimations d\'entraînement.';
+
+  @override
+  String get mockTests => 'Tests blancs';
+
+  @override
+  String get mockTestsIntro =>
+      'Questions originales dans le style des sous-tests de maths de l\'ASVAB. Ce ne sont pas de vraies questions de l\'ASVAB.';
+
+  @override
+  String get mockDisclaimer =>
+      'Ceci est une estimation d\'entraînement, pas un score officiel de l\'ASVAB ou de l\'AFQT.';
+
+  @override
+  String get mockSubtestAr => 'Raisonnement arithmétique (AR)';
+
+  @override
+  String get mockSubtestMk => 'Connaissances mathématiques (MK)';
+
+  @override
+  String mockSubtestInfo(int count, int minutes) {
+    return '$count questions · $minutes min chronométré';
+  }
+
+  @override
+  String mockForm(String form) {
+    return 'Forme $form';
+  }
+
+  @override
+  String get mockStartTimed => 'Chronométré';
+
+  @override
+  String get mockStartPractice => 'Entraînement (sans chrono)';
+
+  @override
+  String mockLastScore(int correct, int total) {
+    return 'Dernier résultat : $correct/$total';
+  }
+
+  @override
+  String get mockNoForms => 'Aucun test blanc n\'est encore disponible.';
+
+  @override
+  String mockQuestion(int index, int total) {
+    return 'Question $index sur $total';
+  }
+
+  @override
+  String mockTimeLeft(String time) {
+    return 'Temps restant : $time';
+  }
+
+  @override
+  String get mockAnswer => 'Répondre';
+
+  @override
+  String get mockNext => 'Question suivante';
+
+  @override
+  String get mockSeeResults => 'Voir les résultats';
+
+  @override
+  String get mockCorrect => 'Exact.';
+
+  @override
+  String get mockIncorrect => 'Pas tout à fait. La bonne réponse est :';
+
+  @override
+  String get mockTimeUp =>
+      'Le temps est écoulé. Les questions sans réponse comptent comme manquées.';
+
+  @override
+  String get mockLeaveTitle => 'Quitter le test ?';
+
+  @override
+  String get mockLeaveBody => 'Ce test ne sera pas noté.';
+
+  @override
+  String get mockLeave => 'Quitter';
+
+  @override
+  String get mockStay => 'Continuer';
+
+  @override
+  String get mockResults => 'Résultats';
+
+  @override
+  String mockScore(int correct, int total, int percent) {
+    return 'Score d\'entraînement : $correct/$total ($percent %)';
+  }
+
+  @override
+  String mockUnanswered(int count) {
+    return 'Sans réponse : $count';
+  }
+
+  @override
+  String mockTimeUsed(String time) {
+    return 'Temps utilisé : $time';
+  }
+
+  @override
+  String get mockFrequentErrors => 'Erreurs fréquentes';
+
+  @override
+  String get mockConceptsToReview => 'Concepts à revoir dans ton parcours';
+
+  @override
+  String get mockNoMistakes => 'Aucune erreur. Bravo !';
+
+  @override
+  String mockErrorCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count fois',
+      one: '1 fois',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get mockBack => 'Retour aux tests blancs';
 }

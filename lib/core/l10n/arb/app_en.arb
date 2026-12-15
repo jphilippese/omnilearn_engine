@@ -1271,5 +1271,115 @@
   "trackCore": "Main path",
   "trackAsvab": "ASVAB math",
   "trackAfct": "AFCT (GT score)",
-  "trackDedicatedInfo": "In English. Practice only: this is not an official ASVAB or AFCT product, and scores are practice estimates."
+  "trackDedicatedInfo": "In English. Practice only: this is not an official ASVAB or AFCT product, and scores are practice estimates.",
+  "mockTests": "Practice tests",
+  "mockTestsIntro": "Original questions in the style of the ASVAB math subtests. Not real ASVAB questions.",
+  "mockDisclaimer": "This is a practice estimate, not an official ASVAB or AFQT score.",
+  "mockSubtestAr": "Arithmetic Reasoning (AR)",
+  "mockSubtestMk": "Mathematics Knowledge (MK)",
+  "mockSubtestInfo": "{count} questions · {minutes} min when timed",
+  "@mockSubtestInfo": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "mockForm": "Form {form}",
+  "@mockForm": {
+    "placeholders": {
+      "form": {
+        "type": "String"
+      }
+    }
+  },
+  "mockStartTimed": "Timed",
+  "mockStartPractice": "Practice (untimed)",
+  "mockLastScore": "Last result: {correct}/{total}",
+  "@mockLastScore": {
+    "placeholders": {
+      "correct": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "mockNoForms": "No practice test is available yet.",
+  "mockQuestion": "Question {index} of {total}",
+  "@mockQuestion": {
+    "placeholders": {
+      "index": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "mockTimeLeft": "Time left: {time}",
+  "@mockTimeLeft": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "mockAnswer": "Answer",
+  "mockNext": "Next question",
+  "mockSeeResults": "See results",
+  "mockCorrect": "Correct.",
+  "mockIncorrect": "Not quite. The correct answer is:",
+  "mockTimeUp": "Time is up. Unanswered questions count as missed.",
+  "mockLeaveTitle": "Leave the test?",
+  "mockLeaveBody": "This test will not be scored.",
+  "mockLeave": "Leave",
+  "mockStay": "Keep going",
+  "mockResults": "Results",
+  "mockScore": "Practice score: {correct}/{total} ({percent}%)",
+  "@mockScore": {
+    "placeholders": {
+      "correct": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      },
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "mockUnanswered": "Unanswered: {count}",
+  "@mockUnanswered": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "mockTimeUsed": "Time used: {time}",
+  "@mockTimeUsed": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "mockFrequentErrors": "Frequent mistakes",
+  "mockConceptsToReview": "Concepts to review in your path",
+  "mockNoMistakes": "No mistakes. Well done!",
+  "mockErrorCount": "{count, plural, =1{1 time} other{{count} times}}",
+  "@mockErrorCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "mockBack": "Back to practice tests"
 }

@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../mock_test/data/mock_test_repository.dart';
+import '../../mock_test/presentation/mock_test_hub_screen.dart';
 import '../../../core/config/feature_flags.dart';
 import '../../../core/theme/omni_theme_data.dart';
 import '../../family_club/domain/family_club.dart';
@@ -38,6 +40,7 @@ class LearnerDashboard {
     this.placementItemIds = const [],
     this.lessonConceptIds = const {},
     this.assigned = const [],
+    this.mockTests = false,
   });
 
   /// Séance interrompue à reprendre (null = aucune).
@@ -58,6 +61,9 @@ class LearnerDashboard {
 
   /// Concepts « À travailler » attribués par un tuteur (T6.2).
   final List<AssignedConcept> assigned;
+
+  /// Tests blancs proposés (parcours ASVAB avec au moins une forme, TA.2).
+  final bool mockTests;
 }
 
 final learnerDashboardProvider =
@@ -97,6 +103,10 @@ final learnerDashboardProvider =
               !FeatureFlags.effectiveTrack(profile.learningTrack).isDedicated
           ? await assessments.placementItemIds(profile.ageBand)
           : const [],
+      mockTests: FeatureFlags.effectiveTrack(profile.learningTrack) ==
+              LearningTrack.asvab &&
+          (await ref.watch(mockTestRepositoryProvider).availableForms())
+              .isNotEmpty,
     );
   },
 );
@@ -365,6 +375,20 @@ class LearnerHomeScreen extends ConsumerWidget {
             ),
             icon: const Icon(Icons.bolt),
             label: Text(l10n.homeWarmUp(data.warmUpItemIds.length)),
+          ),
+        ),
+      if (data.mockTests)
+        Padding(
+          padding: const EdgeInsets.only(bottom: 12),
+          child: FilledButton.tonalIcon(
+            key: const Key('home_mock_tests'),
+            onPressed: () => Navigator.of(context).push(
+              MaterialPageRoute<void>(
+                builder: (_) => MockTestHubScreen(profileId: profileId),
+              ),
+            ),
+            icon: const Icon(Icons.assignment_outlined),
+            label: Text(l10n.mockTests),
           ),
         ),
       const SizedBox(height: 8),

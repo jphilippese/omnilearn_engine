@@ -186,6 +186,7 @@ class LearningRepository {
     String? misconceptionId,
     required int durationMs,
     bool isTutoredSession = false,
+    String? testRunId,
   }) =>
       _db.into(_db.attemptEvents).insert(
             AttemptEventsCompanion.insert(
@@ -199,6 +200,7 @@ class LearningRepository {
               durationMs: durationMs < 0 ? 0 : durationMs,
               isTutoredSession: Value(isTutoredSession),
               recordedAt: _now().millisecondsSinceEpoch,
+              testRunId: Value(testRunId),
             ),
           );
 

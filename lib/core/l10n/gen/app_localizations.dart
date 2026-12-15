@@ -2763,6 +2763,198 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'In English. Practice only: this is not an official ASVAB or AFCT product, and scores are practice estimates.'**
   String get trackDedicatedInfo;
+
+  /// No description provided for @mockTests.
+  ///
+  /// In en, this message translates to:
+  /// **'Practice tests'**
+  String get mockTests;
+
+  /// No description provided for @mockTestsIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Original questions in the style of the ASVAB math subtests. Not real ASVAB questions.'**
+  String get mockTestsIntro;
+
+  /// No description provided for @mockDisclaimer.
+  ///
+  /// In en, this message translates to:
+  /// **'This is a practice estimate, not an official ASVAB or AFQT score.'**
+  String get mockDisclaimer;
+
+  /// No description provided for @mockSubtestAr.
+  ///
+  /// In en, this message translates to:
+  /// **'Arithmetic Reasoning (AR)'**
+  String get mockSubtestAr;
+
+  /// No description provided for @mockSubtestMk.
+  ///
+  /// In en, this message translates to:
+  /// **'Mathematics Knowledge (MK)'**
+  String get mockSubtestMk;
+
+  /// No description provided for @mockSubtestInfo.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} questions · {minutes} min when timed'**
+  String mockSubtestInfo(int count, int minutes);
+
+  /// No description provided for @mockForm.
+  ///
+  /// In en, this message translates to:
+  /// **'Form {form}'**
+  String mockForm(String form);
+
+  /// No description provided for @mockStartTimed.
+  ///
+  /// In en, this message translates to:
+  /// **'Timed'**
+  String get mockStartTimed;
+
+  /// No description provided for @mockStartPractice.
+  ///
+  /// In en, this message translates to:
+  /// **'Practice (untimed)'**
+  String get mockStartPractice;
+
+  /// No description provided for @mockLastScore.
+  ///
+  /// In en, this message translates to:
+  /// **'Last result: {correct}/{total}'**
+  String mockLastScore(int correct, int total);
+
+  /// No description provided for @mockNoForms.
+  ///
+  /// In en, this message translates to:
+  /// **'No practice test is available yet.'**
+  String get mockNoForms;
+
+  /// No description provided for @mockQuestion.
+  ///
+  /// In en, this message translates to:
+  /// **'Question {index} of {total}'**
+  String mockQuestion(int index, int total);
+
+  /// No description provided for @mockTimeLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'Time left: {time}'**
+  String mockTimeLeft(String time);
+
+  /// No description provided for @mockAnswer.
+  ///
+  /// In en, this message translates to:
+  /// **'Answer'**
+  String get mockAnswer;
+
+  /// No description provided for @mockNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Next question'**
+  String get mockNext;
+
+  /// No description provided for @mockSeeResults.
+  ///
+  /// In en, this message translates to:
+  /// **'See results'**
+  String get mockSeeResults;
+
+  /// No description provided for @mockCorrect.
+  ///
+  /// In en, this message translates to:
+  /// **'Correct.'**
+  String get mockCorrect;
+
+  /// No description provided for @mockIncorrect.
+  ///
+  /// In en, this message translates to:
+  /// **'Not quite. The correct answer is:'**
+  String get mockIncorrect;
+
+  /// No description provided for @mockTimeUp.
+  ///
+  /// In en, this message translates to:
+  /// **'Time is up. Unanswered questions count as missed.'**
+  String get mockTimeUp;
+
+  /// No description provided for @mockLeaveTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave the test?'**
+  String get mockLeaveTitle;
+
+  /// No description provided for @mockLeaveBody.
+  ///
+  /// In en, this message translates to:
+  /// **'This test will not be scored.'**
+  String get mockLeaveBody;
+
+  /// No description provided for @mockLeave.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave'**
+  String get mockLeave;
+
+  /// No description provided for @mockStay.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep going'**
+  String get mockStay;
+
+  /// No description provided for @mockResults.
+  ///
+  /// In en, this message translates to:
+  /// **'Results'**
+  String get mockResults;
+
+  /// No description provided for @mockScore.
+  ///
+  /// In en, this message translates to:
+  /// **'Practice score: {correct}/{total} ({percent}%)'**
+  String mockScore(int correct, int total, int percent);
+
+  /// No description provided for @mockUnanswered.
+  ///
+  /// In en, this message translates to:
+  /// **'Unanswered: {count}'**
+  String mockUnanswered(int count);
+
+  /// No description provided for @mockTimeUsed.
+  ///
+  /// In en, this message translates to:
+  /// **'Time used: {time}'**
+  String mockTimeUsed(String time);
+
+  /// No description provided for @mockFrequentErrors.
+  ///
+  /// In en, this message translates to:
+  /// **'Frequent mistakes'**
+  String get mockFrequentErrors;
+
+  /// No description provided for @mockConceptsToReview.
+  ///
+  /// In en, this message translates to:
+  /// **'Concepts to review in your path'**
+  String get mockConceptsToReview;
+
+  /// No description provided for @mockNoMistakes.
+  ///
+  /// In en, this message translates to:
+  /// **'No mistakes. Well done!'**
+  String get mockNoMistakes;
+
+  /// No description provided for @mockErrorCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 time} other{{count} times}}'**
+  String mockErrorCount(int count);
+
+  /// No description provided for @mockBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to practice tests'**
+  String get mockBack;
 }
 
 class _AppLocalizationsDelegate
