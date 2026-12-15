@@ -19,6 +19,18 @@ flutter test integration_test -d <appareil> # parcours pilote sur appareil/émul
 ```
 `integration_test/pilot_flow_test.dart` couvre : premier lancement, PIN, profil, positionnement, fermeture puis reprise < 2 s, sauvegarde `.omni` restaurée sur une base vide. `test/features/backup/sprint2_compat_test.dart` restaure une sauvegarde produite par le code du Sprint 2 (`test/fixtures/sprint2_backup.omni`, PIN 2468).
 
+### Contrôle manuel : mise à jour sans perte de la base (vrai téléphone)
+La clé de la base chiffrée est rangée dans le stockage sécurisé d'Android (`flutter_secure_storage`). Si elle ne peut plus être relue après une mise à jour, l'app ne peut plus ouvrir les données des familles. Les tests automatiques ne couvrent pas ce cas : il se vérifie sur un **vrai téléphone Android**, pas sur l'émulateur.
+
+1. Installer l'APK **actuellement distribué** (version précédente, même clé de signature).
+2. Créer le PIN parent, un profil, faire une séance (quelques réponses) et noter sa progression.
+3. Installer le nouvel APK **par-dessus**, sans désinstaller : `adb install -r app-<abi>-release.apk`.
+4. Ouvrir l'app : le PIN parent est demandé (et non recréé), le profil, la progression et la séance à reprendre sont présents.
+5. Redémarrer le téléphone, rouvrir l'app : mêmes vérifications.
+6. Dans `adb logcat`, aucune erreur côté Dart (`E/flutter`, `SqliteException`, `file is not a database`). Les lignes `FlutterSecureStorage … Falling back to custom ciphers` sont tolérées **seulement** si les étapes 4 et 5 sont bonnes.
+
+En cas d'échec, ne pas distribuer : les familles perdraient leurs données (seule une sauvegarde `.omni` permettrait de les retrouver).
+
 ## 4. Version
 `pubspec.yaml` : `version: 0.4.0+4` (incrémenter le numéro après `+` à chaque APK distribué).
 
