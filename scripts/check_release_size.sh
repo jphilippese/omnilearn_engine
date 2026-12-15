@@ -45,9 +45,16 @@ APKSIGNER=""
 if [[ -n "${ANDROID_HOME:-}" ]]; then
   APKSIGNER=$(ls -d "$ANDROID_HOME"/build-tools/*/ 2>/dev/null | sort -V | tail -1)apksigner
 fi
+# Empreinte attendue (docs/RELEASE.md §1) : même clé que la version
+# précédente, sinon la mise à jour échoue chez les familles.
+CERT_REF=android/release-cert.sha256
+EXPECTED=""
+if [[ -f "$CERT_REF" ]]; then
+  EXPECTED=$(tr -d '[:space:]:' < "$CERT_REF" | tr '[:upper:]' '[:lower:]')
+fi
 for apk in build/app/outputs/flutter-apk/app-*-release.apk; do
   if [[ ! -x "$APKSIGNER" ]]; then
-    echo "apksigner introuvable : signature non contrôlée"
+    echo "apksigner introuvable : signature et empreinte non contrôlées"
     break
   fi
   certs=$("$APKSIGNER" verify --print-certs "$apk" 2>&1) || {
@@ -60,6 +67,17 @@ for apk in build/app/outputs/flutter-apk/app-*-release.apk; do
     status=1
   else
     echo "OK    $(basename "$apk") : $(grep -m1 'certificate DN' <<<"$certs" | sed 's/.*DN: //')"
+  fi
+  digest=$(sed -n 's/.*certificate SHA-256 digest: //p' <<<"$certs" | head -1 \
+    | tr -d '[:space:]:' | tr '[:upper:]' '[:lower:]')
+  if [[ -z "$EXPECTED" ]]; then
+    echo "AVERTISSEMENT $(basename "$apk") : pas d'empreinte de référence ($CERT_REF)."
+    echo "              Première distribution : enregistrer $digest (docs/RELEASE.md §1)."
+  elif [[ "$digest" == "$EXPECTED" ]]; then
+    echo "OK    $(basename "$apk") : empreinte identique à la version précédente"
+  else
+    echo "ÉCHEC $(basename "$apk") : empreinte $digest ≠ $EXPECTED (autre clé : mise à jour impossible)"
+    status=1
   fi
 done
 # Contenu (TP.1, TP.4) : statuts de relecture et ce que l'APK servira.
