@@ -2,7 +2,7 @@
 
 > Fiche préparée automatiquement (TP.5). Elle ne signe rien : la signature est lancée par Philippe uniquement, après relecture.
 
-- Items : 5 (brouillons : 5, vérifiés par le fondateur : 0, relus par un enseignant : 0)
+- Items : 6 (brouillons : 6, vérifiés par le fondateur : 0, relus par un enseignant : 0)
 - Micro-leçon : brouillon
 - Servi en release dès l'étape 1.
 
@@ -131,5 +131,14 @@ dart run tool/review_content.dart sign-lesson --level expert --reviewer "Nom Pr�
 - Réponse attendue : **14 km**
 - Démarche : 3.5 cm × (4 km / 1 cm)
 - Licence : INTERNAL_ORIGINAL · source : OmniLearn V0 — contenu original
+- [ ] Approuvé
+
+#### `asvab_mock_a_ar_14` · MOCK_TEST · NUMERIC_RESPONSE · brouillon
+
+- EN : On a map, 1 inch stands for 25 miles. Two towns are 3.5 inches apart on the map. What is the real distance?
+- FR : Sur une carte, 1 pouce représente 25 miles. Deux villes sont à 3,5 pouces l’une de l’autre sur la carte. Quelle est la distance réelle ?
+- ES : — (repli anglais)
+- Réponse attendue : **175/2**
+- Licence : INTERNAL_ORIGINAL · source : asvab-competency:AR-06 · OmniLearn — contenu original (Sprint A)
 - [ ] Approuvé
 

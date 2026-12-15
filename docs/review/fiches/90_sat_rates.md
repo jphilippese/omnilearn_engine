@@ -2,7 +2,7 @@
 
 > Fiche préparée automatiquement (TP.5). Elle ne signe rien : la signature est lancée par Philippe uniquement, après relecture.
 
-- Items : 5 (brouillons : 5, vérifiés par le fondateur : 0, relus par un enseignant : 0)
+- Items : 6 (brouillons : 6, vérifiés par le fondateur : 0, relus par un enseignant : 0)
 - Micro-leçon : brouillon
 - Servi en release dès l'étape 1.
 
@@ -136,5 +136,14 @@ dart run tool/review_content.dart sign-lesson --level expert --reviewer "Nom Pr�
   - Étape s1 : × 7 → 6
 - Erreur type `MC_INVERSE_OPERATION` : Refait l'opération au lieu de l'annuler (3x + 5 = 20 → 3x = 25).
 - Licence : INTERNAL_ORIGINAL · source : OmniLearn V0 — contenu original
+- [ ] Approuvé
+
+#### `asvab_mock_b_ar_14` · MOCK_TEST · NUMERIC_RESPONSE · brouillon
+
+- EN : Two trucks leave the same depot in opposite directions at 55 mph and 65 mph. How far apart are they after 3 hours?
+- FR : Deux camions quittent le même dépôt en sens opposés, à 55 mph et 65 mph. À quelle distance l’un de l’autre sont-ils après 3 heures ?
+- ES : — (repli anglais)
+- Réponse attendue : **360**
+- Licence : INTERNAL_ORIGINAL · source : asvab-competency:AR-07 · OmniLearn — contenu original (Sprint A)
 - [ ] Approuvé
 

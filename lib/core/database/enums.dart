@@ -182,6 +182,8 @@ enum LearningTrack implements CodedEnum {
 
   /// Codes des parcours dédiés, pour les contraintes `CHECK`.
   static List<String> get dedicatedCodes => [for (final t in dedicated) t.code];
+
+  bool get isDedicated => this != core;
 }
 
 /// Sous-test d'un test blanc (schéma 5, Sprint A).

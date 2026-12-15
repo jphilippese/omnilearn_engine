@@ -27,8 +27,15 @@ void main() {
       seed.lessons.map((l) => l.conceptId).toSet(),
       seed.concepts.map((c) => c.conceptId).toSet(),
     );
+    final exclusive = {
+      for (final c in seed.concepts)
+        if (c.exclusiveTrack != null) c.conceptId,
+    };
     for (final lesson in seed.lessons) {
       final id = lesson.conceptId;
+      // Module ASVAB (TA.1b) : leçons en anglais seul.
+      final locales =
+          exclusive.contains(id) ? [AppLocale.en] : AppLocale.values;
       // Revenues en draft le 13 déc. 2026 (TP.1) : seul Philippe les
       // repasse en founder_checked ; un statut relu exige un relecteur.
       expect(
@@ -40,7 +47,7 @@ void main() {
           reason: id);
       expect(lesson.formulas, isNotEmpty, reason: '$id : formules rendues');
       for (final text in lesson.texts) {
-        for (final locale in AppLocale.values) {
+        for (final locale in locales) {
           expect(text.has(locale), isTrue, reason: '$id ${locale.code}');
         }
       }

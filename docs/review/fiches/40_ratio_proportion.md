@@ -2,7 +2,7 @@
 
 > Fiche préparée automatiquement (TP.5). Elle ne signe rien : la signature est lancée par Philippe uniquement, après relecture.
 
-- Items : 6 (brouillons : 6, vérifiés par le fondateur : 0, relus par un enseignant : 0)
+- Items : 8 (brouillons : 8, vérifiés par le fondateur : 0, relus par un enseignant : 0)
 - Micro-leçon : brouillon
 - Servi en release dès l'étape 1.
 
@@ -153,5 +153,23 @@ dart run tool/review_content.dart sign-lesson --level expert --reviewer "Nom Pr�
   - Étape s1 : × 9 → 6
 - Erreur type `MC_INVERSE_OPERATION` : Refait l'opération au lieu de l'annuler (3x + 5 = 20 → 3x = 25).
 - Licence : INTERNAL_ORIGINAL · source : OmniLearn V0 — contenu original
+- [ ] Approuvé
+
+#### `asvab_mock_a_ar_05` · MOCK_TEST · NUMERIC_RESPONSE · brouillon
+
+- EN : A recipe uses 3 cups of flour for 2 cups of milk. How many cups of flour go with 8 cups of milk?
+- FR : Une recette utilise 3 tasses de farine pour 2 tasses de lait. Combien de tasses de farine pour 8 tasses de lait ?
+- ES : — (repli anglais)
+- Réponse attendue : **12**
+- Licence : INTERNAL_ORIGINAL · source : asvab-competency:AR-06 · OmniLearn — contenu original (Sprint A)
+- [ ] Approuvé
+
+#### `asvab_mock_b_ar_05` · MOCK_TEST · NUMERIC_RESPONSE · brouillon
+
+- EN : The ratio of boys to girls in a class of 36 is 4 : 5. How many girls are in the class?
+- FR : Dans une classe de 36 élèves, le rapport garçons/filles est 4 : 5. Combien y a-t-il de filles ?
+- ES : — (repli anglais)
+- Réponse attendue : **20**
+- Licence : INTERNAL_ORIGINAL · source : asvab-competency:AR-06 · OmniLearn — contenu original (Sprint A)
 - [ ] Approuvé
 

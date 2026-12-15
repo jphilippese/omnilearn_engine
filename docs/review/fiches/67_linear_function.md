@@ -2,7 +2,7 @@
 
 > Fiche préparée automatiquement (TP.5). Elle ne signe rien : la signature est lancée par Philippe uniquement, après relecture.
 
-- Items : 5 (brouillons : 5, vérifiés par le fondateur : 0, relus par un enseignant : 0)
+- Items : 7 (brouillons : 7, vérifiés par le fondateur : 0, relus par un enseignant : 0)
 - Micro-leçon : brouillon
 - Servi en release dès l'étape 1.
 
@@ -154,5 +154,23 @@ dart run tool/review_content.dart sign-lesson --level expert --reviewer "Nom Pr�
 - Erreur type `MC_ONE_SIDE_ONLY` : Ne transforme qu'un seul membre de l'équation.
 - Erreur type `MC_DIVIDE_AS_SUBTRACT` : Soustrait le coefficient au lieu de diviser (3x = 15 → x = 12).
 - Licence : INTERNAL_ORIGINAL · source : OmniLearn V0 — contenu original
+- [ ] Approuvé
+
+#### `asvab_mock_a_mk_09` · MOCK_TEST · NUMERIC_RESPONSE · brouillon
+
+- EN : A line passes through (1, 2) and (3, 8). What is its slope?
+- FR : Une droite passe par (1, 2) et (3, 8). Quelle est sa pente ?
+- ES : — (repli anglais)
+- Réponse attendue : **3**
+- Licence : INTERNAL_ORIGINAL · source : asvab-competency:MK-10 · OmniLearn — contenu original (Sprint A)
+- [ ] Approuvé
+
+#### `asvab_mock_b_mk_09` · MOCK_TEST · NUMERIC_RESPONSE · brouillon
+
+- EN : f(x) = −3x + 7. What is f(4)?
+- FR : f(x) = −3x + 7. Que vaut f(4) ?
+- ES : — (repli anglais)
+- Réponse attendue : **−5**
+- Licence : INTERNAL_ORIGINAL · source : asvab-competency:MK-10 · OmniLearn — contenu original (Sprint A)
 - [ ] Approuvé
 

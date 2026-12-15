@@ -2,7 +2,7 @@
 
 > Fiche préparée automatiquement (TP.5). Elle ne signe rien : la signature est lancée par Philippe uniquement, après relecture.
 
-- Items : 5 (brouillons : 5, vérifiés par le fondateur : 0, relus par un enseignant : 0)
+- Items : 6 (brouillons : 6, vérifiés par le fondateur : 0, relus par un enseignant : 0)
 - Micro-leçon : brouillon
 - Servi en release dès l'étape 1.
 
@@ -152,5 +152,14 @@ dart run tool/review_content.dart sign-lesson --level expert --reviewer "Nom Pr�
 - Erreur type `MC_ONE_SIDE_ONLY` : Ne transforme qu'un seul membre de l'équation.
 - Erreur type `MC_DIVIDE_AS_SUBTRACT` : Soustrait le coefficient au lieu de diviser (3x = 15 → x = 12).
 - Licence : INTERNAL_ORIGINAL · source : OmniLearn V0 — contenu original
+- [ ] Approuvé
+
+#### `asvab_mock_b_mk_04` · MOCK_TEST · NUMERIC_RESPONSE · brouillon
+
+- EN : Solve −4x + 9 = −7. What is x?
+- FR : Résous −4x + 9 = −7. Que vaut x ?
+- ES : — (repli anglais)
+- Réponse attendue : **4**
+- Licence : INTERNAL_ORIGINAL · source : asvab-competency:MK-07 · OmniLearn — contenu original (Sprint A)
 - [ ] Approuvé
 

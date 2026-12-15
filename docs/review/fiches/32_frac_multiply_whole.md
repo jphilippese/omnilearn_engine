@@ -2,7 +2,7 @@
 
 > Fiche préparée automatiquement (TP.5). Elle ne signe rien : la signature est lancée par Philippe uniquement, après relecture.
 
-- Items : 5 (brouillons : 5, vérifiés par le fondateur : 0, relus par un enseignant : 0)
+- Items : 6 (brouillons : 6, vérifiés par le fondateur : 0, relus par un enseignant : 0)
 - Micro-leçon : brouillon
 - Servi en release dès l'étape 1.
 
@@ -126,5 +126,14 @@ dart run tool/review_content.dart sign-lesson --level expert --reviewer "Nom Pr�
 - ES : 2 × 1/6 es 1/6 + 1/6. Constrúyelo en el modelo.
 - Réponse attendue : **1/3**
 - Licence : INTERNAL_ORIGINAL · source : OmniLearn V0 — contenu original
+- [ ] Approuvé
+
+#### `asvab_mock_b_ar_02` · MOCK_TEST · NUMERIC_RESPONSE · brouillon
+
+- EN : A 45-gallon tank is 2/3 full. How many gallons are in it?
+- FR : Une cuve de 45 gallons est remplie aux 2/3. Combien de gallons contient-elle ?
+- ES : — (repli anglais)
+- Réponse attendue : **30**
+- Licence : INTERNAL_ORIGINAL · source : asvab-competency:AR-02 · OmniLearn — contenu original (Sprint A)
 - [ ] Approuvé
 

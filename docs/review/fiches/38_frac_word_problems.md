@@ -2,7 +2,7 @@
 
 > Fiche préparée automatiquement (TP.5). Elle ne signe rien : la signature est lancée par Philippe uniquement, après relecture.
 
-- Items : 5 (brouillons : 5, vérifiés par le fondateur : 0, relus par un enseignant : 0)
+- Items : 6 (brouillons : 6, vérifiés par le fondateur : 0, relus par un enseignant : 0)
 - Micro-leçon : brouillon
 - Servi en release dès l'étape 1.
 
@@ -130,5 +130,14 @@ dart run tool/review_content.dart sign-lesson --level expert --reviewer "Nom Pr�
 - ES : Una receta usa 2/3 de taza de harina y 1/4 de taza de azúcar. ¿Cuántas tazas en total?
 - Réponse attendue : **11/12**
 - Licence : INTERNAL_ORIGINAL · source : OmniLearn V0 — contenu original
+- [ ] Approuvé
+
+#### `asvab_mock_a_ar_02` · MOCK_TEST · NUMERIC_RESPONSE · brouillon
+
+- EN : Of 36 recruits, 3/4 pass the run test. How many pass?
+- FR : Sur 36 recrues, les 3/4 réussissent l’épreuve de course. Combien réussissent ?
+- ES : — (repli anglais)
+- Réponse attendue : **27**
+- Licence : INTERNAL_ORIGINAL · source : asvab-competency:AR-02 · OmniLearn — contenu original (Sprint A)
 - [ ] Approuvé
 

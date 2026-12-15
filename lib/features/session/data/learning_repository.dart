@@ -5,6 +5,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:uuid/uuid.dart';
 
+import '../../../core/config/feature_flags.dart';
 import '../../../core/content/content_policy.dart';
 import '../../../core/database/app_database.dart';
 import '../../../core/providers.dart';
@@ -379,26 +380,67 @@ class LearningRepository {
     return [for (final i in candidates.take(max)) i.itemId];
   }
 
+  /// Parcours réellement suivi par un profil : le fil principal si
+  /// l'interrupteur du parcours dédié est absent du build.
+  Future<LearningTrack> learningTrackOf(String profileId) async {
+    final row = await (_db.select(_db.learnerProfiles)
+          ..where((p) => p.profileId.equals(profileId)))
+        .getSingleOrNull();
+    return FeatureFlags.effectiveTrack(
+        row?.learningTrack ?? LearningTrack.core);
+  }
+
+  /// Parcours dédiés disponibles dans ce build : ceux qui ont des concepts
+  /// dans le seed, quand l'interrupteur est présent.
+  Future<List<LearningTrack>> availableDedicatedTracks() async {
+    if (!FeatureFlags.asvabEnabled) return const [];
+    final ids = {
+      for (final r in await _db.select(_db.trackConcepts).get()) r.trackId,
+    };
+    return [
+      for (final t in LearningTrack.dedicated)
+        if (ids.contains(t)) t
+    ];
+  }
+
   /// Concepts du fil jusqu'à la tranche d'âge du profil (incluse), dans
-  /// l'ordre du fil, avec maîtrise et prérequis manquants. Seuls les
+  /// l'ordre du fil (ou du parcours dédié, Sprint A), avec maîtrise et prérequis manquants. Seuls les
   /// concepts ayant au moins un item jouable sont listés.
   Future<List<ConceptProgress>> conceptPath(
     String profileId,
     AgeBand ageBand, {
     double masteryThresholdPct = 80,
   }) async {
-    final visibleBands = AgeBand.values
-        .take(AgeBand.values.indexOf(ageBand) + 1)
-        .map((b) => b.code)
-        .toList();
-    final concepts = await (_db.select(_db.concepts)
-          // Fil principal uniquement (concepts réservés à un parcours dédié
-          // exclus : le parcours du pilote ne change pas, Sprint A).
-          ..where(
-            (c) => c.gradeBand.isIn(visibleBands) & c.exclusiveTrack.isNull(),
-          )
-          ..orderBy([(c) => OrderingTerm.asc(c.sequenceOrder)]))
-        .get();
+    final track = await learningTrackOf(profileId);
+    final List<ConceptRow> concepts;
+    if (track.isDedicated) {
+      // Parcours dédié (Sprint A) : concepts de `track_concepts`, dans
+      // l'ordre du parcours, quelle que soit leur tranche.
+      final query = _db.select(_db.concepts).join([
+        innerJoin(
+          _db.trackConcepts,
+          _db.trackConcepts.conceptId.equalsExp(_db.concepts.conceptId),
+        ),
+      ])
+        ..where(_db.trackConcepts.trackId.equalsValue(track))
+        ..orderBy([OrderingTerm.asc(_db.trackConcepts.sequenceOrder)]);
+      concepts = [
+        for (final row in await query.get()) row.readTable(_db.concepts),
+      ];
+    } else {
+      final visibleBands = AgeBand.values
+          .take(AgeBand.values.indexOf(ageBand) + 1)
+          .map((b) => b.code)
+          .toList();
+      concepts = await (_db.select(_db.concepts)
+            // Fil principal uniquement (concepts réservés à un parcours
+            // dédié exclus : le parcours du pilote ne change pas, Sprint A).
+            ..where(
+              (c) => c.gradeBand.isIn(visibleBands) & c.exclusiveTrack.isNull(),
+            )
+            ..orderBy([(c) => OrderingTerm.asc(c.sequenceOrder)]))
+          .get();
+    }
     final states = {
       for (final r in await (_db.select(_db.reviewStates)
             ..where((r) => r.profileId.equals(profileId)))

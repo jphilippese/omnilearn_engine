@@ -438,5 +438,10 @@
   "feedbackExportInfo": "Résumé anonyme des boutons « compris / pas compris / erreur », à transmettre à l'équipe. Aucun prénom.",
   "feedbackExportDone": "Résumé enregistré : {file}",
   "fxTopShort": "En haut",
-  "fxBottomShort": "En bas"
+  "fxBottomShort": "En bas",
+  "learningTrack": "Parcours",
+  "trackCore": "Fil principal",
+  "trackAsvab": "Maths ASVAB",
+  "trackAfct": "AFCT (score GT)",
+  "trackDedicatedInfo": "En anglais. Entraînement uniquement : ce n'est pas un produit officiel de l'ASVAB ou de l'AFCT, et les scores sont des estimations d'entraînement."
 }

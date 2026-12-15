@@ -2,7 +2,7 @@
 
 > Fiche préparée automatiquement (TP.5). Elle ne signe rien : la signature est lancée par Philippe uniquement, après relecture.
 
-- Items : 5 (brouillons : 5, vérifiés par le fondateur : 0, relus par un enseignant : 0)
+- Items : 7 (brouillons : 7, vérifiés par le fondateur : 0, relus par un enseignant : 0)
 - Micro-leçon : brouillon
 - Servi en release dès l'étape 1.
 
@@ -155,5 +155,23 @@ dart run tool/review_content.dart sign-lesson --level expert --reviewer "Nom Pr�
 - Erreur type `MC_ONE_SIDE_ONLY` : Ne transforme qu'un seul membre de l'équation.
 - Erreur type `MC_DIVIDE_AS_SUBTRACT` : Soustrait le coefficient au lieu de diviser (3x = 15 → x = 12).
 - Licence : INTERNAL_ORIGINAL · source : OmniLearn V0 — contenu original
+- [ ] Approuvé
+
+#### `asvab_mock_a_ar_10` · MOCK_TEST · NUMERIC_RESPONSE · brouillon
+
+- EN : A phone plan costs $25 a month plus $0.10 per text. One month’s bill is $38. How many texts were sent?
+- FR : Un forfait coûte 25 $ par mois plus 0,10 $ par SMS. La facture d’un mois est de 38 $. Combien de SMS ont été envoyés ?
+- ES : — (repli anglais)
+- Réponse attendue : **130**
+- Licence : INTERNAL_ORIGINAL · source : asvab-competency:AR-11 · OmniLearn — contenu original (Sprint A)
+- [ ] Approuvé
+
+#### `asvab_mock_b_ar_10` · MOCK_TEST · NUMERIC_RESPONSE · brouillon
+
+- EN : Sam is 4 years older than twice Lee’s age. Sam is 30. How old is Lee?
+- FR : Sam a 4 ans de plus que le double de l’âge de Lee. Sam a 30 ans. Quel âge a Lee ?
+- ES : — (repli anglais)
+- Réponse attendue : **13**
+- Licence : INTERNAL_ORIGINAL · source : asvab-competency:AR-11 · OmniLearn — contenu original (Sprint A)
 - [ ] Approuvé
 

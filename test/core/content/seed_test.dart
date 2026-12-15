@@ -53,8 +53,11 @@ void main() {
     setUpAll(() => seed = parseSeed());
 
     test('valide : fil des fractions jusqu\'à la stœchiométrie et au SAT', () {
+      // Fil principal : les concepts réservés au module ASVAB (TA.1b) sont
+      // contrôlés à part (asvab_content_test).
+      final core = seed.concepts.where((c) => c.exclusiveTrack == null);
       expect(
-        seed.concepts.map((c) => c.conceptId),
+        core.map((c) => c.conceptId),
         [
           'frac_represent',
           'frac_equivalent',
@@ -142,6 +145,8 @@ void main() {
         ItemTemplate.dimensionalAnalysisBuilder,
         ItemTemplate.formulaRebuilder,
         ItemTemplate.dynamicBalancer,
+        // Module ASVAB (TA.1b) : jamais servi dans le fil principal.
+        ItemTemplate.numericResponse,
       });
       expect(
         seed.items.where(
@@ -151,16 +156,30 @@ void main() {
         ),
         hasLength(3),
       );
-      // Toutes les erreurs types du fil principal ont indices et question
-      // tuteur ; celles du Sprint A arrivent avec leur contenu (TA.1b).
+      // Toutes les erreurs types connues des moteurs ont indices et
+      // question tuteur ; celles du fil principal y renvoient.
       expect(
         seed.misconceptions.map((m) => m.misconceptionId).toSet(),
+        MisconceptionIds.all,
+      );
+      final coreIds = core.map((c) => c.conceptId).toSet();
+      expect(
+        {
+          for (final m in seed.misconceptions)
+            if (coreIds.contains(m.remediationConceptId)) m.misconceptionId,
+        },
         MisconceptionIds.core,
       );
     });
 
     test('textes EN + FR partout, ES structurel', () {
+      // Le module ASVAB (concepts réservés) est en anglais seul.
+      final exclusive = {
+        for (final c in seed.concepts)
+          if (c.exclusiveTrack != null) c.conceptId,
+      };
       for (final row in seed.items) {
+        if (exclusive.contains(row.conceptId)) continue;
         final prompt = LearningItem.decodeI18n(row.promptI18nJson);
         expect(prompt.keys, containsAll(['en', 'fr']), reason: row.itemId);
       }
@@ -296,11 +315,21 @@ void main() {
       await importer.import(seed);
       await importer.import(seed);
 
-      expect(await db.select(db.concepts).get(), hasLength(45));
+      expect(
+        seed.concepts.where((c) => c.exclusiveTrack == null),
+        hasLength(45),
+      );
+      expect(
+        await db.select(db.concepts).get(),
+        hasLength(seed.concepts.length),
+      );
       expect(await db.select(db.items).get(), hasLength(seed.items.length));
       expect(await db.select(db.itemSteps).get(), hasLength(seed.steps.length));
       expect(await db.select(db.glossaryTerms).get(), hasLength(38));
-      expect(await db.select(db.misconceptions).get(), hasLength(10));
+      expect(
+        await db.select(db.misconceptions).get(),
+        hasLength(seed.misconceptions.length),
+      );
 
       final prereqs = await db.conceptGraphDao.allPrerequisites('mole_mass');
       expect(

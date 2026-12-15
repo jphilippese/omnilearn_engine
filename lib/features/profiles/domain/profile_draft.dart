@@ -17,6 +17,9 @@ enum ProfileValidationError {
   dailyLimitOutOfRange,
   roleIncompatibleWithAge,
   tutoringNotAllowed,
+
+  /// Parcours dédié (ASVAB…) réservé aux 15–18 ans et aux adultes.
+  trackIncompatibleWithAge,
 }
 
 /// Brouillon de profil saisi par le parent, avant persistance.
@@ -33,6 +36,7 @@ class ProfileDraft {
     this.dailyLimitMinutes = defaultDailyLimit,
     this.ttsEnabled = true,
     this.tutoredProfileIds = const [],
+    this.learningTrack = LearningTrack.core,
   });
 
   /// Valeurs initiales cohérentes pour une tranche d'âge et une langue.
@@ -68,6 +72,14 @@ class ProfileDraft {
   final bool ttsEnabled;
   final List<String> tutoredProfileIds;
 
+  /// Parcours suivi (Sprint A) : le fil principal par défaut.
+  final LearningTrack learningTrack;
+
+  /// Un parcours dédié (ASVAB, AFCT) n'est proposé qu'aux 15–18 ans et aux
+  /// adultes.
+  static bool allowsDedicatedTrack(AgeBand band) =>
+      band == AgeBand.high15to18 || band == AgeBand.adult;
+
   static LearnerRole defaultRoleFor(AgeBand band) =>
       band == AgeBand.early3to5 ? LearnerRole.early : LearnerRole.learner;
 
@@ -100,6 +112,8 @@ class ProfileDraft {
     return copyWith(
       ageBand: band,
       role: role,
+      learningTrack:
+          allowsDedicatedTrack(band) ? learningTrack : LearningTrack.core,
       dailyLimitMinutes: dailyLimitMinutes > max ? max : dailyLimitMinutes,
       tutoredProfileIds: role == LearnerRole.tutor ? tutoredProfileIds : [],
     );
@@ -110,6 +124,12 @@ class ProfileDraft {
         learningLocale: locale,
         decimalSeparator: locale.defaultDecimalSeparator,
       );
+
+  /// Change de parcours ; un parcours dédié est en anglais (Sprint A) :
+  /// langue d'apprentissage et séparateur décimal suivent.
+  ProfileDraft withLearningTrack(LearningTrack track) => track.isDedicated
+      ? copyWith(learningTrack: track).withLearningLocale(AppLocale.en)
+      : copyWith(learningTrack: track);
 
   List<ProfileValidationError> validate() {
     final name = displayName.trim();
@@ -125,6 +145,8 @@ class ProfileDraft {
         ProfileValidationError.roleIncompatibleWithAge,
       if (role != LearnerRole.tutor && tutoredProfileIds.isNotEmpty)
         ProfileValidationError.tutoringNotAllowed,
+      if (learningTrack.isDedicated && !allowsDedicatedTrack(ageBand))
+        ProfileValidationError.trackIncompatibleWithAge,
     ];
   }
 
@@ -139,6 +161,7 @@ class ProfileDraft {
     int? dailyLimitMinutes,
     bool? ttsEnabled,
     List<String>? tutoredProfileIds,
+    LearningTrack? learningTrack,
   }) =>
       ProfileDraft(
         profileId: profileId,
@@ -152,6 +175,7 @@ class ProfileDraft {
         dailyLimitMinutes: dailyLimitMinutes ?? this.dailyLimitMinutes,
         ttsEnabled: ttsEnabled ?? this.ttsEnabled,
         tutoredProfileIds: tutoredProfileIds ?? this.tutoredProfileIds,
+        learningTrack: learningTrack ?? this.learningTrack,
       );
 }
 

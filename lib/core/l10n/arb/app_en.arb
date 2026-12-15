@@ -1266,5 +1266,10 @@
     }
   },
   "fxTopShort": "Top",
-  "fxBottomShort": "Bottom"
+  "fxBottomShort": "Bottom",
+  "learningTrack": "Learning path",
+  "trackCore": "Main path",
+  "trackAsvab": "ASVAB math",
+  "trackAfct": "AFCT (GT score)",
+  "trackDedicatedInfo": "In English. Practice only: this is not an official ASVAB or AFCT product, and scores are practice estimates."
 }

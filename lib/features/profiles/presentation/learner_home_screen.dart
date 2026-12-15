@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/config/feature_flags.dart';
 import '../../../core/theme/omni_theme_data.dart';
 import '../../family_club/domain/family_club.dart';
 import '../../family_club/presentation/family_club_section.dart';
@@ -90,7 +91,10 @@ final learnerDashboardProvider =
       path: path,
       assigned: ClassroomRepository.assignmentsIn(profile, path),
       lessonConceptIds: lessons,
-      placementItemIds: needsPlacement
+      // Parcours dédié (ASVAB…) : le positionnement porte sur le fil
+      // principal, il n'est donc pas proposé.
+      placementItemIds: needsPlacement &&
+              !FeatureFlags.effectiveTrack(profile.learningTrack).isDedicated
           ? await assessments.placementItemIds(profile.ageBand)
           : const [],
     );

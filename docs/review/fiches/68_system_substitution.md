@@ -2,7 +2,7 @@
 
 > Fiche préparée automatiquement (TP.5). Elle ne signe rien : la signature est lancée par Philippe uniquement, après relecture.
 
-- Items : 5 (brouillons : 5, vérifiés par le fondateur : 0, relus par un enseignant : 0)
+- Items : 6 (brouillons : 6, vérifiés par le fondateur : 0, relus par un enseignant : 0)
 - Micro-leçon : brouillon
 - Servi en release dès l'étape 1.
 
@@ -149,5 +149,14 @@ dart run tool/review_content.dart sign-lesson --level expert --reviewer "Nom Pr�
 - Erreur type `MC_ONE_SIDE_ONLY` : Ne transforme qu'un seul membre de l'équation.
 - Erreur type `MC_DIVIDE_AS_SUBTRACT` : Soustrait le coefficient au lieu de diviser (3x = 15 → x = 12).
 - Licence : INTERNAL_ORIGINAL · source : OmniLearn V0 — contenu original
+- [ ] Approuvé
+
+#### `asvab_mock_a_mk_08` · MOCK_TEST · NUMERIC_RESPONSE · brouillon
+
+- EN : x + y = 10 and y = 2x + 1. What is x?
+- FR : x + y = 10 et y = 2x + 1. Que vaut x ?
+- ES : — (repli anglais)
+- Réponse attendue : **3**
+- Licence : INTERNAL_ORIGINAL · source : asvab-competency:MK-09 · OmniLearn — contenu original (Sprint A)
 - [ ] Approuvé
 

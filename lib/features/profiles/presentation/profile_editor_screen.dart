@@ -7,6 +7,7 @@ import '../../../core/database/app_database.dart';
 import '../../../core/l10n/l10n.dart';
 import '../../session/app_session.dart';
 import '../data/profile_repository.dart';
+import 'track_selector.dart';
 import '../domain/avatars.dart';
 import '../domain/profile_draft.dart';
 
@@ -246,6 +247,12 @@ class _ProfileEditorScreenState extends ConsumerState<ProfileEditorScreen> {
                 ],
               ),
             ),
+          TrackSelector(
+            ageBand: _draft.ageBand,
+            selected: _draft.learningTrack,
+            section: section,
+            onChanged: (t) => _update(_draft.withLearningTrack(t)),
+          ),
           section(
             l10n.learningLanguage,
             SegmentedButton<AppLocale>(

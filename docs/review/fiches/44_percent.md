@@ -2,7 +2,7 @@
 
 > Fiche préparée automatiquement (TP.5). Elle ne signe rien : la signature est lancée par Philippe uniquement, après relecture.
 
-- Items : 5 (brouillons : 5, vérifiés par le fondateur : 0, relus par un enseignant : 0)
+- Items : 7 (brouillons : 7, vérifiés par le fondateur : 0, relus par un enseignant : 0)
 - Micro-leçon : brouillon
 - Servi en release dès l'étape 1.
 
@@ -140,5 +140,23 @@ dart run tool/review_content.dart sign-lesson --level expert --reviewer "Nom Pr�
   - Étape s1 : ÷ 0.4 → 45
 - Erreur type `MC_DIVIDE_AS_SUBTRACT` : Soustrait le coefficient au lieu de diviser (3x = 15 → x = 12).
 - Licence : INTERNAL_ORIGINAL · source : OmniLearn V0 — contenu original
+- [ ] Approuvé
+
+#### `asvab_mock_a_ar_03` · MOCK_TEST · NUMERIC_RESPONSE · brouillon
+
+- EN : A $60 jacket is on sale for 25% off. What is the sale price?
+- FR : Une veste à 60 $ est soldée à −25 %. Quel est le prix soldé ?
+- ES : — (repli anglais)
+- Réponse attendue : **45**
+- Licence : INTERNAL_ORIGINAL · source : asvab-competency:AR-04 · OmniLearn — contenu original (Sprint A)
+- [ ] Approuvé
+
+#### `asvab_mock_b_ar_03` · MOCK_TEST · NUMERIC_RESPONSE · brouillon
+
+- EN : A meal costs $80. You add a 15% tip. What is the total?
+- FR : Un repas coûte 80 $. Tu ajoutes 15 % de pourboire. Quel est le total ?
+- ES : — (repli anglais)
+- Réponse attendue : **92**
+- Licence : INTERNAL_ORIGINAL · source : asvab-competency:AR-04 · OmniLearn — contenu original (Sprint A)
 - [ ] Approuvé
 

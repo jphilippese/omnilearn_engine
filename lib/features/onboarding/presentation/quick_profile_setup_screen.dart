@@ -5,6 +5,7 @@ import '../../../core/theme/omni_theme_data.dart';
 import '../../../core/config/feature_flags.dart';
 import '../../../core/database/app_database.dart';
 import '../../../core/l10n/l10n.dart';
+import '../../profiles/presentation/track_selector.dart';
 import '../../profiles/data/profile_repository.dart';
 import '../../profiles/domain/avatars.dart';
 import '../../profiles/domain/profile_draft.dart';
@@ -39,6 +40,7 @@ class _QuickProfileSetupScreenState
   late AgeBand _band;
   late AppLocale _locale;
   String _avatar = 'owl';
+  LearningTrack _track = LearningTrack.core;
   bool _showErrors = false;
   bool _saving = false;
 
@@ -65,6 +67,9 @@ class _QuickProfileSetupScreenState
         learningLocale: _locale,
         decimalSeparator: _locale.defaultDecimalSeparator,
         dailyLimitMinutes: QuickProfileSetupScreen.defaultDailyLimit,
+        learningTrack: _tutor || !ProfileDraft.allowsDedicatedTrack(_band)
+            ? LearningTrack.core
+            : _track,
       );
 
   Future<void> _save() async {
@@ -171,6 +176,17 @@ class _QuickProfileSetupScreenState
               ],
             ),
           ),
+          if (!_tutor)
+            TrackSelector(
+              ageBand: _band,
+              selected: _draft.learningTrack,
+              section: section,
+              // Parcours dédié en anglais (Sprint A).
+              onChanged: (t) => setState(() {
+                _track = t;
+                if (t.isDedicated) _locale = AppLocale.en;
+              }),
+            ),
           section(
             l10n.learningLanguage,
             SegmentedButton<AppLocale>(

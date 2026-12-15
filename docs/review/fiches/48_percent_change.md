@@ -2,7 +2,7 @@
 
 > Fiche préparée automatiquement (TP.5). Elle ne signe rien : la signature est lancée par Philippe uniquement, après relecture.
 
-- Items : 5 (brouillons : 5, vérifiés par le fondateur : 0, relus par un enseignant : 0)
+- Items : 7 (brouillons : 7, vérifiés par le fondateur : 0, relus par un enseignant : 0)
 - Micro-leçon : brouillon
 - Servi en release dès l'étape 1.
 
@@ -140,5 +140,23 @@ dart run tool/review_content.dart sign-lesson --level expert --reviewer "Nom Pr�
   - Étape s1 : ÷ 1.05 → 2000
 - Erreur type `MC_DIVIDE_AS_SUBTRACT` : Soustrait le coefficient au lieu de diviser (3x = 15 → x = 12).
 - Licence : INTERNAL_ORIGINAL · source : OmniLearn V0 — contenu original
+- [ ] Approuvé
+
+#### `asvab_mock_a_ar_13` · MOCK_TEST · NUMERIC_RESPONSE · brouillon
+
+- EN : A town grew from 4,000 to 4,600 people. What was the percent increase?
+- FR : Une ville est passée de 4 000 à 4 600 habitants. Quel est le pourcentage d’augmentation ?
+- ES : — (repli anglais)
+- Réponse attendue : **15**
+- Licence : INTERNAL_ORIGINAL · source : asvab-competency:AR-04 · OmniLearn — contenu original (Sprint A)
+- [ ] Approuvé
+
+#### `asvab_mock_b_ar_13` · MOCK_TEST · NUMERIC_RESPONSE · brouillon
+
+- EN : A price drops from $50 to $42. What is the percent decrease?
+- FR : Un prix passe de 50 $ à 42 $. Quel est le pourcentage de baisse ?
+- ES : — (repli anglais)
+- Réponse attendue : **16**
+- Licence : INTERNAL_ORIGINAL · source : asvab-competency:AR-04 · OmniLearn — contenu original (Sprint A)
 - [ ] Approuvé
 

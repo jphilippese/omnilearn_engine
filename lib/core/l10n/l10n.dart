@@ -31,6 +31,12 @@ extension DomainLabels on AppLocalizations {
         LearnerRole.early => roleEarly,
       };
 
+  String trackLabel(LearningTrack track) => switch (track) {
+        LearningTrack.core => trackCore,
+        LearningTrack.asvab => trackAsvab,
+        LearningTrack.afct => trackAfct,
+      };
+
   String localeLabel(AppLocale locale) => switch (locale) {
         AppLocale.en => languageEnglish,
         AppLocale.fr => languageFrench,

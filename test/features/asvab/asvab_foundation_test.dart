@@ -16,6 +16,7 @@ import '../../helpers/test_database.dart';
 /// réservé en anglais seul, un item clavier, une question de test blanc et
 /// une inéquation. Sert à prouver le socle de TA.1a.
 void addFixture(Map<String, dynamic> j) {
+  stripAsvab(j);
   (j['concepts'] as List).add({
     'id': 'tst_track_only',
     'order': 900,
@@ -107,6 +108,28 @@ void addFixture(Map<String, dynamic> j) {
   ]);
 }
 
+/// Retire le vrai module ASVAB (TA.1b) du seed : le socle se teste seul.
+void stripAsvab(Map<String, dynamic> j) {
+  final exclusive = {
+    for (final c in (j['concepts'] as List).cast<Map<String, dynamic>>())
+      if (c['exclusiveTrack'] != null) c['id'],
+  };
+  (j['concepts'] as List).removeWhere(
+    (c) => exclusive.contains((c as Map<String, dynamic>)['id']),
+  );
+  (j['items'] as List).removeWhere((i) {
+    final item = i as Map<String, dynamic>;
+    return exclusive.contains(item['concept']) ||
+        item['purpose'] == 'MOCK_TEST';
+  });
+  (j['misconceptions'] as List).removeWhere(
+    (m) => exclusive.contains(
+      (m as Map<String, dynamic>)['remediationConcept'],
+    ),
+  );
+  j.remove('tracks');
+}
+
 String Function(String) fixture([void Function(Map<String, dynamic>)? edit]) =>
     mutate((j) {
       addFixture(j);
@@ -145,8 +168,8 @@ void main() {
       );
     });
 
-    test('le seed embarqué du pilote ne contient aucun parcours dédié', () {
-      final seed = parseSeed();
+    test('sans le module, le seed n\'a aucun parcours dédié', () {
+      final seed = parseSeed(editCurriculum: mutate(stripAsvab));
       expect(seed.trackConcepts, isEmpty);
       expect(seed.concepts.where((c) => c.exclusiveTrack != null), isEmpty);
       expect(
@@ -302,7 +325,8 @@ void main() {
       }
 
       await insertProfile(db, ageBand: AgeBand.adult);
-      await SeedImporter(db).import(parseSeed());
+      await SeedImporter(db)
+          .import(parseSeed(editCurriculum: mutate(stripAsvab)));
       final before = await pilotView();
 
       await SeedImporter(db).import(parseSeed(editCurriculum: fixture()));

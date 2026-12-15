@@ -439,5 +439,10 @@
   "feedbackExportInfo": "Resumen anónimo de los botones «entendí / no entendí / error», para enviar al equipo. Sin nombres.",
   "feedbackExportDone": "Resumen guardado: {file}",
   "fxTopShort": "Arriba",
-  "fxBottomShort": "Abajo"
+  "fxBottomShort": "Abajo",
+  "learningTrack": "Itinerario",
+  "trackCore": "Itinerario principal",
+  "trackAsvab": "Matemáticas ASVAB",
+  "trackAfct": "AFCT (puntuación GT)",
+  "trackDedicatedInfo": "En inglés. Solo práctica: no es un producto oficial del ASVAB ni del AFCT, y las puntuaciones son estimaciones de práctica."
 }

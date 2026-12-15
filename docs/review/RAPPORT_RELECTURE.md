@@ -1,9 +1,9 @@
 # Rapport de relecture du contenu OmniLearn
 
 - Version du seed : 5
-- Concepts : 45 · items : 240 (brouillons : 240, vérifiés par le fondateur : 0, relus par un enseignant : 0)
+- Concepts : 64 · items : 395 (brouillons : 395, vérifiés par le fondateur : 0, relus par un enseignant : 0)
 - Glossaire : 38 termes, relus EN 0 · FR 0 · ES 0
-- Micro-leçons : 45 / 45 (brouillons : 45, vérifiés par le fondateur : 0, relus par un enseignant : 0)
+- Micro-leçons : 64 / 64 (brouillons : 64, vérifiés par le fondateur : 0, relus par un enseignant : 0)
 
 Statuts : brouillon (non relu, jamais servi en release) → vérifié par le fondateur → relu par un enseignant (nom et accord). Pour chaque item, vérifier la consigne dans chaque langue, la réponse attendue et les erreurs types, puis cocher. La signature est lancée par Philippe uniquement : `dart run tool/review_content.dart sign --level founder …`.
 
@@ -667,6 +667,15 @@ Statuts : brouillon (non relu, jamais servi en release) → vérifié par le fon
 - Licence : INTERNAL_ORIGINAL · source : OmniLearn V0 — contenu original
 - [ ] Approuvé
 
+### `asvab_mock_b_ar_02` · MOCK_TEST · NUMERIC_RESPONSE · brouillon
+
+- EN : A 45-gallon tank is 2/3 full. How many gallons are in it?
+- FR : Une cuve de 45 gallons est remplie aux 2/3. Combien de gallons contient-elle ?
+- ES : — (repli anglais)
+- Réponse attendue : **30**
+- Licence : INTERNAL_ORIGINAL · source : asvab-competency:AR-02 · OmniLearn — contenu original (Sprint A)
+- [ ] Approuvé
+
 ## 34 · `frac_decimal` — Fractions et nombres décimaux (dixièmes)
 
 - EN : Fractions and decimals (tenths) · ES : Fracciones y decimales (décimas)
@@ -929,6 +938,15 @@ Statuts : brouillon (non relu, jamais servi en release) → vérifié par le fon
 - Licence : INTERNAL_ORIGINAL · source : OmniLearn V0 — contenu original
 - [ ] Approuvé
 
+### `asvab_mock_a_ar_02` · MOCK_TEST · NUMERIC_RESPONSE · brouillon
+
+- EN : Of 36 recruits, 3/4 pass the run test. How many pass?
+- FR : Sur 36 recrues, les 3/4 réussissent l’épreuve de course. Combien réussissent ?
+- ES : — (repli anglais)
+- Réponse attendue : **27**
+- Licence : INTERNAL_ORIGINAL · source : asvab-competency:AR-02 · OmniLearn — contenu original (Sprint A)
+- [ ] Approuvé
+
 ## 40 · `ratio_proportion` — Rapports et proportions
 
 - EN : Ratios and proportions · ES : Razones y proporciones
@@ -1042,6 +1060,24 @@ Statuts : brouillon (non relu, jamais servi en release) → vérifié par le fon
 - Licence : INTERNAL_ORIGINAL · source : OmniLearn V0 — contenu original
 - [ ] Approuvé
 
+### `asvab_mock_a_ar_05` · MOCK_TEST · NUMERIC_RESPONSE · brouillon
+
+- EN : A recipe uses 3 cups of flour for 2 cups of milk. How many cups of flour go with 8 cups of milk?
+- FR : Une recette utilise 3 tasses de farine pour 2 tasses de lait. Combien de tasses de farine pour 8 tasses de lait ?
+- ES : — (repli anglais)
+- Réponse attendue : **12**
+- Licence : INTERNAL_ORIGINAL · source : asvab-competency:AR-06 · OmniLearn — contenu original (Sprint A)
+- [ ] Approuvé
+
+### `asvab_mock_b_ar_05` · MOCK_TEST · NUMERIC_RESPONSE · brouillon
+
+- EN : The ratio of boys to girls in a class of 36 is 4 : 5. How many girls are in the class?
+- FR : Dans une classe de 36 élèves, le rapport garçons/filles est 4 : 5. Combien y a-t-il de filles ?
+- ES : — (repli anglais)
+- Réponse attendue : **20**
+- Licence : INTERNAL_ORIGINAL · source : asvab-competency:AR-06 · OmniLearn — contenu original (Sprint A)
+- [ ] Approuvé
+
 ## 42 · `unit_rate` — Taux unitaires
 
 - EN : Unit rates · ES : Tasas unitarias
@@ -1136,6 +1172,24 @@ Statuts : brouillon (non relu, jamais servi en release) → vérifié par le fon
   - Étape s1 : ÷ 6 → 1.5
 - Erreur type `MC_DIVIDE_AS_SUBTRACT` : Soustrait le coefficient au lieu de diviser (3x = 15 → x = 12).
 - Licence : INTERNAL_ORIGINAL · source : OmniLearn V0 — contenu original
+- [ ] Approuvé
+
+### `asvab_mock_a_ar_06` · MOCK_TEST · NUMERIC_RESPONSE · brouillon
+
+- EN : A convoy drives 195 miles in 3 hours. At that speed, how far does it drive in 5 hours?
+- FR : Un convoi parcourt 195 miles en 3 heures. À cette vitesse, quelle distance parcourt-il en 5 heures ?
+- ES : — (repli anglais)
+- Réponse attendue : **325**
+- Licence : INTERNAL_ORIGINAL · source : asvab-competency:AR-07 · OmniLearn — contenu original (Sprint A)
+- [ ] Approuvé
+
+### `asvab_mock_b_ar_06` · MOCK_TEST · NUMERIC_RESPONSE · brouillon
+
+- EN : A machine caps 360 bottles in 8 minutes. How many bottles does it cap in 1 hour?
+- FR : Une machine bouche 360 bouteilles en 8 minutes. Combien en bouche-t-elle en 1 heure ?
+- ES : — (repli anglais)
+- Réponse attendue : **2700**
+- Licence : INTERNAL_ORIGINAL · source : asvab-competency:AR-07 · OmniLearn — contenu original (Sprint A)
 - [ ] Approuvé
 
 ## 44 · `percent` — Pourcentages
@@ -1238,6 +1292,24 @@ Statuts : brouillon (non relu, jamais servi en release) → vérifié par le fon
 - Licence : INTERNAL_ORIGINAL · source : OmniLearn V0 — contenu original
 - [ ] Approuvé
 
+### `asvab_mock_a_ar_03` · MOCK_TEST · NUMERIC_RESPONSE · brouillon
+
+- EN : A $60 jacket is on sale for 25% off. What is the sale price?
+- FR : Une veste à 60 $ est soldée à −25 %. Quel est le prix soldé ?
+- ES : — (repli anglais)
+- Réponse attendue : **45**
+- Licence : INTERNAL_ORIGINAL · source : asvab-competency:AR-04 · OmniLearn — contenu original (Sprint A)
+- [ ] Approuvé
+
+### `asvab_mock_b_ar_03` · MOCK_TEST · NUMERIC_RESPONSE · brouillon
+
+- EN : A meal costs $80. You add a 15% tip. What is the total?
+- FR : Un repas coûte 80 $. Tu ajoutes 15 % de pourboire. Quel est le total ?
+- ES : — (repli anglais)
+- Réponse attendue : **92**
+- Licence : INTERNAL_ORIGINAL · source : asvab-competency:AR-04 · OmniLearn — contenu original (Sprint A)
+- [ ] Approuvé
+
 ## 46 · `ratio_scale` — Échelles de cartes et de plans
 
 - EN : Scales on maps and plans · ES : Escalas de mapas y planos
@@ -1327,6 +1399,15 @@ Statuts : brouillon (non relu, jamais servi en release) → vérifié par le fon
 - Réponse attendue : **14 km**
 - Démarche : 3.5 cm × (4 km / 1 cm)
 - Licence : INTERNAL_ORIGINAL · source : OmniLearn V0 — contenu original
+- [ ] Approuvé
+
+### `asvab_mock_a_ar_14` · MOCK_TEST · NUMERIC_RESPONSE · brouillon
+
+- EN : On a map, 1 inch stands for 25 miles. Two towns are 3.5 inches apart on the map. What is the real distance?
+- FR : Sur une carte, 1 pouce représente 25 miles. Deux villes sont à 3,5 pouces l’une de l’autre sur la carte. Quelle est la distance réelle ?
+- ES : — (repli anglais)
+- Réponse attendue : **175/2**
+- Licence : INTERNAL_ORIGINAL · source : asvab-competency:AR-06 · OmniLearn — contenu original (Sprint A)
 - [ ] Approuvé
 
 ## 48 · `percent_change` — Pourcentages d'évolution
@@ -1427,6 +1508,24 @@ Statuts : brouillon (non relu, jamais servi en release) → vérifié par le fon
   - Étape s1 : ÷ 1.05 → 2000
 - Erreur type `MC_DIVIDE_AS_SUBTRACT` : Soustrait le coefficient au lieu de diviser (3x = 15 → x = 12).
 - Licence : INTERNAL_ORIGINAL · source : OmniLearn V0 — contenu original
+- [ ] Approuvé
+
+### `asvab_mock_a_ar_13` · MOCK_TEST · NUMERIC_RESPONSE · brouillon
+
+- EN : A town grew from 4,000 to 4,600 people. What was the percent increase?
+- FR : Une ville est passée de 4 000 à 4 600 habitants. Quel est le pourcentage d’augmentation ?
+- ES : — (repli anglais)
+- Réponse attendue : **15**
+- Licence : INTERNAL_ORIGINAL · source : asvab-competency:AR-04 · OmniLearn — contenu original (Sprint A)
+- [ ] Approuvé
+
+### `asvab_mock_b_ar_13` · MOCK_TEST · NUMERIC_RESPONSE · brouillon
+
+- EN : A price drops from $50 to $42. What is the percent decrease?
+- FR : Un prix passe de 50 $ à 42 $. Quel est le pourcentage de baisse ?
+- ES : — (repli anglais)
+- Réponse attendue : **16**
+- Licence : INTERNAL_ORIGINAL · source : asvab-competency:AR-04 · OmniLearn — contenu original (Sprint A)
 - [ ] Approuvé
 
 ## 50 · `eq_one_step` — Équations à une étape
@@ -1672,6 +1771,15 @@ Statuts : brouillon (non relu, jamais servi en release) → vérifié par le fon
 - Licence : INTERNAL_ORIGINAL · source : OmniLearn V0 — contenu original
 - [ ] Approuvé
 
+### `asvab_mock_a_mk_04` · MOCK_TEST · NUMERIC_RESPONSE · brouillon
+
+- EN : Solve 5x − 7 = 18. What is x?
+- FR : Résous 5x − 7 = 18. Que vaut x ?
+- ES : — (repli anglais)
+- Réponse attendue : **5**
+- Licence : INTERNAL_ORIGINAL · source : asvab-competency:MK-07 · OmniLearn — contenu original (Sprint A)
+- [ ] Approuvé
+
 ## 62 · `eq_negative` — Équations avec des nombres négatifs
 
 - EN : Equations with negative numbers · ES : Ecuaciones con números negativos
@@ -1782,6 +1890,15 @@ Statuts : brouillon (non relu, jamais servi en release) → vérifié par le fon
 - Erreur type `MC_ONE_SIDE_ONLY` : Ne transforme qu'un seul membre de l'équation.
 - Erreur type `MC_DIVIDE_AS_SUBTRACT` : Soustrait le coefficient au lieu de diviser (3x = 15 → x = 12).
 - Licence : INTERNAL_ORIGINAL · source : OmniLearn V0 — contenu original
+- [ ] Approuvé
+
+### `asvab_mock_b_mk_04` · MOCK_TEST · NUMERIC_RESPONSE · brouillon
+
+- EN : Solve −4x + 9 = −7. What is x?
+- FR : Résous −4x + 9 = −7. Que vaut x ?
+- ES : — (repli anglais)
+- Réponse attendue : **4**
+- Licence : INTERNAL_ORIGINAL · source : asvab-competency:MK-07 · OmniLearn — contenu original (Sprint A)
 - [ ] Approuvé
 
 ## 64 · `eq_fraction_coeff` — Équations à coefficients fractionnaires
@@ -2005,6 +2122,24 @@ Statuts : brouillon (non relu, jamais servi en release) → vérifié par le fon
 - Licence : INTERNAL_ORIGINAL · source : OmniLearn V0 — contenu original
 - [ ] Approuvé
 
+### `asvab_mock_a_ar_10` · MOCK_TEST · NUMERIC_RESPONSE · brouillon
+
+- EN : A phone plan costs $25 a month plus $0.10 per text. One month’s bill is $38. How many texts were sent?
+- FR : Un forfait coûte 25 $ par mois plus 0,10 $ par SMS. La facture d’un mois est de 38 $. Combien de SMS ont été envoyés ?
+- ES : — (repli anglais)
+- Réponse attendue : **130**
+- Licence : INTERNAL_ORIGINAL · source : asvab-competency:AR-11 · OmniLearn — contenu original (Sprint A)
+- [ ] Approuvé
+
+### `asvab_mock_b_ar_10` · MOCK_TEST · NUMERIC_RESPONSE · brouillon
+
+- EN : Sam is 4 years older than twice Lee’s age. Sam is 30. How old is Lee?
+- FR : Sam a 4 ans de plus que le double de l’âge de Lee. Sam a 30 ans. Quel âge a Lee ?
+- ES : — (repli anglais)
+- Réponse attendue : **13**
+- Licence : INTERNAL_ORIGINAL · source : asvab-competency:AR-11 · OmniLearn — contenu original (Sprint A)
+- [ ] Approuvé
+
 ## 66 · `slope_proportional` — Proportionnalité et pente (y = kx)
 
 - EN : Proportional relationships and slope (y = kx) · ES : Proporcionalidad y pendiente (y = kx)
@@ -2215,6 +2350,24 @@ Statuts : brouillon (non relu, jamais servi en release) → vérifié par le fon
 - Licence : INTERNAL_ORIGINAL · source : OmniLearn V0 — contenu original
 - [ ] Approuvé
 
+### `asvab_mock_a_mk_09` · MOCK_TEST · NUMERIC_RESPONSE · brouillon
+
+- EN : A line passes through (1, 2) and (3, 8). What is its slope?
+- FR : Une droite passe par (1, 2) et (3, 8). Quelle est sa pente ?
+- ES : — (repli anglais)
+- Réponse attendue : **3**
+- Licence : INTERNAL_ORIGINAL · source : asvab-competency:MK-10 · OmniLearn — contenu original (Sprint A)
+- [ ] Approuvé
+
+### `asvab_mock_b_mk_09` · MOCK_TEST · NUMERIC_RESPONSE · brouillon
+
+- EN : f(x) = −3x + 7. What is f(4)?
+- FR : f(x) = −3x + 7. Que vaut f(4) ?
+- ES : — (repli anglais)
+- Réponse attendue : **−5**
+- Licence : INTERNAL_ORIGINAL · source : asvab-competency:MK-10 · OmniLearn — contenu original (Sprint A)
+- [ ] Approuvé
+
 ## 68 · `system_substitution` — Systèmes simples par substitution
 
 - EN : Simple systems by substitution · ES : Sistemas sencillos por sustitución
@@ -2322,6 +2475,15 @@ Statuts : brouillon (non relu, jamais servi en release) → vérifié par le fon
 - Erreur type `MC_ONE_SIDE_ONLY` : Ne transforme qu'un seul membre de l'équation.
 - Erreur type `MC_DIVIDE_AS_SUBTRACT` : Soustrait le coefficient au lieu de diviser (3x = 15 → x = 12).
 - Licence : INTERNAL_ORIGINAL · source : OmniLearn V0 — contenu original
+- [ ] Approuvé
+
+### `asvab_mock_a_mk_08` · MOCK_TEST · NUMERIC_RESPONSE · brouillon
+
+- EN : x + y = 10 and y = 2x + 1. What is x?
+- FR : x + y = 10 et y = 2x + 1. Que vaut x ?
+- ES : — (repli anglais)
+- Réponse attendue : **3**
+- Licence : INTERNAL_ORIGINAL · source : asvab-competency:MK-09 · OmniLearn — contenu original (Sprint A)
 - [ ] Approuvé
 
 ## 70 · `unit_conversion` — Conversions d'unités
@@ -3878,6 +4040,15 @@ Statuts : brouillon (non relu, jamais servi en release) → vérifié par le fon
 - Licence : INTERNAL_ORIGINAL · source : OmniLearn V0 — contenu original
 - [ ] Approuvé
 
+### `asvab_mock_b_ar_14` · MOCK_TEST · NUMERIC_RESPONSE · brouillon
+
+- EN : Two trucks leave the same depot in opposite directions at 55 mph and 65 mph. How far apart are they after 3 hours?
+- FR : Deux camions quittent le même dépôt en sens opposés, à 55 mph et 65 mph. À quelle distance l’un de l’autre sont-ils après 3 heures ?
+- ES : — (repli anglais)
+- Réponse attendue : **360**
+- Licence : INTERNAL_ORIGINAL · source : asvab-competency:AR-07 · OmniLearn — contenu original (Sprint A)
+- [ ] Approuvé
+
 ## 91 · `ideal_gas` — Loi des gaz parfaits (PV = nRT)
 
 - EN : Ideal gas law (PV = nRT) · ES : Ley de los gases ideales (PV = nRT)
@@ -4391,6 +4562,15 @@ Statuts : brouillon (non relu, jamais servi en release) → vérifié par le fon
 - Licence : INTERNAL_ORIGINAL · source : OmniLearn V0 — contenu original
 - [ ] Approuvé
 
+### `asvab_mock_b_mk_08` · MOCK_TEST · NUMERIC_RESPONSE · brouillon
+
+- EN : 2x + y = 11 and x − y = 1. What is x?
+- FR : 2x + y = 11 et x − y = 1. Que vaut x ?
+- ES : — (repli anglais)
+- Réponse attendue : **4**
+- Licence : INTERNAL_ORIGINAL · source : asvab-competency:MK-09 · OmniLearn — contenu original (Sprint A)
+- [ ] Approuvé
+
 ## 96 · `sat_units` — SAT : unités et taux
 
 - EN : SAT: units and rates · ES : SAT: unidades y tasas
@@ -4480,5 +4660,2014 @@ Statuts : brouillon (non relu, jamais servi en release) → vérifié par le fon
 - Réponse attendue : **20 L**
 - Démarche : 400 km × (5 L / 100 km)
 - Licence : INTERNAL_ORIGINAL · source : OmniLearn V0 — contenu original
+- [ ] Approuvé
+
+## 100 · `ar_multistep` — Problèmes à plusieurs étapes
+
+- EN : Multi-step word problems · ES : Problemas de varios pasos
+- Tranche : HIGH_15_18
+
+### Micro-leçon · brouillon
+
+- Idée clé
+  - EN : Break a word problem into steps: decide what each step needs, compute it, and carry the result to the next step. When you divide, decide what the remainder means in the story.
+  - FR : — (repli anglais)
+  - ES : — (repli anglais)
+- Analogie
+  - EN : Like a recipe: each step uses what the previous step made.
+  - FR : — (repli anglais)
+  - ES : — (repli anglais)
+- Exemple
+  - EN : A school orders 7 boxes of 24 pencils and hands out 150 pencils. How many pencils are left?
+  - FR : — (repli anglais)
+  - ES : — (repli anglais)
+- Étape 1 : `7 \times 24 = 168`
+  - EN : Find the total number of pencils.
+  - FR : — (repli anglais)
+  - ES : — (repli anglais)
+- Étape 2 : `168 - 150 = 18`
+  - EN : Subtract the pencils handed out.
+  - FR : — (repli anglais)
+  - ES : — (repli anglais)
+- Étape 3 : `18`
+  - EN : 18 pencils are left.
+  - FR : — (repli anglais)
+  - ES : — (repli anglais)
+- Piège : ~~`50 \div 12 \approx 4 \text{ vans}`~~
+  - EN : 50 people ride in vans that hold 12 each: 50 ÷ 12 ≈ 4, so 4 vans.
+  - FR : — (repli anglais)
+  - ES : — (repli anglais)
+- Correction : `50 \div 12 = 4 \text{ R } 2 \Rightarrow 5 \text{ vans}`
+  - EN : 4 vans leave 2 people behind: you must round up to 5 vans.
+  - FR : — (repli anglais)
+  - ES : — (repli anglais)
+- [ ] Leçon approuvée
+
+### `ar_multistep_pre` · PRE_TEST · NUMERIC_RESPONSE · brouillon
+
+- EN : A bus holds 40 riders. How many buses are needed to carry 130 riders?
+- FR : — (repli anglais)
+- ES : — (repli anglais)
+- Réponse attendue : **4**
+- Licence : INTERNAL_ORIGINAL · source : asvab-competency:AR-01 · OmniLearn — contenu original (Sprint A)
+- [ ] Approuvé
+
+### `ar_multistep_001` · PRACTICE · NUMERIC_RESPONSE · brouillon
+
+- EN : A store has 480 cans. It sells 135 cans on Monday and 158 cans on Tuesday. How many cans are left?
+- FR : — (repli anglais)
+- ES : — (repli anglais)
+- Réponse attendue : **187**
+- Licence : INTERNAL_ORIGINAL · source : asvab-competency:AR-01 · OmniLearn — contenu original (Sprint A)
+- [ ] Approuvé
+
+### `ar_multistep_002` · PRACTICE · NUMERIC_RESPONSE · brouillon
+
+- EN : Ribbon comes in 75-inch rolls. Each bow needs 8 inches. How many complete bows can you make from one roll?
+- FR : — (repli anglais)
+- ES : — (repli anglais)
+- Réponse attendue : **9**
+- Licence : INTERNAL_ORIGINAL · source : asvab-competency:AR-01 · OmniLearn — contenu original (Sprint A)
+- [ ] Approuvé
+
+### `ar_multistep_post` · POST_TEST · NUMERIC_RESPONSE · brouillon
+
+- EN : A teacher buys 6 packs of 18 markers, then gives each of 25 students 4 markers. How many markers are left?
+- FR : — (repli anglais)
+- ES : — (repli anglais)
+- Réponse attendue : **8**
+- Licence : INTERNAL_ORIGINAL · source : asvab-competency:AR-01 · OmniLearn — contenu original (Sprint A)
+- [ ] Approuvé
+
+### `ar_multistep_j7` · J_PLUS_7 · NUMERIC_RESPONSE · brouillon
+
+- EN : Tickets cost $9 each. A club has $250. How many tickets can it buy?
+- FR : — (repli anglais)
+- ES : — (repli anglais)
+- Réponse attendue : **27**
+- Licence : INTERNAL_ORIGINAL · source : asvab-competency:AR-01 · OmniLearn — contenu original (Sprint A)
+- [ ] Approuvé
+
+### `asvab_mock_a_ar_01` · MOCK_TEST · NUMERIC_RESPONSE · brouillon
+
+- EN : A warehouse has 1,250 boxes. A truck carries 48 boxes. How many trucks are needed to move all the boxes?
+- FR : — (repli anglais)
+- ES : — (repli anglais)
+- Réponse attendue : **27**
+- Licence : INTERNAL_ORIGINAL · source : asvab-competency:AR-01 · OmniLearn — contenu original (Sprint A)
+- [ ] Approuvé
+
+### `asvab_mock_a_ar_15` · MOCK_TEST · NUMERIC_RESPONSE · brouillon
+
+- EN : Pat earns $15 an hour for 40 hours and $22.50 an hour for 6 extra hours. What is Pat’s total pay?
+- FR : — (repli anglais)
+- ES : — (repli anglais)
+- Réponse attendue : **735**
+- Licence : INTERNAL_ORIGINAL · source : asvab-competency:AR-01 · OmniLearn — contenu original (Sprint A)
+- [ ] Approuvé
+
+### `asvab_mock_b_ar_01` · MOCK_TEST · NUMERIC_RESPONSE · brouillon
+
+- EN : A hall must seat 275 guests at tables of 8. How many tables are needed?
+- FR : — (repli anglais)
+- ES : — (repli anglais)
+- Réponse attendue : **35**
+- Licence : INTERNAL_ORIGINAL · source : asvab-competency:AR-01 · OmniLearn — contenu original (Sprint A)
+- [ ] Approuvé
+
+### `asvab_mock_b_ar_15` · MOCK_TEST · NUMERIC_RESPONSE · brouillon
+
+- EN : Pens cost $0.85 each. Jamie buys 12 pens and pays with a $20 bill. How much change does Jamie get?
+- FR : — (repli anglais)
+- ES : — (repli anglais)
+- Réponse attendue : **49/5**
+- Licence : INTERNAL_ORIGINAL · source : asvab-competency:AR-01 · OmniLearn — contenu original (Sprint A)
+- [ ] Approuvé
+
+## 102 · `ar_money` — Argent et prix unitaires
+
+- EN : Money and unit prices · ES : Dinero y precios unitarios
+- Tranche : HIGH_15_18
+
+### Micro-leçon · brouillon
+
+- Idée clé
+  - EN : To compare offers, find the price of one unit: divide the price by the quantity. Line up the decimal points when you add or subtract money.
+  - FR : — (repli anglais)
+  - ES : — (repli anglais)
+- Analogie
+  - EN : The price per ounce is the "speed" of spending.
+  - FR : — (repli anglais)
+  - ES : — (repli anglais)
+- Exemple
+  - EN : A 12-ounce bag costs $3.60 and a 20-ounce bag costs $5.40. Which bag is cheaper per ounce?
+  - FR : — (repli anglais)
+  - ES : — (repli anglais)
+- Étape 1 : `3.60 \div 12 = 0.30`
+  - EN : Small bag: divide the price by 12.
+  - FR : — (repli anglais)
+  - ES : — (repli anglais)
+- Étape 2 : `5.40 \div 20 = 0.27`
+  - EN : Large bag: divide the price by 20.
+  - FR : — (repli anglais)
+  - ES : — (repli anglais)
+- Étape 3 : `0.27 < 0.30`
+  - EN : 0.27 is less than 0.30: the large bag is cheaper per ounce.
+  - FR : — (repli anglais)
+  - ES : — (repli anglais)
+- Piège : ~~`3.60 < 5.40`~~
+  - EN : Choosing the bag with the lower total price.
+  - FR : — (repli anglais)
+  - ES : — (repli anglais)
+- Correction : `0.30 > 0.27`
+  - EN : Compare the price of one ounce, not the price of the whole bag.
+  - FR : — (repli anglais)
+  - ES : — (repli anglais)
+- [ ] Leçon approuvée
+
+### `ar_money_pre` · PRE_TEST · NUMERIC_RESPONSE · brouillon
+
+- EN : Notebooks cost $2.35 each. What do 6 notebooks cost?
+- FR : — (repli anglais)
+- ES : — (repli anglais)
+- Réponse attendue : **141/10**
+- Licence : INTERNAL_ORIGINAL · source : asvab-competency:AR-03 · OmniLearn — contenu original (Sprint A)
+- [ ] Approuvé
+
+### `ar_money_001` · PRACTICE · NUMERIC_RESPONSE · brouillon
+
+- EN : You pay for a $13.65 lunch with a $20 bill. How much change do you get?
+- FR : — (repli anglais)
+- ES : — (repli anglais)
+- Réponse attendue : **127/20**
+- Licence : INTERNAL_ORIGINAL · source : asvab-competency:AR-03 · OmniLearn — contenu original (Sprint A)
+- [ ] Approuvé
+
+### `ar_money_002` · PRACTICE · NUMERIC_RESPONSE · brouillon
+
+- EN : Brand A sells 3 pounds of rice for $4.50. Brand B sells 5 pounds for $6.50. What is the lower price per pound?
+- FR : — (repli anglais)
+- ES : — (repli anglais)
+- Réponse attendue : **13/10**
+- Licence : INTERNAL_ORIGINAL · source : asvab-competency:AR-03 · OmniLearn — contenu original (Sprint A)
+- [ ] Approuvé
+
+### `ar_money_post` · POST_TEST · NUMERIC_RESPONSE · brouillon
+
+- EN : A pack of 8 pens costs $6.00. What is the price of one pen?
+- FR : — (repli anglais)
+- ES : — (repli anglais)
+- Réponse attendue : **3/4**
+- Licence : INTERNAL_ORIGINAL · source : asvab-competency:AR-03 · OmniLearn — contenu original (Sprint A)
+- [ ] Approuvé
+
+### `ar_money_j7` · J_PLUS_7 · NUMERIC_RESPONSE · brouillon
+
+- EN : Gas costs $3.40 a gallon. How much do 12 gallons cost?
+- FR : — (repli anglais)
+- ES : — (repli anglais)
+- Réponse attendue : **204/5**
+- Licence : INTERNAL_ORIGINAL · source : asvab-competency:AR-03 · OmniLearn — contenu original (Sprint A)
+- [ ] Approuvé
+
+### `asvab_mock_a_ar_11` · MOCK_TEST · NUMERIC_RESPONSE · brouillon
+
+- EN : Apples cost $1.20 a pound. How much do 3.5 pounds cost?
+- FR : — (repli anglais)
+- ES : — (repli anglais)
+- Réponse attendue : **21/5**
+- Licence : INTERNAL_ORIGINAL · source : asvab-competency:AR-03 · OmniLearn — contenu original (Sprint A)
+- [ ] Approuvé
+
+### `asvab_mock_b_ar_11` · MOCK_TEST · NUMERIC_RESPONSE · brouillon
+
+- EN : A 6-pack of water costs $4.14. What is the price per bottle?
+- FR : — (repli anglais)
+- ES : — (repli anglais)
+- Réponse attendue : **69/100**
+- Licence : INTERNAL_ORIGINAL · source : asvab-competency:AR-03 · OmniLearn — contenu original (Sprint A)
+- [ ] Approuvé
+
+## 104 · `simple_interest` — Intérêts simples
+
+- EN : Simple interest · ES : Interés simple
+- Tranche : HIGH_15_18
+
+### Micro-leçon · brouillon
+
+- Idée clé
+  - EN : Simple interest: I = P × r × t, with the rate r written as a decimal and the time t in years. Turn months into years first.
+  - FR : — (repli anglais)
+  - ES : — (repli anglais)
+- Analogie
+  - EN : Interest is the rent you earn for lending your money.
+  - FR : — (repli anglais)
+  - ES : — (repli anglais)
+- Exemple
+  - EN : $2,000 is saved at 3% simple interest per year for 4 years. How much interest does it earn?
+  - FR : — (repli anglais)
+  - ES : — (repli anglais)
+- Étape 1 : `r = 0.03`
+  - EN : Write the rate as a decimal: 3% = 0.03.
+  - FR : — (repli anglais)
+  - ES : — (repli anglais)
+- Étape 2 : `I = 2000 \times 0.03 \times 4`
+  - EN : Multiply principal, rate and time.
+  - FR : — (repli anglais)
+  - ES : — (repli anglais)
+- Étape 3 : `I = 240`
+  - EN : The interest is $240.
+  - FR : — (repli anglais)
+  - ES : — (repli anglais)
+- Piège : ~~`1000 \times 0.04 \times 6 = 240`~~
+  - EN : For 6 months, using t = 6.
+  - FR : — (repli anglais)
+  - ES : — (repli anglais)
+- Correction : `1000 \times 0.04 \times 0.5 = 20`
+  - EN : 6 months is half a year: t = 6 ÷ 12 = 0.5.
+  - FR : — (repli anglais)
+  - ES : — (repli anglais)
+- [ ] Leçon approuvée
+
+### `simple_interest_pre` · PRE_TEST · NUMERIC_RESPONSE · brouillon
+
+- EN : $1,500 earns 4% simple interest per year. How much interest does it earn in 2 years?
+- FR : — (repli anglais)
+- ES : — (repli anglais)
+- Réponse attendue : **120**
+- Licence : INTERNAL_ORIGINAL · source : asvab-competency:AR-05 · OmniLearn — contenu original (Sprint A)
+- [ ] Approuvé
+
+### `simple_interest_001` · PRACTICE · NUMERIC_RESPONSE · brouillon
+
+- EN : $800 is borrowed at 5% simple interest per year for 3 years. How much interest is owed?
+- FR : — (repli anglais)
+- ES : — (repli anglais)
+- Réponse attendue : **120**
+- Licence : INTERNAL_ORIGINAL · source : asvab-competency:AR-05 · OmniLearn — contenu original (Sprint A)
+- [ ] Approuvé
+
+### `simple_interest_002` · PRACTICE · NUMERIC_RESPONSE · brouillon
+
+- EN : $1,200 is saved at 6% simple interest per year for 9 months. How much interest does it earn?
+- FR : — (repli anglais)
+- ES : — (repli anglais)
+- Réponse attendue : **54**
+- Licence : INTERNAL_ORIGINAL · source : asvab-competency:AR-05 · OmniLearn — contenu original (Sprint A)
+- [ ] Approuvé
+
+### `simple_interest_post` · POST_TEST · NUMERIC_RESPONSE · brouillon
+
+- EN : $3,000 earns 2.5% simple interest per year for 4 years. How much interest does it earn?
+- FR : — (repli anglais)
+- ES : — (repli anglais)
+- Réponse attendue : **300**
+- Licence : INTERNAL_ORIGINAL · source : asvab-competency:AR-05 · OmniLearn — contenu original (Sprint A)
+- [ ] Approuvé
+
+### `simple_interest_j7` · J_PLUS_7 · NUMERIC_RESPONSE · brouillon
+
+- EN : $600 earns $54 of simple interest in 3 years. What is the yearly interest rate, in percent?
+- FR : — (repli anglais)
+- ES : — (repli anglais)
+- Réponse attendue : **3**
+- Licence : INTERNAL_ORIGINAL · source : asvab-competency:AR-05 · OmniLearn — contenu original (Sprint A)
+- [ ] Approuvé
+
+### `asvab_mock_a_ar_04` · MOCK_TEST · NUMERIC_RESPONSE · brouillon
+
+- EN : $2,400 earns 5% simple interest per year. How much interest does it earn in 18 months?
+- FR : — (repli anglais)
+- ES : — (repli anglais)
+- Réponse attendue : **180**
+- Licence : INTERNAL_ORIGINAL · source : asvab-competency:AR-05 · OmniLearn — contenu original (Sprint A)
+- [ ] Approuvé
+
+### `asvab_mock_b_ar_04` · MOCK_TEST · NUMERIC_RESPONSE · brouillon
+
+- EN : $5,000 is saved at 3.5% simple interest per year for 2 years. How much interest does it earn?
+- FR : — (repli anglais)
+- ES : — (repli anglais)
+- Réponse attendue : **350**
+- Licence : INTERNAL_ORIGINAL · source : asvab-competency:AR-05 · OmniLearn — contenu original (Sprint A)
+- [ ] Approuvé
+
+## 106 · `work_rate` — Travail combiné
+
+- EN : Working together · ES : Trabajo conjunto
+- Tranche : HIGH_15_18
+
+### Micro-leçon · brouillon
+
+- Idée clé
+  - EN : Add rates, not times. If one worker needs a hours, they do 1/a of the job each hour. Together they do 1/a + 1/b of the job per hour; the time is 1 divided by that sum.
+  - FR : — (repli anglais)
+  - ES : — (repli anglais)
+- Analogie
+  - EN : Two hoses filling one pool: their flows add up.
+  - FR : — (repli anglais)
+  - ES : — (repli anglais)
+- Exemple
+  - EN : Ana paints a fence in 6 hours and Ben in 3 hours. How long do they take together?
+  - FR : — (repli anglais)
+  - ES : — (repli anglais)
+- Étape 1 : `\frac{1}{6} + \frac{1}{3} = \frac{1}{2}`
+  - EN : Add their rates (part of the fence per hour).
+  - FR : — (repli anglais)
+  - ES : — (repli anglais)
+- Étape 2 : `\text{rate} = \frac{1}{2}`
+  - EN : Together they paint half the fence each hour.
+  - FR : — (repli anglais)
+  - ES : — (repli anglais)
+- Étape 3 : `t = 2`
+  - EN : Time = 1 ÷ rate = 2 hours.
+  - FR : — (repli anglais)
+  - ES : — (repli anglais)
+- Piège : ~~`\frac{6 + 3}{2} = 4.5`~~
+  - EN : Averaging the times: (6 + 3) ÷ 2 = 4.5 hours.
+  - FR : — (repli anglais)
+  - ES : — (repli anglais)
+- Correction : `\frac{1}{\frac{1}{6} + \frac{1}{3}} = 2`
+  - EN : Working together must be faster than the faster worker alone: add the rates.
+  - FR : — (repli anglais)
+  - ES : — (repli anglais)
+- [ ] Leçon approuvée
+
+### `work_rate_pre` · PRE_TEST · NUMERIC_RESPONSE · brouillon
+
+- EN : One pump empties a tank in 4 hours, another in 12 hours. Working together, how many hours do they take?
+- FR : — (repli anglais)
+- ES : — (repli anglais)
+- Réponse attendue : **3**
+- Licence : INTERNAL_ORIGINAL · source : asvab-competency:AR-08 · OmniLearn — contenu original (Sprint A)
+- [ ] Approuvé
+
+### `work_rate_001` · PRACTICE · NUMERIC_RESPONSE · brouillon
+
+- EN : Maria can mow a lawn in 3 hours and her brother in 6 hours. How many hours do they take together?
+- FR : — (repli anglais)
+- ES : — (repli anglais)
+- Réponse attendue : **2**
+- Licence : INTERNAL_ORIGINAL · source : asvab-competency:AR-08 · OmniLearn — contenu original (Sprint A)
+- [ ] Approuvé
+
+### `work_rate_002` · PRACTICE · NUMERIC_RESPONSE · brouillon
+
+- EN : Printer A prints a job in 10 minutes and printer B in 15 minutes. How many minutes do they take together?
+- FR : — (repli anglais)
+- ES : — (repli anglais)
+- Réponse attendue : **6**
+- Licence : INTERNAL_ORIGINAL · source : asvab-competency:AR-08 · OmniLearn — contenu original (Sprint A)
+- [ ] Approuvé
+
+### `work_rate_post` · POST_TEST · NUMERIC_RESPONSE · brouillon
+
+- EN : One crew builds a wall in 8 days, another crew in 24 days. How many days do they take together?
+- FR : — (repli anglais)
+- ES : — (repli anglais)
+- Réponse attendue : **6**
+- Licence : INTERNAL_ORIGINAL · source : asvab-competency:AR-08 · OmniLearn — contenu original (Sprint A)
+- [ ] Approuvé
+
+### `work_rate_j7` · J_PLUS_7 · NUMERIC_RESPONSE · brouillon
+
+- EN : A faucet fills a tub in 12 minutes and a second faucet in 6 minutes. How many minutes do both faucets take together?
+- FR : — (repli anglais)
+- ES : — (repli anglais)
+- Réponse attendue : **4**
+- Licence : INTERNAL_ORIGINAL · source : asvab-competency:AR-08 · OmniLearn — contenu original (Sprint A)
+- [ ] Approuvé
+
+### `asvab_mock_a_ar_07` · MOCK_TEST · NUMERIC_RESPONSE · brouillon
+
+- EN : One crew loads a ship in 6 hours and a second crew in 12 hours. How many hours do they take together?
+- FR : — (repli anglais)
+- ES : — (repli anglais)
+- Réponse attendue : **4**
+- Licence : INTERNAL_ORIGINAL · source : asvab-competency:AR-08 · OmniLearn — contenu original (Sprint A)
+- [ ] Approuvé
+
+### `asvab_mock_b_ar_07` · MOCK_TEST · NUMERIC_RESPONSE · brouillon
+
+- EN : Pipe A fills a tank in 3 hours and pipe B in 6 hours. How many hours do they take together?
+- FR : — (repli anglais)
+- ES : — (repli anglais)
+- Réponse attendue : **2**
+- Licence : INTERNAL_ORIGINAL · source : asvab-competency:AR-08 · OmniLearn — contenu original (Sprint A)
+- [ ] Approuvé
+
+## 108 · `mean_average` — Moyenne
+
+- EN : Mean (average) · ES : Media (promedio)
+- Tranche : HIGH_15_18
+
+### Micro-leçon · brouillon
+
+- Idée clé
+  - EN : Mean = sum of the values ÷ number of values. To reach a target mean, the total must be target × number of values; the missing value is that total minus the known values.
+  - FR : — (repli anglais)
+  - ES : — (repli anglais)
+- Analogie
+  - EN : Leveling piles of sand so that every pile has the same height.
+  - FR : — (repli anglais)
+  - ES : — (repli anglais)
+- Exemple
+  - EN : Test scores are 82, 90 and 75. What score on the 4th test gives a mean of 85?
+  - FR : — (repli anglais)
+  - ES : — (repli anglais)
+- Étape 1 : `85 \times 4 = 340`
+  - EN : Total needed for a mean of 85 over 4 tests.
+  - FR : — (repli anglais)
+  - ES : — (repli anglais)
+- Étape 2 : `82 + 90 + 75 = 247`
+  - EN : Total of the known scores.
+  - FR : — (repli anglais)
+  - ES : — (repli anglais)
+- Étape 3 : `340 - 247 = 93`
+  - EN : The missing score is the difference.
+  - FR : — (repli anglais)
+  - ES : — (repli anglais)
+- Piège : ~~`\frac{340}{3}`~~
+  - EN : Dividing by 3 when there are 4 tests.
+  - FR : — (repli anglais)
+  - ES : — (repli anglais)
+- Correction : `85 \times 4 = 340`
+  - EN : Count every value, including the one you are looking for.
+  - FR : — (repli anglais)
+  - ES : — (repli anglais)
+- [ ] Leçon approuvée
+
+### `mean_average_pre` · PRE_TEST · NUMERIC_RESPONSE · brouillon
+
+- EN : Find the mean of 12, 15, 20 and 13.
+- FR : — (repli anglais)
+- ES : — (repli anglais)
+- Réponse attendue : **15**
+- Licence : INTERNAL_ORIGINAL · source : asvab-competency:AR-09 · OmniLearn — contenu original (Sprint A)
+- [ ] Approuvé
+
+### `mean_average_001` · PRACTICE · NUMERIC_RESPONSE · brouillon
+
+- EN : A runner’s times are 9, 11, 10, 12 and 8 minutes. What is the mean time?
+- FR : — (repli anglais)
+- ES : — (repli anglais)
+- Réponse attendue : **10**
+- Licence : INTERNAL_ORIGINAL · source : asvab-competency:AR-09 · OmniLearn — contenu original (Sprint A)
+- [ ] Approuvé
+
+### `mean_average_002` · PRACTICE · NUMERIC_RESPONSE · brouillon
+
+- EN : Test scores are 70, 85 and 91. What must the 4th score be for a mean of 80?
+- FR : — (repli anglais)
+- ES : — (repli anglais)
+- Réponse attendue : **74**
+- Licence : INTERNAL_ORIGINAL · source : asvab-competency:AR-09 · OmniLearn — contenu original (Sprint A)
+- [ ] Approuvé
+
+### `mean_average_post` · POST_TEST · NUMERIC_RESPONSE · brouillon
+
+- EN : The mean of 5 numbers is 18. Four of them are 15, 20, 17 and 22. What is the fifth number?
+- FR : — (repli anglais)
+- ES : — (repli anglais)
+- Réponse attendue : **16**
+- Licence : INTERNAL_ORIGINAL · source : asvab-competency:AR-09 · OmniLearn — contenu original (Sprint A)
+- [ ] Approuvé
+
+### `mean_average_j7` · J_PLUS_7 · NUMERIC_RESPONSE · brouillon
+
+- EN : Daily sales were $120, $95, $140 and $105. What was the mean daily sale?
+- FR : — (repli anglais)
+- ES : — (repli anglais)
+- Réponse attendue : **115**
+- Licence : INTERNAL_ORIGINAL · source : asvab-competency:AR-09 · OmniLearn — contenu original (Sprint A)
+- [ ] Approuvé
+
+### `asvab_mock_a_ar_08` · MOCK_TEST · NUMERIC_RESPONSE · brouillon
+
+- EN : Test scores are 88, 76 and 91. What score on the next test makes the mean 86?
+- FR : — (repli anglais)
+- ES : — (repli anglais)
+- Réponse attendue : **89**
+- Licence : INTERNAL_ORIGINAL · source : asvab-competency:AR-09 · OmniLearn — contenu original (Sprint A)
+- [ ] Approuvé
+
+### `asvab_mock_b_ar_08` · MOCK_TEST · NUMERIC_RESPONSE · brouillon
+
+- EN : The mean of 6 numbers is 14. What is their sum?
+- FR : — (repli anglais)
+- ES : — (repli anglais)
+- Réponse attendue : **84**
+- Licence : INTERNAL_ORIGINAL · source : asvab-competency:AR-09 · OmniLearn — contenu original (Sprint A)
+- [ ] Approuvé
+
+## 110 · `customary_units` — Unités de mesure américaines
+
+- EN : US customary units · ES : Unidades de medida estadounidenses
+- Tranche : HIGH_15_18
+
+### Micro-leçon · brouillon
+
+- Idée clé
+  - EN : Customary units are not base 10: 12 inches = 1 foot, 3 feet = 1 yard, 16 ounces = 1 pound, 4 quarts = 1 gallon, 60 minutes = 1 hour. Multiply to go to a smaller unit, divide to go to a bigger one.
+  - FR : — (repli anglais)
+  - ES : — (repli anglais)
+- Analogie
+  - EN : Like making change: one foot is a "coin" worth 12 inches.
+  - FR : — (repli anglais)
+  - ES : — (repli anglais)
+- Exemple
+  - EN : How many inches are in 5 ft 7 in?
+  - FR : — (repli anglais)
+  - ES : — (repli anglais)
+- Étape 1 : `5 \times 12 = 60`
+  - EN : 5 feet is 5 groups of 12 inches.
+  - FR : — (repli anglais)
+  - ES : — (repli anglais)
+- Étape 2 : `60 + 7 = 67`
+  - EN : Add the 7 extra inches.
+  - FR : — (repli anglais)
+  - ES : — (repli anglais)
+- Étape 3 : `67 \text{ in}`
+  - EN : 5 ft 7 in = 67 in.
+  - FR : — (repli anglais)
+  - ES : — (repli anglais)
+- Piège : ~~`5\text{ ft } 7\text{ in} = 5.7\text{ ft}`~~
+  - EN : Treating 5 ft 7 in as 5.7 ft.
+  - FR : — (repli anglais)
+  - ES : — (repli anglais)
+- Correction : `5 + \frac{7}{12} \approx 5.58\text{ ft}`
+  - EN : 7 inches is 7/12 of a foot, not 0.7 foot.
+  - FR : — (repli anglais)
+  - ES : — (repli anglais)
+- [ ] Leçon approuvée
+
+### `customary_units_pre` · PRE_TEST · NUMERIC_RESPONSE · brouillon
+
+- EN : How many ounces are in 3 pounds?
+- FR : — (repli anglais)
+- ES : — (repli anglais)
+- Réponse attendue : **48**
+- Licence : INTERNAL_ORIGINAL · source : asvab-competency:AR-10 · OmniLearn — contenu original (Sprint A)
+- [ ] Approuvé
+
+### `customary_units_001` · PRACTICE · NUMERIC_RESPONSE · brouillon
+
+- EN : A board is 9 feet long. How long is it in inches?
+- FR : — (repli anglais)
+- ES : — (repli anglais)
+- Réponse attendue : **108**
+- Licence : INTERNAL_ORIGINAL · source : asvab-competency:AR-10 · OmniLearn — contenu original (Sprint A)
+- [ ] Approuvé
+
+### `customary_units_002` · PRACTICE · NUMERIC_RESPONSE · brouillon
+
+- EN : A recipe needs 10 quarts of water. How many gallons is that?
+- FR : — (repli anglais)
+- ES : — (repli anglais)
+- Réponse attendue : **5/2**
+- Licence : INTERNAL_ORIGINAL · source : asvab-competency:AR-10 · OmniLearn — contenu original (Sprint A)
+- [ ] Approuvé
+
+### `customary_units_post` · POST_TEST · NUMERIC_RESPONSE · brouillon
+
+- EN : A trip takes 2 hours 45 minutes. How many minutes is that?
+- FR : — (repli anglais)
+- ES : — (repli anglais)
+- Réponse attendue : **165**
+- Licence : INTERNAL_ORIGINAL · source : asvab-competency:AR-10 · OmniLearn — contenu original (Sprint A)
+- [ ] Approuvé
+
+### `customary_units_j7` · J_PLUS_7 · NUMERIC_RESPONSE · brouillon
+
+- EN : A rope is 4 yards long. How long is it in feet?
+- FR : — (repli anglais)
+- ES : — (repli anglais)
+- Réponse attendue : **12**
+- Licence : INTERNAL_ORIGINAL · source : asvab-competency:AR-10 · OmniLearn — contenu original (Sprint A)
+- [ ] Approuvé
+
+### `asvab_mock_a_ar_09` · MOCK_TEST · NUMERIC_RESPONSE · brouillon
+
+- EN : A board 8 ft 6 in long is cut into 3 equal pieces. How long is each piece, in inches?
+- FR : — (repli anglais)
+- ES : — (repli anglais)
+- Réponse attendue : **34**
+- Licence : INTERNAL_ORIGINAL · source : asvab-competency:AR-10 · OmniLearn — contenu original (Sprint A)
+- [ ] Approuvé
+
+### `asvab_mock_b_ar_09` · MOCK_TEST · NUMERIC_RESPONSE · brouillon
+
+- EN : A jug holds 3 gallons. How many quarts is that?
+- FR : — (repli anglais)
+- ES : — (repli anglais)
+- Réponse attendue : **12**
+- Licence : INTERNAL_ORIGINAL · source : asvab-competency:AR-10 · OmniLearn — contenu original (Sprint A)
+- [ ] Approuvé
+
+## 112 · `number_theory` — Diviseurs, multiples et nombres premiers
+
+- EN : Factors, multiples and primes · ES : Divisores, múltiplos y números primos
+- Tranche : HIGH_15_18
+
+### Micro-leçon · brouillon
+
+- Idée clé
+  - EN : The greatest common factor (GCF) is the largest number that divides both numbers; the least common multiple (LCM) is the smallest number that both divide. Prime factorizations give both.
+  - FR : — (repli anglais)
+  - ES : — (repli anglais)
+- Analogie
+  - EN : GCF: the biggest tile that fits two lengths exactly. LCM: the first time two blinking lights blink together.
+  - FR : — (repli anglais)
+  - ES : — (repli anglais)
+- Exemple
+  - EN : Find the GCF and the LCM of 12 and 18.
+  - FR : — (repli anglais)
+  - ES : — (repli anglais)
+- Étape 1 : `12 = 2^2 \times 3,\ 18 = 2 \times 3^2`
+  - EN : Write the prime factorizations.
+  - FR : — (repli anglais)
+  - ES : — (repli anglais)
+- Étape 2 : `2 \times 3 = 6`
+  - EN : GCF: shared primes with their lowest powers.
+  - FR : — (repli anglais)
+  - ES : — (repli anglais)
+- Étape 3 : `2^2 \times 3^2 = 36`
+  - EN : LCM: all primes with their highest powers.
+  - FR : — (repli anglais)
+  - ES : — (repli anglais)
+- Piège : ~~`\gcd(12, 18) = 36`~~
+  - EN : Swapping them: GCF(12, 18) = 36.
+  - FR : — (repli anglais)
+  - ES : — (repli anglais)
+- Correction : `\gcd(12, 18) = 6`
+  - EN : The GCF can’t be larger than the smaller number; the LCM can’t be smaller than the larger one.
+  - FR : — (repli anglais)
+  - ES : — (repli anglais)
+- [ ] Leçon approuvée
+
+### `number_theory_pre` · PRE_TEST · NUMERIC_RESPONSE · brouillon
+
+- EN : What is the greatest common factor of 24 and 36?
+- FR : — (repli anglais)
+- ES : — (repli anglais)
+- Réponse attendue : **12**
+- Licence : INTERNAL_ORIGINAL · source : asvab-competency:MK-01 · OmniLearn — contenu original (Sprint A)
+- [ ] Approuvé
+
+### `number_theory_001` · PRACTICE · NUMERIC_RESPONSE · brouillon
+
+- EN : What is the least common multiple of 6 and 8?
+- FR : — (repli anglais)
+- ES : — (repli anglais)
+- Réponse attendue : **24**
+- Licence : INTERNAL_ORIGINAL · source : asvab-competency:MK-01 · OmniLearn — contenu original (Sprint A)
+- [ ] Approuvé
+
+### `number_theory_002` · PRACTICE · NUMERIC_RESPONSE · brouillon
+
+- EN : Buses leave every 15 minutes and trains every 20 minutes. Both just left. In how many minutes will they leave together again?
+- FR : — (repli anglais)
+- ES : — (repli anglais)
+- Réponse attendue : **60**
+- Licence : INTERNAL_ORIGINAL · source : asvab-competency:MK-01 · OmniLearn — contenu original (Sprint A)
+- [ ] Approuvé
+
+### `number_theory_post` · POST_TEST · NUMERIC_RESPONSE · brouillon
+
+- EN : What is the greatest common factor of 42 and 56?
+- FR : — (repli anglais)
+- ES : — (repli anglais)
+- Réponse attendue : **14**
+- Licence : INTERNAL_ORIGINAL · source : asvab-competency:MK-01 · OmniLearn — contenu original (Sprint A)
+- [ ] Approuvé
+
+### `number_theory_j7` · J_PLUS_7 · NUMERIC_RESPONSE · brouillon
+
+- EN : How many prime numbers are there between 10 and 30?
+- FR : — (repli anglais)
+- ES : — (repli anglais)
+- Réponse attendue : **6**
+- Licence : INTERNAL_ORIGINAL · source : asvab-competency:MK-01 · OmniLearn — contenu original (Sprint A)
+- [ ] Approuvé
+
+### `asvab_mock_a_mk_06` · MOCK_TEST · NUMERIC_RESPONSE · brouillon
+
+- EN : What is the least common multiple of 9 and 12?
+- FR : — (repli anglais)
+- ES : — (repli anglais)
+- Réponse attendue : **36**
+- Licence : INTERNAL_ORIGINAL · source : asvab-competency:MK-01 · OmniLearn — contenu original (Sprint A)
+- [ ] Approuvé
+
+### `asvab_mock_b_mk_06` · MOCK_TEST · NUMERIC_RESPONSE · brouillon
+
+- EN : What is the greatest common factor of 48 and 60?
+- FR : — (repli anglais)
+- ES : — (repli anglais)
+- Réponse attendue : **12**
+- Licence : INTERNAL_ORIGINAL · source : asvab-competency:MK-01 · OmniLearn — contenu original (Sprint A)
+- [ ] Approuvé
+
+## 114 · `integers_order_ops` — Entiers relatifs et priorités des opérations
+
+- EN : Integers and order of operations · ES : Enteros y orden de las operaciones
+- Tranche : HIGH_15_18
+
+### Micro-leçon · brouillon
+
+- Idée clé
+  - EN : Order of operations: parentheses, exponents, multiplication and division (left to right), then addition and subtraction (left to right). In −3², the exponent comes first: −3² = −9, but (−3)² = 9.
+  - FR : — (repli anglais)
+  - ES : — (repli anglais)
+- Analogie
+  - EN : Grammar for math: the expression can mean only one thing.
+  - FR : — (repli anglais)
+  - ES : — (repli anglais)
+- Exemple
+  - EN : Evaluate 8 − 2 × (5 − 9).
+  - FR : — (repli anglais)
+  - ES : — (repli anglais)
+- Étape 1 : `8 - 2 \times (-4)`
+  - EN : Parentheses first: 5 − 9 = −4.
+  - FR : — (repli anglais)
+  - ES : — (repli anglais)
+- Étape 2 : `8 - (-8)`
+  - EN : Multiply: 2 × (−4) = −8.
+  - FR : — (repli anglais)
+  - ES : — (repli anglais)
+- Étape 3 : `8 + 8 = 16`
+  - EN : Subtracting −8 means adding 8.
+  - FR : — (repli anglais)
+  - ES : — (repli anglais)
+- Piège : ~~`-3^2 = 9`~~
+  - EN : Reading −3² as (−3)².
+  - FR : — (repli anglais)
+  - ES : — (repli anglais)
+- Correction : `-3^2 = -(3^2) = -9`
+  - EN : The exponent applies to 3 only; the minus sign comes after.
+  - FR : — (repli anglais)
+  - ES : — (repli anglais)
+- [ ] Leçon approuvée
+
+### `integers_order_ops_pre` · PRE_TEST · NUMERIC_RESPONSE · brouillon
+
+- EN : Evaluate 6 + 4 × 3.
+- FR : — (repli anglais)
+- ES : — (repli anglais)
+- Réponse attendue : **18**
+- Licence : INTERNAL_ORIGINAL · source : asvab-competency:MK-02 · OmniLearn — contenu original (Sprint A)
+- [ ] Approuvé
+
+### `integers_order_ops_001` · PRACTICE · NUMERIC_RESPONSE · brouillon
+
+- EN : Evaluate −4² + 10.
+- FR : — (repli anglais)
+- ES : — (repli anglais)
+- Réponse attendue : **−6**
+- Licence : INTERNAL_ORIGINAL · source : asvab-competency:MK-02 · OmniLearn — contenu original (Sprint A)
+- [ ] Approuvé
+
+### `integers_order_ops_002` · PRACTICE · NUMERIC_RESPONSE · brouillon
+
+- EN : Evaluate 20 − 3 × (2 − 7).
+- FR : — (repli anglais)
+- ES : — (repli anglais)
+- Réponse attendue : **35**
+- Licence : INTERNAL_ORIGINAL · source : asvab-competency:MK-02 · OmniLearn — contenu original (Sprint A)
+- [ ] Approuvé
+
+### `integers_order_ops_post` · POST_TEST · NUMERIC_RESPONSE · brouillon
+
+- EN : Evaluate (−5) × (−4) − 3 × 6.
+- FR : — (repli anglais)
+- ES : — (repli anglais)
+- Réponse attendue : **2**
+- Licence : INTERNAL_ORIGINAL · source : asvab-competency:MK-02 · OmniLearn — contenu original (Sprint A)
+- [ ] Approuvé
+
+### `integers_order_ops_j7` · J_PLUS_7 · NUMERIC_RESPONSE · brouillon
+
+- EN : Evaluate (−2)³ + 3².
+- FR : — (repli anglais)
+- ES : — (repli anglais)
+- Réponse attendue : **1**
+- Licence : INTERNAL_ORIGINAL · source : asvab-competency:MK-02 · OmniLearn — contenu original (Sprint A)
+- [ ] Approuvé
+
+### `asvab_mock_a_mk_01` · MOCK_TEST · NUMERIC_RESPONSE · brouillon
+
+- EN : Evaluate 18 − 4 × 3 + 2².
+- FR : — (repli anglais)
+- ES : — (repli anglais)
+- Réponse attendue : **10**
+- Licence : INTERNAL_ORIGINAL · source : asvab-competency:MK-02 · OmniLearn — contenu original (Sprint A)
+- [ ] Approuvé
+
+### `asvab_mock_b_mk_01` · MOCK_TEST · NUMERIC_RESPONSE · brouillon
+
+- EN : Evaluate (−6) − (−9) + 3 × (−2).
+- FR : — (repli anglais)
+- ES : — (repli anglais)
+- Réponse attendue : **−3**
+- Licence : INTERNAL_ORIGINAL · source : asvab-competency:MK-02 · OmniLearn — contenu original (Sprint A)
+- [ ] Approuvé
+
+## 116 · `exponent_rules` — Règles des puissances
+
+- EN : Exponent rules · ES : Reglas de los exponentes
+- Tranche : HIGH_15_18
+
+### Micro-leçon · brouillon
+
+- Idée clé
+  - EN : With the same base: multiplying adds the exponents, dividing subtracts them, and a power of a power multiplies them. a⁰ = 1 and a⁻ⁿ = 1/aⁿ.
+  - FR : — (repli anglais)
+  - ES : — (repli anglais)
+- Analogie
+  - EN : An exponent counts how many times the base appears in a product.
+  - FR : — (repli anglais)
+  - ES : — (repli anglais)
+- Exemple
+  - EN : Simplify 2³ × 2⁴ and find its value.
+  - FR : — (repli anglais)
+  - ES : — (repli anglais)
+- Étape 1 : `2^3 \times 2^4 = 2^{3+4}`
+  - EN : Same base: add the exponents.
+  - FR : — (repli anglais)
+  - ES : — (repli anglais)
+- Étape 2 : `2^7`
+  - EN : 3 + 4 = 7.
+  - FR : — (repli anglais)
+  - ES : — (repli anglais)
+- Étape 3 : `2^7 = 128`
+  - EN : Find the value.
+  - FR : — (repli anglais)
+  - ES : — (repli anglais)
+- Piège : ~~`2^3 \times 2^4 = 2^{12}`~~
+  - EN : Multiplying the exponents: 2³ × 2⁴ = 2¹².
+  - FR : — (repli anglais)
+  - ES : — (repli anglais)
+- Correction : `2^3 \times 2^4 = 2^{7}`
+  - EN : Count the factors: three 2s times four 2s is seven 2s.
+  - FR : — (repli anglais)
+  - ES : — (repli anglais)
+- [ ] Leçon approuvée
+
+### `exponent_rules_pre` · PRE_TEST · NUMERIC_RESPONSE · brouillon
+
+- EN : x³ · x⁵ = xⁿ. What is n?
+- FR : — (repli anglais)
+- ES : — (repli anglais)
+- Réponse attendue : **8**
+- Licence : INTERNAL_ORIGINAL · source : asvab-competency:MK-04 · OmniLearn — contenu original (Sprint A)
+- [ ] Approuvé
+
+### `exponent_rules_001` · PRACTICE · NUMERIC_RESPONSE · brouillon
+
+- EN : What is the value of 3² × 3³?
+- FR : — (repli anglais)
+- ES : — (repli anglais)
+- Réponse attendue : **243**
+- Licence : INTERNAL_ORIGINAL · source : asvab-competency:MK-04 · OmniLearn — contenu original (Sprint A)
+- [ ] Approuvé
+
+### `exponent_rules_002` · PRACTICE · NUMERIC_RESPONSE · brouillon
+
+- EN : What is the value of 5⁶ ÷ 5⁴?
+- FR : — (repli anglais)
+- ES : — (repli anglais)
+- Réponse attendue : **25**
+- Licence : INTERNAL_ORIGINAL · source : asvab-competency:MK-04 · OmniLearn — contenu original (Sprint A)
+- [ ] Approuvé
+
+### `exponent_rules_post` · POST_TEST · NUMERIC_RESPONSE · brouillon
+
+- EN : What is the value of (2³)²?
+- FR : — (repli anglais)
+- ES : — (repli anglais)
+- Réponse attendue : **64**
+- Licence : INTERNAL_ORIGINAL · source : asvab-competency:MK-04 · OmniLearn — contenu original (Sprint A)
+- [ ] Approuvé
+
+### `exponent_rules_j7` · J_PLUS_7 · NUMERIC_RESPONSE · brouillon
+
+- EN : What is the value of 4⁻²?
+- FR : — (repli anglais)
+- ES : — (repli anglais)
+- Réponse attendue : **1/16**
+- Licence : INTERNAL_ORIGINAL · source : asvab-competency:MK-04 · OmniLearn — contenu original (Sprint A)
+- [ ] Approuvé
+
+### `asvab_mock_a_mk_02` · MOCK_TEST · NUMERIC_RESPONSE · brouillon
+
+- EN : a⁴ · a⁵ = aⁿ. What is n?
+- FR : — (repli anglais)
+- ES : — (repli anglais)
+- Réponse attendue : **9**
+- Licence : INTERNAL_ORIGINAL · source : asvab-competency:MK-04 · OmniLearn — contenu original (Sprint A)
+- [ ] Approuvé
+
+### `asvab_mock_b_mk_02` · MOCK_TEST · NUMERIC_RESPONSE · brouillon
+
+- EN : What is the value of 2⁵ ÷ 2²?
+- FR : — (repli anglais)
+- ES : — (repli anglais)
+- Réponse attendue : **8**
+- Licence : INTERNAL_ORIGINAL · source : asvab-competency:MK-04 · OmniLearn — contenu original (Sprint A)
+- [ ] Approuvé
+
+## 118 · `square_roots` — Racines carrées
+
+- EN : Square roots · ES : Raíces cuadradas
+- Tranche : HIGH_15_18
+
+### Micro-leçon · brouillon
+
+- Idée clé
+  - EN : √n is the number that, multiplied by itself, gives n: √49 = 7 because 7 × 7 = 49. To simplify, take out perfect squares: √(a²b) = a√b.
+  - FR : — (repli anglais)
+  - ES : — (repli anglais)
+- Analogie
+  - EN : The side of a square whose area is n.
+  - FR : — (repli anglais)
+  - ES : — (repli anglais)
+- Exemple
+  - EN : Simplify √72.
+  - FR : — (repli anglais)
+  - ES : — (repli anglais)
+- Étape 1 : `\sqrt{72} = \sqrt{36 \times 2}`
+  - EN : Find the largest perfect-square factor: 72 = 36 × 2.
+  - FR : — (repli anglais)
+  - ES : — (repli anglais)
+- Étape 2 : `\sqrt{36}\sqrt{2} = 6\sqrt{2}`
+  - EN : Take the square root of 36.
+  - FR : — (repli anglais)
+  - ES : — (repli anglais)
+- Étape 3 : `(6\sqrt{2})^2 = 36 \times 2 = 72`
+  - EN : Check by squaring.
+  - FR : — (repli anglais)
+  - ES : — (repli anglais)
+- Piège : ~~`\sqrt{64} = 32`~~
+  - EN : Halving: √64 = 32.
+  - FR : — (repli anglais)
+  - ES : — (repli anglais)
+- Correction : `\sqrt{64} = 8`
+  - EN : Check by squaring: 8 × 8 = 64, so √64 = 8.
+  - FR : — (repli anglais)
+  - ES : — (repli anglais)
+- [ ] Leçon approuvée
+
+### `square_roots_pre` · PRE_TEST · NUMERIC_RESPONSE · brouillon
+
+- EN : What is √144?
+- FR : — (repli anglais)
+- ES : — (repli anglais)
+- Réponse attendue : **12**
+- Licence : INTERNAL_ORIGINAL · source : asvab-competency:MK-05 · OmniLearn — contenu original (Sprint A)
+- [ ] Approuvé
+
+### `square_roots_001` · PRACTICE · NUMERIC_RESPONSE · brouillon
+
+- EN : Simplify √50.
+- FR : — (repli anglais)
+- ES : — (repli anglais)
+- Réponse attendue : **5*sqrt(2)**
+- Licence : INTERNAL_ORIGINAL · source : asvab-competency:MK-05 · OmniLearn — contenu original (Sprint A)
+- [ ] Approuvé
+
+### `square_roots_002` · PRACTICE · NUMERIC_RESPONSE · brouillon
+
+- EN : √70 lies between two consecutive whole numbers. What is the smaller one?
+- FR : — (repli anglais)
+- ES : — (repli anglais)
+- Réponse attendue : **8**
+- Licence : INTERNAL_ORIGINAL · source : asvab-competency:MK-05 · OmniLearn — contenu original (Sprint A)
+- [ ] Approuvé
+
+### `square_roots_post` · POST_TEST · NUMERIC_RESPONSE · brouillon
+
+- EN : Simplify √48.
+- FR : — (repli anglais)
+- ES : — (repli anglais)
+- Réponse attendue : **4*sqrt(3)**
+- Licence : INTERNAL_ORIGINAL · source : asvab-competency:MK-05 · OmniLearn — contenu original (Sprint A)
+- [ ] Approuvé
+
+### `square_roots_j7` · J_PLUS_7 · NUMERIC_RESPONSE · brouillon
+
+- EN : What is √81 + √16?
+- FR : — (repli anglais)
+- ES : — (repli anglais)
+- Réponse attendue : **13**
+- Licence : INTERNAL_ORIGINAL · source : asvab-competency:MK-05 · OmniLearn — contenu original (Sprint A)
+- [ ] Approuvé
+
+### `asvab_mock_a_mk_03` · MOCK_TEST · NUMERIC_RESPONSE · brouillon
+
+- EN : What is √196?
+- FR : — (repli anglais)
+- ES : — (repli anglais)
+- Réponse attendue : **14**
+- Licence : INTERNAL_ORIGINAL · source : asvab-competency:MK-05 · OmniLearn — contenu original (Sprint A)
+- [ ] Approuvé
+
+### `asvab_mock_b_mk_03` · MOCK_TEST · NUMERIC_RESPONSE · brouillon
+
+- EN : Simplify √75.
+- FR : — (repli anglais)
+- ES : — (repli anglais)
+- Réponse attendue : **5*sqrt(3)**
+- Licence : INTERNAL_ORIGINAL · source : asvab-competency:MK-05 · OmniLearn — contenu original (Sprint A)
+- [ ] Approuvé
+
+## 120 · `algebraic_expressions` — Expressions algébriques
+
+- EN : Algebraic expressions · ES : Expresiones algebraicas
+- Tranche : HIGH_15_18
+
+### Micro-leçon · brouillon
+
+- Idée clé
+  - EN : Evaluate by replacing the letter with its value, then follow the order of operations. Distribute to every term inside the parentheses: a(b + c) = ab + ac.
+  - FR : — (repli anglais)
+  - ES : — (repli anglais)
+- Analogie
+  - EN : Each term inside the parentheses gets its own handshake.
+  - FR : — (repli anglais)
+  - ES : — (repli anglais)
+- Exemple
+  - EN : Evaluate 3(x + 4) − 2x for x = 5.
+  - FR : — (repli anglais)
+  - ES : — (repli anglais)
+- Étape 1 : `3(x + 4) - 2x = 3x + 12 - 2x`
+  - EN : Distribute the 3 to both terms.
+  - FR : — (repli anglais)
+  - ES : — (repli anglais)
+- Étape 2 : `x + 12`
+  - EN : Combine like terms.
+  - FR : — (repli anglais)
+  - ES : — (repli anglais)
+- Étape 3 : `5 + 12 = 17`
+  - EN : Replace x with 5.
+  - FR : — (repli anglais)
+  - ES : — (repli anglais)
+- Piège : ~~`3(x + 4) = 3x + 4`~~
+  - EN : Distributing to the first term only: 3(x + 4) = 3x + 4.
+  - FR : — (repli anglais)
+  - ES : — (repli anglais)
+- Correction : `3(x + 4) = 3x + 12`
+  - EN : Multiply every term in the parentheses.
+  - FR : — (repli anglais)
+  - ES : — (repli anglais)
+- [ ] Leçon approuvée
+
+### `algebraic_expressions_pre` · PRE_TEST · NUMERIC_RESPONSE · brouillon
+
+- EN : Evaluate 2a² − 3a for a = 4.
+- FR : — (repli anglais)
+- ES : — (repli anglais)
+- Réponse attendue : **20**
+- Licence : INTERNAL_ORIGINAL · source : asvab-competency:MK-06 · OmniLearn — contenu original (Sprint A)
+- [ ] Approuvé
+
+### `algebraic_expressions_001` · PRACTICE · NUMERIC_RESPONSE · brouillon
+
+- EN : 5(x + 3) = 5x + c. What is c?
+- FR : — (repli anglais)
+- ES : — (repli anglais)
+- Réponse attendue : **15**
+- Licence : INTERNAL_ORIGINAL · source : asvab-competency:MK-06 · OmniLearn — contenu original (Sprint A)
+- [ ] Approuvé
+
+### `algebraic_expressions_002` · PRACTICE · NUMERIC_RESPONSE · brouillon
+
+- EN : 4(2x − 1) + 3x = ax + b. What is b?
+- FR : — (repli anglais)
+- ES : — (repli anglais)
+- Réponse attendue : **−4**
+- Licence : INTERNAL_ORIGINAL · source : asvab-competency:MK-06 · OmniLearn — contenu original (Sprint A)
+- [ ] Approuvé
+
+### `algebraic_expressions_post` · POST_TEST · NUMERIC_RESPONSE · brouillon
+
+- EN : Evaluate 7 − 2(y − 3) for y = 10.
+- FR : — (repli anglais)
+- ES : — (repli anglais)
+- Réponse attendue : **−7**
+- Licence : INTERNAL_ORIGINAL · source : asvab-competency:MK-06 · OmniLearn — contenu original (Sprint A)
+- [ ] Approuvé
+
+### `algebraic_expressions_j7` · J_PLUS_7 · NUMERIC_RESPONSE · brouillon
+
+- EN : 6x + 15 = c(2x + 5). What is c?
+- FR : — (repli anglais)
+- ES : — (repli anglais)
+- Réponse attendue : **3**
+- Licence : INTERNAL_ORIGINAL · source : asvab-competency:MK-06 · OmniLearn — contenu original (Sprint A)
+- [ ] Approuvé
+
+### `asvab_mock_a_mk_07` · MOCK_TEST · NUMERIC_RESPONSE · brouillon
+
+- EN : Evaluate 3x² − 2x + 1 for x = −2.
+- FR : — (repli anglais)
+- ES : — (repli anglais)
+- Réponse attendue : **17**
+- Licence : INTERNAL_ORIGINAL · source : asvab-competency:MK-06 · OmniLearn — contenu original (Sprint A)
+- [ ] Approuvé
+
+### `asvab_mock_b_mk_07` · MOCK_TEST · NUMERIC_RESPONSE · brouillon
+
+- EN : −2(3x − 4) = ax + b. What is b?
+- FR : — (repli anglais)
+- ES : — (repli anglais)
+- Réponse attendue : **8**
+- Licence : INTERNAL_ORIGINAL · source : asvab-competency:MK-06 · OmniLearn — contenu original (Sprint A)
+- [ ] Approuvé
+
+## 122 · `linear_inequalities` — Inéquations du premier degré
+
+- EN : Linear inequalities · ES : Desigualdades lineales
+- Tranche : HIGH_15_18
+
+### Micro-leçon · brouillon
+
+- Idée clé
+  - EN : Solve an inequality like an equation, with one extra rule: multiplying or dividing both sides by a negative number reverses the inequality sign.
+  - FR : — (repli anglais)
+  - ES : — (repli anglais)
+- Analogie
+  - EN : On a number line, multiplying by −1 is a mirror: the order flips.
+  - FR : — (repli anglais)
+  - ES : — (repli anglais)
+- Exemple
+  - EN : Solve −3x + 4 > 19.
+  - FR : — (repli anglais)
+  - ES : — (repli anglais)
+- Étape 1 : `-3x > 15`
+  - EN : Subtract 4 from both sides.
+  - FR : — (repli anglais)
+  - ES : — (repli anglais)
+- Étape 2 : `x < -5`
+  - EN : Divide by −3 and reverse the sign.
+  - FR : — (repli anglais)
+  - ES : — (repli anglais)
+- Étape 3 : `22 > 19`
+  - EN : Check with x = −6: −3(−6) + 4 = 22, and 22 > 19.
+  - FR : — (repli anglais)
+  - ES : — (repli anglais)
+- Piège : ~~`-2x < 6 \Rightarrow x < -3`~~
+  - EN : Dividing by a negative number without reversing the sign.
+  - FR : — (repli anglais)
+  - ES : — (repli anglais)
+- Correction : `-2x < 6 \Rightarrow x > -3`
+  - EN : Reverse the sign each time you multiply or divide by a negative.
+  - FR : — (repli anglais)
+  - ES : — (repli anglais)
+- [ ] Leçon approuvée
+
+### `linear_inequalities_pre` · PRE_TEST · STEP_SOLVER · brouillon
+
+- EN : Solve 2x + 3 < 11.
+- FR : — (repli anglais)
+- ES : — (repli anglais)
+- Réponse attendue : **x < 4**
+  - Étape s1 : − 3 → 8
+  - Étape s2 : ÷ 2 → 4
+- Licence : INTERNAL_ORIGINAL · source : asvab-competency:MK-08 · OmniLearn — contenu original (Sprint A)
+- [ ] Approuvé
+
+### `linear_inequalities_001` · PRACTICE · STEP_SOLVER · brouillon
+
+- EN : Solve −2x + 5 ≥ 13.
+- FR : — (repli anglais)
+- ES : — (repli anglais)
+- Réponse attendue : **x ≤ −4**
+  - Étape s1 : − 5 → 8
+  - Étape s2 : ÷ (−2) → −4
+- Erreur type `MC_INVERSE_OPERATION` : Refait l'opération au lieu de l'annuler (3x + 5 = 20 → 3x = 25).
+- Erreur type `MC_INEQUALITY_NO_FLIP` : Multiplies or divides an inequality by a negative number without reversing the sign.
+- Licence : INTERNAL_ORIGINAL · source : asvab-competency:MK-08 · OmniLearn — contenu original (Sprint A)
+- [ ] Approuvé
+
+### `linear_inequalities_002` · PRACTICE · STEP_SOLVER · brouillon
+
+- EN : Solve 4x − 7 > 9.
+- FR : — (repli anglais)
+- ES : — (repli anglais)
+- Réponse attendue : **x > 4**
+  - Étape s1 : + 7 → 16
+  - Étape s2 : ÷ 4 → 4
+- Erreur type `MC_INVERSE_OPERATION` : Refait l'opération au lieu de l'annuler (3x + 5 = 20 → 3x = 25).
+- Licence : INTERNAL_ORIGINAL · source : asvab-competency:MK-08 · OmniLearn — contenu original (Sprint A)
+- [ ] Approuvé
+
+### `linear_inequalities_post` · POST_TEST · STEP_SOLVER · brouillon
+
+- EN : Solve −5x − 2 ≤ 18.
+- FR : — (repli anglais)
+- ES : — (repli anglais)
+- Réponse attendue : **x ≥ −4**
+  - Étape s1 : + 2 → 20
+  - Étape s2 : ÷ (−5) → −4
+- Erreur type `MC_INEQUALITY_NO_FLIP` : Multiplies or divides an inequality by a negative number without reversing the sign.
+- Licence : INTERNAL_ORIGINAL · source : asvab-competency:MK-08 · OmniLearn — contenu original (Sprint A)
+- [ ] Approuvé
+
+### `linear_inequalities_j7` · J_PLUS_7 · STEP_SOLVER · brouillon
+
+- EN : Solve −x + 6 < 2.
+- FR : — (repli anglais)
+- ES : — (repli anglais)
+- Réponse attendue : **x > 4**
+  - Étape s1 : − 6 → −4
+  - Étape s2 : ÷ (−1) → 4
+- Erreur type `MC_INEQUALITY_NO_FLIP` : Multiplies or divides an inequality by a negative number without reversing the sign.
+- Licence : INTERNAL_ORIGINAL · source : asvab-competency:MK-08 · OmniLearn — contenu original (Sprint A)
+- [ ] Approuvé
+
+### `asvab_mock_a_mk_05` · MOCK_TEST · NUMERIC_RESPONSE · brouillon
+
+- EN : −3x + 2 > 11. What is the greatest integer x that makes this true?
+- FR : — (repli anglais)
+- ES : — (repli anglais)
+- Réponse attendue : **−4**
+- Licence : INTERNAL_ORIGINAL · source : asvab-competency:MK-08 · OmniLearn — contenu original (Sprint A)
+- [ ] Approuvé
+
+### `asvab_mock_b_mk_05` · MOCK_TEST · NUMERIC_RESPONSE · brouillon
+
+- EN : 2x − 5 ≤ 9. What is the greatest value of x?
+- FR : — (repli anglais)
+- ES : — (repli anglais)
+- Réponse attendue : **7**
+- Licence : INTERNAL_ORIGINAL · source : asvab-competency:MK-08 · OmniLearn — contenu original (Sprint A)
+- [ ] Approuvé
+
+## 124 · `quadratics_basic` — Équations du second degré simples
+
+- EN : Simple quadratic equations · ES : Ecuaciones cuadráticas sencillas
+- Tranche : HIGH_15_18
+
+### Micro-leçon · brouillon
+
+- Idée clé
+  - EN : Zero product: if (x − a)(x − b) = 0, then x = a or x = b. To factor x² + bx + c, find two numbers whose product is c and whose sum is b. For x² = k, x = √k or x = −√k.
+  - FR : — (repli anglais)
+  - ES : — (repli anglais)
+- Analogie
+  - EN : If a product is zero, one factor must be zero, like a lamp that is off because one switch is off.
+  - FR : — (repli anglais)
+  - ES : — (repli anglais)
+- Exemple
+  - EN : Solve x² − 5x + 6 = 0.
+  - FR : — (repli anglais)
+  - ES : — (repli anglais)
+- Étape 1 : `x^2 - 5x + 6 = (x - 2)(x - 3)`
+  - EN : Two numbers with product 6 and sum −5: −2 and −3.
+  - FR : — (repli anglais)
+  - ES : — (repli anglais)
+- Étape 2 : `x - 2 = 0 \text{ or } x - 3 = 0`
+  - EN : Set each factor equal to zero.
+  - FR : — (repli anglais)
+  - ES : — (repli anglais)
+- Étape 3 : `x = 2 \text{ or } x = 3`
+  - EN : Solve each one.
+  - FR : — (repli anglais)
+  - ES : — (repli anglais)
+- Piège : ~~`(x + 4)(x - 1) = 0 \Rightarrow x = 4`~~
+  - EN : Taking the numbers in the factors with their signs: (x + 4)(x − 1) = 0 → x = 4 or x = −1.
+  - FR : — (repli anglais)
+  - ES : — (repli anglais)
+- Correction : `(x + 4)(x - 1) = 0 \Rightarrow x = -4 \text{ or } x = 1`
+  - EN : Each factor is zero when x is the opposite of its number.
+  - FR : — (repli anglais)
+  - ES : — (repli anglais)
+- [ ] Leçon approuvée
+
+### `quadratics_basic_pre` · PRE_TEST · NUMERIC_RESPONSE · brouillon
+
+- EN : x² = 49 and x is positive. What is x?
+- FR : — (repli anglais)
+- ES : — (repli anglais)
+- Réponse attendue : **7**
+- Licence : INTERNAL_ORIGINAL · source : asvab-competency:MK-11 · OmniLearn — contenu original (Sprint A)
+- [ ] Approuvé
+
+### `quadratics_basic_001` · PRACTICE · NUMERIC_RESPONSE · brouillon
+
+- EN : Solve (x − 6)(x + 2) = 0. What is the positive solution?
+- FR : — (repli anglais)
+- ES : — (repli anglais)
+- Réponse attendue : **6**
+- Licence : INTERNAL_ORIGINAL · source : asvab-competency:MK-11 · OmniLearn — contenu original (Sprint A)
+- [ ] Approuvé
+
+### `quadratics_basic_002` · PRACTICE · NUMERIC_RESPONSE · brouillon
+
+- EN : x² + 7x + 10 = 0. What is the sum of its two solutions?
+- FR : — (repli anglais)
+- ES : — (repli anglais)
+- Réponse attendue : **−7**
+- Licence : INTERNAL_ORIGINAL · source : asvab-competency:MK-11 · OmniLearn — contenu original (Sprint A)
+- [ ] Approuvé
+
+### `quadratics_basic_post` · POST_TEST · NUMERIC_RESPONSE · brouillon
+
+- EN : x² − x − 12 = 0. What is the positive solution?
+- FR : — (repli anglais)
+- ES : — (repli anglais)
+- Réponse attendue : **4**
+- Licence : INTERNAL_ORIGINAL · source : asvab-competency:MK-11 · OmniLearn — contenu original (Sprint A)
+- [ ] Approuvé
+
+### `quadratics_basic_j7` · J_PLUS_7 · NUMERIC_RESPONSE · brouillon
+
+- EN : Evaluate x² − 3x + 2 for x = −2.
+- FR : — (repli anglais)
+- ES : — (repli anglais)
+- Réponse attendue : **12**
+- Licence : INTERNAL_ORIGINAL · source : asvab-competency:MK-11 · OmniLearn — contenu original (Sprint A)
+- [ ] Approuvé
+
+### `asvab_mock_a_mk_10` · MOCK_TEST · NUMERIC_RESPONSE · brouillon
+
+- EN : x² − 9x + 20 = 0. What is the greater solution?
+- FR : — (repli anglais)
+- ES : — (repli anglais)
+- Réponse attendue : **5**
+- Licence : INTERNAL_ORIGINAL · source : asvab-competency:MK-11 · OmniLearn — contenu original (Sprint A)
+- [ ] Approuvé
+
+### `asvab_mock_b_mk_10` · MOCK_TEST · NUMERIC_RESPONSE · brouillon
+
+- EN : x² = 64 and x is negative. What is x?
+- FR : — (repli anglais)
+- ES : — (repli anglais)
+- Réponse attendue : **−8**
+- Licence : INTERNAL_ORIGINAL · source : asvab-competency:MK-11 · OmniLearn — contenu original (Sprint A)
+- [ ] Approuvé
+
+## 126 · `angles` — Angles
+
+- EN : Angles · ES : Ángulos
+- Tranche : HIGH_15_18
+
+### Micro-leçon · brouillon
+
+- Idée clé
+  - EN : Complementary angles add up to 90°, supplementary angles add up to 180°, vertical angles are equal, and the three angles of a triangle add up to 180°.
+  - FR : — (repli anglais)
+  - ES : — (repli anglais)
+- Analogie
+  - EN : A straight line is a half turn: 180°.
+  - FR : — (repli anglais)
+  - ES : — (repli anglais)
+- Exemple
+  - EN : Two angles of a triangle measure 48° and 77°. Find the third angle.
+  - FR : — (repli anglais)
+  - ES : — (repli anglais)
+- Étape 1 : `48 + 77 + x = 180`
+  - EN : The angles of a triangle add up to 180°.
+  - FR : — (repli anglais)
+  - ES : — (repli anglais)
+- Étape 2 : `125 + x = 180`
+  - EN : Add the known angles.
+  - FR : — (repli anglais)
+  - ES : — (repli anglais)
+- Étape 3 : `x = 55^\circ`
+  - EN : Subtract.
+  - FR : — (repli anglais)
+  - ES : — (repli anglais)
+- Piège : ~~`90 - 35 = 55^\circ`~~
+  - EN : Using 90° for a supplement.
+  - FR : — (repli anglais)
+  - ES : — (repli anglais)
+- Correction : `180 - 35 = 145^\circ`
+  - EN : Supplementary: 180°. Complementary: 90°.
+  - FR : — (repli anglais)
+  - ES : — (repli anglais)
+- [ ] Leçon approuvée
+
+### `angles_pre` · PRE_TEST · NUMERIC_RESPONSE · brouillon
+
+- EN : What is the supplement of a 65° angle?
+- FR : — (repli anglais)
+- ES : — (repli anglais)
+- Réponse attendue : **115**
+- Licence : INTERNAL_ORIGINAL · source : asvab-competency:MK-12 · OmniLearn — contenu original (Sprint A)
+- [ ] Approuvé
+
+### `angles_001` · PRACTICE · NUMERIC_RESPONSE · brouillon
+
+- EN : A triangle has angles of 40° and 85°. What is the third angle?
+- FR : — (repli anglais)
+- ES : — (repli anglais)
+- Réponse attendue : **55**
+- Licence : INTERNAL_ORIGINAL · source : asvab-competency:MK-12 · OmniLearn — contenu original (Sprint A)
+- [ ] Approuvé
+
+### `angles_002` · PRACTICE · NUMERIC_RESPONSE · brouillon
+
+- EN : What is the complement of a 28° angle?
+- FR : — (repli anglais)
+- ES : — (repli anglais)
+- Réponse attendue : **62**
+- Licence : INTERNAL_ORIGINAL · source : asvab-competency:MK-12 · OmniLearn — contenu original (Sprint A)
+- [ ] Approuvé
+
+### `angles_post` · POST_TEST · NUMERIC_RESPONSE · brouillon
+
+- EN : Two angles form a straight line. One measures 132°. What is the other?
+- FR : — (repli anglais)
+- ES : — (repli anglais)
+- Réponse attendue : **48**
+- Licence : INTERNAL_ORIGINAL · source : asvab-competency:MK-12 · OmniLearn — contenu original (Sprint A)
+- [ ] Approuvé
+
+### `angles_j7` · J_PLUS_7 · NUMERIC_RESPONSE · brouillon
+
+- EN : Two vertical angles measure (3x)° and 75°. What is x?
+- FR : — (repli anglais)
+- ES : — (repli anglais)
+- Réponse attendue : **25**
+- Licence : INTERNAL_ORIGINAL · source : asvab-competency:MK-12 · OmniLearn — contenu original (Sprint A)
+- [ ] Approuvé
+
+### `asvab_mock_a_mk_11` · MOCK_TEST · NUMERIC_RESPONSE · brouillon
+
+- EN : Two angles are supplementary. One is 4 times the other. What is the smaller angle?
+- FR : — (repli anglais)
+- ES : — (repli anglais)
+- Réponse attendue : **36**
+- Licence : INTERNAL_ORIGINAL · source : asvab-competency:MK-12 · OmniLearn — contenu original (Sprint A)
+- [ ] Approuvé
+
+### `asvab_mock_b_mk_11` · MOCK_TEST · NUMERIC_RESPONSE · brouillon
+
+- EN : The angles of a triangle measure 2x°, 3x° and 4x°. What is the smallest angle?
+- FR : — (repli anglais)
+- ES : — (repli anglais)
+- Réponse attendue : **40**
+- Licence : INTERNAL_ORIGINAL · source : asvab-competency:MK-12 · OmniLearn — contenu original (Sprint A)
+- [ ] Approuvé
+
+## 128 · `perimeter_area` — Périmètre et aire
+
+- EN : Perimeter and area · ES : Perímetro y área
+- Tranche : HIGH_15_18
+
+### Micro-leçon · brouillon
+
+- Idée clé
+  - EN : Perimeter is the distance around a shape (add the sides). Area is the space inside: rectangle = length × width, triangle = ½ × base × height, trapezoid = ½ × (b₁ + b₂) × height.
+  - FR : — (repli anglais)
+  - ES : — (repli anglais)
+- Analogie
+  - EN : Perimeter is the fence; area is the grass.
+  - FR : — (repli anglais)
+  - ES : — (repli anglais)
+- Exemple
+  - EN : A rectangular yard is 30 ft by 18 ft. How much fencing goes around it, and how much sod covers it?
+  - FR : — (repli anglais)
+  - ES : — (repli anglais)
+- Étape 1 : `P = 2(30 + 18) = 96 \text{ ft}`
+  - EN : Perimeter: add all four sides.
+  - FR : — (repli anglais)
+  - ES : — (repli anglais)
+- Étape 2 : `A = 30 \times 18 = 540 \text{ ft}^2`
+  - EN : Area: length × width.
+  - FR : — (repli anglais)
+  - ES : — (repli anglais)
+- Étape 3 : `96 \text{ ft},\ 540 \text{ ft}^2`
+  - EN : Fencing is a perimeter; sod is an area.
+  - FR : — (repli anglais)
+  - ES : — (repli anglais)
+- Piège : ~~`\text{fence} = 30 \times 18`~~
+  - EN : Multiplying the sides to find the length of a fence.
+  - FR : — (repli anglais)
+  - ES : — (repli anglais)
+- Correction : `\text{fence} = 2(30 + 18)`
+  - EN : A fence goes around: add the sides.
+  - FR : — (repli anglais)
+  - ES : — (repli anglais)
+- [ ] Leçon approuvée
+
+### `perimeter_area_pre` · PRE_TEST · NUMERIC_RESPONSE · brouillon
+
+- EN : A rectangle is 12 ft long and 7 ft wide. What is its area?
+- FR : — (repli anglais)
+- ES : — (repli anglais)
+- Réponse attendue : **84**
+- Licence : INTERNAL_ORIGINAL · source : asvab-competency:MK-14 · OmniLearn — contenu original (Sprint A)
+- [ ] Approuvé
+
+### `perimeter_area_001` · PRACTICE · NUMERIC_RESPONSE · brouillon
+
+- EN : A garden is 25 ft by 16 ft. How many feet of fence go around it?
+- FR : — (repli anglais)
+- ES : — (repli anglais)
+- Réponse attendue : **82**
+- Licence : INTERNAL_ORIGINAL · source : asvab-competency:MK-14 · OmniLearn — contenu original (Sprint A)
+- [ ] Approuvé
+
+### `perimeter_area_002` · PRACTICE · NUMERIC_RESPONSE · brouillon
+
+- EN : A triangle has a base of 10 in and a height of 7 in. What is its area?
+- FR : — (repli anglais)
+- ES : — (repli anglais)
+- Réponse attendue : **35**
+- Licence : INTERNAL_ORIGINAL · source : asvab-competency:MK-14 · OmniLearn — contenu original (Sprint A)
+- [ ] Approuvé
+
+### `perimeter_area_post` · POST_TEST · NUMERIC_RESPONSE · brouillon
+
+- EN : A floor is 15 ft by 12 ft. Tiles are 1 ft by 1 ft, and a box holds 20 tiles. How many boxes are needed?
+- FR : — (repli anglais)
+- ES : — (repli anglais)
+- Réponse attendue : **9**
+- Licence : INTERNAL_ORIGINAL · source : asvab-competency:MK-14 · OmniLearn — contenu original (Sprint A)
+- [ ] Approuvé
+
+### `perimeter_area_j7` · J_PLUS_7 · NUMERIC_RESPONSE · brouillon
+
+- EN : A trapezoid has bases of 8 m and 12 m and a height of 5 m. What is its area?
+- FR : — (repli anglais)
+- ES : — (repli anglais)
+- Réponse attendue : **50**
+- Licence : INTERNAL_ORIGINAL · source : asvab-competency:MK-14 · OmniLearn — contenu original (Sprint A)
+- [ ] Approuvé
+
+### `asvab_mock_a_ar_12` · MOCK_TEST · NUMERIC_RESPONSE · brouillon
+
+- EN : A room is 14 ft by 11 ft. Carpet costs $3 per square foot. What does it cost to carpet the room?
+- FR : — (repli anglais)
+- ES : — (repli anglais)
+- Réponse attendue : **462**
+- Licence : INTERNAL_ORIGINAL · source : asvab-competency:AR-12 · OmniLearn — contenu original (Sprint A)
+- [ ] Approuvé
+
+### `asvab_mock_b_ar_12` · MOCK_TEST · NUMERIC_RESPONSE · brouillon
+
+- EN : A square has a perimeter of 36 ft. What is its area?
+- FR : — (repli anglais)
+- ES : — (repli anglais)
+- Réponse attendue : **81**
+- Licence : INTERNAL_ORIGINAL · source : asvab-competency:AR-12 · OmniLearn — contenu original (Sprint A)
+- [ ] Approuvé
+
+## 130 · `pythagorean` — Théorème de Pythagore
+
+- EN : The Pythagorean theorem · ES : Teorema de Pitágoras
+- Tranche : HIGH_15_18
+
+### Micro-leçon · brouillon
+
+- Idée clé
+  - EN : In a right triangle with legs a and b and hypotenuse c: a² + b² = c². The hypotenuse is the longest side, opposite the right angle.
+  - FR : — (repli anglais)
+  - ES : — (repli anglais)
+- Analogie
+  - EN : The squares built on the two legs together fill the square built on the hypotenuse.
+  - FR : — (repli anglais)
+  - ES : — (repli anglais)
+- Exemple
+  - EN : A ladder reaches 12 ft up a wall; its foot is 5 ft from the wall. How long is the ladder?
+  - FR : — (repli anglais)
+  - ES : — (repli anglais)
+- Étape 1 : `5^2 + 12^2 = c^2`
+  - EN : Write a² + b² = c².
+  - FR : — (repli anglais)
+  - ES : — (repli anglais)
+- Étape 2 : `25 + 144 = 169`
+  - EN : Square and add.
+  - FR : — (repli anglais)
+  - ES : — (repli anglais)
+- Étape 3 : `c = \sqrt{169} = 13`
+  - EN : Take the square root.
+  - FR : — (repli anglais)
+  - ES : — (repli anglais)
+- Piège : ~~`5 + 12 = 17`~~
+  - EN : Adding the legs: 5 + 12 = 17.
+  - FR : — (repli anglais)
+  - ES : — (repli anglais)
+- Correction : `\sqrt{5^2 + 12^2} = 13`
+  - EN : Square the legs, add, then take the square root.
+  - FR : — (repli anglais)
+  - ES : — (repli anglais)
+- [ ] Leçon approuvée
+
+### `pythagorean_pre` · PRE_TEST · NUMERIC_RESPONSE · brouillon
+
+- EN : A right triangle has legs of 6 ft and 8 ft. How long is the hypotenuse?
+- FR : — (repli anglais)
+- ES : — (repli anglais)
+- Réponse attendue : **10**
+- Licence : INTERNAL_ORIGINAL · source : asvab-competency:MK-13 · OmniLearn — contenu original (Sprint A)
+- [ ] Approuvé
+
+### `pythagorean_001` · PRACTICE · NUMERIC_RESPONSE · brouillon
+
+- EN : A right triangle has a hypotenuse of 13 m and a leg of 5 m. How long is the other leg?
+- FR : — (repli anglais)
+- ES : — (repli anglais)
+- Réponse attendue : **12**
+- Licence : INTERNAL_ORIGINAL · source : asvab-competency:MK-13 · OmniLearn — contenu original (Sprint A)
+- [ ] Approuvé
+
+### `pythagorean_002` · PRACTICE · NUMERIC_RESPONSE · brouillon
+
+- EN : A right triangle has legs of 2 and 3. How long is the hypotenuse?
+- FR : — (repli anglais)
+- ES : — (repli anglais)
+- Réponse attendue : **sqrt(13)**
+- Licence : INTERNAL_ORIGINAL · source : asvab-competency:MK-13 · OmniLearn — contenu original (Sprint A)
+- [ ] Approuvé
+
+### `pythagorean_post` · POST_TEST · NUMERIC_RESPONSE · brouillon
+
+- EN : A TV screen is 24 in wide and 18 in tall. How long is its diagonal?
+- FR : — (repli anglais)
+- ES : — (repli anglais)
+- Réponse attendue : **30**
+- Licence : INTERNAL_ORIGINAL · source : asvab-competency:MK-13 · OmniLearn — contenu original (Sprint A)
+- [ ] Approuvé
+
+### `pythagorean_j7` · J_PLUS_7 · NUMERIC_RESPONSE · brouillon
+
+- EN : A right triangle has two legs of 4 cm. How long is the hypotenuse?
+- FR : — (repli anglais)
+- ES : — (repli anglais)
+- Réponse attendue : **4*sqrt(2)**
+- Licence : INTERNAL_ORIGINAL · source : asvab-competency:MK-13 · OmniLearn — contenu original (Sprint A)
+- [ ] Approuvé
+
+### `asvab_mock_a_mk_12` · MOCK_TEST · NUMERIC_RESPONSE · brouillon
+
+- EN : A right triangle has legs of 9 and 12. How long is the hypotenuse?
+- FR : — (repli anglais)
+- ES : — (repli anglais)
+- Réponse attendue : **15**
+- Licence : INTERNAL_ORIGINAL · source : asvab-competency:MK-13 · OmniLearn — contenu original (Sprint A)
+- [ ] Approuvé
+
+### `asvab_mock_b_mk_12` · MOCK_TEST · NUMERIC_RESPONSE · brouillon
+
+- EN : A 10-ft ladder leans against a wall with its foot 6 ft from the wall. How high up the wall does it reach?
+- FR : — (repli anglais)
+- ES : — (repli anglais)
+- Réponse attendue : **8**
+- Licence : INTERNAL_ORIGINAL · source : asvab-competency:MK-13 · OmniLearn — contenu original (Sprint A)
+- [ ] Approuvé
+
+## 132 · `circles` — Cercle
+
+- EN : Circles · ES : Círculos
+- Tranche : HIGH_15_18
+
+### Micro-leçon · brouillon
+
+- Idée clé
+  - EN : Diameter = 2 × radius. Circumference C = 2πr = πd; area A = πr². Read carefully whether the problem gives the radius or the diameter.
+  - FR : — (repli anglais)
+  - ES : — (repli anglais)
+- Analogie
+  - EN : The radius is one spoke of a wheel; the diameter is two spokes in a line.
+  - FR : — (repli anglais)
+  - ES : — (repli anglais)
+- Exemple
+  - EN : A circle has a diameter of 10 cm. Find its area.
+  - FR : — (repli anglais)
+  - ES : — (repli anglais)
+- Étape 1 : `r = 10 \div 2 = 5`
+  - EN : Find the radius: half the diameter.
+  - FR : — (repli anglais)
+  - ES : — (repli anglais)
+- Étape 2 : `A = \pi \times 5^2`
+  - EN : Use A = πr².
+  - FR : — (repli anglais)
+  - ES : — (repli anglais)
+- Étape 3 : `A = 25\pi \approx 78.5 \text{ cm}^2`
+  - EN : Leave the answer in terms of π.
+  - FR : — (repli anglais)
+  - ES : — (repli anglais)
+- Piège : ~~`A = \pi \times 10^2 = 100\pi`~~
+  - EN : Using the diameter in A = πr².
+  - FR : — (repli anglais)
+  - ES : — (repli anglais)
+- Correction : `A = \pi \times 5^2 = 25\pi`
+  - EN : Halve the diameter first.
+  - FR : — (repli anglais)
+  - ES : — (repli anglais)
+- [ ] Leçon approuvée
+
+### `circles_pre` · PRE_TEST · NUMERIC_RESPONSE · brouillon
+
+- EN : A circle has a radius of 4 in. What is its area?
+- FR : — (repli anglais)
+- ES : — (repli anglais)
+- Réponse attendue : **16*pi**
+- Licence : INTERNAL_ORIGINAL · source : asvab-competency:MK-15 · OmniLearn — contenu original (Sprint A)
+- [ ] Approuvé
+
+### `circles_001` · PRACTICE · NUMERIC_RESPONSE · brouillon
+
+- EN : A circle has a diameter of 14 ft. What is its circumference?
+- FR : — (repli anglais)
+- ES : — (repli anglais)
+- Réponse attendue : **14*pi**
+- Licence : INTERNAL_ORIGINAL · source : asvab-competency:MK-15 · OmniLearn — contenu original (Sprint A)
+- [ ] Approuvé
+
+### `circles_002` · PRACTICE · NUMERIC_RESPONSE · brouillon
+
+- EN : A circle has a diameter of 12 m. What is its area?
+- FR : — (repli anglais)
+- ES : — (repli anglais)
+- Réponse attendue : **36*pi**
+- Licence : INTERNAL_ORIGINAL · source : asvab-competency:MK-15 · OmniLearn — contenu original (Sprint A)
+- [ ] Approuvé
+
+### `circles_post` · POST_TEST · NUMERIC_RESPONSE · brouillon
+
+- EN : A circle has a radius of 9 cm. What is its circumference?
+- FR : — (repli anglais)
+- ES : — (repli anglais)
+- Réponse attendue : **18*pi**
+- Licence : INTERNAL_ORIGINAL · source : asvab-competency:MK-15 · OmniLearn — contenu original (Sprint A)
+- [ ] Approuvé
+
+### `circles_j7` · J_PLUS_7 · NUMERIC_RESPONSE · brouillon
+
+- EN : A circular rug has a circumference of 20π ft. What is its radius?
+- FR : — (repli anglais)
+- ES : — (repli anglais)
+- Réponse attendue : **10**
+- Licence : INTERNAL_ORIGINAL · source : asvab-competency:MK-15 · OmniLearn — contenu original (Sprint A)
+- [ ] Approuvé
+
+### `asvab_mock_a_mk_13` · MOCK_TEST · NUMERIC_RESPONSE · brouillon
+
+- EN : A circle has a diameter of 20 in. What is its area?
+- FR : — (repli anglais)
+- ES : — (repli anglais)
+- Réponse attendue : **100*pi**
+- Licence : INTERNAL_ORIGINAL · source : asvab-competency:MK-15 · OmniLearn — contenu original (Sprint A)
+- [ ] Approuvé
+
+### `asvab_mock_b_mk_13` · MOCK_TEST · NUMERIC_RESPONSE · brouillon
+
+- EN : A circle has a radius of 5 m. What is its circumference?
+- FR : — (repli anglais)
+- ES : — (repli anglais)
+- Réponse attendue : **10*pi**
+- Licence : INTERNAL_ORIGINAL · source : asvab-competency:MK-15 · OmniLearn — contenu original (Sprint A)
+- [ ] Approuvé
+
+## 134 · `volume_solids` — Volume des solides
+
+- EN : Volume of solids · ES : Volumen de sólidos
+- Tranche : HIGH_15_18
+
+### Micro-leçon · brouillon
+
+- Idée clé
+  - EN : Box: V = length × width × height. Cube: V = s³. Cylinder: V = πr²h. If every length is multiplied by k, the volume is multiplied by k³.
+  - FR : — (repli anglais)
+  - ES : — (repli anglais)
+- Analogie
+  - EN : Volume counts the unit cubes that fill the solid.
+  - FR : — (repli anglais)
+  - ES : — (repli anglais)
+- Exemple
+  - EN : A cylinder has a radius of 3 in and a height of 10 in. Find its volume.
+  - FR : — (repli anglais)
+  - ES : — (repli anglais)
+- Étape 1 : `V = \pi \times 3^2 \times 10`
+  - EN : Use V = πr²h.
+  - FR : — (repli anglais)
+  - ES : — (repli anglais)
+- Étape 2 : `V = 90\pi`
+  - EN : 3² × 10 = 90.
+  - FR : — (repli anglais)
+  - ES : — (repli anglais)
+- Étape 3 : `90\pi \approx 282.7 \text{ in}^3`
+  - EN : Approximate if needed.
+  - FR : — (repli anglais)
+  - ES : — (repli anglais)
+- Piège : ~~`\text{edges} \times 2 \Rightarrow V \times 2`~~
+  - EN : Doubling every edge doubles the volume.
+  - FR : — (repli anglais)
+  - ES : — (repli anglais)
+- Correction : `\text{edges} \times 2 \Rightarrow V \times 2^3 = V \times 8`
+  - EN : Each of the three dimensions doubles: 2 × 2 × 2 = 8.
+  - FR : — (repli anglais)
+  - ES : — (repli anglais)
+- [ ] Leçon approuvée
+
+### `volume_solids_pre` · PRE_TEST · NUMERIC_RESPONSE · brouillon
+
+- EN : A box is 6 in long, 4 in wide and 5 in high. What is its volume?
+- FR : — (repli anglais)
+- ES : — (repli anglais)
+- Réponse attendue : **120**
+- Licence : INTERNAL_ORIGINAL · source : asvab-competency:MK-16 · OmniLearn — contenu original (Sprint A)
+- [ ] Approuvé
+
+### `volume_solids_001` · PRACTICE · NUMERIC_RESPONSE · brouillon
+
+- EN : A cube has edges of 7 cm. What is its volume?
+- FR : — (repli anglais)
+- ES : — (repli anglais)
+- Réponse attendue : **343**
+- Licence : INTERNAL_ORIGINAL · source : asvab-competency:MK-16 · OmniLearn — contenu original (Sprint A)
+- [ ] Approuvé
+
+### `volume_solids_002` · PRACTICE · NUMERIC_RESPONSE · brouillon
+
+- EN : A cylinder has a radius of 2 m and a height of 5 m. What is its volume?
+- FR : — (repli anglais)
+- ES : — (repli anglais)
+- Réponse attendue : **20*pi**
+- Licence : INTERNAL_ORIGINAL · source : asvab-competency:MK-16 · OmniLearn — contenu original (Sprint A)
+- [ ] Approuvé
+
+### `volume_solids_post` · POST_TEST · NUMERIC_RESPONSE · brouillon
+
+- EN : A box has a volume of 40 ft³. Each of its edges is doubled. What is the new volume?
+- FR : — (repli anglais)
+- ES : — (repli anglais)
+- Réponse attendue : **320**
+- Licence : INTERNAL_ORIGINAL · source : asvab-competency:MK-16 · OmniLearn — contenu original (Sprint A)
+- [ ] Approuvé
+
+### `volume_solids_j7` · J_PLUS_7 · NUMERIC_RESPONSE · brouillon
+
+- EN : A fish tank is 30 in long, 12 in wide and 15 in high. What is its volume?
+- FR : — (repli anglais)
+- ES : — (repli anglais)
+- Réponse attendue : **5400**
+- Licence : INTERNAL_ORIGINAL · source : asvab-competency:MK-16 · OmniLearn — contenu original (Sprint A)
+- [ ] Approuvé
+
+### `asvab_mock_a_mk_14` · MOCK_TEST · NUMERIC_RESPONSE · brouillon
+
+- EN : A cylinder has a radius of 3 ft and a height of 7 ft. What is its volume?
+- FR : — (repli anglais)
+- ES : — (repli anglais)
+- Réponse attendue : **63*pi**
+- Licence : INTERNAL_ORIGINAL · source : asvab-competency:MK-16 · OmniLearn — contenu original (Sprint A)
+- [ ] Approuvé
+
+### `asvab_mock_b_mk_14` · MOCK_TEST · NUMERIC_RESPONSE · brouillon
+
+- EN : A cube has a volume of 27 in³. Each edge is doubled. What is the new volume?
+- FR : — (repli anglais)
+- ES : — (repli anglais)
+- Réponse attendue : **216**
+- Licence : INTERNAL_ORIGINAL · source : asvab-competency:MK-16 · OmniLearn — contenu original (Sprint A)
+- [ ] Approuvé
+
+## 136 · `probability_basic` — Probabilités et statistiques
+
+- EN : Probability and statistics · ES : Probabilidad y estadística
+- Tranche : HIGH_15_18
+
+### Micro-leçon · brouillon
+
+- Idée clé
+  - EN : Probability = favorable outcomes ÷ all possible outcomes. Median: the middle value of the sorted list. Mode: the most frequent value. Range: largest − smallest.
+  - FR : — (repli anglais)
+  - ES : — (repli anglais)
+- Analogie
+  - EN : Probability is the share of the bag that you want to draw.
+  - FR : — (repli anglais)
+  - ES : — (repli anglais)
+- Exemple
+  - EN : A bag has 3 red, 5 blue and 2 green marbles. What is the probability of drawing a blue marble?
+  - FR : — (repli anglais)
+  - ES : — (repli anglais)
+- Étape 1 : `5`
+  - EN : Favorable outcomes: the blue marbles.
+  - FR : — (repli anglais)
+  - ES : — (repli anglais)
+- Étape 2 : `3 + 5 + 2 = 10`
+  - EN : All possible outcomes: every marble.
+  - FR : — (repli anglais)
+  - ES : — (repli anglais)
+- Étape 3 : `\frac{5}{10} = \frac{1}{2}`
+  - EN : Divide and simplify.
+  - FR : — (repli anglais)
+  - ES : — (repli anglais)
+- Piège : ~~`\frac{5}{3 + 2} = 1`~~
+  - EN : Dividing by the other outcomes only: 5 ÷ (3 + 2).
+  - FR : — (repli anglais)
+  - ES : — (repli anglais)
+- Correction : `\frac{5}{10} = \frac{1}{2}`
+  - EN : Divide by all the outcomes, including the favorable ones.
+  - FR : — (repli anglais)
+  - ES : — (repli anglais)
+- [ ] Leçon approuvée
+
+### `probability_basic_pre` · PRE_TEST · NUMERIC_RESPONSE · brouillon
+
+- EN : A die is rolled. What is the probability of getting a number greater than 4?
+- FR : — (repli anglais)
+- ES : — (repli anglais)
+- Réponse attendue : **1/3**
+- Licence : INTERNAL_ORIGINAL · source : asvab-competency:MK-17 · OmniLearn — contenu original (Sprint A)
+- [ ] Approuvé
+
+### `probability_basic_001` · PRACTICE · NUMERIC_RESPONSE · brouillon
+
+- EN : A drawer has 4 black, 6 white and 2 gray socks. What is the probability of picking a gray sock?
+- FR : — (repli anglais)
+- ES : — (repli anglais)
+- Réponse attendue : **1/6**
+- Licence : INTERNAL_ORIGINAL · source : asvab-competency:MK-17 · OmniLearn — contenu original (Sprint A)
+- [ ] Approuvé
+
+### `probability_basic_002` · PRACTICE · NUMERIC_RESPONSE · brouillon
+
+- EN : What is the median of 7, 3, 9, 4 and 12?
+- FR : — (repli anglais)
+- ES : — (repli anglais)
+- Réponse attendue : **7**
+- Licence : INTERNAL_ORIGINAL · source : asvab-competency:MK-17 · OmniLearn — contenu original (Sprint A)
+- [ ] Approuvé
+
+### `probability_basic_post` · POST_TEST · NUMERIC_RESPONSE · brouillon
+
+- EN : A card is drawn from a standard 52-card deck. What is the probability that it is a heart?
+- FR : — (repli anglais)
+- ES : — (repli anglais)
+- Réponse attendue : **1/4**
+- Licence : INTERNAL_ORIGINAL · source : asvab-competency:MK-17 · OmniLearn — contenu original (Sprint A)
+- [ ] Approuvé
+
+### `probability_basic_j7` · J_PLUS_7 · NUMERIC_RESPONSE · brouillon
+
+- EN : What is the range of 15, 22, 8, 30 and 19?
+- FR : — (repli anglais)
+- ES : — (repli anglais)
+- Réponse attendue : **22**
+- Licence : INTERNAL_ORIGINAL · source : asvab-competency:MK-17 · OmniLearn — contenu original (Sprint A)
+- [ ] Approuvé
+
+### `asvab_mock_a_mk_15` · MOCK_TEST · NUMERIC_RESPONSE · brouillon
+
+- EN : A bag has 5 red chips and 7 blue chips. What is the probability of drawing a red chip?
+- FR : — (repli anglais)
+- ES : — (repli anglais)
+- Réponse attendue : **5/12**
+- Licence : INTERNAL_ORIGINAL · source : asvab-competency:MK-17 · OmniLearn — contenu original (Sprint A)
+- [ ] Approuvé
+
+### `asvab_mock_b_mk_15` · MOCK_TEST · NUMERIC_RESPONSE · brouillon
+
+- EN : What is the median of 12, 5, 8, 15, 10 and 7?
+- FR : — (repli anglais)
+- ES : — (repli anglais)
+- Réponse attendue : **9**
+- Licence : INTERNAL_ORIGINAL · source : asvab-competency:MK-17 · OmniLearn — contenu original (Sprint A)
 - [ ] Approuvé
 

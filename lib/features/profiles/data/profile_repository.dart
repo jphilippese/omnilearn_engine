@@ -49,6 +49,7 @@ class ProfileRepository {
       dailyLimitMinutes: Value(draft.dailyLimitMinutes),
       ttsEnabled: Value(draft.ttsEnabled),
       tutoredProfileIdsJson: Value(jsonEncode(tutees)),
+      learningTrack: Value(draft.learningTrack),
     );
 
     await _db.transaction(() async {
@@ -182,6 +183,7 @@ class ProfileRepository {
         dailyLimitMinutes: row.dailyLimitMinutes,
         ttsEnabled: row.ttsEnabled,
         tutoredProfileIds: decodeIds(row.tutoredProfileIdsJson),
+        learningTrack: row.learningTrack,
       );
 }
 

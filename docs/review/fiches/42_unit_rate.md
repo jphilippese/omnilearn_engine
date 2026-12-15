@@ -2,7 +2,7 @@
 
 > Fiche préparée automatiquement (TP.5). Elle ne signe rien : la signature est lancée par Philippe uniquement, après relecture.
 
-- Items : 5 (brouillons : 5, vérifiés par le fondateur : 0, relus par un enseignant : 0)
+- Items : 7 (brouillons : 7, vérifiés par le fondateur : 0, relus par un enseignant : 0)
 - Micro-leçon : brouillon
 - Servi en release dès l'étape 1.
 
@@ -136,5 +136,23 @@ dart run tool/review_content.dart sign-lesson --level expert --reviewer "Nom Pr�
   - Étape s1 : ÷ 6 → 1.5
 - Erreur type `MC_DIVIDE_AS_SUBTRACT` : Soustrait le coefficient au lieu de diviser (3x = 15 → x = 12).
 - Licence : INTERNAL_ORIGINAL · source : OmniLearn V0 — contenu original
+- [ ] Approuvé
+
+#### `asvab_mock_a_ar_06` · MOCK_TEST · NUMERIC_RESPONSE · brouillon
+
+- EN : A convoy drives 195 miles in 3 hours. At that speed, how far does it drive in 5 hours?
+- FR : Un convoi parcourt 195 miles en 3 heures. À cette vitesse, quelle distance parcourt-il en 5 heures ?
+- ES : — (repli anglais)
+- Réponse attendue : **325**
+- Licence : INTERNAL_ORIGINAL · source : asvab-competency:AR-07 · OmniLearn — contenu original (Sprint A)
+- [ ] Approuvé
+
+#### `asvab_mock_b_ar_06` · MOCK_TEST · NUMERIC_RESPONSE · brouillon
+
+- EN : A machine caps 360 bottles in 8 minutes. How many bottles does it cap in 1 hour?
+- FR : Une machine bouche 360 bouteilles en 8 minutes. Combien en bouche-t-elle en 1 heure ?
+- ES : — (repli anglais)
+- Réponse attendue : **2700**
+- Licence : INTERNAL_ORIGINAL · source : asvab-competency:AR-07 · OmniLearn — contenu original (Sprint A)
 - [ ] Approuvé
 

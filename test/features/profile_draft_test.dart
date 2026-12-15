@@ -64,4 +64,31 @@ void main() {
     final fr = en.withLearningLocale(AppLocale.fr);
     expect(fr.decimalSeparator, DecimalSeparator.comma);
   });
+
+  group('parcours dédié (Sprint A)', () {
+    test('réservé aux 15–18 ans et aux adultes, en anglais', () {
+      final asvab = valid()
+          .withAgeBand(AgeBand.high15to18)
+          .withLearningTrack(LearningTrack.asvab);
+      expect(asvab.validate(), isEmpty);
+      expect(asvab.learningTrack, LearningTrack.asvab);
+      expect(asvab.learningLocale, AppLocale.en);
+      expect(asvab.decimalSeparator, DecimalSeparator.dot);
+      expect(
+        valid().copyWith(learningTrack: LearningTrack.asvab).validate(),
+        contains(ProfileValidationError.trackIncompatibleWithAge),
+      );
+    });
+
+    test('revenir à une tranche plus jeune ramène le fil principal', () {
+      final adult = valid()
+          .withAgeBand(AgeBand.adult)
+          .withLearningTrack(LearningTrack.asvab);
+      expect(adult.withAgeBand(AgeBand.high15to18).learningTrack,
+          LearningTrack.asvab);
+      final middle = adult.withAgeBand(AgeBand.middle11to14);
+      expect(middle.learningTrack, LearningTrack.core);
+      expect(middle.validate(), isEmpty);
+    });
+  });
 }

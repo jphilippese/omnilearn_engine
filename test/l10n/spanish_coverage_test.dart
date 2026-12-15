@@ -60,8 +60,15 @@ void main() {
       }
     }
 
+    // Module ASVAB (Sprint A) : anglais seul, hors activation de l'espagnol.
+    final exclusive = {
+      for (final c
+          in (curriculum['concepts']! as List).cast<Map<String, Object?>>())
+        if (c['exclusiveTrack'] != null) c['id'],
+    };
     for (final c
         in (curriculum['concepts']! as List).cast<Map<String, Object?>>()) {
+      if (exclusive.contains(c['id'])) continue;
       text(c['name'], 'concept ${c['id']}');
       // Micro-leçon (T5.4) : chaque texte lu ou affiché.
       final lesson = c['lesson'] as Map<String, Object?>?;
@@ -81,6 +88,7 @@ void main() {
     }
     for (final m in (curriculum['misconceptions']! as List)
         .cast<Map<String, Object?>>()) {
+      if (exclusive.contains(m['remediationConcept'])) continue;
       text(m['description'], '${m['id']}.description');
       text(m['tutorQuestion'], '${m['id']}.tutorQuestion');
       list(m['learnerHints'], '${m['id']}.learnerHints');
@@ -91,6 +99,10 @@ void main() {
     for (final item
         in (curriculum['items']! as List).cast<Map<String, Object?>>()) {
       final id = item['id'];
+      if (exclusive.contains(item['concept']) ||
+          item['purpose'] == 'MOCK_TEST') {
+        continue;
+      }
       text(item['prompt'], '$id.prompt');
       for (final step
           in (item['steps']! as List).cast<Map<String, Object?>>()) {
