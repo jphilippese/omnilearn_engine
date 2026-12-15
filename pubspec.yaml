@@ -82,6 +82,7 @@ flutter:
   assets:
     - assets/seed/
     - assets/fonts/AtkinsonHyperlegible-OFL.txt
+    - assets/fonts/NotoSans-OFL.txt
 
   # Police embarquée (T7.1, licence SIL OFL 1.1) : aucun téléchargement.
   fonts:
@@ -89,6 +90,14 @@ flutter:
       fonts:
         - asset: assets/fonts/AtkinsonHyperlegible-Regular.ttf
         - asset: assets/fonts/AtkinsonHyperlegible-Bold.ttf
+          weight: 700
+    # Police de secours (TP.7, licence SIL OFL 1.1) : indices, exposants,
+    # lettres grecques absents d'Atkinson Hyperlegible. La flèche → vient
+    # de KaTeX_Main, déjà embarquée par flutter_math_fork.
+    - family: NotoSans
+      fonts:
+        - asset: assets/fonts/NotoSans-Regular.ttf
+        - asset: assets/fonts/NotoSans-Bold.ttf
           weight: 700
 
   # To add assets to your application, add an assets section, like this:

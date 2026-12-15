@@ -1011,7 +1011,7 @@
       }
     }
   },
-  "classGoalReached": "Class goal reached! 🎉",
+  "classGoalReached": "Class goal reached!",
   "classAddApprentice": "Add an apprentice",
   "classAssignAll": "To work on: whole class",
   "classNoApprentices": "No apprentices yet. Add your first one with the button above.",

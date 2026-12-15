@@ -354,7 +354,7 @@
   "classTitle": "Mi clase",
   "classGoalTitle": "Objetivo de la clase esta semana",
   "classGoalProgress": "{done} / {goal} actividades logradas juntos",
-  "classGoalReached": "¡Objetivo de la clase logrado! 🎉",
+  "classGoalReached": "¡Objetivo de la clase logrado!",
   "classAddApprentice": "Añadir un aprendiz",
   "classAssignAll": "Para trabajar: toda la clase",
   "classNoApprentices": "Aún no hay aprendices. Añade el primero con el botón de arriba.",

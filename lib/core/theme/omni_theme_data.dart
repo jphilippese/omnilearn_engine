@@ -8,6 +8,12 @@ import 'omni_theme.dart';
 /// sans ambiguïté (1/l/I, 0/O), utile aux mathématiques.
 const omniFontFamily = 'AtkinsonHyperlegible';
 
+/// Polices de secours embarquées (TP.7), dans l'ordre : Noto Sans (OFL :
+/// ρ, indices ₁₂₃, exposants ⁶ ⁻) puis KaTeX_Main de flutter_math_fork
+/// (→). Aucune dépendance à une police système : le test
+/// `font_coverage_test.dart` vérifie que tout texte affiché y figure.
+const omniFontFallback = ['NotoSans', 'packages/flutter_math_fork/KaTeX_Main'];
+
 /// Thème Material 3 d'une ambiance (T7.1) : seule source des couleurs,
 /// tailles, rayons et élévations des écrans.
 ThemeData buildOmniTheme(AgeStyle style, Brightness brightness) {
@@ -55,6 +61,7 @@ ThemeData buildOmniTheme(AgeStyle style, Brightness brightness) {
     brightness: brightness,
     colorScheme: scheme,
     fontFamily: omniFontFamily,
+    fontFamilyFallback: omniFontFallback,
     textTheme: text,
     scaffoldBackgroundColor: p.background,
     extensions: [omni],
@@ -139,6 +146,7 @@ TextTheme _textTheme(AgeStyle style, Color color) {
   };
   TextStyle s(double size, {bool bold = false, double? h}) => TextStyle(
         fontFamily: omniFontFamily,
+        fontFamilyFallback: omniFontFallback,
         fontSize: size,
         fontWeight: bold ? FontWeight.w700 : FontWeight.w400,
         height: h ?? height,

@@ -19,6 +19,7 @@ taille de police ni durée n'est codée en dur ailleurs.
   passent dans l'ambiance de l'élève (`AgeThemeScope`).
 - Clair ou sombre : réglage du système.
 - Police : Atkinson Hyperlegible (Regular, Bold ; SIL OFL 1.1), embarquée.
+- Polices de secours (TP.7), embarquées : Noto Sans (Regular, Bold ; SIL OFL 1.1) pour ρ, les indices ₁₂₃₆ et les exposants ⁶ ⁻, puis KaTeX_Main de `flutter_math_fork` pour →. Aucune police système n'est nécessaire : `test/core/theme/font_coverage_test.dart` échoue si un texte du seed ou des `app_*.arb` contient un caractère absent de ces polices.
 - Formules : taille du style reçu (≥ 18 sp), graisse normale, défilement
   horizontal plutôt que réduction (`fittedMath`).
 - Espacements : 4, 8, 12, 16, 24, 32, 48 (× 1,25 en Éveil).

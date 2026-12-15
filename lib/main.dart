@@ -10,11 +10,15 @@ import 'core/providers.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  // Licence de la police embarquée, affichée avec les autres licences.
+  // Licences des polices embarquées, affichées avec les autres licences.
   LicenseRegistry.addLicense(() async* {
     yield LicenseEntryWithLineBreaks(
       ['AtkinsonHyperlegible'],
       await rootBundle.loadString('assets/fonts/AtkinsonHyperlegible-OFL.txt'),
+    );
+    yield LicenseEntryWithLineBreaks(
+      ['NotoSans'],
+      await rootBundle.loadString('assets/fonts/NotoSans-OFL.txt'),
     );
   });
   final database = await openAppDatabase();
