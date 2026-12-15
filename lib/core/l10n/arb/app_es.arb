@@ -476,5 +476,15 @@
   "mockConceptsToReview": "Conceptos para repasar en tu itinerario",
   "mockNoMistakes": "Sin errores. ¡Muy bien!",
   "mockErrorCount": "{count, plural, =1{1 vez} other{{count} veces}}",
-  "mockBack": "Volver a los exámenes de práctica"
+  "mockBack": "Volver a los exámenes de práctica",
+  "mockDisclaimerGt": "Esto es una estimación de práctica, no una puntuación oficial del ASVAB, AFCT, AFQT ni GT.",
+  "gtTitle": "Puntuación GT (Ejército de EE. UU.)",
+  "gtExplain": "El GT combina dos partes del examen:",
+  "gtPartVe": "VE (verbal: Word Knowledge + Paragraph Comprehension): llegará con el módulo de lectura.",
+  "gtPartAr": "AR (Arithmetic Reasoning): puedes practicarlo aquí.",
+  "gtNoNumber": "La aplicación no calcula una puntuación GT.",
+  "gtOfficialSource": "Tu puntuación GT oficial proviene de tus resultados del ASVAB o del AFCT. Pregunta en tu Education Center o a tu reclutador.",
+  "gtArEstimate": "Tu estimación de práctica en AR: {correct}/{total} ({percent} %)",
+  "gtArNone": "Haz un examen de práctica de AR para ver tu estimación.",
+  "gtToWorkOn": "Para trabajar: {concepts}"
 }

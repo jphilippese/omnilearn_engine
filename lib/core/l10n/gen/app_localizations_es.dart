@@ -1801,4 +1801,42 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get mockBack => 'Volver a los exámenes de práctica';
+
+  @override
+  String get mockDisclaimerGt =>
+      'Esto es una estimación de práctica, no una puntuación oficial del ASVAB, AFCT, AFQT ni GT.';
+
+  @override
+  String get gtTitle => 'Puntuación GT (Ejército de EE. UU.)';
+
+  @override
+  String get gtExplain => 'El GT combina dos partes del examen:';
+
+  @override
+  String get gtPartVe =>
+      'VE (verbal: Word Knowledge + Paragraph Comprehension): llegará con el módulo de lectura.';
+
+  @override
+  String get gtPartAr => 'AR (Arithmetic Reasoning): puedes practicarlo aquí.';
+
+  @override
+  String get gtNoNumber => 'La aplicación no calcula una puntuación GT.';
+
+  @override
+  String get gtOfficialSource =>
+      'Tu puntuación GT oficial proviene de tus resultados del ASVAB o del AFCT. Pregunta en tu Education Center o a tu reclutador.';
+
+  @override
+  String gtArEstimate(int correct, int total, int percent) {
+    return 'Tu estimación de práctica en AR: $correct/$total ($percent %)';
+  }
+
+  @override
+  String get gtArNone =>
+      'Haz un examen de práctica de AR para ver tu estimación.';
+
+  @override
+  String gtToWorkOn(String concepts) {
+    return 'Para trabajar: $concepts';
+  }
 }

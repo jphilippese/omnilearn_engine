@@ -44,6 +44,28 @@ void main() {
       expect(track.toSet(), hasLength(track.length));
     });
 
+    test('parcours AFCT (mode GT) : l\'AR du parcours ASVAB, dans l\'ordre',
+        () {
+      List<String> track(LearningTrack t) => [
+            for (final r in seed.trackConcepts)
+              if (r.trackId == t) r.conceptId,
+          ];
+      final afct = track(LearningTrack.afct);
+      final asvab = track(LearningTrack.asvab);
+      expect(afct, hasLength(18));
+      expect(asvab, containsAll(afct));
+      expect(
+        [
+          for (final c in asvab)
+            if (afct.contains(c)) c
+        ],
+        afct,
+      );
+      // Problèmes écrits seulement : ni géométrie ni algèbre de MK.
+      expect(afct, isNot(contains('pythagorean')));
+      expect(afct, isNot(contains('quadratics_basic')));
+    });
+
     test('chaque concept : pré-test, 2 pratiques, post-test, J+7, leçon', () {
       for (final id in exclusiveIds) {
         final purposes = [
@@ -172,7 +194,7 @@ void main() {
       FeatureFlags.debugAsvabEnabled = true;
       expect(
         await learning().availableDedicatedTracks(),
-        [LearningTrack.asvab],
+        [LearningTrack.asvab, LearningTrack.afct],
       );
       final path = await learning().conceptPath('p1', AgeBand.high15to18);
       expect(path.map((c) => c.conceptId), order);

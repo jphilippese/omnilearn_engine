@@ -3,21 +3,54 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/database/enums.dart';
 import '../../../core/l10n/l10n.dart';
+import '../../session/app_session.dart';
+import '../../session/data/learning_repository.dart';
 import '../data/mock_test_repository.dart';
 import '../domain/mock_test.dart';
 import 'mock_test_screen.dart';
 
 typedef MockHubData = ({
+  LearningTrack track,
   List<MockForm> forms,
   Map<(PracticeSubtest, String), MockTestScore> last,
+
+  /// Mode GT (AFCT) : dernier test AR terminé.
+  MockTestReport? latestAr,
 });
+
+/// Parcours effectif du profil (mention et mode GT).
+final mockTrackProvider =
+    FutureProvider.autoDispose.family<LearningTrack, String>(
+  (ref, profileId) =>
+      ref.watch(learningRepositoryProvider).learningTrackOf(profileId),
+);
 
 final mockHubProvider = FutureProvider.autoDispose
     .family<MockHubData, String>((ref, profileId) async {
   final repo = ref.watch(mockTestRepositoryProvider);
-  final forms = await repo.availableForms();
-  return (forms: forms, last: await repo.lastScores(profileId, forms));
+  final track = await ref.watch(mockTrackProvider(profileId).future);
+  final gt = track == LearningTrack.afct;
+  final forms = [
+    for (final f in await repo.availableForms())
+      // Mode GT : seul l'AR est entraîné ici (le VE viendra avec la lecture).
+      if (!gt || f.subtest == PracticeSubtest.arithmeticReasoning) f,
+  ];
+  return (
+    track: track,
+    forms: forms,
+    last: await repo.lastScores(profileId, forms),
+    latestAr: gt
+        ? await repo.latestReport(
+            profileId,
+            PracticeSubtest.arithmeticReasoning,
+          )
+        : null,
+  );
 });
+
+/// Mention sous tout score : élargie au GT pour le parcours AFCT (TA.3).
+String mockDisclaimerFor(AppLocalizations l10n, LearningTrack? track) =>
+    track == LearningTrack.afct ? l10n.mockDisclaimerGt : l10n.mockDisclaimer;
 
 extension MockSubtestLabel on PracticeSubtest {
   String label(AppLocalizations l10n) => switch (this) {
@@ -63,10 +96,14 @@ class MockTestHubScreen extends ConsumerWidget {
               key: const Key('mock_hub'),
               padding: const EdgeInsets.all(16),
               children: [
+                if (hub.track == LearningTrack.afct) ...[
+                  _GtCard(report: hub.latestAr),
+                  const SizedBox(height: 16),
+                ],
                 Text(l10n.mockTestsIntro, style: theme.textTheme.bodyLarge),
                 const SizedBox(height: 8),
                 Text(
-                  l10n.mockDisclaimer,
+                  mockDisclaimerFor(l10n, hub.track),
                   key: const Key('mock_disclaimer'),
                   style: theme.textTheme.bodyMedium
                       ?.copyWith(fontWeight: FontWeight.bold),
@@ -100,6 +137,78 @@ class MockTestHubScreen extends ConsumerWidget {
           AsyncError() => Center(child: Text(l10n.mockNoForms)),
           _ => const Center(child: CircularProgressIndicator()),
         },
+      ),
+    );
+  }
+}
+
+/// Mode GT (TA.3, option validée le 15 déc. 2026) : explique GT = VE + AR,
+/// montre l'estimation de pratique en AR et ce qu'il faut travailler.
+/// Aucun nombre GT n'est calculé et aucun score VE n'est demandé.
+class _GtCard extends ConsumerWidget {
+  const _GtCard({required this.report});
+
+  final MockTestReport? report;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = context.l10n;
+    final theme = Theme.of(context);
+    final code = ref.watch(appLocaleProvider).code;
+    final r = report;
+    Widget bullet(String text, Key key) => Padding(
+          padding: const EdgeInsets.only(left: 8, top: 4),
+          child: Text('• $text', key: key),
+        );
+    return Card(
+      key: const Key('gt_card'),
+      child: Padding(
+        padding: const EdgeInsets.all(12),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(l10n.gtTitle, style: theme.textTheme.titleLarge),
+            const SizedBox(height: 4),
+            Text(l10n.gtExplain),
+            bullet(l10n.gtPartVe, const Key('gt_ve')),
+            bullet(l10n.gtPartAr, const Key('gt_ar')),
+            const SizedBox(height: 12),
+            if (r == null)
+              Text(l10n.gtArNone, key: const Key('gt_ar_none'))
+            else ...[
+              Text(
+                l10n.gtArEstimate(
+                  r.score.correct,
+                  r.score.total,
+                  r.score.percent,
+                ),
+                key: const Key('gt_ar_estimate'),
+                style: theme.textTheme.titleMedium,
+              ),
+              if (r.score.conceptsToReview.isNotEmpty)
+                Text(
+                  l10n.gtToWorkOn(
+                    [
+                      for (final id in r.score.conceptsToReview.take(3))
+                        r.conceptNames[id]?[code] ??
+                            r.conceptNames[id]?['en'] ??
+                            id,
+                    ].join(', '),
+                  ),
+                  key: const Key('gt_to_work_on'),
+                ),
+            ],
+            const SizedBox(height: 8),
+            Text(
+              l10n.mockDisclaimerGt,
+              style: theme.textTheme.bodyMedium
+                  ?.copyWith(fontWeight: FontWeight.bold),
+            ),
+            Text(l10n.gtNoNumber),
+            const SizedBox(height: 4),
+            Text(l10n.gtOfficialSource, key: const Key('gt_official_source')),
+          ],
+        ),
       ),
     );
   }

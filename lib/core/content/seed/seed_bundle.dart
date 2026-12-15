@@ -31,8 +31,10 @@ class SeedValidationException implements Exception {
 /// réponses avec les moteurs des gabarits.
 ///
 /// Concepts réservés à un parcours (`"exclusiveTrack": "ASVAB"`, Sprint A) :
-/// leurs items, leur leçon et les erreurs types qui y renvoient peuvent
-/// n'exister qu'en anglais ; leur nom reste exigé en EN et FR.
+/// jamais dans le fil principal, toujours dans leur parcours, et réutilisables
+/// par un autre parcours dédié (AFCT reprend l'AR de l'ASVAB, TA.3). Leurs
+/// items, leur leçon et les erreurs types qui y renvoient peuvent n'exister
+/// qu'en anglais ; leur nom reste exigé en EN et FR.
 class SeedBundle {
   SeedBundle._({
     required this.version,
@@ -187,9 +189,6 @@ class SeedBundle {
             throw FormatException('concept inconnu $c');
           }
           if (!ids.add(c)) throw FormatException('concept $c dupliqué');
-          if (exclusive[c] case final other? when other != track) {
-            throw FormatException('$c est réservé au parcours ${other.code}');
-          }
           trackConcepts.add(
             TrackConceptRow(trackId: track, conceptId: c, sequenceOrder: j),
           );

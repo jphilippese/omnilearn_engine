@@ -192,6 +192,14 @@ void main() {
 
     Future<void> tap(WidgetTester tester, String key) async {
       final finder = find.byKey(Key(key));
+      // Liste paresseuse : fait défiler jusqu'au widget s'il n'est pas bâti.
+      if (finder.evaluate().isEmpty) {
+        await tester.scrollUntilVisible(
+          finder,
+          200,
+          scrollable: find.byType(Scrollable).first,
+        );
+      }
       await tester.ensureVisible(finder);
       await tester.pump();
       await tester.tap(finder);
@@ -308,6 +316,54 @@ void main() {
         await unmountScreen(tester);
       });
     }
+
+    testWidgets('mode GT (AFCT) : AR seul, aucun nombre GT, score officiel',
+        (tester) async {
+      FeatureFlags.debugAsvabEnabled = true;
+      addTearDown(() => FeatureFlags.debugAsvabEnabled = null);
+      await tester.runAsync(
+        () => db.update(db.learnerProfiles).write(
+              const LearnerProfilesCompanion(
+                learningTrack: Value(LearningTrack.afct),
+              ),
+            ),
+      );
+      const gtDisclaimer = 'This is a practice estimate, not an official '
+          'ASVAB, AFCT, AFQT or GT score.';
+      const official = 'Your official GT score comes from your ASVAB or AFCT '
+          'results. Ask your Education Center or recruiter.';
+      await openHub(tester);
+      expect(find.byKey(const Key('gt_card')), findsOneWidget);
+      expect(find.byKey(const Key('gt_ar_none')), findsOneWidget);
+      expect(find.text(official), findsOneWidget);
+      expect(find.text(gtDisclaimer), findsNWidgets(2));
+      await tester.scrollUntilVisible(
+        find.byKey(const Key('mock_timed_AR_B')),
+        200,
+        scrollable: find.byType(Scrollable).first,
+      );
+      await tester.drag(find.byType(Scrollable).first, const Offset(0, -2000));
+      await tester.pump();
+      expect(find.text('Mathematics Knowledge (MK)'), findsNothing);
+      expect(find.byKey(const Key('mock_timed_MK_A')), findsNothing);
+
+      // Un test AR terminé (temps écoulé) : estimation AR, jamais de GT.
+      await tap(tester, 'mock_timed_AR_A');
+      await tester.pump(const Duration(minutes: 55, seconds: 1));
+      await settle(tester);
+      expect(find.text(gtDisclaimer), findsOneWidget);
+      expect(find.byKey(const Key('gt_official_source')), findsOneWidget);
+      await tap(tester, 'mock_back');
+      await settle(tester);
+      expect(
+        find.text('Your AR practice estimate: 0/15 (0%)'),
+        findsOneWidget,
+      );
+      expect(find.byKey(const Key('gt_to_work_on')), findsOneWidget);
+      expect(find.textContaining(RegExp(r'GT\s*(score)?\s*[:=≈]\s*\d')),
+          findsNothing);
+      await unmountScreen(tester);
+    });
 
     testWidgets('quitter en cours : confirmation, test non noté',
         (tester) async {

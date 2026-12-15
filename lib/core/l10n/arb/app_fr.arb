@@ -475,5 +475,15 @@
   "mockConceptsToReview": "Concepts à revoir dans ton parcours",
   "mockNoMistakes": "Aucune erreur. Bravo !",
   "mockErrorCount": "{count, plural, =1{1 fois} other{{count} fois}}",
-  "mockBack": "Retour aux tests blancs"
+  "mockBack": "Retour aux tests blancs",
+  "mockDisclaimerGt": "Ceci est une estimation d'entraînement, pas un score officiel de l'ASVAB, de l'AFCT, de l'AFQT ni un score GT.",
+  "gtTitle": "Score GT (armée de terre américaine)",
+  "gtExplain": "Le GT combine deux parties du test :",
+  "gtPartVe": "VE (verbal : Word Knowledge + Paragraph Comprehension) : arrivera avec le module de lecture.",
+  "gtPartAr": "AR (Arithmetic Reasoning) : tu peux t'entraîner ici.",
+  "gtNoNumber": "L'app ne calcule pas de score GT.",
+  "gtOfficialSource": "Ton score GT officiel vient de tes résultats à l'ASVAB ou à l'AFCT. Renseigne-toi auprès de ton Education Center ou de ton recruteur.",
+  "gtArEstimate": "Ton estimation d'entraînement en AR : {correct}/{total} ({percent} %)",
+  "gtArNone": "Fais un test blanc AR pour voir ton estimation.",
+  "gtToWorkOn": "À travailler : {concepts}"
 }

@@ -1381,5 +1381,35 @@
       }
     }
   },
-  "mockBack": "Back to practice tests"
+  "mockBack": "Back to practice tests",
+  "mockDisclaimerGt": "This is a practice estimate, not an official ASVAB, AFCT, AFQT or GT score.",
+  "gtTitle": "GT score (Army)",
+  "gtExplain": "GT combines two parts of the test:",
+  "gtPartVe": "VE (verbal: Word Knowledge + Paragraph Comprehension): coming with the reading module.",
+  "gtPartAr": "AR (Arithmetic Reasoning): you can practice it here.",
+  "gtNoNumber": "The app does not compute a GT score.",
+  "gtOfficialSource": "Your official GT score comes from your ASVAB or AFCT results. Ask your Education Center or recruiter.",
+  "gtArEstimate": "Your AR practice estimate: {correct}/{total} ({percent}%)",
+  "@gtArEstimate": {
+    "placeholders": {
+      "correct": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      },
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "gtArNone": "Take an AR practice test to see your estimate.",
+  "gtToWorkOn": "To work on: {concepts}",
+  "@gtToWorkOn": {
+    "placeholders": {
+      "concepts": {
+        "type": "String"
+      }
+    }
+  }
 }

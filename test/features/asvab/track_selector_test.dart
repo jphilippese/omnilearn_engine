@@ -80,8 +80,8 @@ void main() {
       await tap(tester, 'setup_age_HIGH_15_18');
       expect(find.byKey(const Key('track_CORE')), findsOneWidget);
       expect(find.byKey(const Key('track_ASVAB')), findsOneWidget);
-      // Pas de contenu AFCT dans ce build : non proposé.
-      expect(find.byKey(const Key('track_AFCT')), findsNothing);
+      // Mode GT (TA.3) : parcours AFCT présent dans le seed.
+      expect(find.byKey(const Key('track_AFCT')), findsOneWidget);
 
       await tap(tester, 'track_ASVAB');
       expect(find.byKey(const Key('track_info')), findsOneWidget);

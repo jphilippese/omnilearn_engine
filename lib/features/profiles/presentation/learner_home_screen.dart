@@ -103,10 +103,11 @@ final learnerDashboardProvider =
               !FeatureFlags.effectiveTrack(profile.learningTrack).isDedicated
           ? await assessments.placementItemIds(profile.ageBand)
           : const [],
-      mockTests: FeatureFlags.effectiveTrack(profile.learningTrack) ==
-              LearningTrack.asvab &&
-          (await ref.watch(mockTestRepositoryProvider).availableForms())
-              .isNotEmpty,
+      // Tests blancs : ASVAB, et AR seul pour le mode GT (AFCT, TA.3).
+      mockTests:
+          FeatureFlags.effectiveTrack(profile.learningTrack).isDedicated &&
+              (await ref.watch(mockTestRepositoryProvider).availableForms())
+                  .isNotEmpty,
     );
   },
 );

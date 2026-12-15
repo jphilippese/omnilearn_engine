@@ -2955,6 +2955,66 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Back to practice tests'**
   String get mockBack;
+
+  /// No description provided for @mockDisclaimerGt.
+  ///
+  /// In en, this message translates to:
+  /// **'This is a practice estimate, not an official ASVAB, AFCT, AFQT or GT score.'**
+  String get mockDisclaimerGt;
+
+  /// No description provided for @gtTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'GT score (Army)'**
+  String get gtTitle;
+
+  /// No description provided for @gtExplain.
+  ///
+  /// In en, this message translates to:
+  /// **'GT combines two parts of the test:'**
+  String get gtExplain;
+
+  /// No description provided for @gtPartVe.
+  ///
+  /// In en, this message translates to:
+  /// **'VE (verbal: Word Knowledge + Paragraph Comprehension): coming with the reading module.'**
+  String get gtPartVe;
+
+  /// No description provided for @gtPartAr.
+  ///
+  /// In en, this message translates to:
+  /// **'AR (Arithmetic Reasoning): you can practice it here.'**
+  String get gtPartAr;
+
+  /// No description provided for @gtNoNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'The app does not compute a GT score.'**
+  String get gtNoNumber;
+
+  /// No description provided for @gtOfficialSource.
+  ///
+  /// In en, this message translates to:
+  /// **'Your official GT score comes from your ASVAB or AFCT results. Ask your Education Center or recruiter.'**
+  String get gtOfficialSource;
+
+  /// No description provided for @gtArEstimate.
+  ///
+  /// In en, this message translates to:
+  /// **'Your AR practice estimate: {correct}/{total} ({percent}%)'**
+  String gtArEstimate(int correct, int total, int percent);
+
+  /// No description provided for @gtArNone.
+  ///
+  /// In en, this message translates to:
+  /// **'Take an AR practice test to see your estimate.'**
+  String get gtArNone;
+
+  /// No description provided for @gtToWorkOn.
+  ///
+  /// In en, this message translates to:
+  /// **'To work on: {concepts}'**
+  String gtToWorkOn(String concepts);
 }
 
 class _AppLocalizationsDelegate

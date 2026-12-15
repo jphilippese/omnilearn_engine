@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/database/enums.dart';
 import '../../../core/l10n/l10n.dart';
 import '../../session/app_session.dart';
 import '../data/mock_test_repository.dart';
@@ -35,6 +36,7 @@ class MockTestResultScreen extends ConsumerWidget {
         texts?[code] ?? texts?['en'] ?? fallback;
 
     final report = ref.watch(mockReportProvider(runId));
+    final track = ref.watch(mockTrackProvider(profileId)).valueOrNull;
     return Scaffold(
       appBar: AppBar(title: Text(l10n.mockResults)),
       body: SafeArea(
@@ -67,11 +69,16 @@ class MockTestResultScreen extends ConsumerWidget {
                 ),
                 // Mention obligatoire, juste sous le score.
                 Text(
-                  l10n.mockDisclaimer,
+                  mockDisclaimerFor(l10n, track),
                   key: const Key('mock_disclaimer'),
                   style: theme.textTheme.bodyMedium
                       ?.copyWith(fontWeight: FontWeight.bold),
                 ),
+                if (track == LearningTrack.afct)
+                  Text(
+                    l10n.gtOfficialSource,
+                    key: const Key('gt_official_source'),
+                  ),
                 const SizedBox(height: 8),
                 if (r.score.unanswered > 0)
                   Text(l10n.mockUnanswered(r.score.unanswered)),

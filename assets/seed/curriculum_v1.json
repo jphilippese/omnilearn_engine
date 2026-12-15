@@ -26127,6 +26127,29 @@
     "volume_solids",
     "probability_basic"
    ]
+  },
+  {
+   "id": "AFCT",
+   "concepts": [
+    "frac_word_problems",
+    "frac_multiply_whole",
+    "ar_multistep",
+    "ar_money",
+    "percent",
+    "percent_change",
+    "sat_percent",
+    "simple_interest",
+    "ratio_proportion",
+    "ratio_scale",
+    "unit_rate",
+    "unit_speed",
+    "sat_rates",
+    "work_rate",
+    "mean_average",
+    "unit_conversion",
+    "customary_units",
+    "eq_word_problems"
+   ]
   }
  ]
 }

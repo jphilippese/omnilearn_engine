@@ -217,6 +217,24 @@ class MockTestRepository {
     );
   }
 
+  /// Dernier passage terminé d'un sous-test (mode GT, TA.3) ; null si aucun.
+  Future<MockTestReport?> latestReport(
+    String profileId,
+    PracticeSubtest subtest,
+  ) async {
+    final last = await (_db.select(_db.practiceTestRuns)
+          ..where(
+            (r) =>
+                r.profileId.equals(profileId) &
+                r.subtest.equalsValue(subtest) &
+                r.finishedAt.isNotNull(),
+          )
+          ..orderBy([(r) => OrderingTerm.desc(r.finishedAt)])
+          ..limit(1))
+        .getSingleOrNull();
+    return last == null ? null : report(last.runId);
+  }
+
   /// Dernier passage terminé de chaque forme d'un profil : score.
   Future<Map<(PracticeSubtest, String), MockTestScore>> lastScores(
     String profileId,

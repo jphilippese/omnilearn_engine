@@ -1795,4 +1795,42 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get mockBack => 'Retour aux tests blancs';
+
+  @override
+  String get mockDisclaimerGt =>
+      'Ceci est une estimation d\'entraînement, pas un score officiel de l\'ASVAB, de l\'AFCT, de l\'AFQT ni un score GT.';
+
+  @override
+  String get gtTitle => 'Score GT (armée de terre américaine)';
+
+  @override
+  String get gtExplain => 'Le GT combine deux parties du test :';
+
+  @override
+  String get gtPartVe =>
+      'VE (verbal : Word Knowledge + Paragraph Comprehension) : arrivera avec le module de lecture.';
+
+  @override
+  String get gtPartAr =>
+      'AR (Arithmetic Reasoning) : tu peux t\'entraîner ici.';
+
+  @override
+  String get gtNoNumber => 'L\'app ne calcule pas de score GT.';
+
+  @override
+  String get gtOfficialSource =>
+      'Ton score GT officiel vient de tes résultats à l\'ASVAB ou à l\'AFCT. Renseigne-toi auprès de ton Education Center ou de ton recruteur.';
+
+  @override
+  String gtArEstimate(int correct, int total, int percent) {
+    return 'Ton estimation d\'entraînement en AR : $correct/$total ($percent %)';
+  }
+
+  @override
+  String get gtArNone => 'Fais un test blanc AR pour voir ton estimation.';
+
+  @override
+  String gtToWorkOn(String concepts) {
+    return 'À travailler : $concepts';
+  }
 }
